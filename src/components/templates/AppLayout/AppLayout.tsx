@@ -8,7 +8,7 @@ export function AppLayout() {
     <div className="app-layout">
       <Header />
       <div className="app-layout__body">
-        <Sidebar title="Product UI Icons" />
+        <Sidebar title="Product UI" />
         <main className="app-layout__main">
           <Outlet />
         </main>

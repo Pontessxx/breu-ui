@@ -5,7 +5,7 @@ const meta = {
   title: 'Organisms/Sidebar',
   component: Sidebar,
   tags: ['autodocs'],
-  args: { title: 'Product UI Icons' },
+  args: { title: 'Product UI' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Sidebar>
 
