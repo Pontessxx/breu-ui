@@ -1,0 +1,77 @@
+@use 'breu';
+
+.hero {
+  // Permite medir tudo em cqi, a largura do próprio pôster.
+  container-type: inline-size;
+  overflow: hidden;
+
+  &__panther {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    &--dark {
+      mix-blend-mode: lighten;
+    }
+
+    // A foto clara só aparece no tema claro, e a escura no escuro.
+    &--light {
+      display: none;
+      mix-blend-mode: darken;
+    }
+
+    [data-theme='light'] &--dark {
+      display: none;
+    }
+
+    [data-theme='light'] &--light {
+      display: block;
+    }
+  }
+
+  // 29,44cqi = proporção da palavra na largura do bloco, só com CSS.
+  // A margem em em compensa o respiro lateral das letras.
+  &__giant {
+    position: relative;
+    width: max-content;
+    margin-top: -26cqi;
+    margin-left: -0.082em;
+    font-size: 29.44cqi;
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.8;
+    white-space: nowrap;
+  }
+
+  &__foot {
+    display: grid;
+    align-items: end;
+    gap: breu.space(md);
+    margin-top: breu.space(2xl);
+
+    @container (min-width: 860px) {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: breu.space(xl);
+    }
+  }
+
+  &__title {
+    @include breu.type(h1);
+
+    margin: 0;
+    line-height: 1.05;
+  }
+
+  &__soft {
+    color: breu.color(text-muted);
+  }
+
+  &__text {
+    max-width: 32ch;
+    margin: 0;
+    color: breu.color(text-secondary);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+  }
+}

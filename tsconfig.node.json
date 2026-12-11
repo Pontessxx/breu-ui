@@ -5,6 +5,7 @@
     "lib": ["ES2023"],
     "types": ["node", "vite/client"],
     "skipLibCheck": true,
+    "jsx": "react-jsx",
 
     /* Bundler mode */
     "module": "nodenext",
@@ -19,5 +20,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", ".storybook/**/*.ts"]
+  "include": ["vite.config.ts", ".storybook/**/*.ts", ".storybook/**/*.tsx"]
 }

@@ -16,7 +16,7 @@ const colors = [
 
 const types = ['display', 'h1', 'h2', 'h3', 'body-lg', 'body', 'body-sm', 'label']
 
-const meta: Meta = { title: 'Fundamentos/Tokens' }
+const meta: Meta = { title: 'Foundations/Tokens' }
 
 export default meta
 

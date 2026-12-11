@@ -1,0 +1,68 @@
+@use 'breu';
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: breu.space(xs);
+  padding: breu.space(lg);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+  transition: border-color breu.$duration-fast breu.$ease;
+
+  &:hover {
+    border-color: breu.color(border-control);
+  }
+
+  &__title {
+    @include breu.type(h3);
+
+    margin: 0;
+  }
+
+  &__description {
+    margin: 0;
+    color: breu.color(text-secondary);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(2xs);
+    align-self: flex-start;
+    margin-top: breu.space(md);
+    color: breu.color(accent);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-strong);
+    text-decoration: none;
+
+    &:hover {
+      color: breu.color(accent-hover);
+    }
+
+    // Estica a área de clique até as bordas do card.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: breu.radius(md);
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:focus-visible::after {
+      outline: 2px solid breu.color(accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &__icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}

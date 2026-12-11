@@ -1,0 +1,33 @@
+@use 'breu';
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: breu.control(md);
+  height: breu.control(md);
+  padding: 0;
+  border: 0;
+  border-radius: breu.radius(full);
+  background: transparent;
+  color: breu.color(text);
+  cursor: pointer;
+  transition:
+    background breu.$duration-fast breu.$ease,
+    transform breu.$duration-fast breu.$ease;
+
+  @include breu.focus-ring;
+
+  &:hover {
+    background: breu.color(bg-hover);
+  }
+
+  &:active {
+    background: breu.color(bg-press);
+    transform: scale(0.98);
+  }
+
+  &__icon {
+    width: breu.icon(md);
+    height: breu.icon(md);
+  }
+}

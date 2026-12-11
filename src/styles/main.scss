@@ -13,3 +13,15 @@ body {
   background: breu.color(bg);
   color: breu.color(text);
 }
+
+// Troca de tema: a página inteira esmaece junta (View Transitions) e as
+// transições de cada componente ficam desligadas enquanto isso.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-standard);
+}
+
+.theme-switching * {
+  transition: none !important;
+}

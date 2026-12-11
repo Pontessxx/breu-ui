@@ -12,12 +12,14 @@ export const navigation: NavSection[] = [
     items: [
       { label: 'Introduction', to: '/' },
       { label: 'Component status', to: '/component-status' },
+      { label: 'Contributing', to: '/contributing' },
       {
         label: 'Foundations',
         children: [
           { label: 'Colors', to: '/foundations/colors' },
           { label: 'Typography', to: '/foundations/typography' },
           { label: 'Spacing', to: '/foundations/spacing' },
+          { label: 'Icons', to: '/foundations/icons' },
         ],
       },
       {
