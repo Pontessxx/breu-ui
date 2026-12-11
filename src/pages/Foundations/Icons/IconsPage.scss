@@ -1,0 +1,24 @@
+@use 'breu';
+
+.icons-page {
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: breu.space(sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: breu.space(sm);
+    padding: breu.space(md);
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(md);
+    background: breu.color(bg-subtle);
+    color: breu.color(text);
+  }
+}

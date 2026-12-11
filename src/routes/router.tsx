@@ -8,6 +8,7 @@ import { TokenNamesPage } from '../pages/Primitives/TokenNames/TokenNamesPage.ts
 import { ColorUsagePage } from '../pages/Foundations/ColorUsage/ColorUsagePage.tsx'
 import { TypographyUsagePage } from '../pages/Foundations/Typography/TypographyUsagePage.tsx'
 import { LayoutPage } from '../pages/Foundations/Layout/LayoutPage.tsx'
+import { IconsPage } from '../pages/Foundations/Icons/IconsPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
       { path: '/foundations/colors', element: <ColorUsagePage /> },
       { path: '/foundations/typography', element: <TypographyUsagePage /> },
       { path: '/foundations/layout', element: <LayoutPage /> },
+      { path: '/foundations/icons', element: <IconsPage /> },
       { path: '/primitives/color', element: <ColorPage /> },
       { path: '/primitives/size', element: <SizePage /> },
       { path: '/primitives/typography', element: <TypographyPage /> },
