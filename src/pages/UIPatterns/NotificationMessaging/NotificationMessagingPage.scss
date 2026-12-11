@@ -1,0 +1,33 @@
+@use 'breu';
+
+.notification-page {
+  &__sample {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-direction: column;
+    gap: breu.space(sm);
+    max-width: 26rem;
+  }
+
+  &__caption {
+    color: breu.color(accent);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+  }
+
+  // Campo só para a amostra: o campo de verdade ainda será um componente do Breu.
+  &__field {
+    height: breu.control(md);
+    padding-inline: breu.space(sm);
+    border: var(--line-width) solid breu.color(danger);
+    border-radius: breu.radius(md);
+    background: breu.color(bg-raised);
+    color: breu.color(text);
+    font: inherit;
+    font-size: var(--font-size-md);
+
+    &::placeholder {
+      color: breu.color(text-muted);
+    }
+  }
+}

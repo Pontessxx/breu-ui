@@ -1,7 +1,7 @@
 import { Copy, Pencil, Trash2 } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Breadcrumbs } from '../../../components/molecules/Breadcrumbs/Breadcrumbs.tsx'
+import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { MenuList } from '../../../components/molecules/MenuList/MenuList.tsx'
 import { NavItem } from '../../../components/molecules/NavItem/NavItem.tsx'
@@ -14,11 +14,6 @@ import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import './NavigationPage.scss'
 
 const c = (text: string) => <Code size="md">{text}</Code>
-
-/** Moldura de um exemplo vivo. */
-function Example({ children, narrow = false }: { children: ReactNode; narrow?: boolean }) {
-  return <div className={`navigation-page__example${narrow ? ' navigation-page__example--narrow' : ''}`}>{children}</div>
-}
 
 export function NavigationPage() {
   return (
@@ -81,11 +76,11 @@ export function NavigationPage() {
             page. Activating an item changes the URL. The active item has a tinted background, teal text and a stronger
             weight.
           </p>
-          <Example narrow>
+          <DocsExample narrow>
             <NavItem to="/primitives/color" label="Color" />
             <NavItem to="/primitives/size" label="Size" />
             <NavItem to="/primitives/typography" label="Typography" />
-          </Example>
+          </DocsExample>
         </DocsSubsection>
 
         <DocsSubsection id="tree-view" title="Tree view">
@@ -100,9 +95,9 @@ export function NavigationPage() {
             Switch between related views in a consistent context. A set of tabs must not mix two behaviors: either every
             tab changes the URL, or every tab only changes the panel.
           </p>
-          <Example>
+          <DocsExample>
             <Tabs label="Applications" items={[{ label: 'Applied', count: 12 }, { label: 'Interview', count: 4 }, { label: 'Offer' }]} />
-          </Example>
+          </DocsExample>
         </DocsSubsection>
 
         <DocsSubsection id="menu" title="Menu">
@@ -111,7 +106,7 @@ export function NavigationPage() {
             tabs go when there is no room for them, and where the filters of a sidebar go on a narrow screen. The URL may
             or may not change.
           </p>
-          <Example narrow>
+          <DocsExample narrow>
             <MenuList
               items={[
                 { label: 'Edit', icon: Pencil },
@@ -119,7 +114,7 @@ export function NavigationPage() {
                 { label: 'Delete', icon: Trash2, danger: true },
               ]}
             />
-          </Example>
+          </DocsExample>
         </DocsSubsection>
 
         <DocsSubsection id="breadcrumbs" title="Breadcrumbs">
@@ -127,9 +122,9 @@ export function NavigationPage() {
             Show the location as a list, where each item is one level deeper than the one before. Activating an item changes
             the URL. The last item is the current page, and it is not a link.
           </p>
-          <Example>
+          <DocsExample>
             <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Foundations', to: '/foundations/layout' }, { label: 'Layout' }]} />
-          </Example>
+          </DocsExample>
         </DocsSubsection>
 
         <DocsSubsection id="pagination" title="Pagination">
@@ -137,9 +132,9 @@ export function NavigationPage() {
             Move in sequence through a collection that is split into parts. Activating an item changes the URL. Place it
             right below the collection it controls.
           </p>
-          <Example>
+          <DocsExample>
             <Pagination pages={5} />
-          </Example>
+          </DocsExample>
         </DocsSubsection>
 
         <DocsSubsection id="segmented-control" title="Segmented control">
@@ -147,9 +142,9 @@ export function NavigationPage() {
             For filtering, sorting, or changing the format of a view, like List, Board and Calendar. It may or may not
             change the URL.
           </p>
-          <Example>
+          <DocsExample>
             <SegmentedControl label="View" options={['List', 'Board', 'Calendar']} />
-          </Example>
+          </DocsExample>
         </DocsSubsection>
       </DocsSection>
 
@@ -244,9 +239,9 @@ export function NavigationPage() {
             Use a menu in most cases. When there are too many options, use a bottom sheet. There is no hard limit, but 15
             items is a good ceiling when you are unsure.
           </p>
-          <Example narrow>
+          <DocsExample narrow>
             <MenuList title="Filter" selectable items={[{ label: 'All' }, { label: 'Open' }, { label: 'Closed' }]} />
-          </Example>
+          </DocsExample>
           <h4 className="navigation-page__heading">Menu trigger options</h4>
           <p>
             By default the trigger is a button in the header of the content. The heading of the content can be the trigger

@@ -13,6 +13,7 @@ import { InstallationPage } from '../pages/React/Installation/InstallationPage.t
 import { ThemingPage } from '../pages/React/Theming/ThemingPage.tsx'
 import { DataVisualizationPage } from '../pages/UIPatterns/DataVisualization/DataVisualizationPage.tsx'
 import { NavigationPage } from '../pages/UIPatterns/Navigation/NavigationPage.tsx'
+import { NotificationMessagingPage } from '../pages/UIPatterns/NotificationMessaging/NotificationMessagingPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
       { path: '/react/theming', element: <ThemingPage /> },
       { path: '/patterns/data-visualization', element: <DataVisualizationPage /> },
       { path: '/patterns/navigation', element: <NavigationPage /> },
+      { path: '/patterns/notification-messaging', element: <NotificationMessagingPage /> },
       { path: '/primitives/color', element: <ColorPage /> },
       { path: '/primitives/size', element: <SizePage /> },
       { path: '/primitives/typography', element: <TypographyPage /> },

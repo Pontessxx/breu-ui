@@ -1,0 +1,24 @@
+@use 'breu';
+
+.docs-example {
+  display: flex;
+  flex-direction: column;
+  gap: breu.space(sm);
+  padding: breu.space(md);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-subtle);
+
+  // Vitrine: itens lado a lado, no centro, com bastante ar.
+  &--row {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    gap: breu.space(xl);
+    padding: breu.space(3xl) breu.space(lg);
+  }
+
+  &--narrow {
+    max-width: 15rem;
+  }
+}

@@ -1,0 +1,77 @@
+@use 'breu';
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: breu.space(sm);
+  width: fit-content;
+  min-width: 18.75rem;
+  padding: breu.space(sm) breu.space(sm) breu.space(sm) breu.space(md);
+  border-radius: breu.radius(md);
+  background: breu.color(primary);
+  color: breu.color(on-primary);
+  font-size: var(--font-size-md);
+
+  &__ok {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: breu.icon(md);
+    height: breu.icon(md);
+    border-radius: breu.radius(full);
+    background: breu.color(success);
+    color: breu.color(bg);
+  }
+
+  &__ok-icon {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 2.5;
+  }
+
+  &__undo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(2xs);
+    height: breu.control(md);
+    margin-inline-start: auto;
+    padding-inline: breu.space(xs);
+    border: 0;
+    border-radius: breu.radius(md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-strong);
+    cursor: pointer;
+    transition: background breu.$duration-fast breu.$ease;
+
+    // Linha fina que separa o botão do texto.
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: breu.space(2xs);
+      inset-inline-start: calc(breu.space(xs) * -0.75);
+      width: var(--line-width);
+      background: color-mix(in srgb, currentColor 20%, transparent);
+    }
+
+    &:hover {
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+
+    &:active {
+      background: color-mix(in srgb, currentColor 18%, transparent);
+    }
+
+    &:focus-visible {
+      @include breu.focus-ring;
+    }
+  }
+
+  &__undo-icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}

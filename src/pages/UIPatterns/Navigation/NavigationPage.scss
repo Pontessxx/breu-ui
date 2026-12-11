@@ -1,20 +1,6 @@
 @use 'breu';
 
 .navigation-page {
-  &__example {
-    display: flex;
-    flex-direction: column;
-    gap: breu.space(2xs);
-    padding: breu.space(md);
-    border: var(--line-width) solid breu.color(border);
-    border-radius: breu.radius(md);
-    background: breu.color(bg-subtle);
-
-    &--narrow {
-      max-width: 15rem;
-    }
-  }
-
   &__heading {
     margin: breu.space(md) 0 0;
     @include breu.type(body);

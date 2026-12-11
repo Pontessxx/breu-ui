@@ -1,0 +1,22 @@
+@use 'breu';
+
+.inline-message {
+  display: flex;
+  align-items: center;
+  gap: breu.space(2xs);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+
+  @each $name in (info, success, warning, danger) {
+    &--#{$name} {
+      color: breu.color($name);
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}
