@@ -1,0 +1,79 @@
+@use 'breu';
+
+.loading-page {
+  &__sample {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-direction: column;
+    gap: breu.space(sm);
+    max-width: 26rem;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: breu.space(sm);
+    color: breu.color(text);
+    font-size: var(--font-size-md);
+  }
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: breu.space(xs);
+    width: 100%;
+  }
+
+  &__skeleton-card {
+    display: flex;
+    gap: breu.space(sm);
+    width: 100%;
+  }
+
+  &__skeleton-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: breu.space(xs);
+  }
+
+  &__stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: breu.space(md);
+    width: 100%;
+
+    // O toast tem largura mínima própria; aqui ele cabe na coluna.
+    .toast {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  &__center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 8rem;
+    width: 100%;
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(md);
+    color: breu.color(text-muted);
+  }
+
+  // Botão só para a amostra: o botão de verdade ainda será um componente do Breu.
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(xs);
+    height: breu.control(md);
+    padding-inline: breu.space(md);
+    border: 0;
+    border-radius: breu.radius(md);
+    background: breu.color(primary);
+    color: breu.color(on-primary);
+    font: inherit;
+    font-size: var(--font-size-md);
+    cursor: progress;
+  }
+}

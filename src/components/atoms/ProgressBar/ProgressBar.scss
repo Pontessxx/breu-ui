@@ -1,0 +1,32 @@
+@use 'breu';
+
+.progress-bar {
+  display: flex;
+  align-items: center;
+  gap: breu.space(sm);
+  width: 100%;
+
+  &__track {
+    flex: 1;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: breu.radius(md);
+    background: breu.color(bg-hover);
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: breu.color(accent);
+    transition: width var(--duration-base) var(--ease-standard);
+  }
+
+  &__value {
+    min-width: 2.5rem;
+    color: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    text-align: right;
+  }
+}

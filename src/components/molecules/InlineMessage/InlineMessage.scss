@@ -2,7 +2,7 @@
 
 .inline-message {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: breu.space(2xs);
   margin: 0;
   font-size: var(--font-size-sm);
@@ -18,5 +18,7 @@
     flex-shrink: 0;
     width: breu.icon(sm);
     height: breu.icon(sm);
+    // Alinha o ícone com a primeira linha quando o texto quebra.
+    margin-block: calc((var(--line-height-sm) - breu.icon(sm)) / 2);
   }
 }
