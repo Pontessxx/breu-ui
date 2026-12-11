@@ -7,7 +7,7 @@ const meta = {
   component: SearchField,
   tags: ['autodocs'],
   args: { label: 'Search Breu', placeholder: 'Search Breu', value: '', onChange: () => {} },
-  decorators: [(Story) => <div style={{ width: 208 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ width: '13rem' }}><Story /></div>],
 } satisfies Meta<typeof SearchField>
 
 export default meta

@@ -10,7 +10,7 @@ const meta = {
     description: 'Design tokens for color, spacing, and typography.',
     to: '/primitives/color',
   },
-  decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ maxWidth: '20rem' }}><Story /></div>],
 } satisfies Meta<typeof Card>
 
 export default meta

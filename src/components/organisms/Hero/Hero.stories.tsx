@@ -5,7 +5,7 @@ const meta = {
   title: 'Organisms/Hero',
   component: Hero,
   tags: ['autodocs'],
-  decorators: [(Story) => <div style={{ maxWidth: 1080, margin: '0 auto' }}><Story /></div>],
+  decorators: [(Story) => <div style={{ maxWidth: '67.5rem', margin: '0 auto' }}><Story /></div>],
 } satisfies Meta<typeof Hero>
 
 export default meta

@@ -50,7 +50,7 @@
     gap: breu.space(md);
     margin-top: breu.space(2xl);
 
-    @container (min-width: 860px) {
+    @container (min-width: 53.75rem) {
       grid-template-columns: max-content minmax(0, 1fr);
       gap: breu.space(xl);
     }

@@ -6,7 +6,7 @@ const meta = {
   component: Callout,
   tags: ['autodocs'],
   args: { children: 'This page only shows colors in the active theme.' },
-  decorators: [(Story) => <div style={{ maxWidth: 640 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ maxWidth: '40rem' }}><Story /></div>],
 } satisfies Meta<typeof Callout>
 
 export default meta

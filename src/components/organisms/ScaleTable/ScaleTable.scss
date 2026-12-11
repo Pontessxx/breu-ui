@@ -1,0 +1,19 @@
+@use 'breu';
+@use 'data-table';
+
+.scale-table {
+  @include data-table.frame;
+
+  &__label {
+    margin-left: breu.space(sm);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-md);
+  }
+
+  &__value {
+    @include breu.tnum;
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-md);
+  }
+}

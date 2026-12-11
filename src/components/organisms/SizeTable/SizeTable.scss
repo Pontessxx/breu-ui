@@ -1,0 +1,105 @@
+@use 'breu';
+@use 'data-table';
+
+.size-table {
+  @include data-table.frame;
+
+  tbody tr {
+    transition: background breu.$duration-fast breu.$ease;
+
+    &:hover {
+      background: breu.color(bg-hover);
+    }
+  }
+
+  &__name {
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(xs);
+  }
+
+  &__value {
+    @include breu.tnum;
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-md);
+  }
+
+  // A amostra tem largura fixa, para as linhas não dançarem.
+  &__sample {
+    width: 14rem;
+  }
+
+  &__control {
+    display: block;
+    width: 6rem;
+    border: var(--line-width) solid breu.color(border-control);
+    border-radius: breu.radius(full);
+    background: breu.color(bg-subtle);
+  }
+
+  &__space {
+    display: block;
+    height: breu.icon(sm);
+    border: var(--line-width) solid breu.color(accent);
+    background: breu.color(accent-subtle);
+  }
+
+  &__font {
+    display: block;
+    font-weight: var(--font-weight-heavy);
+    line-height: 1;
+  }
+
+  &__line {
+    display: block;
+    width: 6rem;
+    border: var(--line-width) solid breu.color(border-control);
+    background: breu.color(bg-subtle);
+  }
+
+  &__gap {
+    display: inline-flex;
+  }
+
+  &__dot {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+    border: var(--line-width) solid breu.color(accent);
+    background: breu.color(accent-subtle);
+  }
+
+  &__box {
+    display: inline-block;
+    border: var(--line-width) solid breu.color(border-control);
+    border-radius: breu.radius(full);
+    background: breu.color(bg-subtle);
+  }
+
+  &__label {
+    display: block;
+    background: breu.color(accent-subtle);
+    color: breu.color(accent);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+  }
+
+  &__outline {
+    display: block;
+    width: breu.control(xl);
+    height: breu.control(md);
+    margin: breu.space(xs);
+    border-radius: breu.radius(md);
+    background: breu.color(bg-subtle);
+    outline: var(--outline-focus-width) solid breu.color(accent);
+    outline-offset: var(--outline-focus-offset);
+  }
+
+  &__radius {
+    display: block;
+    width: breu.control(xl);
+    height: breu.control(xl);
+    border: var(--line-width) solid breu.color(border-control);
+    background: breu.color(bg-subtle);
+  }
+}

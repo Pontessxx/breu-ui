@@ -13,7 +13,7 @@ const meta = {
       { label: 'Spacing', to: '/foundations/spacing' },
     ],
   },
-  decorators: [(Story) => <div style={{ width: 208 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ width: '13rem' }}><Story /></div>],
 } satisfies Meta<typeof NavGroup>
 
 export default meta

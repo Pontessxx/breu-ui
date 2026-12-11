@@ -1,40 +1,8 @@
 @use 'breu';
+@use 'data-table';
 
 .token-table {
-  overflow-x: auto;
-  border: var(--line-width) solid breu.color(border);
-  border-radius: breu.radius(md);
-
-  &__table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--font-size-lg);
-  }
-
-  th {
-    padding: breu.space(md) breu.space(lg);
-    border-bottom: var(--line-width) solid breu.color(border);
-    background: breu.color(bg-subtle);
-    color: breu.color(text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-align: left;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  td {
-    height: breu.space(3xl);
-    padding: breu.space(sm) breu.space(lg);
-    border-bottom: var(--line-width) solid breu.color(border);
-    white-space: nowrap;
-  }
-
-  tbody tr:last-child td {
-    border-bottom: 0;
-  }
+  @include data-table.frame;
 
   tbody tr:hover td:not([data-theme]) {
     background: breu.color(bg-hover);

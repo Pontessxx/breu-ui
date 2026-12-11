@@ -13,7 +13,7 @@ const meta = {
       { id: 'palette', label: 'Palette', level: 2 },
     ],
   },
-  decorators: [(Story) => <div style={{ width: 200 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ width: '12.5rem' }}><Story /></div>],
 } satisfies Meta<typeof OnThisPage>
 
 export default meta

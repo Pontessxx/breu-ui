@@ -7,7 +7,7 @@ const meta = {
   component: NavItem,
   tags: ['autodocs'],
   args: { label: 'Component status', to: '/component-status' },
-  decorators: [(Story) => <div style={{ width: 208 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ width: '13rem' }}><Story /></div>],
 } satisfies Meta<typeof NavItem>
 
 export default meta

@@ -16,7 +16,7 @@ const meta = {
       </DocsSection>
     ),
   },
-  decorators: [(Story) => <div style={{ padding: 28 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ padding: '1.75rem' }}><Story /></div>],
 } satisfies Meta<typeof DocsPage>
 
 export default meta

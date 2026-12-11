@@ -12,6 +12,7 @@ export function OnThisPage({ items }: OnThisPageProps) {
   const [active, setActive] = useState<string | null>(null)
 
   useEffect(() => {
+    const headerHeight = document.querySelector('.header')?.getBoundingClientRect().height ?? 0
     const visible = new Set<string>()
     const observer = new IntersectionObserver(
       (entries) => {
@@ -22,7 +23,7 @@ export function OnThisPage({ items }: OnThisPageProps) {
         const first = items.find((item) => visible.has(item.id))
         if (first) setActive(first.id)
       },
-      { rootMargin: '-64px 0px -70% 0px' },
+      { rootMargin: `-${headerHeight}px 0px -70% 0px` },
     )
     for (const item of items) {
       const element = document.getElementById(item.id)

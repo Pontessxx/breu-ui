@@ -80,7 +80,7 @@ $type: (
 }
 
 // ---------- Breakpoints ----------
-$breakpoints: (sm: 640px, md: 768px, lg: 1024px, xl: 1440px);
+$breakpoints: (sm: 40rem, md: 48rem, lg: 64rem, xl: 90rem);
 
 // Mobile-first: o estilo base é o do celular
 @mixin above($name) {
@@ -96,8 +96,8 @@ $breakpoints: (sm: 640px, md: 768px, lg: 1024px, xl: 1440px);
 // ---------- Estados ----------
 @mixin focus-ring {
   &:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: var(--outline-focus-width) solid var(--color-accent);
+    outline-offset: var(--outline-focus-offset);
   }
 }
 

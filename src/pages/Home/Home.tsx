@@ -8,7 +8,7 @@ const cards = [
   { title: 'Components', description: 'Design and development guidelines for Breu components.', to: '/component-status' },
   { title: 'Primitives', description: 'Design tokens for color, spacing, and typography.', to: '/primitives/color' },
   { title: 'Patterns', description: 'Design guidelines covering common user workflows.', to: '/patterns/navigation' },
-  { title: 'Icons', description: 'Lucide icons with a 2px stroke, from 16px up.', to: '/foundations/icons' },
+  { title: 'Icons', description: 'Lucide icons, from 1rem up.', to: '/foundations/icons' },
   { title: 'Contributing', description: 'Guidelines for contributing to the Breu library.', to: '/contributing' },
 ]
 

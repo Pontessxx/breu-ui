@@ -1,0 +1,97 @@
+@use 'breu';
+
+// Listras na diagonal: mostram onde o token atua.
+@mixin hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    breu.color(accent) 0 var(--line-width),
+    transparent var(--line-width) breu.space(2xs)
+  );
+}
+
+.sample-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-block: var(--sample-padding-block);
+  border: var(--line-width) solid breu.color(accent);
+  border-radius: breu.radius(full);
+  background: breu.color(accent-subtle);
+  color: breu.color(text);
+
+  &--size {
+    height: var(--sample-height);
+    padding-block: 0;
+  }
+
+  &__edge {
+    width: var(--sample-padding-inline);
+    align-self: stretch;
+  }
+
+  &__icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+    border-radius: breu.radius(sm);
+    background: breu.color(text-muted);
+  }
+
+  &__gap {
+    width: var(--sample-gap);
+    align-self: stretch;
+  }
+
+  &--gap &__gap,
+  &--padding-inline &__edge {
+    @include hatch;
+  }
+
+  // O respiro vertical vira duas faixas, em cima e embaixo.
+  &--padding-block::before,
+  &--padding-block::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: var(--sample-padding-block);
+
+    @include hatch;
+  }
+
+  &--padding-block::before {
+    top: 0;
+  }
+
+  &--padding-block::after {
+    bottom: 0;
+  }
+}
+
+.sample-stack {
+  display: grid;
+  width: 100%;
+  min-width: breu.space(5xl);
+  border: var(--line-width) solid breu.color(accent);
+  background: breu.color(accent-subtle);
+
+  &__item {
+    height: breu.space(lg);
+  }
+
+  &__hatch {
+    @include hatch;
+  }
+
+  // Padding: as listras ficam na área de respiro, em volta do miolo.
+  &--padding {
+    box-sizing: border-box;
+
+    @include hatch;
+  }
+
+  &__inner {
+    height: breu.space(2xl);
+    background: breu.color(accent-subtle);
+  }
+}

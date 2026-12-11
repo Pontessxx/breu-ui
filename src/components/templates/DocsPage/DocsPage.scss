@@ -8,7 +8,7 @@
   margin-inline: auto;
 
   @include breu.above(xl) {
-    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-columns: minmax(0, 1fr) 12.5rem;
   }
 
   &__title {
@@ -43,7 +43,7 @@
     @include breu.above(xl) {
       display: block;
       position: sticky;
-      top: calc(64px + breu.space(xl));
+      top: calc(4rem + breu.space(xl));
       align-self: start;
     }
   }
