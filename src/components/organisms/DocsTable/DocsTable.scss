@@ -1,0 +1,19 @@
+@use 'breu';
+@use 'data-table';
+
+.docs-table {
+  @include data-table.frame;
+
+  tbody tr {
+    transition: background breu.$duration-fast breu.$ease;
+
+    &:hover {
+      background: breu.color(bg-hover);
+    }
+  }
+
+  td {
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
+  }
+}

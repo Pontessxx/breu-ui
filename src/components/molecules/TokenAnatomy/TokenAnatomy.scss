@@ -1,0 +1,43 @@
+@use 'breu';
+
+.token-anatomy {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: breu.space(lg);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-3xl);
+  line-height: 1.2;
+
+  &__dash {
+    color: breu.color(text-muted);
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  &__part {
+    display: flex;
+    flex-direction: column;
+    gap: breu.space(xs);
+  }
+
+  &__text {
+    color: breu.color(accent);
+    font-weight: var(--font-weight-strong);
+  }
+
+  &__label {
+    padding-top: breu.space(2xs);
+    border-top: breu.space(2xs) solid breu.color(accent-subtle);
+
+    @include breu.type(label);
+
+    color: breu.color(text-muted);
+    font-family: var(--font-sans);
+  }
+}

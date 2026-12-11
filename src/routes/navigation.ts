@@ -16,9 +16,9 @@ export const navigation: NavSection[] = [
       {
         label: 'Foundations',
         children: [
-          { label: 'Colors', to: '/foundations/colors' },
+          { label: 'Color usage', to: '/foundations/colors' },
           { label: 'Typography', to: '/foundations/typography' },
-          { label: 'Spacing', to: '/foundations/spacing' },
+          { label: 'Layout', to: '/foundations/layout' },
           { label: 'Icons', to: '/foundations/icons' },
         ],
       },

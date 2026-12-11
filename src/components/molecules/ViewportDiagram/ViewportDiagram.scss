@@ -1,0 +1,106 @@
+@use 'breu';
+
+.viewport-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-subtle);
+  overflow: hidden;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: breu.space(md);
+    padding: breu.space(md) breu.space(md) breu.space(lg);
+
+    &--desktop {
+      flex: 1;
+      border-inline-start: var(--line-width) solid breu.color(border);
+    }
+  }
+
+  &__title {
+    margin: 0;
+    @include breu.type(body);
+    font-weight: var(--font-weight-strong);
+    color: breu.color(text);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: breu.space(lg);
+    padding-inline: breu.space(md);
+  }
+
+  &__window {
+    display: flex;
+    flex-direction: column;
+    gap: breu.space(xs);
+    align-items: flex-start;
+    margin: 0;
+
+    &--narrow { width: 7.5rem; }
+    &--regular { width: 14rem; }
+    &--wide { width: 18rem; }
+  }
+
+  &__tag {
+    padding: 0 breu.space(xs);
+    border-radius: breu.radius(sm);
+    background: breu.color(accent);
+    color: breu.color(on-accent);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-sm);
+  }
+
+  &__frame {
+    width: 100%;
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(sm);
+    background: breu.color(bg-raised);
+    overflow: hidden;
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: breu.space(2xs) breu.space(xs);
+    border-block-end: var(--line-width) solid breu.color(border);
+    color: breu.color(text);
+  }
+
+  &__avatar {
+    width: 1rem;
+    height: 1rem;
+    border-radius: breu.radius(full);
+    background: breu.color(text);
+  }
+
+  &__body {
+    display: flex;
+    gap: breu.space(2xs);
+    height: 8.5rem;
+    padding: breu.space(xs);
+  }
+
+  &__region {
+    border: var(--line-width) solid;
+    border-radius: breu.radius(sm);
+
+    &--content {
+      flex: 1;
+      border-color: breu.color(accent);
+      background: breu.color(accent-subtle);
+    }
+
+    &--pane {
+      flex: 0 0 22%;
+      border-color: breu.color(info);
+      background: breu.color(info-subtle);
+    }
+  }
+}

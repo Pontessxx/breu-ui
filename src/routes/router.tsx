@@ -4,6 +4,10 @@ import { Home } from '../pages/Home/Home.tsx'
 import { ColorPage } from '../pages/Primitives/Color/ColorPage.tsx'
 import { SizePage } from '../pages/Primitives/Size/SizePage.tsx'
 import { TypographyPage } from '../pages/Primitives/Typography/TypographyPage.tsx'
+import { TokenNamesPage } from '../pages/Primitives/TokenNames/TokenNamesPage.tsx'
+import { ColorUsagePage } from '../pages/Foundations/ColorUsage/ColorUsagePage.tsx'
+import { TypographyUsagePage } from '../pages/Foundations/Typography/TypographyUsagePage.tsx'
+import { LayoutPage } from '../pages/Foundations/Layout/LayoutPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -11,9 +15,13 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { path: '/', element: <Home /> },
+      { path: '/foundations/colors', element: <ColorUsagePage /> },
+      { path: '/foundations/typography', element: <TypographyUsagePage /> },
+      { path: '/foundations/layout', element: <LayoutPage /> },
       { path: '/primitives/color', element: <ColorPage /> },
       { path: '/primitives/size', element: <SizePage /> },
       { path: '/primitives/typography', element: <TypographyPage /> },
+      { path: '/primitives/token-names', element: <TokenNamesPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },
