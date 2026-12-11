@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { filterNavigation, isParent } from '../../../routes/navigation.ts'
+import { filterNavigation, isParent, type NavSection } from '../../../routes/navigation.ts'
 import { NavGroup } from '../../molecules/NavGroup/NavGroup.tsx'
 import { NavItem } from '../../molecules/NavItem/NavItem.tsx'
 import { SearchField } from '../../molecules/SearchField/SearchField.tsx'
@@ -8,11 +8,13 @@ import './Sidebar.scss'
 
 type SidebarProps = {
   title: string
+  /** Seções do menu. Sem elas, usa a navegação do site. */
+  sections?: NavSection[]
 }
 
-export function Sidebar({ title }: SidebarProps) {
+export function Sidebar({ title, sections: source }: SidebarProps) {
   const [query, setQuery] = useState('')
-  const sections = filterNavigation(query)
+  const sections = filterNavigation(query, source)
   const searching = query.trim() !== ''
 
   return (
@@ -28,9 +30,9 @@ export function Sidebar({ title }: SidebarProps) {
             <h2 className="sidebar__heading">{section.title}</h2>
             {section.items.map((entry) =>
               isParent(entry) ? (
-                <NavGroup key={entry.label} label={entry.label} items={entry.children} forceOpen={searching} />
+                <NavGroup key={entry.label} label={entry.label} icon={entry.icon} items={entry.children} forceOpen={searching} />
               ) : (
-                <NavItem key={entry.to} to={entry.to} label={entry.label} end={entry.to === '/'} />
+                <NavItem key={entry.to} to={entry.to} label={entry.label} icon={entry.icon} end={entry.to === '/'} />
               ),
             )}
           </section>

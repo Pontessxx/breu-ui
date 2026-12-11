@@ -1,0 +1,69 @@
+@use 'breu';
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 15rem;
+  padding: breu.space(2xs);
+  border: var(--line-width) solid breu.color(border-control);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+
+  &__title {
+    padding: breu.space(xs) breu.space(xs) breu.space(2xs);
+    color: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: breu.space(xs);
+    width: 100%;
+    height: breu.control(md);
+    padding-inline: breu.space(xs);
+    border: 0;
+    border-radius: breu.radius(md);
+    background: none;
+    color: breu.color(text-secondary);
+    font: inherit;
+    font-size: var(--font-size-md);
+    text-align: start;
+    cursor: pointer;
+    transition: background breu.$duration-fast breu.$ease, color breu.$duration-fast breu.$ease;
+
+    &:hover,
+    &:focus-visible {
+      background: breu.color(bg-hover);
+      color: breu.color(text);
+    }
+
+    &:focus-visible {
+      @include breu.focus-ring;
+    }
+
+    &--danger {
+      color: breu.color(danger);
+    }
+  }
+
+  &__icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  &__check {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+    margin-inline-start: auto;
+    opacity: 0;
+  }
+
+  &__item[aria-checked='true'] &__check {
+    opacity: 1;
+  }
+}

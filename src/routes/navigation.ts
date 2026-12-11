@@ -1,5 +1,8 @@
-export type NavLeaf = { label: string; to: string }
-export type NavParent = { label: string; children: NavLeaf[] }
+import type { LucideIcon } from 'lucide-react'
+
+/** `icon` é opcional: cada item mostra ou não o seu. */
+export type NavLeaf = { label: string; to: string; icon?: LucideIcon }
+export type NavParent = { label: string; icon?: LucideIcon; children: NavLeaf[] }
 export type NavEntry = NavLeaf | NavParent
 export type NavSection = { title: string; items: NavEntry[] }
 
@@ -45,6 +48,10 @@ export const navigation: NavSection[] = [
     items: [
       { label: 'Data Visualization', to: '/patterns/data-visualization' },
       { label: 'Forms', to: '/patterns/forms' },
+      { label: 'Loading', to: '/patterns/loading' },
+      { label: 'Navigation', to: '/patterns/navigation' },
+      { label: 'Notification messaging', to: '/patterns/notification-messaging' },
+      { label: 'Saving', to: '/patterns/saving' },
     ],
   },
 ]
@@ -65,12 +72,12 @@ export function findTrail(pathname: string): string[] | null {
 }
 
 /** Filtra por texto. Grupo cujo nome bate mostra todos os filhos. */
-export function filterNavigation(query: string): NavSection[] {
+export function filterNavigation(query: string, source: NavSection[] = navigation): NavSection[] {
   const q = query.trim().toLowerCase()
-  if (!q) return navigation
+  if (!q) return source
   const hit = (label: string) => label.toLowerCase().includes(q)
 
-  return navigation
+  return source
     .map((section) => ({
       ...section,
       items: section.items.flatMap((entry): NavEntry[] => {

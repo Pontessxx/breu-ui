@@ -2,7 +2,7 @@
 
 .on-this-page {
   &__title {
-    margin: 0 0 breu.space(xs);
+    margin: 0 0 breu.space(sm);
 
     @include breu.type(label);
 
@@ -11,6 +11,7 @@
 
   &__list {
     display: grid;
+    gap: breu.space(2xs);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -18,10 +19,11 @@
 
   &__link {
     display: block;
-    padding: breu.space(2xs) 0;
+    padding: breu.space(xs) 0;
     border-radius: breu.radius(sm);
     color: breu.color(text-secondary);
     font-size: var(--font-size-md);
+    line-height: var(--line-height-md);
     text-decoration: none;
     transition: color breu.$duration-fast breu.$ease;
 
@@ -31,8 +33,15 @@
       color: breu.color(text);
     }
 
+    // Subtítulo: recuado, menor e numa linha só, para não encher a lista.
     &--level-3 {
-      padding-left: breu.space(md);
+      overflow: hidden;
+      padding-block: breu.space(2xs);
+      padding-inline-start: breu.space(md);
+      color: breu.color(text-muted);
+      font-size: var(--font-size-sm);
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     &--active {

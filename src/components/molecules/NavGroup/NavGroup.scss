@@ -28,6 +28,18 @@
     }
   }
 
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: breu.space(xs);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
   &__chevron {
     width: breu.icon(sm);
     height: breu.icon(sm);

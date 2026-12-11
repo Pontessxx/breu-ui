@@ -1,0 +1,67 @@
+@use 'breu';
+
+.segmented-control {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: breu.space(2xs);
+  padding: breu.space(2xs);
+  border-radius: breu.radius(full);
+  background: breu.color(bg-hover);
+
+  // O destaque: um fundo que desliza até a opção escolhida.
+  &--thumb::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: breu.space(2xs);
+    inset-inline-start: 0;
+    width: var(--thumb-w);
+    transform: translateX(var(--thumb-x));
+    border-radius: breu.radius(full);
+    background: breu.color(bg-raised);
+    box-shadow: 0 0 0 var(--line-width) breu.color(border);
+  }
+
+  &--ready::before {
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      width var(--duration-base) var(--ease-standard);
+
+    @include breu.reduced-motion {
+      transition: none;
+    }
+  }
+
+  &__button {
+    height: breu.control(sm);
+    padding-inline: breu.space(sm);
+    border: 0;
+    border-radius: breu.radius(full);
+    background: none;
+    color: breu.color(text-muted);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: color breu.$duration-fast breu.$ease;
+
+    &:hover {
+      color: breu.color(text);
+    }
+
+    &:focus-visible {
+      @include breu.focus-ring;
+    }
+
+    &[aria-pressed='true'] {
+      color: breu.color(text);
+    }
+  }
+
+  // Sem medida ainda (ex.: escondido), a opção escolhida leva o próprio fundo.
+  &:not(&--thumb) &__button[aria-pressed='true'] {
+    background: breu.color(bg-raised);
+    box-shadow: 0 0 0 var(--line-width) breu.color(border);
+  }
+}

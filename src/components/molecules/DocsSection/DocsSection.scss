@@ -3,10 +3,10 @@
 .docs-section {
   display: grid;
   gap: breu.space(md);
-  margin-top: breu.space(2xl);
+  margin-top: breu.space(3xl);
 
   &--sub {
-    margin-top: breu.space(lg);
+    margin-top: breu.space(xl);
   }
 
   &__title {

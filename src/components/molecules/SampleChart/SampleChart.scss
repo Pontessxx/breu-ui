@@ -54,43 +54,6 @@
     height: breu.icon(sm);
   }
 
-  // Controle segmentado: o período ativo ganha o fundo do card e uma linha.
-  &__range {
-    display: inline-flex;
-    gap: breu.space(2xs);
-    padding: breu.space(2xs);
-    border-radius: breu.radius(full);
-    background: breu.color(bg-hover);
-  }
-
-  &__range-button {
-    height: breu.control(sm);
-    padding-inline: breu.space(sm);
-    border: 0;
-    border-radius: breu.radius(full);
-    background: none;
-    color: breu.color(text-muted);
-    font: inherit;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    cursor: pointer;
-    transition: color breu.$duration-fast breu.$ease;
-
-    &:hover {
-      color: breu.color(text);
-    }
-
-    &:focus-visible {
-      @include breu.focus-ring;
-    }
-
-    &[aria-pressed='true'] {
-      background: breu.color(bg-raised);
-      box-shadow: 0 0 0 var(--line-width) breu.color(border);
-      color: breu.color(text);
-    }
-  }
-
   &__plot {
     position: relative;
   }

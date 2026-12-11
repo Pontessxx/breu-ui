@@ -1,0 +1,78 @@
+@use 'breu';
+
+.pagination {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: breu.space(2xs);
+
+  // O destaque da página atual: um fundo que desliza até ela.
+  &--thumb::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--thumb-w);
+    transform: translateX(var(--thumb-x));
+    border-radius: breu.radius(full);
+    background: breu.color(primary);
+  }
+
+  &--ready::before {
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      width var(--duration-base) var(--ease-standard);
+
+    @include breu.reduced-motion {
+      transition: none;
+    }
+  }
+
+  &__button {
+    display: inline-grid;
+    place-items: center;
+    min-width: breu.control(sm);
+    height: breu.control(sm);
+    padding-inline: breu.space(xs);
+    border: 0;
+    border-radius: breu.radius(full);
+    background: none;
+    color: breu.color(text-secondary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    @include breu.tnum;
+    cursor: pointer;
+    transition: background breu.$duration-fast breu.$ease, color breu.$duration-fast breu.$ease;
+
+    &:hover:not(:disabled, [aria-current='page']) {
+      background: breu.color(bg-hover);
+      color: breu.color(text);
+    }
+
+    &:focus-visible {
+      @include breu.focus-ring;
+    }
+
+    &[aria-current='page'] {
+      color: breu.color(on-primary);
+    }
+
+    &:disabled {
+      color: breu.color(text-disabled);
+      cursor: default;
+    }
+  }
+
+  &__icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}
+
+// Sem medida ainda (ex.: escondido), a página atual leva o próprio fundo.
+.pagination:not(.pagination--thumb) .pagination__button[aria-current='page'] {
+  background: breu.color(primary);
+}

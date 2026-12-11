@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './OnThisPage.scss'
 
 export type TocItem = { id: string; label: string; level: 2 | 3 }
@@ -7,9 +7,23 @@ type OnThisPageProps = {
   items: TocItem[]
 }
 
-/** Índice da página. Destaca o título que está na parte de cima da tela. */
+/**
+ * Índice da página. Mostra todos os títulos principais (h2) e só os subtítulos (h3)
+ * da seção que está na tela, para a lista não ficar longa.
+ */
 export function OnThisPage({ items }: OnThisPageProps) {
   const [active, setActive] = useState<string | null>(null)
+
+  // A seção (h2) de cada item, para saber quais subtítulos abrir.
+  const sectionOf = useMemo(() => {
+    const map = new Map<string, string | null>()
+    let section: string | null = null
+    for (const item of items) {
+      if (item.level === 2) section = item.id
+      map.set(item.id, section)
+    }
+    return map
+  }, [items])
 
   useEffect(() => {
     const headerHeight = document.querySelector('.header')?.getBoundingClientRect().height ?? 0
@@ -34,15 +48,19 @@ export function OnThisPage({ items }: OnThisPageProps) {
 
   if (items.length === 0) return null
 
+  const openSection = (active && sectionOf.get(active)) || items.find((item) => item.level === 2)?.id
+  const shown = items.filter((item) => item.level === 2 || sectionOf.get(item.id) === openSection)
+
   return (
     <nav className="on-this-page" aria-label="On this page">
       <h2 className="on-this-page__title">On this page</h2>
       <ul className="on-this-page__list">
-        {items.map((item) => (
+        {shown.map((item) => (
           <li key={item.id}>
             <a
               className={`on-this-page__link on-this-page__link--level-${item.level}${active === item.id ? ' on-this-page__link--active' : ''}`}
               href={`#${item.id}`}
+              title={item.label}
               aria-current={active === item.id ? 'location' : undefined}
             >
               {item.label}

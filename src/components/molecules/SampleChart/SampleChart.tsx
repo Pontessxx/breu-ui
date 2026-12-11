@@ -1,5 +1,6 @@
 import { TrendingUp } from 'lucide-react'
 import { useId, useState } from 'react'
+import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx'
 import './SampleChart.scss'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -60,19 +61,12 @@ export function SampleChart() {
             </span>
           </div>
         </div>
-        <div className="sample-chart__range" role="group" aria-label="Period">
-          {ranges.map((option) => (
-            <button
-              key={option}
-              type="button"
-              className="sample-chart__range-button"
-              aria-pressed={range === option}
-              onClick={() => setRange(option)}
-            >
-              {option}M
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Period"
+          options={ranges.map((option) => `${option}M`)}
+          value={`${range}M`}
+          onChange={(option) => setRange(Number.parseInt(option) as (typeof ranges)[number])}
+        />
       </figcaption>
 
       <div className="sample-chart__plot">

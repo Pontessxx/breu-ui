@@ -4,11 +4,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: breu.space(2xl);
-  max-width: var(--breakpoint-xl);
+  // O conteúdo tem a largura de página do DS e o índice fica logo ao lado.
+  max-width: calc(var(--container-max) + 14rem + breu.space(2xl));
   margin-inline: auto;
 
   @include breu.above(lg) {
-    grid-template-columns: minmax(0, 1fr) 12.5rem;
+    grid-template-columns: minmax(0, 1fr) 14rem;
   }
 
   &__title {
