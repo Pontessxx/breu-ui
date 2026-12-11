@@ -11,6 +11,7 @@ import { LayoutPage } from '../pages/Foundations/Layout/LayoutPage.tsx'
 import { IconsPage } from '../pages/Foundations/Icons/IconsPage.tsx'
 import { InstallationPage } from '../pages/React/Installation/InstallationPage.tsx'
 import { ThemingPage } from '../pages/React/Theming/ThemingPage.tsx'
+import { DataVisualizationPage } from '../pages/UIPatterns/DataVisualization/DataVisualizationPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
       { path: '/foundations/icons', element: <IconsPage /> },
       { path: '/react/installation', element: <InstallationPage /> },
       { path: '/react/theming', element: <ThemingPage /> },
+      { path: '/patterns/data-visualization', element: <DataVisualizationPage /> },
       { path: '/primitives/color', element: <ColorPage /> },
       { path: '/primitives/size', element: <SizePage /> },
       { path: '/primitives/typography', element: <TypographyPage /> },

@@ -43,7 +43,7 @@ export const navigation: NavSection[] = [
   {
     title: 'UI Patterns',
     items: [
-      { label: 'Navigation', to: '/patterns/navigation' },
+      { label: 'Data Visualization', to: '/patterns/data-visualization' },
       { label: 'Forms', to: '/patterns/forms' },
     ],
   },

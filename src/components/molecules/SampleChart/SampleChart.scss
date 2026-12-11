@@ -1,0 +1,222 @@
+@use 'breu';
+
+.sample-chart {
+  margin: 0;
+  padding: breu.space(lg);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: breu.space(md);
+    margin-block-end: breu.space(md);
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: breu.color(text-muted);
+    @include breu.type(body-sm);
+  }
+
+  &__headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: breu.space(sm);
+  }
+
+  &__value {
+    @include breu.type(h1);
+    @include breu.tnum;
+    white-space: nowrap;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(2xs);
+    height: breu.control(sm);
+    padding-inline: breu.space(xs);
+    border-radius: breu.radius(full);
+    background: breu.color(success-subtle);
+    color: breu.color(success);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+
+  &__badge-icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  // Controle segmentado: o período ativo ganha o fundo do card e uma linha.
+  &__range {
+    display: inline-flex;
+    gap: breu.space(2xs);
+    padding: breu.space(2xs);
+    border-radius: breu.radius(full);
+    background: breu.color(bg-hover);
+  }
+
+  &__range-button {
+    height: breu.control(sm);
+    padding-inline: breu.space(sm);
+    border: 0;
+    border-radius: breu.radius(full);
+    background: none;
+    color: breu.color(text-muted);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: color breu.$duration-fast breu.$ease;
+
+    &:hover {
+      color: breu.color(text);
+    }
+
+    &:focus-visible {
+      @include breu.focus-ring;
+    }
+
+    &[aria-pressed='true'] {
+      background: breu.color(bg-raised);
+      box-shadow: 0 0 0 var(--line-width) breu.color(border);
+      color: breu.color(text);
+    }
+  }
+
+  &__plot {
+    position: relative;
+  }
+
+  &__svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+
+  &__grid {
+    stroke: breu.color(chart-grid);
+    stroke-width: 1;
+  }
+
+  &__axis {
+    stroke: breu.color(chart-axis);
+    stroke-width: 1;
+  }
+
+  &__label {
+    fill: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  &__stop {
+    stop-color: breu.color(chart-1);
+  }
+
+  &__line {
+    fill: none;
+    stroke: breu.color(chart-1);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  &__crosshair {
+    stroke: breu.color(text-muted);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  &__point {
+    fill: breu.color(chart-1);
+    stroke: breu.color(bg-raised);
+    stroke-width: 2;
+  }
+
+  &__hit {
+    fill: transparent;
+    cursor: default;
+  }
+
+  // Tooltip: fundo e linha de menu, sem sombra.
+  &__tip {
+    position: absolute;
+    z-index: 1;
+    width: max-content;
+    min-width: 12rem;
+    padding: breu.space(xs) breu.space(sm);
+    white-space: nowrap;
+    border: var(--line-width) solid breu.color(border-control);
+    border-radius: breu.radius(md);
+    background: breu.color(bg-raised);
+    transform: translate(breu.space(md), -50%);
+    pointer-events: none;
+    @include breu.type(body-sm);
+
+    &--left {
+      transform: translate(calc(-100% - #{breu.space(md)}), -50%);
+    }
+  }
+
+  &__tip-title {
+    margin-block-end: breu.space(2xs);
+    color: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__tip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: breu.space(md);
+    color: breu.color(text-secondary);
+
+    & + & {
+      margin-block-start: breu.space(2xs);
+    }
+
+    b {
+      font-weight: var(--font-weight-strong);
+      @include breu.tnum;
+    }
+
+    b:not(.sample-chart__change) {
+      color: breu.color(text);
+    }
+  }
+
+  // Positivo em verde, negativo em vermelho. O sinal também aparece no texto.
+  &__change {
+    &--up {
+      color: breu.color(success);
+    }
+
+    &--down {
+      color: breu.color(danger);
+    }
+  }
+
+  &__tip-name {
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(2xs);
+  }
+
+  &__key {
+    width: breu.space(xs);
+    height: breu.space(xs);
+    border-radius: breu.radius(sm);
+    background: breu.color(chart-1);
+  }
+}

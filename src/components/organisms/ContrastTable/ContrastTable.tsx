@@ -1,0 +1,65 @@
+import { Check, TriangleAlert } from 'lucide-react'
+import { contrastRatio } from '../../../theme/contrast.ts'
+import { useThemeValues } from '../../../theme/useThemeValues.ts'
+import { Code } from '../../atoms/Code/Code.tsx'
+import './ContrastTable.scss'
+
+type ContrastTableProps = {
+  /** Tokens de cor a medir. */
+  tokens: string[]
+  /** Token do fundo sobre o qual cada um é medido. */
+  against: string
+  /** Razão mínima, ex.: 3 ou 4.5. */
+  required: number
+}
+
+const themes = [
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+] as const
+
+/** Razão de contraste de cada token contra um fundo, nos dois temas. Calculada dos valores reais. */
+export function ContrastTable({ tokens, against, required }: ContrastTableProps) {
+  const values = useThemeValues([...tokens, against])
+
+  return (
+    <div className="contrast-table">
+      <table className="contrast-table__table">
+        <thead>
+          <tr>
+            <th scope="col">CSS variable</th>
+            {themes.map((theme) => (
+              <th key={theme.id} scope="col">
+                {theme.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {tokens.map((token) => (
+            <tr key={token}>
+              <td>
+                <Code size="md">{token}</Code>
+              </td>
+              {themes.map((theme) => {
+                const ratio = contrastRatio(values[theme.id][token], values[theme.id][against])
+                const passes = ratio !== null && ratio >= required
+                const Icon = passes ? Check : TriangleAlert
+                return (
+                  <td key={theme.id} data-theme={theme.id} className="contrast-table__cell">
+                    <span className="contrast-table__swatch" style={{ background: `var(${token})` }} aria-hidden="true" />
+                    <span className="contrast-table__ratio">{ratio === null ? '–' : `${ratio.toFixed(2)}:1`}</span>
+                    <span className={`contrast-table__status contrast-table__status--${passes ? 'pass' : 'fail'}`}>
+                      <Icon className="contrast-table__icon" aria-hidden="true" />
+                      {passes ? `Meets ${required}:1` : `Below ${required}:1`}
+                    </span>
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

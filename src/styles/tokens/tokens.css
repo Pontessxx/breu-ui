@@ -112,14 +112,14 @@
   --color-chart-1: #2F6FD0;
   --color-chart-2: #DF6F2E;
   --color-chart-3: #0FA58A;
-  --color-chart-4: #D99A0B;
-  --color-chart-5: #DE77A3;
+  --color-chart-4: #C0880A;
+  --color-chart-5: #DC6E9D;
   --color-chart-6: #6A4CE2;
   --color-chart-income: #17714A;
   --color-chart-expense: #C0362C;
-  --color-chart-other: var(--palette-neutral-400);
+  --color-chart-other: var(--palette-neutral-450);
   --color-chart-grid: var(--palette-neutral-100);
-  --color-chart-axis: var(--palette-neutral-300);
+  --color-chart-axis: var(--palette-neutral-450);
 
   --color-scrim: rgba(12, 12, 11, 0.48);
 
@@ -172,9 +172,9 @@
   --color-chart-6: #9887EF;
   --color-chart-income: #4CA67A;
   --color-chart-expense: #E85A50;
-  --color-chart-other: var(--palette-neutral-600);
+  --color-chart-other: var(--palette-neutral-500);
   --color-chart-grid: var(--palette-neutral-850);
-  --color-chart-axis: var(--palette-neutral-700);
+  --color-chart-axis: var(--palette-neutral-500);
 
   --color-scrim: rgba(0, 0, 0, 0.7);
 
