@@ -32,6 +32,16 @@
     line-height: var(--line-height-sm);
   }
 
+  &__tag--do {
+    background: breu.color(success);
+    color: breu.color(bg);
+  }
+
+  &__tag--dont {
+    background: breu.color(danger);
+    color: breu.color(bg);
+  }
+
   &__frame {
     width: 100%;
     border: var(--line-width) solid breu.color(border);
@@ -61,6 +71,10 @@
     gap: breu.space(2xs);
     height: 8.5rem;
     padding: breu.space(xs);
+
+    &--tall {
+      height: 11rem;
+    }
   }
 
   &__stack {
@@ -69,6 +83,14 @@
     flex-direction: column;
     gap: breu.space(2xs);
     min-width: 0;
+  }
+
+  // Um diálogo: caixa com linha mais forte, por cima da página.
+  &__stack--dialog {
+    padding: breu.space(2xs);
+    border: var(--line-width) solid breu.color(border-control);
+    border-radius: breu.radius(sm);
+    background: breu.color(bg-subtle);
   }
 
   &__region {
@@ -99,6 +121,29 @@
       border-color: breu.color(accent);
       background: breu.color(accent-subtle);
       color: breu.color(accent);
+    }
+
+    &--alert {
+      flex: none;
+      height: 1.25rem;
+      border-color: breu.color(warning);
+      background: breu.color(warning-subtle);
+      color: breu.color(warning);
+    }
+
+    &--field {
+      flex: none;
+      height: 1.25rem;
+      border-color: breu.color(border-control);
+      background: breu.color(bg-raised);
+      color: breu.color(text-muted);
+    }
+
+    &--message {
+      flex: none;
+      border-color: transparent;
+      padding-inline: 0;
+      color: breu.color(text-secondary);
     }
 
     &--bar {

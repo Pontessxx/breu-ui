@@ -4,6 +4,7 @@ import { DocsExample } from '../../../components/molecules/DocsExample/DocsExamp
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { InlineMessage } from '../../../components/molecules/InlineMessage/InlineMessage.tsx'
 import { StateLabel } from '../../../components/molecules/StateLabel/StateLabel.tsx'
+import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
 import { Toast } from '../../../components/molecules/Toast/Toast.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
@@ -177,30 +178,136 @@ export function NotificationMessagingPage() {
             For messages about the whole page or a whole section. It is the most common place. The alert fills the width of
             its container, with space around it, and is not flush against the header.
           </p>
+          <WireframeRow>
+            <Wireframe
+              title="Top of body"
+              size="regular"
+              regions={[{ kind: 'content', children: [{ kind: 'alert', label: 'Alert' }, { kind: 'content', label: 'Page content' }] }]}
+            />
+          </WireframeRow>
         </DocsSubsection>
         <DocsSubsection id="inline" title="Inline">
           <p>For feedback on one action or one field. Place the inline message right below the field, or next to the button.</p>
+          <WireframeRow>
+            <Wireframe
+              title="Inline"
+              size="regular"
+              regions={[
+                {
+                  kind: 'content',
+                  children: [
+                    { kind: 'field', label: 'Email address' },
+                    { kind: 'message', label: 'Email address is required' },
+                    { kind: 'content', label: 'Page content' },
+                  ],
+                },
+              ]}
+            />
+          </WireframeRow>
         </DocsSubsection>
         <DocsSubsection id="inside-a-dialog" title="Inside a dialog">
           <p>
             Put the alert below the title of the dialog, using the full width of the content. After an action in a dialog,
             show the message inside it, instead of closing it and showing the message on the page.
           </p>
+          <WireframeRow>
+            <Wireframe
+              title="Inside a dialog"
+              size="regular"
+              tall
+              regions={[
+                {
+                  kind: 'dialog',
+                  children: [
+                    { kind: 'bar', label: 'Dialog title' },
+                    { kind: 'alert', label: 'Alert' },
+                    { kind: 'content', label: 'Options' },
+                  ],
+                },
+              ]}
+            />
+          </WireframeRow>
         </DocsSubsection>
         <DocsSubsection id="placement-recommendations" title="Placement recommendations">
-          <DocsTable
-            columns={['Do', "Don't"]}
-            rows={[
-              [
-                'Place an alert close to where the interaction happened, like inside the dialog that has the problem',
-                'Show an alert about what is inside a dialog at the top of the page',
-              ],
-              [
-                'Use an inline message under the Create button, for an immediate answer to an action',
-                'Put the same message as an alert above the form, far from the button, when there is room near it',
-              ],
-            ]}
-          />
+          <p>
+            <b>Do:</b> place an alert close to where the interaction happened, like inside the dialog that has the problem.{' '}
+            <b>Don't:</b> show an alert about what is inside a dialog at the top of the page.
+          </p>
+          <WireframeRow>
+            <Wireframe
+              title="Do"
+              tone="do"
+              size="regular"
+              tall
+              regions={[
+                {
+                  kind: 'dialog',
+                  children: [
+                    { kind: 'bar', label: 'Dialog title' },
+                    { kind: 'alert', label: 'Alert' },
+                    { kind: 'content', label: 'Options' },
+                  ],
+                },
+              ]}
+            />
+            <Wireframe
+              title="Don't"
+              tone="dont"
+              size="regular"
+              tall
+              regions={[
+                {
+                  kind: 'content',
+                  children: [
+                    { kind: 'alert', label: 'Alert' },
+                    {
+                      kind: 'dialog',
+                      children: [
+                        { kind: 'bar', label: 'Dialog title' },
+                        { kind: 'content', label: 'Options' },
+                      ],
+                    },
+                  ],
+                },
+              ]}
+            />
+          </WireframeRow>
+          <p>
+            <b>Do:</b> use an inline message under the Create button, for an immediate answer to an action. <b>Don't:</b>{' '}
+            put the same message as an alert above the form, far from the button, when there is room near it.
+          </p>
+          <WireframeRow>
+            <Wireframe
+              title="Do"
+              tone="do"
+              size="regular"
+              regions={[
+                {
+                  kind: 'content',
+                  children: [
+                    { kind: 'field', label: 'Title' },
+                    { kind: 'bar', label: 'Create' },
+                    { kind: 'message', label: 'Application created' },
+                  ],
+                },
+              ]}
+            />
+            <Wireframe
+              title="Don't"
+              tone="dont"
+              size="regular"
+              regions={[
+                {
+                  kind: 'content',
+                  children: [
+                    { kind: 'alert', label: 'Application created' },
+                    { kind: 'field', label: 'Title' },
+                    { kind: 'bar', label: 'Create' },
+                  ],
+                },
+              ]}
+            />
+          </WireframeRow>
         </DocsSubsection>
       </DocsSection>
 
