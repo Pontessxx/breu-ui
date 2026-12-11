@@ -6,7 +6,8 @@ Componentes em React do design system Breu, organizados em Atomic Design.
 
 ```bash
 npm install
-npm run dev
+npm run dev        # app
+npm run storybook  # Storybook em http://localhost:6006
 ```
 
 ## Estrutura
@@ -20,6 +21,8 @@ src/
 │   └── templates/   layout da página, sem dados reais
 ├── pages/           templates com conteúdo, uma pasta por página
 ├── routes/          router.tsx: caminhos das páginas
-└── styles/          estilos globais em Sass
+├── foundations/     stories dos tokens
+└── styles/          estilos globais em Sass (_breu.scss: atalhos dos tokens)
+    └── tokens/      cópia dos tokens do DS-pontes
 ```
 # breu-ui

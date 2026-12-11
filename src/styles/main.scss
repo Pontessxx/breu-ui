@@ -1,0 +1,15 @@
+@use 'breu';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  @include breu.type(body);
+
+  margin: 0;
+  background: breu.color(bg);
+  color: breu.color(text);
+}

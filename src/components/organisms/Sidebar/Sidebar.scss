@@ -1,0 +1,61 @@
+@use 'breu';
+
+.sidebar {
+  display: none;
+  position: sticky;
+  top: 64px; // altura do Header
+  width: 240px;
+  height: calc(100svh - 64px);
+  flex-shrink: 0;
+  padding: breu.space(lg) breu.space(md);
+  overflow-y: auto;
+  border-right: var(--line-width) solid breu.color(border);
+  background: breu.color(bg);
+
+  // Abaixo de md a navegação vira barra inferior (ainda não feita).
+  @include breu.above(md) {
+    display: block;
+  }
+
+  &__title {
+    display: block;
+    margin-bottom: breu.space(md);
+    border-radius: breu.radius(sm);
+    color: breu.color(text);
+    text-decoration: none;
+
+    @include breu.type(h2);
+    @include breu.focus-ring;
+  }
+
+  &__nav {
+    margin-top: breu.space(md);
+  }
+
+  &__section {
+    display: grid;
+    gap: breu.space(2xs);
+    padding: breu.space(md) 0;
+    border-top: var(--line-width) solid breu.color(border);
+
+    &:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+
+  &__heading {
+    margin: 0;
+    padding: 0 breu.space(xs) breu.space(2xs);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-strong);
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 0 breu.space(xs);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-md);
+  }
+}

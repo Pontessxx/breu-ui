@@ -1,0 +1,36 @@
+@use 'breu';
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: breu.space(xs);
+  height: breu.control(md);
+  padding: 0 breu.space(xs);
+  border-radius: breu.radius(md);
+  color: breu.color(text-secondary);
+  font-size: var(--font-size-md);
+  text-decoration: none;
+  transition:
+    background breu.$duration-fast breu.$ease,
+    color breu.$duration-fast breu.$ease;
+
+  @include breu.focus-ring;
+
+  &:hover {
+    background: breu.color(bg-hover);
+    color: breu.color(text);
+  }
+
+  &--active,
+  &--active:hover {
+    background: breu.color(accent-subtle);
+    color: breu.color(accent);
+    font-weight: var(--font-weight-strong);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}

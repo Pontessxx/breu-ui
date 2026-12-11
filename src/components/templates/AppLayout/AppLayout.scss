@@ -1,0 +1,18 @@
+@use 'breu';
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+
+  &__body {
+    display: flex;
+    flex: 1;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    padding: breu.space(xl);
+  }
+}

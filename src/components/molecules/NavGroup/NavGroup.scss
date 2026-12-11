@@ -1,0 +1,54 @@
+@use 'breu';
+
+.nav-group {
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: breu.control(md);
+    padding: 0 breu.space(xs);
+    border: 0;
+    border-radius: breu.radius(md);
+    background: transparent;
+    color: breu.color(text-secondary);
+    font: inherit;
+    font-size: var(--font-size-md);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background breu.$duration-fast breu.$ease,
+      color breu.$duration-fast breu.$ease;
+
+    @include breu.focus-ring;
+
+    &:hover {
+      background: breu.color(bg-hover);
+      color: breu.color(text);
+    }
+  }
+
+  &__chevron {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+    transition: transform breu.$duration-fast breu.$ease;
+
+    [aria-expanded='true'] > & {
+      transform: rotate(180deg);
+    }
+
+    @include breu.reduced-motion {
+      transition: none;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: breu.space(2xs);
+    padding: breu.space(2xs) 0 breu.space(2xs) breu.space(sm);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

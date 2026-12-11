@@ -1,0 +1,20 @@
+// O olho precisa contrastar com a cabeça: teal claro no tema claro, escuro no escuro.
+:root,
+[data-theme='light'] {
+  --mark-eye: var(--palette-teal-300);
+}
+
+[data-theme='dark'] {
+  --mark-eye: var(--palette-teal-600);
+}
+
+.logo {
+  flex-shrink: 0;
+  color: var(--color-text);
+
+  &__eye {
+    fill: var(--mark-eye);
+    stroke: var(--mark-eye);
+    stroke-width: 2;
+  }
+}

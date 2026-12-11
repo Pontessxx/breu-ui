@@ -1,0 +1,9 @@
+@use 'breu';
+
+.placeholder {
+  &__title {
+    @include breu.type(h1);
+
+    margin: breu.space(md) 0 0;
+  }
+}

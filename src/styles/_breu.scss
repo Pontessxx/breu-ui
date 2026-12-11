@@ -1,0 +1,3 @@
+// Atalho para o parcial do Breu. Use nos componentes: @use 'breu';
+// (o caminho com extensão evita que o Vite pegue o tokens.css de mesmo nome)
+@forward './tokens/_tokens.scss';

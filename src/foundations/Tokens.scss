@@ -1,0 +1,30 @@
+@use 'sass:map';
+@use 'breu';
+
+.tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: breu.space(md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__swatch {
+    display: block;
+    height: breu.space(4xl);
+    margin-bottom: breu.space(xs);
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(md);
+  }
+
+  &__name {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  @each $name in map.keys(breu.$type) {
+    &__type--#{$name} {
+      @include breu.type($name);
+    }
+  }
+}
