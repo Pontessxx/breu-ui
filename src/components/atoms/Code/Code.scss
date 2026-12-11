@@ -1,0 +1,19 @@
+@use 'breu';
+
+.code {
+  padding: breu.space(2xs) breu.space(xs);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-subtle);
+  color: breu.color(text);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+
+  &--sm {
+    font-size: var(--font-size-sm);
+  }
+
+  &--md {
+    font-size: var(--font-size-md);
+  }
+}

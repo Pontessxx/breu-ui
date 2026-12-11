@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet, ScrollRestoration } from 'react-router-dom'
 import { Header } from '../../organisms/Header/Header.tsx'
 import { Sidebar } from '../../organisms/Sidebar/Sidebar.tsx'
 import './AppLayout.scss'
@@ -13,6 +13,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <ScrollRestoration />
     </div>
   )
 }

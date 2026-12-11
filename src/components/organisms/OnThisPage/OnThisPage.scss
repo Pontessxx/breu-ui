@@ -1,0 +1,43 @@
+@use 'breu';
+
+.on-this-page {
+  &__title {
+    margin: 0 0 breu.space(xs);
+
+    @include breu.type(label);
+
+    color: breu.color(text-muted);
+  }
+
+  &__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: block;
+    padding: breu.space(2xs) 0;
+    border-radius: breu.radius(sm);
+    color: breu.color(text-secondary);
+    font-size: var(--font-size-md);
+    text-decoration: none;
+    transition: color breu.$duration-fast breu.$ease;
+
+    @include breu.focus-ring;
+
+    &:hover {
+      color: breu.color(text);
+    }
+
+    &--level-3 {
+      padding-left: breu.space(md);
+    }
+
+    &--active {
+      color: breu.color(accent);
+      font-weight: var(--font-weight-strong);
+    }
+  }
+}

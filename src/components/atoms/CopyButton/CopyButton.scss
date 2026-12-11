@@ -1,0 +1,29 @@
+@use 'breu';
+
+.copy-button {
+  display: inline-grid;
+  place-items: center;
+  width: breu.control(sm);
+  height: breu.control(sm);
+  padding: 0;
+  border: 0;
+  border-radius: breu.radius(full);
+  background: transparent;
+  color: breu.color(text-muted);
+  cursor: pointer;
+  transition:
+    background breu.$duration-fast breu.$ease,
+    color breu.$duration-fast breu.$ease;
+
+  @include breu.focus-ring;
+
+  &:hover {
+    background: breu.color(bg-hover);
+    color: breu.color(text);
+  }
+
+  &__icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}

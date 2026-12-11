@@ -1,0 +1,27 @@
+@use 'breu';
+
+.docs-section {
+  display: grid;
+  gap: breu.space(md);
+  margin-top: breu.space(2xl);
+
+  &--sub {
+    margin-top: breu.space(lg);
+  }
+
+  &__title {
+    @include breu.type(h2);
+
+    margin: 0;
+    padding-bottom: breu.space(sm);
+    border-bottom: var(--line-width) solid breu.color(border);
+    scroll-margin-top: calc(64px + breu.space(md));
+
+    &--sub {
+      @include breu.type(h3);
+
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+}

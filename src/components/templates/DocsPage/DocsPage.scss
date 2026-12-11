@@ -1,0 +1,50 @@
+@use 'breu';
+
+.docs-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: breu.space(2xl);
+  max-width: var(--breakpoint-xl);
+  margin-inline: auto;
+
+  @include breu.above(xl) {
+    grid-template-columns: minmax(0, 1fr) 200px;
+  }
+
+  &__title {
+    @include breu.type(h1);
+
+    margin: breu.space(lg) 0 0;
+  }
+
+  &__description {
+    margin: breu.space(xs) 0 0;
+    color: breu.color(text-secondary);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-xl);
+  }
+
+  &__content {
+    display: grid;
+    gap: breu.space(md);
+    margin-top: breu.space(lg);
+
+    // Texto corrido fica numa medida legível; as tabelas usam a largura toda.
+    > p {
+      max-width: 70ch;
+      margin: 0;
+    }
+  }
+
+  // O índice só aparece onde há espaço; fica à vista enquanto a página rola.
+  &__toc {
+    display: none;
+
+    @include breu.above(xl) {
+      display: block;
+      position: sticky;
+      top: calc(64px + breu.space(xl));
+      align-self: start;
+    }
+  }
+}
