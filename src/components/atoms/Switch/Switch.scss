@@ -1,0 +1,85 @@
+@use 'breu';
+
+// Medidas do DS: trilho 2.25 × 1.25rem, bolinha 1rem, a 0.125rem da borda.
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: breu.space(xs);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    width: 2.25rem;
+    height: 1.25rem;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  &__track {
+    position: relative;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 1.25rem;
+    border-radius: breu.radius(full);
+    background: breu.color(track);
+    transition: background breu.$duration-fast breu.$ease;
+
+    // Bolinha. Sem sombra: o Breu separa com cor, não com sombra.
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0.125rem;
+      left: 0.125rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: var(--palette-neutral-0);
+      transition: transform var(--duration-base) var(--ease-standard);
+    }
+  }
+
+  &:hover &__track {
+    background: breu.color(border-control);
+  }
+
+  &__input:checked + &__track {
+    background: breu.color(accent);
+
+    &::after {
+      background: breu.color(on-accent);
+      transform: translateX(1rem);
+    }
+  }
+
+  &:hover &__input:checked + &__track {
+    background: breu.color(accent-hover);
+  }
+
+  // O input é quem recebe o foco; o anel aparece no desenho ao lado dele.
+  &__input:focus-visible + &__track {
+    outline: var(--outline-focus-width) solid breu.color(accent);
+    outline-offset: var(--outline-focus-offset);
+  }
+
+  &__input:disabled + &__track {
+    opacity: 0.45;
+  }
+
+  &__input:disabled ~ &__label {
+    color: breu.color(text-disabled);
+  }
+
+  &:has(&__input:disabled) {
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__track,
+    &__track::after {
+      transition-duration: 0.01ms;
+    }
+  }
+}

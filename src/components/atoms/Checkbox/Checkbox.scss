@@ -52,8 +52,10 @@
     opacity: 1;
   }
 
+  // O input é quem recebe o foco; o anel aparece no desenho ao lado dele.
   &__input:focus-visible + &__box {
-    @include breu.focus-ring;
+    outline: var(--outline-focus-width) solid breu.color(accent);
+    outline-offset: var(--outline-focus-offset);
   }
 
   &__input:disabled + &__box {

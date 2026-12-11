@@ -1,0 +1,75 @@
+@use 'breu';
+
+.saving-page {
+  &__form {
+    display: flex;
+    flex: 1 1 18rem;
+    flex-direction: column;
+    gap: breu.space(sm);
+    width: 100%;
+    max-width: 24rem;
+  }
+
+  &__actions {
+    display: flex;
+    gap: breu.space(xs);
+
+    &--end {
+      justify-content: flex-end;
+    }
+  }
+
+  &__dialog {
+    display: flex;
+    flex-direction: column;
+    gap: breu.space(md);
+    width: 100%;
+    max-width: 24rem;
+    padding: breu.space(md);
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(md);
+    background: breu.color(bg-raised);
+  }
+
+  &__title {
+    margin: 0;
+    color: breu.color(text);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: breu.space(md);
+    color: breu.color(text);
+    font-size: var(--font-size-md);
+  }
+
+  // Botões só para as amostras: o botão de verdade ainda será um componente do Breu.
+  &__button {
+    height: breu.control(md);
+    padding-inline: breu.space(md);
+    border: var(--line-width) solid transparent;
+    border-radius: breu.radius(md);
+    font: inherit;
+    font-size: var(--font-size-md);
+    cursor: default;
+
+    &--primary {
+      background: breu.color(primary);
+      color: breu.color(on-primary);
+    }
+
+    &--secondary {
+      border-color: breu.color(border-control);
+      background: transparent;
+      color: breu.color(text);
+    }
+
+    &--disabled {
+      background: breu.color(bg-hover);
+      color: breu.color(text-disabled);
+    }
+  }
+}

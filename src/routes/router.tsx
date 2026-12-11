@@ -15,6 +15,7 @@ import { DataVisualizationPage } from '../pages/UIPatterns/DataVisualization/Dat
 import { NavigationPage } from '../pages/UIPatterns/Navigation/NavigationPage.tsx'
 import { NotificationMessagingPage } from '../pages/UIPatterns/NotificationMessaging/NotificationMessagingPage.tsx'
 import { FormsPage } from '../pages/UIPatterns/Forms/FormsPage.tsx'
+import { SavingPage } from '../pages/UIPatterns/Saving/SavingPage.tsx'
 import { LoadingPage } from '../pages/UIPatterns/Loading/LoadingPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
       { path: '/patterns/navigation', element: <NavigationPage /> },
       { path: '/patterns/notification-messaging', element: <NotificationMessagingPage /> },
       { path: '/patterns/loading', element: <LoadingPage /> },
+      { path: '/patterns/saving', element: <SavingPage /> },
       { path: '/patterns/forms', element: <FormsPage /> },
       { path: '/primitives/color', element: <ColorPage /> },
       { path: '/primitives/size', element: <SizePage /> },

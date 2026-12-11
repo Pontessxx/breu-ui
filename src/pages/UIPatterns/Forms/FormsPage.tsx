@@ -1,6 +1,7 @@
 import { HeartPulse, House, Music, ShoppingCart } from 'lucide-react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
+import { Switch } from '../../../components/atoms/Switch/Switch.tsx'
 import { Radio } from '../../../components/atoms/Radio/Radio.tsx'
 import { Select } from '../../../components/atoms/Select/Select.tsx'
 import { Textarea } from '../../../components/atoms/Textarea/Textarea.tsx'
@@ -235,6 +236,12 @@ export function FormsPage() {
                 <Checkbox defaultChecked>Releases</Checkbox>
                 <Checkbox defaultChecked>Packages</Checkbox>
                 <Checkbox>Environments</Checkbox>
+              </FieldGroup>
+            </ShowcaseItem>
+            <ShowcaseItem title="Switch">
+              <FieldGroup legend="Reminders">
+                <Switch defaultChecked>Interview reminders</Switch>
+                <Switch>Weekly summary</Switch>
               </FieldGroup>
             </ShowcaseItem>
           </DocsExample>
@@ -490,7 +497,7 @@ export function FormsPage() {
             [c('FieldGroup'), 'Groups checkboxes or radios under one title', 'Ready'],
             [c('FormControl'), 'Joins label, input, caption and validation', 'Ready'],
             [c('SegmentedControl'), 'Pick one view or period', 'Ready'],
-            ['Switch', 'On and off', 'In the HTML demo only'],
+            [c('Switch'), 'On and off, with an immediate effect', 'Ready'],
             [c('Autocomplete'), 'Suggests values while the person types', 'Ready'],
             [c('ActionMenu'), 'A button that opens a list of actions', 'Ready'],
           ]}
