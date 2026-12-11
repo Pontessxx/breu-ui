@@ -52,6 +52,23 @@
     font-weight: var(--font-weight-strong);
   }
 
+  // Título que leva à visão geral da seção. Parece o título comum, e ganha cor ao passar o mouse e na página atual.
+  &__heading-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color breu.$duration-fast breu.$ease;
+
+    &:hover {
+      color: breu.color(text);
+    }
+
+    &--active {
+      color: breu.color(accent);
+    }
+
+    @include breu.focus-ring;
+  }
+
   &__empty {
     margin: 0;
     padding: 0 breu.space(xs);

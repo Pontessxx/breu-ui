@@ -5,14 +5,28 @@
   display: flex;
   flex-direction: column;
   gap: breu.space(xs);
+  // Numa grade, todos os cards da linha ficam com a altura do maior.
+  height: 100%;
   padding: breu.space(lg);
   border: var(--line-width) solid breu.color(border);
   border-radius: breu.radius(md);
   background: breu.color(bg-raised);
-  transition: border-color breu.$duration-fast breu.$ease;
+  transition:
+    background breu.$duration-fast breu.$ease,
+    border-color breu.$duration-fast breu.$ease,
+    transform var(--duration-base) var(--ease-standard);
 
+  // Hover "aproxima": o fundo sobe um degrau, a borda escurece e o card sobe 0.125rem. Igual ao `.card-demo` do DS.
   &:hover {
+    background: breu.color(bg-hover);
     border-color: breu.color(border-control);
+    transform: translateY(-0.125rem);
+  }
+
+  @include breu.reduced-motion {
+    &:hover {
+      transform: none;
+    }
   }
 
   &__title {
@@ -22,6 +36,7 @@
   }
 
   &__description {
+    flex: 1; // empurra o link para o pé do card, na mesma linha em todos
     margin: 0;
     color: breu.color(text-secondary);
     font-size: var(--font-size-md);

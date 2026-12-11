@@ -8,7 +8,8 @@ type ShowcaseItemProps = {
   tone?: 'do' | 'dont'
   /** Texto curto embaixo, explicando o exemplo. */
   caption?: string
-  children: ReactNode
+  /** O exemplo. Sem ele, a etiqueta e a legenda bastam. */
+  children?: ReactNode
 }
 
 /** Um exemplo com uma etiqueta em cima, para vitrines de componentes. */
@@ -16,7 +17,7 @@ export function ShowcaseItem({ title, tone, caption, children }: ShowcaseItemPro
   return (
     <figure className="showcase-item">
       <figcaption className={`showcase-item__tag${tone ? ` showcase-item__tag--${tone}` : ''}`}>{title}</figcaption>
-      <div className="showcase-item__body">{children}</div>
+      {children && <div className="showcase-item__body">{children}</div>}
       {caption && <p className="showcase-item__caption">{caption}</p>}
     </figure>
   )

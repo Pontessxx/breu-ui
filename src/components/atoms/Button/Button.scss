@@ -1,0 +1,145 @@
+@use 'breu';
+
+// Do `.btn` do HTML do design system: pílula, altura da escala de controles, borda de 1 linha.
+.button {
+  --button-height: #{breu.control(md)};
+  --button-padding: #{breu.space(md)};
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: breu.space(xs);
+  height: var(--button-height);
+  padding: 0 var(--button-padding);
+  border: var(--line-width) solid transparent;
+  border-radius: breu.radius(full);
+  background: none;
+  font: inherit;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background breu.$duration-fast breu.$ease,
+    color breu.$duration-fast breu.$ease,
+    border-color breu.$duration-fast breu.$ease,
+    transform breu.$duration-fast breu.$ease;
+
+  @include breu.focus-ring;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  // ---------- Tamanhos ----------
+  &--sm {
+    --button-height: #{breu.control(sm)};
+    --button-padding: #{breu.space(sm)};
+    font-size: var(--font-size-sm);
+  }
+
+  &--lg {
+    --button-height: #{breu.control(lg)};
+    --button-padding: #{breu.space(lg)};
+  }
+
+  &--xl {
+    --button-height: #{breu.control(xl)};
+    --button-padding: #{breu.space(xl)};
+    font-size: var(--font-size-lg);
+  }
+
+  &--lg &__icon,
+  &--xl &__icon {
+    width: breu.icon(md);
+    height: breu.icon(md);
+  }
+
+  &--icon-only {
+    width: var(--button-height);
+    padding: 0;
+  }
+
+  // ---------- Variantes ----------
+  &--primary {
+    background: breu.color(primary);
+    color: breu.color(on-primary);
+
+    &:hover:not(:disabled) {
+      background: breu.color(primary-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: breu.color(primary-press);
+    }
+  }
+
+  &--secondary {
+    border-color: breu.color(border-control);
+    background: breu.color(bg-raised);
+    color: breu.color(text);
+
+    &:hover:not(:disabled) {
+      border-color: breu.color(accent);
+      color: breu.color(accent);
+    }
+
+    &:active:not(:disabled) {
+      background: breu.color(accent-subtle);
+    }
+  }
+
+  &--ghost {
+    color: breu.color(text-secondary);
+
+    &:hover:not(:disabled) {
+      background: breu.color(bg-hover);
+      color: breu.color(text);
+    }
+
+    &:active:not(:disabled) {
+      background: breu.color(bg-press);
+      color: breu.color(text);
+    }
+  }
+
+  &--danger {
+    background: breu.color(danger);
+    color: breu.color(on-danger);
+
+    &:hover:not(:disabled) {
+      background: breu.color(danger-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: breu.color(danger-press);
+    }
+  }
+
+  // ---------- Estados ----------
+  &:disabled {
+    border-color: transparent;
+    background: breu.color(bg-hover);
+    color: breu.color(text-disabled);
+    cursor: not-allowed;
+  }
+
+  &--loading {
+    cursor: progress;
+  }
+
+  @include breu.reduced-motion {
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}

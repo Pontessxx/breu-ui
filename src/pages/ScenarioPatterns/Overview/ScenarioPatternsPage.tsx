@@ -1,0 +1,34 @@
+import { Card } from '../../../components/molecules/Card/Card.tsx'
+import { DocsSection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
+import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
+import { scenarios } from '../scenarios.tsx'
+
+export function ScenarioPatternsPage() {
+  return (
+    <DocsPage title="Scenario patterns" description="Common actions and events in a product built with Breu, organized by theme">
+      <p>
+        A scenario pattern describes a common action, like deleting, filtering or editing. A UI pattern solves a layout or
+        interaction problem. One scenario can use several UI patterns: deleting uses saving, notification messaging and
+        loading.
+      </p>
+      <p>
+        Each scenario has the same parts: where it happens, how to build it with Breu components, and the principles that
+        decide the details.
+      </p>
+      <DocsSection id="scenarios" title="Scenarios">
+        <ul className="scenario-overview">
+          {scenarios.map((scenario) => (
+            <li key={scenario.slug}>
+              <Card
+                title={scenario.title}
+                description={scenario.summary}
+                to={`/scenario-patterns/${scenario.slug}`}
+                linkLabel={`Read ${scenario.title.toLowerCase()}`}
+              />
+            </li>
+          ))}
+        </ul>
+      </DocsSection>
+    </DocsPage>
+  )
+}

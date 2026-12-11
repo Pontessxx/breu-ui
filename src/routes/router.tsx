@@ -17,6 +17,17 @@ import { NotificationMessagingPage } from '../pages/UIPatterns/NotificationMessa
 import { FormsPage } from '../pages/UIPatterns/Forms/FormsPage.tsx'
 import { SavingPage } from '../pages/UIPatterns/Saving/SavingPage.tsx'
 import { LoadingPage } from '../pages/UIPatterns/Loading/LoadingPage.tsx'
+import { ComponentStatusPage } from '../pages/ComponentStatus/ComponentStatusPage.tsx'
+import { ScenarioPatternsPage } from '../pages/ScenarioPatterns/Overview/ScenarioPatternsPage.tsx'
+import { CopyPage } from '../pages/ScenarioPatterns/Copy/CopyPage.tsx'
+import { CreatePage } from '../pages/ScenarioPatterns/Create/CreatePage.tsx'
+import { CustomizePage } from '../pages/ScenarioPatterns/Customize/CustomizePage.tsx'
+import { DelegatePage } from '../pages/ScenarioPatterns/Delegate/DelegatePage.tsx'
+import { DeletePage } from '../pages/ScenarioPatterns/Delete/DeletePage.tsx'
+import { EditPage } from '../pages/ScenarioPatterns/Edit/EditPage.tsx'
+import { FilterPage } from '../pages/ScenarioPatterns/Filter/FilterPage.tsx'
+import { SearchPage } from '../pages/ScenarioPatterns/Search/SearchPage.tsx'
+import { ViewPage } from '../pages/ScenarioPatterns/View/ViewPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -24,6 +35,7 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { path: '/', element: <Home /> },
+      { path: '/component-status', element: <ComponentStatusPage /> },
       { path: '/foundations/colors', element: <ColorUsagePage /> },
       { path: '/foundations/typography', element: <TypographyUsagePage /> },
       { path: '/foundations/layout', element: <LayoutPage /> },
@@ -40,6 +52,16 @@ export const router = createBrowserRouter([
       { path: '/primitives/size', element: <SizePage /> },
       { path: '/primitives/typography', element: <TypographyPage /> },
       { path: '/primitives/token-names', element: <TokenNamesPage /> },
+      { path: '/scenario-patterns', element: <ScenarioPatternsPage /> },
+      { path: '/scenario-patterns/copy', element: <CopyPage /> },
+      { path: '/scenario-patterns/create', element: <CreatePage /> },
+      { path: '/scenario-patterns/customize', element: <CustomizePage /> },
+      { path: '/scenario-patterns/delegate', element: <DelegatePage /> },
+      { path: '/scenario-patterns/delete', element: <DeletePage /> },
+      { path: '/scenario-patterns/edit', element: <EditPage /> },
+      { path: '/scenario-patterns/filter', element: <FilterPage /> },
+      { path: '/scenario-patterns/search', element: <SearchPage /> },
+      { path: '/scenario-patterns/view', element: <ViewPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },

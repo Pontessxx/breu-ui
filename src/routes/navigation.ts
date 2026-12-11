@@ -4,7 +4,8 @@ import type { LucideIcon } from 'lucide-react'
 export type NavLeaf = { label: string; to: string; icon?: LucideIcon }
 export type NavParent = { label: string; icon?: LucideIcon; children: NavLeaf[] }
 export type NavEntry = NavLeaf | NavParent
-export type NavSection = { title: string; items: NavEntry[] }
+/** Com `to`, o título da seção vira um link para a página de visão geral dela. */
+export type NavSection = { title: string; to?: string; items: NavEntry[] }
 
 export const isParent = (entry: NavEntry): entry is NavParent => 'children' in entry
 
@@ -15,7 +16,6 @@ export const navigation: NavSection[] = [
     items: [
       { label: 'Introduction', to: '/' },
       { label: 'Component status', to: '/component-status' },
-      { label: 'Contributing', to: '/contributing' },
       {
         label: 'Foundations',
         children: [
@@ -52,6 +52,21 @@ export const navigation: NavSection[] = [
       { label: 'Navigation', to: '/patterns/navigation' },
       { label: 'Notification messaging', to: '/patterns/notification-messaging' },
       { label: 'Saving', to: '/patterns/saving' },
+    ],
+  },
+  {
+    title: 'Scenario Patterns',
+    to: '/scenario-patterns',
+    items: [
+      { label: 'Copy', to: '/scenario-patterns/copy' },
+      { label: 'Create', to: '/scenario-patterns/create' },
+      { label: 'Customize', to: '/scenario-patterns/customize' },
+      { label: 'Delegate', to: '/scenario-patterns/delegate' },
+      { label: 'Delete', to: '/scenario-patterns/delete' },
+      { label: 'Edit', to: '/scenario-patterns/edit' },
+      { label: 'Filter', to: '/scenario-patterns/filter' },
+      { label: 'Search', to: '/scenario-patterns/search' },
+      { label: 'View', to: '/scenario-patterns/view' },
     ],
   },
 ]

@@ -9,7 +9,6 @@ const cards = [
   { title: 'Primitives', description: 'Design tokens for color, spacing, and typography.', to: '/primitives/color' },
   { title: 'Patterns', description: 'Design guidelines covering common user workflows.', to: '/patterns/navigation' },
   { title: 'Icons', description: 'Lucide icons, from 1rem up.', to: '/foundations/icons' },
-  { title: 'Contributing', description: 'Guidelines for contributing to the Breu library.', to: '/contributing' },
 ]
 
 export function Home() {

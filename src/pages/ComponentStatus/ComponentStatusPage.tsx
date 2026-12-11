@@ -1,0 +1,93 @@
+import { Code } from '../../components/atoms/Code/Code.tsx'
+import { DocsSection } from '../../components/molecules/DocsSection/DocsSection.tsx'
+import { DocsTable } from '../../components/organisms/DocsTable/DocsTable.tsx'
+import { DocsPage } from '../../components/templates/DocsPage/DocsPage.tsx'
+
+const c = (text: string) => <Code size="md">{text}</Code>
+
+export function ComponentStatusPage() {
+  return (
+    <DocsPage title="Component status" description="Indicates whether a component is ready for use in production applications">
+      <p>
+        Every Breu component has one of three statuses: experimental, ready or deprecated. A component that is not built in
+        React yet is listed at the end, and has no status.
+      </p>
+
+      <DocsSection id="experimental" title="Experimental">
+        <p>
+          A component that is a work in progress. It can be used, depending on how mature it is, but its API and its look
+          can still change. These are the ones whose rules are not in DESIGN.md yet, so the details are a proposal that the
+          author still has to confirm.
+        </p>
+        <DocsTable
+          columns={['Component', 'Use']}
+          rows={[
+            [c('Spinner'), 'An indeterminate loading indicator'],
+            [c('Skeleton'), 'The shape of content that is loading'],
+            [c('ProgressBar'), 'A determinate loading indicator'],
+            [c('Autocomplete'), 'Type to filter a list, or add a new value'],
+            [c('ActionMenu'), 'A button that opens a list of actions'],
+          ]}
+        />
+      </DocsSection>
+
+      <DocsSection id="ready" title="Ready">
+        <p>
+          A component that is no longer experimental and can be used. It is built in React with Breu tokens only, and has a
+          story for each variant. A breaking change comes with a new major version of the library and a way to migrate.
+        </p>
+        <DocsTable
+          columns={['Component', 'Use']}
+          rows={[
+            [c('Button'), 'Primary, secondary, ghost and danger actions, in sizes sm to xl'],
+            [c('TextField'), 'One line of text, in sizes sm to xl'],
+            [c('Textarea'), 'Text with several lines'],
+            [c('Checkbox'), 'Several choices from a short list'],
+            [c('Radio'), 'One choice from a short list'],
+            [c('Switch'), 'On and off, with an immediate effect'],
+            [c('Select'), 'One choice from a list, with the Breu dropdown'],
+            [c('SegmentedControl'), 'One choice among a few, like a period or a view'],
+            [c('SearchField'), 'A field to search or filter'],
+            [c('FormControl'), 'Label, caption and validation around a field'],
+            [c('FieldGroup'), 'A group of related controls with one legend'],
+            [c('Callout'), 'An alert in four states: info, success, warning and danger'],
+            [c('InlineMessage'), 'A short message next to a field or an action'],
+            [c('Toast'), 'A quick confirmation, with an optional undo'],
+            [c('NavItem'), 'A link in a side menu, with an optional icon'],
+            [c('NavGroup'), 'A group of links that opens and closes'],
+            [c('Tabs'), 'Switch between views of the same content'],
+            [c('Breadcrumbs'), 'Where the page is in the site'],
+            [c('Pagination'), 'Move between pages of a list'],
+            [c('MenuList'), 'A list of options, static or selectable'],
+            [c('Card'), 'A block that links to another page'],
+          ]}
+        />
+      </DocsSection>
+
+      <DocsSection id="deprecated" title="Deprecated">
+        <p>
+          A component that will be removed and should be avoided. Its documentation says what to use instead, and using it
+          shows a warning. No Breu component is deprecated yet.
+        </p>
+      </DocsSection>
+
+      <DocsSection id="not-built-yet" title="Not built yet">
+        <p>
+          These are in the HTML demo or in DESIGN.md, and have no React component. The first stage in DESIGN.md is button,
+          field, tag and table. The button and the field are done, so the next ones are the {c('Tag')} and the {c('Table')}.
+        </p>
+        <DocsTable
+          columns={['Component', 'Use']}
+          rows={[
+            [c('Tag'), 'A label for a status or a category'],
+            [c('Table'), 'Rows and columns of data'],
+            ['Stat card', 'A number with its context'],
+            ['Empty state', 'What to show when there is nothing yet'],
+            ['Modal', 'A dialog that asks for a decision'],
+            ['Charts', 'Line, bar and area charts. Only a sample line chart exists, for the docs'],
+          ]}
+        />
+      </DocsSection>
+    </DocsPage>
+  )
+}

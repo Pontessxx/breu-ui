@@ -105,6 +105,7 @@
   --color-danger-hover: var(--palette-red-800);
   --color-danger-press: var(--palette-red-900);
   --color-danger-subtle: var(--palette-red-100);
+  --color-on-danger: var(--palette-neutral-0);      /* texto sobre danger (botão destrutivo) */
   --color-info: var(--palette-blue-700);
   --color-info-subtle: var(--palette-blue-100);
 
@@ -161,6 +162,7 @@
   --color-danger-hover: var(--palette-red-200);
   --color-danger-press: #FFC9C9;
   --color-danger-subtle: var(--palette-red-950);
+  --color-on-danger: var(--palette-neutral-950);
   --color-info: var(--palette-blue-300);
   --color-info-subtle: var(--palette-blue-950);
 

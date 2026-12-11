@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { filterNavigation, isParent, type NavSection } from '../../../routes/navigation.ts'
 import { NavGroup } from '../../molecules/NavGroup/NavGroup.tsx'
 import { NavItem } from '../../molecules/NavItem/NavItem.tsx'
@@ -27,12 +27,20 @@ export function Sidebar({ title, sections: source }: SidebarProps) {
       <nav className="sidebar__nav" aria-label="Main">
         {sections.map((section) => (
           <section key={section.title} className="sidebar__section">
-            <h2 className="sidebar__heading">{section.title}</h2>
+            <h2 className="sidebar__heading">
+              {section.to ? (
+                <NavLink className={({ isActive }) => `sidebar__heading-link${isActive ? ' sidebar__heading-link--active' : ''}`} to={section.to} end>
+                  {section.title}
+                </NavLink>
+              ) : (
+                section.title
+              )}
+            </h2>
             {section.items.map((entry) =>
               isParent(entry) ? (
                 <NavGroup key={entry.label} label={entry.label} icon={entry.icon} items={entry.children} forceOpen={searching} />
               ) : (
-                <NavItem key={entry.to} to={entry.to} label={entry.label} icon={entry.icon} end={entry.to === '/'} />
+                <NavItem key={entry.to} to={entry.to} label={entry.label} icon={entry.icon} />
               ),
             )}
           </section>

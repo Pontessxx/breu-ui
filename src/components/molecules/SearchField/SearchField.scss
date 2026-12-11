@@ -1,7 +1,20 @@
 @use 'breu';
 
 .search-field {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: breu.space(2xs);
+
+  &__label {
+    color: breu.color(text);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+  }
+
+  // O ícone e o botão de limpar se posicionam em relação ao campo, não ao rótulo.
+  &__control {
+    position: relative;
+  }
 
   &__icon {
     position: absolute;
@@ -17,7 +30,7 @@
   &__input {
     width: 100%;
     height: breu.control(md);
-    padding: 0 breu.space(xs) 0 calc(breu.space(xs) * 2 + breu.icon(sm));
+    padding: 0 calc(breu.space(xs) * 2 + breu.icon(sm)) 0 calc(breu.space(xs) * 2 + breu.icon(sm));
     border: var(--line-width) solid breu.color(border-control);
     border-radius: breu.radius(md);
     background: breu.color(bg);
@@ -25,6 +38,12 @@
     font: inherit;
     font-size: var(--font-size-md);
     transition: border-color breu.$duration-fast breu.$ease;
+
+    // O "x" nativo do navegador não aceita as cores do Breu: usamos o nosso botão.
+    &::-webkit-search-cancel-button {
+      display: none;
+      appearance: none;
+    }
 
     &::placeholder {
       color: breu.color(text-muted);
@@ -38,5 +57,34 @@
       outline: var(--outline-focus-width) solid breu.color(accent);
       outline-offset: var(--outline-focus-offset);
     }
+  }
+
+  &__clear {
+    position: absolute;
+    top: 50%;
+    right: breu.space(2xs);
+    display: grid;
+    place-items: center;
+    width: breu.control(sm);
+    height: breu.control(sm);
+    padding: 0;
+    border: 0;
+    border-radius: breu.radius(full);
+    background: transparent;
+    color: breu.color(danger);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background breu.$duration-fast breu.$ease;
+
+    &:hover {
+      background: breu.color(danger-subtle);
+    }
+
+    @include breu.focus-ring;
+  }
+
+  &__clear-icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
   }
 }
