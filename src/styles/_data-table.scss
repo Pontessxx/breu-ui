@@ -3,6 +3,8 @@
 // Moldura e células das tabelas de documentação (TokenTable, SizeTable...).
 @mixin frame {
   overflow-x: auto;
+  scrollbar-color: breu.color(border-control) transparent;
+  scrollbar-width: thin;
   border: var(--line-width) solid breu.color(border);
   border-radius: breu.radius(md);
 
@@ -19,7 +21,7 @@
     color: breu.color(text-muted);
     font-family: var(--font-mono);
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     letter-spacing: 0.08em;
     text-align: left;
     text-transform: uppercase;
@@ -30,6 +32,15 @@
     height: breu.space(3xl);
     padding: breu.space(sm) breu.space(lg);
     border-bottom: var(--line-width) solid breu.color(border);
+
+    // Valores longos quebram dentro da célula, em vez de abrir uma barra de rolagem.
+    overflow-wrap: anywhere;
+  }
+
+  // Nome de token nunca quebra: a célula que tem um fica numa linha só.
+  td:has(code),
+  code {
+    overflow-wrap: normal;
     white-space: nowrap;
   }
 

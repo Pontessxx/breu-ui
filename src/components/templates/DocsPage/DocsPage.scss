@@ -7,7 +7,7 @@
   max-width: var(--breakpoint-xl);
   margin-inline: auto;
 
-  @include breu.above(xl) {
+  @include breu.above(lg) {
     grid-template-columns: minmax(0, 1fr) 12.5rem;
   }
 
@@ -40,7 +40,7 @@
   &__toc {
     display: none;
 
-    @include breu.above(xl) {
+    @include breu.above(lg) {
       display: block;
       position: sticky;
       top: calc(4rem + breu.space(xl));

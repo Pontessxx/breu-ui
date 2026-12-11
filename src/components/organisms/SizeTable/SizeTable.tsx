@@ -8,8 +8,12 @@ import './SizeTable.scss'
 export type SizeRow = {
   /** Nome completo, ex.: --space-md */
   name: string
+  /** Texto da amostra nas tabelas de fonte. Padrão: Breu 0123. */
+  sample?: string
+  /** Nome da propriedade (Size, Weight...). Se alguma linha tiver, aparece a coluna Property. */
+  property?: string
   /** O que desenhar na coluna Sample. Sem nenhum, a coluna some. */
-  preview?: 'control' | 'tier' | 'stack' | 'space' | 'icon' | 'font' | 'line' | 'radius' | 'outline'
+  preview?: 'control' | 'tier' | 'stack' | 'space' | 'icon' | 'font' | 'line' | 'radius' | 'outline' | 'family' | 'weight' | 'stretch'
 }
 
 type SizeTableProps = {
@@ -18,7 +22,7 @@ type SizeTableProps = {
   source?: boolean
 }
 
-function Preview({ name, kind }: { name: string; kind: SizeRow['preview'] }) {
+function Preview({ name, kind, text = 'Breu 0123' }: { name: string; kind: SizeRow['preview']; text?: string }) {
   const size = `var(${name})`
   switch (kind) {
     case 'control':
@@ -27,6 +31,12 @@ function Preview({ name, kind }: { name: string; kind: SizeRow['preview'] }) {
       return <span className="size-table__space" style={{ width: size }} aria-hidden="true" />
     case 'icon':
       return <Shapes style={{ width: size, height: size }} aria-hidden="true" />
+    case 'family':
+      return <span className="size-table__sample-text" style={{ fontFamily: size }} aria-hidden="true">{text}</span>
+    case 'weight':
+      return <span className="size-table__sample-text" style={{ fontWeight: size }} aria-hidden="true">{text}</span>
+    case 'stretch':
+      return <span className="size-table__sample-text" style={{ fontStretch: size }} aria-hidden="true">{text}</span>
     case 'font':
       return <span className="size-table__font" style={{ fontSize: size }} aria-hidden="true">Aa</span>
     case 'line':
@@ -57,12 +67,14 @@ function Preview({ name, kind }: { name: string; kind: SizeRow['preview'] }) {
 export function SizeTable({ rows, source = true }: SizeTableProps) {
   const values = useSizeValues(rows.map((row) => row.name))
   const hasPreview = rows.some((row) => row.preview)
+  const hasProperty = rows.some((row) => row.property)
 
   return (
     <div className="size-table">
       <table>
         <thead>
           <tr>
+            {hasProperty && <th scope="col">Property</th>}
             {hasPreview && <th scope="col">Sample</th>}
             <th scope="col">CSS variable</th>
             <th scope="col">Output value</th>
@@ -70,13 +82,14 @@ export function SizeTable({ rows, source = true }: SizeTableProps) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ name, preview }) => {
+          {rows.map(({ name, preview, property, sample }) => {
             const { output, source: declared } = values[name]
             return (
               <tr key={name}>
+                {hasProperty && <td>{property}</td>}
                 {hasPreview && (
                   <td className="size-table__sample">
-                    <Preview name={name} kind={preview} />
+                    <Preview name={name} kind={preview} text={sample} />
                   </td>
                 )}
                 <td>

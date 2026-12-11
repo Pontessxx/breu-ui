@@ -189,6 +189,7 @@
   --font-stretch: 118%;
 
   --font-weight-regular: 400;
+  --font-weight-medium: 500;
   --font-weight-strong: 600;
   --font-weight-heavy: 800;
 
@@ -201,6 +202,41 @@
   --font-size-2xl: clamp(1.5rem, 1.25rem + 0.5vw, 1.75rem);  /* h2 */
   --font-size-3xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);     /* h1 */
   --font-size-4xl: clamp(2.5rem, 1rem + 5vw, 4.5rem);       /* display */
+
+  /* Estilos de texto. O `font` abreviado não serve: ele zera o font-stretch,
+     então cada propriedade é um token. O rótulo (label) também vai em caixa alta. */
+  --text-display-size: var(--font-size-4xl);
+  --text-display-weight: var(--font-weight-heavy);
+  --text-display-line-height: 0.98;
+  --text-display-letter-spacing: -0.03em;
+  --text-h1-size: var(--font-size-3xl);
+  --text-h1-weight: var(--font-weight-heavy);
+  --text-h1-line-height: 1.1;
+  --text-h1-letter-spacing: -0.03em;
+  --text-h2-size: var(--font-size-2xl);
+  --text-h2-weight: var(--font-weight-heavy);
+  --text-h2-line-height: 1.1;
+  --text-h2-letter-spacing: -0.03em;
+  --text-h3-size: var(--font-size-xl);
+  --text-h3-weight: var(--font-weight-heavy);
+  --text-h3-line-height: var(--line-height-xl);
+  --text-h3-letter-spacing: -0.015em;
+  --text-body-lg-size: var(--font-size-lg);
+  --text-body-lg-weight: var(--font-weight-regular);
+  --text-body-lg-line-height: var(--line-height-lg);
+  --text-body-lg-letter-spacing: normal;
+  --text-body-size: var(--font-size-md);
+  --text-body-weight: var(--font-weight-regular);
+  --text-body-line-height: var(--line-height-md);
+  --text-body-letter-spacing: normal;
+  --text-body-sm-size: var(--font-size-sm);
+  --text-body-sm-weight: var(--font-weight-regular);
+  --text-body-sm-line-height: var(--line-height-sm);
+  --text-body-sm-letter-spacing: normal;
+  --text-label-size: var(--font-size-xs);
+  --text-label-weight: var(--font-weight-strong);
+  --text-label-line-height: var(--line-height-xs);
+  --text-label-letter-spacing: 0.16em;
 
   /* Espaçamento, base 0.25rem */
 

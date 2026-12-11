@@ -1,0 +1,11 @@
+@use 'breu';
+
+.text-sample {
+  margin: 0;
+  padding: breu.space(md) breu.space(lg);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-subtle);
+  font-family: var(--font-sans);
+  font-stretch: var(--font-stretch);
+}

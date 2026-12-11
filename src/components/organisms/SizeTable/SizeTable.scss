@@ -28,6 +28,7 @@
   // A amostra tem largura fixa, para as linhas não dançarem.
   &__sample {
     width: 14rem;
+    min-width: 10rem;
   }
 
   &__control {
@@ -43,6 +44,11 @@
     height: breu.icon(sm);
     border: var(--line-width) solid breu.color(accent);
     background: breu.color(accent-subtle);
+  }
+
+  &__sample-text {
+    display: block;
+    font-size: var(--font-size-lg);
   }
 
   &__font {

@@ -45,14 +45,14 @@ $ease: var(--ease-standard);
 
 // ---------- Tipografia ----------
 $type: (
-  display: (size: var(--font-size-4xl), weight: var(--font-weight-heavy), leading: 0.98, tracking: -0.03em),
-  h1:      (size: var(--font-size-3xl), weight: var(--font-weight-heavy), leading: 1.1, tracking: -0.03em),
-  h2:      (size: var(--font-size-2xl), weight: var(--font-weight-heavy), leading: 1.1, tracking: -0.03em),
-  h3:      (size: var(--font-size-xl), weight: var(--font-weight-heavy), leading: var(--line-height-xl), tracking: -0.015em),
-  body-lg: (size: var(--font-size-lg), weight: var(--font-weight-regular), leading: var(--line-height-lg), tracking: normal),
-  body:    (size: var(--font-size-md), weight: var(--font-weight-regular), leading: var(--line-height-md), tracking: normal),
-  body-sm: (size: var(--font-size-sm), weight: var(--font-weight-regular), leading: var(--line-height-sm), tracking: normal),
-  label:   (size: var(--font-size-xs), weight: var(--font-weight-strong), leading: var(--line-height-xs), tracking: 0.16em),
+  display: (size: var(--text-display-size), weight: var(--text-display-weight), leading: var(--text-display-line-height), tracking: var(--text-display-letter-spacing)),
+  h1: (size: var(--text-h1-size), weight: var(--text-h1-weight), leading: var(--text-h1-line-height), tracking: var(--text-h1-letter-spacing)),
+  h2: (size: var(--text-h2-size), weight: var(--text-h2-weight), leading: var(--text-h2-line-height), tracking: var(--text-h2-letter-spacing)),
+  h3: (size: var(--text-h3-size), weight: var(--text-h3-weight), leading: var(--text-h3-line-height), tracking: var(--text-h3-letter-spacing)),
+  body-lg: (size: var(--text-body-lg-size), weight: var(--text-body-lg-weight), leading: var(--text-body-lg-line-height), tracking: var(--text-body-lg-letter-spacing)),
+  body: (size: var(--text-body-size), weight: var(--text-body-weight), leading: var(--text-body-line-height), tracking: var(--text-body-letter-spacing)),
+  body-sm: (size: var(--text-body-sm-size), weight: var(--text-body-sm-weight), leading: var(--text-body-sm-line-height), tracking: var(--text-body-sm-letter-spacing)),
+  label: (size: var(--text-label-size), weight: var(--text-label-weight), leading: var(--text-label-line-height), tracking: var(--text-label-letter-spacing)),
 );
 
 @mixin type($name) {
