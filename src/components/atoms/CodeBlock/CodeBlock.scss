@@ -1,0 +1,35 @@
+@use 'breu';
+
+.code-block {
+  margin-block: breu.space(md);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-subtle);
+  overflow: hidden;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: breu.control(md);
+    padding-inline: breu.space(md) breu.space(xs);
+    border-block-end: var(--line-width) solid breu.color(border);
+  }
+
+  &__title {
+    color: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  &__pre {
+    margin: 0;
+    padding: breu.space(md);
+    overflow-x: auto;
+    color: breu.color(text);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-lg);
+    tab-size: 2;
+  }
+}

@@ -9,6 +9,8 @@ import { ColorUsagePage } from '../pages/Foundations/ColorUsage/ColorUsagePage.t
 import { TypographyUsagePage } from '../pages/Foundations/Typography/TypographyUsagePage.tsx'
 import { LayoutPage } from '../pages/Foundations/Layout/LayoutPage.tsx'
 import { IconsPage } from '../pages/Foundations/Icons/IconsPage.tsx'
+import { InstallationPage } from '../pages/React/Installation/InstallationPage.tsx'
+import { ThemingPage } from '../pages/React/Theming/ThemingPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -20,6 +22,8 @@ export const router = createBrowserRouter([
       { path: '/foundations/typography', element: <TypographyUsagePage /> },
       { path: '/foundations/layout', element: <LayoutPage /> },
       { path: '/foundations/icons', element: <IconsPage /> },
+      { path: '/react/installation', element: <InstallationPage /> },
+      { path: '/react/theming', element: <ThemingPage /> },
       { path: '/primitives/color', element: <ColorPage /> },
       { path: '/primitives/size', element: <SizePage /> },
       { path: '/primitives/typography', element: <TypographyPage /> },
