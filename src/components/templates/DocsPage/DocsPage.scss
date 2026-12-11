@@ -30,6 +30,13 @@
     gap: breu.space(md);
     margin-top: breu.space(lg);
 
+    // Texto corrido com mais ar entre as linhas, para os chips de código não se tocarem.
+    // Só o texto corrido (sem classe): parágrafos de componentes têm a própria altura de linha.
+    p:not([class]),
+    li:not([class]) {
+      line-height: var(--line-height-lg);
+    }
+
     // Texto corrido fica numa medida legível; as tabelas usam a largura toda.
     > p {
       max-width: 70ch;

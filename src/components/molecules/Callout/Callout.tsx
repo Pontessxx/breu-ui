@@ -18,7 +18,7 @@ export function Callout({ variant = 'info', title, children }: CalloutProps) {
       <Icon className="callout__icon" aria-hidden="true" />
       <div>
         {title && <strong className="callout__title">{title}</strong>}
-        <span className="callout__text">{children}</span>
+        <div className="callout__text">{children}</div>
       </div>
     </div>
   )

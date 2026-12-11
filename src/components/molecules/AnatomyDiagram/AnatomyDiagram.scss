@@ -1,0 +1,62 @@
+@use 'breu';
+
+.anatomy {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  gap: breu.space(sm) 0;
+
+  // Cada linha reparte as mesmas três colunas da grade.
+  &__row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  &__part {
+    min-width: 0;
+    width: 16rem;
+  }
+
+  &__note {
+    display: flex;
+    align-items: center;
+    color: breu.color(accent);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+
+    &--left {
+      justify-content: flex-end;
+    }
+  }
+
+  // A linha que liga o nome à parte, com um ponto na ponta que toca a parte.
+  &__line {
+    position: relative;
+    display: block;
+    width: 1.5rem;
+    height: var(--line-width);
+    margin-inline: breu.space(2xs);
+    background: breu.color(accent);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      width: 0.25rem;
+      height: 0.25rem;
+      border-radius: breu.radius(full);
+      background: breu.color(accent);
+      transform: translateY(-50%);
+    }
+  }
+
+  &__note--left &__line::after {
+    inset-inline-end: 0;
+  }
+
+  &__note--right &__line::after {
+    inset-inline-start: 0;
+  }
+}

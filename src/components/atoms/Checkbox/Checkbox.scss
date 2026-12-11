@@ -1,0 +1,67 @@
+@use 'breu';
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: breu.space(xs);
+  font-size: var(--font-size-md);
+  cursor: pointer;
+
+  &__input {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  &__box {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    border: var(--line-width) solid breu.color(border-control);
+    border-radius: breu.radius(sm);
+    background: breu.color(bg-raised);
+    transition:
+      background breu.$duration-fast breu.$ease,
+      border-color breu.$duration-fast breu.$ease;
+  }
+
+  &__check {
+    width: 0.75rem;
+    height: 0.75rem;
+    color: breu.color(on-primary);
+    stroke-width: 2.5;
+    opacity: 0;
+  }
+
+  &:hover &__box {
+    border-color: breu.color(text-muted);
+  }
+
+  &__input:checked + &__box {
+    border-color: breu.color(primary);
+    background: breu.color(primary);
+  }
+
+  &__input:checked + &__box &__check {
+    opacity: 1;
+  }
+
+  &__input:focus-visible + &__box {
+    @include breu.focus-ring;
+  }
+
+  &__input:disabled + &__box {
+    border-color: breu.color(border);
+    background: breu.color(bg-subtle);
+  }
+
+  &__input:disabled ~ &__label {
+    color: breu.color(text-disabled);
+  }
+}

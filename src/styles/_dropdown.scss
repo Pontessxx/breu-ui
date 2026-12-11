@@ -1,0 +1,67 @@
+// A lista que abre sob um campo ou botão: seletor, menu de ações, autocomplete.
+// Cada componente a usa com @include, para as três serem idênticas.
+@use 'breu';
+
+@mixin list {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 30;
+  inset-block-start: calc(100% + breu.space(2xs));
+  max-height: 18rem;
+  min-width: max-content;
+  padding: breu.space(2xs);
+  border: var(--line-width) solid breu.color(border-control);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+  overflow-y: auto;
+  animation: dropdown-in var(--duration-base) var(--ease-enter);
+
+  @include breu.reduced-motion {
+    animation: none;
+  }
+}
+
+// Título pequeno, em caixa alta, no topo da lista.
+@mixin group {
+  padding: breu.space(xs) breu.space(xs) breu.space(2xs);
+  color: breu.color(text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@mixin option {
+  display: flex;
+  align-items: center;
+  gap: breu.space(xs);
+  width: 100%;
+  min-height: breu.control(md);
+  padding-inline: breu.space(xs);
+  border: 0;
+  border-radius: breu.radius(md);
+  background: none;
+  color: breu.color(text-secondary);
+  font: inherit;
+  font-size: var(--font-size-md);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background breu.$duration-fast breu.$ease,
+    color breu.$duration-fast breu.$ease;
+}
+
+// Opção sob o mouse ou o teclado.
+@mixin option-active {
+  background: breu.color(bg-hover);
+  color: breu.color(text);
+}
+
+// O visto da opção escolhida: ocupa o lugar, mas só aparece quando escolhida.
+@mixin check {
+  width: breu.icon(sm);
+  height: breu.icon(sm);
+  margin-inline-start: auto;
+  color: breu.color(text);
+  opacity: 0;
+}

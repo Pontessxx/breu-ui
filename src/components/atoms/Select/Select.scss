@@ -1,0 +1,140 @@
+@use 'breu';
+@use 'dropdown';
+
+.select {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    gap: breu.space(xs);
+    width: 100%;
+    height: breu.control(md);
+    padding-inline: var(--control-md-padding-inline-normal) breu.space(sm);
+    border: var(--line-width) solid breu.color(border-control);
+    border-radius: breu.radius(md);
+    background: breu.color(bg-raised);
+    color: breu.color(text);
+    font: inherit;
+    font-size: var(--font-size-md);
+    text-align: start;
+    cursor: pointer;
+    outline: none;
+    transition:
+      border-color breu.$duration-fast breu.$ease,
+      background breu.$duration-fast breu.$ease,
+      box-shadow breu.$duration-fast breu.$ease;
+
+    &:hover:not(:focus, :disabled) {
+      border-color: breu.color(text-muted);
+      background: breu.color(bg-hover);
+    }
+
+    &:focus {
+      border-color: breu.color(accent);
+      box-shadow: 0 0 0 var(--line-width) breu.color(accent);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: breu.color(danger);
+
+      &:focus {
+        box-shadow: 0 0 0 var(--line-width) breu.color(danger);
+      }
+    }
+
+    &:disabled {
+      border-color: breu.color(border);
+      background: breu.color(bg-subtle);
+      color: breu.color(text-disabled);
+      cursor: default;
+    }
+  }
+
+  // Todas as opções ocupam o mesmo lugar: a largura é a da maior, e só a escolhida aparece.
+  &__value {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+
+    > * {
+      grid-area: 1 / 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__sizer {
+    visibility: hidden;
+    height: 0;
+  }
+
+  &__placeholder {
+    color: breu.color(text-disabled);
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+    color: breu.color(text-muted);
+    transition: transform var(--duration-base) var(--ease-standard);
+
+    @include breu.reduced-motion {
+      transition: none;
+    }
+  }
+
+  &--open &__chevron {
+    transform: rotate(180deg);
+  }
+
+  // O quadrado do ícone: a cor da opção, em tom suave por trás.
+  &__badge {
+    --badge-color: #{breu.color(text-secondary)};
+
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: breu.control(sm);
+    height: breu.control(sm);
+    margin-inline-start: calc(breu.space(2xs) * -1);
+    border-radius: breu.radius(md);
+    background: color-mix(in srgb, var(--badge-color) 14%, transparent);
+    color: var(--badge-color);
+  }
+
+  &__badge-icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  // A lista é a mesma do menu de ações e do autocomplete.
+  &__list {
+    @include dropdown.list;
+  }
+
+  &__group {
+    @include dropdown.group;
+  }
+
+  &__option {
+    @include dropdown.option;
+
+    &--active {
+      @include dropdown.option-active;
+    }
+  }
+
+  &__check {
+    @include dropdown.check;
+  }
+
+  &__option[aria-selected='true'] &__check {
+    opacity: 1;
+  }
+}

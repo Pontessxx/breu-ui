@@ -1,0 +1,108 @@
+@use 'breu';
+
+.forms-page {
+  // A legenda do checkbox fica alinhada ao texto, depois da caixa.
+  &__checkbox-caption {
+    margin-inline-start: calc(1rem + #{breu.space(xs)});
+  }
+
+  // Um formulário de exemplo: um painel claro sobre o fundo do exemplo.
+  &__panel {
+    padding: breu.space(md);
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(md);
+    background: breu.color(bg-raised);
+  }
+
+  &__form {
+    display: grid;
+    gap: breu.space(md);
+
+    &--1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    // Duas colunas: o exemplo do que não fazer.
+    &--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: breu.space(md);
+  }
+
+  // O botão do menu de ações vem com o rótulo em cima, como um campo.
+  &__trigger-field {
+    display: flex;
+    flex-direction: column;
+    gap: breu.space(2xs);
+  }
+
+  // Tamanho do campo: os exemplos à esquerda, a explicação à direita.
+  &__sizing {
+    display: grid;
+    gap: breu.space(lg);
+
+    @include breu.above(lg) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  &__sizing-rows {
+    display: flex;
+    flex-direction: column;
+    gap: breu.space(md);
+    background: breu.color(bg-subtle);
+  }
+
+  &__sizing-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: breu.space(md);
+  }
+
+  // A anotação ao lado do campo, ligada a ele por um colchete.
+  &__note {
+    position: relative;
+    max-width: 12rem;
+    margin-inline-start: breu.space(sm);
+    margin-block-end: breu.space(2xs);
+    padding: breu.space(2xs) breu.space(xs);
+    border-radius: breu.radius(sm);
+    background: breu.color(accent);
+    color: breu.color(on-accent);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-sm);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 100%;
+      width: breu.space(2xs);
+      margin-inline-end: breu.space(2xs);
+      border: var(--line-width) solid breu.color(accent);
+      border-inline-start: 0;
+    }
+  }
+
+  &__heading {
+    margin: breu.space(md) 0 0;
+    @include breu.type(body);
+    font-weight: var(--font-weight-strong);
+  }
+
+  &__summary {
+    margin: breu.space(2xs) 0 0;
+    padding-inline-start: breu.space(md);
+
+    a {
+      color: inherit;
+    }
+  }
+}

@@ -1,0 +1,501 @@
+import { HeartPulse, House, Music, ShoppingCart } from 'lucide-react'
+import { Code } from '../../../components/atoms/Code/Code.tsx'
+import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
+import { Radio } from '../../../components/atoms/Radio/Radio.tsx'
+import { Select } from '../../../components/atoms/Select/Select.tsx'
+import { Textarea } from '../../../components/atoms/Textarea/Textarea.tsx'
+import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
+import { AnatomyDiagram } from '../../../components/molecules/AnatomyDiagram/AnatomyDiagram.tsx'
+import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.tsx'
+import { Autocomplete } from '../../../components/molecules/Autocomplete/Autocomplete.tsx'
+import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
+import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
+import { FieldGroup } from '../../../components/molecules/FieldGroup/FieldGroup.tsx'
+import { FormControl } from '../../../components/molecules/FormControl/FormControl.tsx'
+import { ShowcaseItem } from '../../../components/molecules/ShowcaseItem/ShowcaseItem.tsx'
+import { InlineMessage } from '../../../components/molecules/InlineMessage/InlineMessage.tsx'
+import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
+import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
+import './FormsPage.scss'
+
+const c = (text: string) => <Code size="md">{text}</Code>
+
+/** Um formulário de exemplo, em uma ou duas colunas, para comparar a estrutura. */
+function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
+  const first = (
+    <>
+      <FormControl label="Name">{(props) => <TextField {...props} defaultValue="Mona Lisa" />}</FormControl>
+      <FormControl label="GitHub handle">{(props) => <TextField {...props} defaultValue="monalisa" />}</FormControl>
+      <FieldGroup legend="Preferred component interface">
+        <Radio name={`${name}-interface`} defaultChecked>Figma library</Radio>
+        <Radio name={`${name}-interface`}>CSS</Radio>
+        <Radio name={`${name}-interface`}>React components</Radio>
+      </FieldGroup>
+    </>
+  )
+  const second = (
+    <>
+      <FieldGroup legend="Primary discipline">
+        <Radio name={`${name}-discipline`} defaultChecked>Design</Radio>
+        <Radio name={`${name}-discipline`}>Engineering</Radio>
+        <Radio name={`${name}-discipline`}>Product</Radio>
+      </FieldGroup>
+      <FormControl label="Timezone">
+        {(props) => (
+          <Select {...props} defaultValue="est" options={[{ value: 'est', label: '(UTC-05:00) Eastern Time' }]} />
+        )}
+      </FormControl>
+      <FormControl label="Bio">{(props) => <Textarea {...props} placeholder="Tell us a little bit about yourself" />}</FormControl>
+    </>
+  )
+
+  return (
+    <div className={`forms-page__panel forms-page__form forms-page__form--${columns}`}>
+      <div className="forms-page__column">{first}</div>
+      <div className="forms-page__column">{second}</div>
+    </div>
+  )
+}
+
+export function FormsPage() {
+  return (
+    <DocsPage title="Forms" description="How to ask for information with the least effort for the person filling it in">
+      <p>
+        These guidelines aim to reduce the effort and the mental load of tasks that need input from the person: creating
+        something, changing a setting, or signing in.
+      </p>
+
+      <DocsSection id="formcontrol-anatomy" title="FormControl anatomy">
+        <p>A form control joins a label, an input, an optional caption, and a validation message, all linked to each other.</p>
+        <DocsExample layout="row">
+          <AnatomyDiagram
+            label="Anatomy of a text field: label, required field indicator, input, validation message and caption"
+            rows={[
+              {
+                left: 'Label',
+                right: 'Required field indicator',
+                children: (
+                  <span className="form-control__label">
+                    Name<span className="form-control__required"> *</span>
+                  </span>
+                ),
+              },
+              { left: 'Input', children: <TextField aria-label="Name" aria-invalid="true" defaultValue="Mona L!$a" readOnly /> },
+              { left: 'Validation', children: <InlineMessage variant="danger">Names may not contain symbols</InlineMessage> },
+              { left: 'Caption', children: <p className="form-control__caption">This will be publicly visible</p> },
+            ]}
+          />
+          <AnatomyDiagram
+            label="Anatomy of a checkbox: input, label and caption"
+            rows={[
+              { left: 'Input', right: 'Label', children: <Checkbox defaultChecked readOnly>Option one</Checkbox> },
+              { left: 'Caption', children: <p className="forms-page__checkbox-caption form-control__caption">Most common selection</p> },
+            ]}
+          />
+        </DocsExample>
+
+        <DocsSubsection id="label" title="Label (required)">
+          <p>
+            Labels are descriptive and short, ideally three words or fewer, in sentence case: "Project name", "Payment
+            method". If a label is too long, move the extra context to a caption.
+          </p>
+          <p>
+            A placeholder is never a replacement for a label. It disappears when someone types, its color is often too light
+            to read, and screen readers do not take it as a label.
+          </p>
+          <DocsTable
+            columns={['Do', "Don't"]}
+            rows={[
+              ['Give every field a visible label, above it', 'Use the placeholder as the only label'],
+              ['Project name', 'Please enter the name of your project here'],
+            ]}
+          />
+        </DocsSubsection>
+
+        <DocsSubsection id="required-field-indicator" title="Required field indicator">
+          <p>
+            A required field is visibly marked as required, with an asterisk after the label. A field that looks required must
+            also be required in the code, with the {c('required')} attribute. A single checkbox or radio cannot be required.
+          </p>
+          <p>
+            The exception is a form where everything is obviously required, like a sign-in form. There, validation on submit
+            says what is missing.
+          </p>
+          <DocsExample>
+            <FormControl label="Name" required>
+              {(props) => <TextField {...props} />}
+            </FormControl>
+          </DocsExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="input" title="Input (required)">
+          <p>
+            The input is the control the person uses to set the value. It may come filled with a smart default, but do not
+            assume too much about what the person needs.
+          </p>
+        </DocsSubsection>
+
+        <DocsSubsection id="caption" title="Caption">
+          <p>
+            Optional helper text: context about the field, how the data will be used, or how to fill it in. Keep it as short as
+            you can. It adds to the label, and does not repeat the label or any other part of the control. If it feels
+            redundant, remove it.
+          </p>
+          <DocsExample layout="row">
+            <FormControl label="Name" caption="This will be publicly visible">
+              {(props) => <TextField {...props} />}
+            </FormControl>
+            <FormControl label="Name" caption="Enter your name">
+              {(props) => <TextField {...props} />}
+            </FormControl>
+          </DocsExample>
+          <DocsTable
+            columns={['Do', "Don't"]}
+            rows={[['A caption that adds new information: "This will be publicly visible"', 'A caption that repeats the label: "Enter your name" under "Name"']]}
+          />
+        </DocsSubsection>
+
+        <DocsSubsection id="validation-message" title="Validation message">
+          <p>
+            Prefer one validation message per field or group of fields, saying why the value is not valid, so the person can
+            fix it. An individual checkbox or radio has no message or error style of its own.
+          </p>
+          <p>
+            When a validation message appears, hide a caption that says the same, and do not repeat the caption inside the
+            message.
+          </p>
+          <DocsExample>
+            <FormControl label="Name" required validation={{ variant: 'danger', message: 'Names may not contain symbols' }}>
+              {(props) => <TextField {...props} defaultValue="Mona L!$a" />}
+            </FormControl>
+          </DocsExample>
+        </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="input-methods" title="Input methods">
+        <DocsSubsection id="open-ended-text" title="Open-ended text">
+          <DocsExample layout="row">
+            <ShowcaseItem title="Autocomplete (open-ended)">
+              <FormControl label="Name">{(props) => <Autocomplete {...props} openEnded options={['main', 'release']} defaultValue="my-new-branch" />}</FormControl>
+            </ShowcaseItem>
+            <ShowcaseItem title="Textarea">
+              <FormControl label="Bio">
+                {(props) => <Textarea {...props} defaultValue="I am part cat and part octopus. I love coding and dressing up." />}
+              </FormControl>
+            </ShowcaseItem>
+            <ShowcaseItem title="Text input">
+              <FormControl label="Name">{(props) => <TextField {...props} defaultValue="Mona Lisa" />}</FormControl>
+            </ShowcaseItem>
+          </DocsExample>
+          <p>
+            Use an open-ended text field when the field does not have a list of possible values. If the input can suggest
+            values, use autocomplete, so the person can pick one or type their own.
+          </p>
+        </DocsSubsection>
+        <DocsSubsection id="selectable-options" title="A set of selectable options">
+          <DocsExample layout="row">
+            <ShowcaseItem title="Action menu">
+              <div className="forms-page__trigger-field">
+                <span className="form-control__label">Best item</span>
+                <ActionMenu label="Dropdown menu" items={[{ label: 'Menu item 1' }, { label: 'Menu item 2' }, { label: 'Menu item 3' }]} />
+              </div>
+            </ShowcaseItem>
+            <ShowcaseItem title="Autocomplete">
+              <FormControl label="Branch">
+                {(props) => <Autocomplete {...props} options={['autocomplete-tests', 'a11y-improvements', 'main']} defaultValue="autocomplete-tests" />}
+              </FormControl>
+            </ShowcaseItem>
+            <ShowcaseItem title="Select">
+              <FormControl label="Category">
+                {(props) => (
+                  <Select
+                    {...props}
+                    groupLabel="Expenses"
+                    defaultValue="food"
+                    options={[
+                      { value: 'food', label: 'Food', icon: ShoppingCart, color: 'var(--color-chart-2)' },
+                      { value: 'housing', label: 'Housing', icon: House, color: 'var(--color-chart-1)' },
+                      { value: 'health', label: 'Health', icon: HeartPulse, color: 'var(--color-chart-3)' },
+                      { value: 'leisure', label: 'Leisure', icon: Music, color: 'var(--color-chart-4)' },
+                    ]}
+                  />
+                )}
+              </FormControl>
+            </ShowcaseItem>
+            <ShowcaseItem title="Radio group">
+              <FieldGroup legend="Primary discipline">
+                <Radio name="methods-discipline" defaultChecked>Design</Radio>
+                <Radio name="methods-discipline">Engineering</Radio>
+                <Radio name="methods-discipline">Product</Radio>
+              </FieldGroup>
+            </ShowcaseItem>
+            <ShowcaseItem title="Checkbox group">
+              <FieldGroup legend="Include">
+                <Checkbox defaultChecked>Releases</Checkbox>
+                <Checkbox defaultChecked>Packages</Checkbox>
+                <Checkbox>Environments</Checkbox>
+              </FieldGroup>
+            </ShowcaseItem>
+          </DocsExample>
+          <p>
+            Show a set of selectable options when the number of possible values is finite. The select, the action menu and the
+            autocomplete share the same list, so they look and behave alike.
+          </p>
+        </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="structure" title="Structure">
+        <p>
+          Forms should have a structure that makes them easy to scan. A form that flows vertically is easier for sighted
+          people to scan.
+        </p>
+        <DocsExample layout="row">
+          <ShowcaseItem title="Do" tone="do" caption="Default to vertically stacked FormControls">
+            <SampleForm name="do" columns={1} />
+          </ShowcaseItem>
+          <ShowcaseItem title="Don't" tone="dont" caption="Don't lay out a form in columns just to reduce its height">
+            <SampleForm name="dont" columns={2} />
+          </ShowcaseItem>
+        </DocsExample>
+
+        <DocsSubsection id="order" title="Order of form controls">
+          <p>Form fields should be in a predictable order that flows naturally. To get an intuitive flow:</p>
+          <ul>
+            <li>Order the fields by how important they are.</li>
+            <li>Keep related fields near each other.</li>
+            <li>
+              When you can, keep the inputs that need the keyboard near each other, so people who use a mouse do not switch
+              back and forth between clicking and typing.
+            </li>
+          </ul>
+        </DocsSubsection>
+
+        <DocsSubsection id="sizing" title="Sizing form controls">
+          <h4 className="forms-page__heading">Hint at the expected length of the value</h4>
+          <div className="forms-page__sizing">
+            <div className="forms-page__panel forms-page__sizing-rows">
+              <div className="forms-page__sizing-row">
+                <FormControl label="First name" width="12rem">
+                  {(props) => <TextField {...props} defaultValue="Mona" />}
+                </FormControl>
+                <span className="forms-page__note">Default width, because it is unlikely to need more space</span>
+              </div>
+              <div className="forms-page__sizing-row">
+                <FormControl label="Date of birth" width="9rem">
+                  {(props) => <TextField {...props} defaultValue="10/19/2007" />}
+                </FormControl>
+                <span className="forms-page__note">Sized to fit 10 characters</span>
+              </div>
+              <div className="forms-page__sizing-row">
+                <FormControl label="Continent">
+                  {(props) => (
+                    <Select
+                      {...props}
+                      defaultValue="na"
+                      options={[
+                        { value: 'na', label: 'North America' },
+                        { value: 'sa', label: 'South America' },
+                      ]}
+                    />
+                  )}
+                </FormControl>
+                <span className="forms-page__note">Sized to fit the longest option</span>
+              </div>
+              <div className="forms-page__sizing-row">
+                <FormControl label="Email address" width="100%">
+                  {(props) => <TextField {...props} defaultValue="monalisa@example.com" />}
+                </FormControl>
+                <span className="forms-page__note">Widened to fit long addresses</span>
+              </div>
+              <div className="forms-page__sizing-row">
+                <FormControl label="Bio" width="12rem">
+                  {(props) => <Textarea {...props} rows={2} />}
+                </FormControl>
+                <span className="forms-page__note">Shortened to encourage brevity</span>
+              </div>
+            </div>
+            <div className="forms-page__sizing-text">
+              <p>Form controls should be sized to fit their value. Start with the default width, and adjust as needed.</p>
+              <ul>
+                <li>
+                  Single-line text inputs start with a default width. It can be changed to fit the approximate length of the
+                  text. If the length can fall in a wide range, keep the default length, or fill the width of the parent.
+                </li>
+                <li>Multi-line text inputs get a default width and height, which can change to fit longer blocks of text.</li>
+                <li>
+                  A select is as wide as the text of its longest option. Do not override this, unless it is to make the
+                  dropdown fill the width of its parent.
+                </li>
+                <li>Checkbox and radio inputs have fixed dimensions.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h4 className="forms-page__heading">Maintain page hierarchy</h4>
+          <p>
+            Input components come in size variants, which change the text and the padding, so the control keeps the hierarchy
+            of what is next to it. The height comes from {c('--control-*')}.
+          </p>
+          <DocsExample layout="row">
+            {(['sm', 'md', 'lg', 'xl'] as const).map((step) => (
+              <ShowcaseItem key={step} title={step}>
+                <TextField controlSize={step} aria-label={`Size ${step}`} defaultValue="Mona Lisa" />
+              </ShowcaseItem>
+            ))}
+          </DocsExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="grouping" title="Grouping form controls">
+          <p>Fields that are closely related are grouped visually and have one label for the group.</p>
+        </DocsSubsection>
+        <DocsSubsection id="progressive-disclosure" title="Progressively disclosed form controls">
+          <p>
+            Show or hide controls based on earlier choices, to keep the form short. For example, a switch can reveal the
+            options that depend on it.
+          </p>
+          <p>
+            A checked checkbox or radio can reveal a related control under it. If the parent gives enough context, the
+            nested label can be hidden from view, but it must still have text for screen readers. If it does not, show the
+            label, and make sure it does not clash with the label of the parent.
+          </p>
+        </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="validation" title="Validation">
+        <p>
+          Use Breu's own validation messages, not the ones of the browser. The browser's messages are not announced well by
+          screen readers, and do not match the style. Avoid disabled submit buttons: they do not say what the person has to do
+          next.
+        </p>
+        <DocsSubsection id="validation-statuses" title="Validation statuses">
+          <p>
+            <b>Error.</b> Every invalid field has a message that says why the value fails and how to fix it. Write "Enter an
+            email like name@example.com", not "Invalid input".
+          </p>
+          <p>
+            <b>Success.</b> Optional, for when extra assurance helps, like confirming that a project name is free.
+          </p>
+          <DocsExample layout="row">
+            <FormControl label="Email" validation={{ variant: 'danger', message: 'Enter an email like name@example.com' }}>
+              {(props) => <TextField {...props} defaultValue="mona@" />}
+            </FormControl>
+            <FormControl label="Project name" validation={{ variant: 'success', message: 'This name is available' }}>
+              {(props) => <TextField {...props} defaultValue="breu-ui" />}
+            </FormControl>
+          </DocsExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="validation-on-submit" title="Validation on submit">
+          <p>
+            The default on the web is to validate when the form is sent, so people move through it quickly. When it fails,
+            guide the person to the invalid inputs.
+          </p>
+          <ul>
+            <li>With three or more errors, show an interactive summary of errors.</li>
+            <li>Otherwise, move focus to the first invalid input, and scroll to it.</li>
+            <li>Mark every invalid input with {c('aria-invalid="true"')}.</li>
+            <li>
+              Link every inline error to its input with {c('aria-describedby')}. If the error leaves the page, remove the
+              attribute too.
+            </li>
+          </ul>
+          <p>
+            Do not use live regions for validation. Use focus and the right markup. If the summary has no focusable element,
+            focus its title.
+          </p>
+          <h4 className="forms-page__heading">Interactive summary of errors</h4>
+          <p>
+            An alert at the top of the form lists the invalid inputs as links, and each link moves focus to its field. The
+            alert receives focus when it appears.
+          </p>
+          <DocsExample>
+            <Callout variant="danger" title="3 fields need attention">
+              <ul className="forms-page__summary">
+                <li>
+                  <a href="#demo-name">Enter your name</a>
+                </li>
+                <li>
+                  <a href="#demo-email">Enter an email like name@example.com</a>
+                </li>
+                <li>
+                  <a href="#demo-phone">Enter a phone number with the area code</a>
+                </li>
+              </ul>
+            </Callout>
+            <FormControl id="demo-name" label="Name" required validation={{ variant: 'danger', message: 'Enter your name' }}>
+              {(props) => <TextField {...props} />}
+            </FormControl>
+            <FormControl id="demo-email" label="Email" required validation={{ variant: 'danger', message: 'Enter an email like name@example.com' }}>
+              {(props) => <TextField {...props} />}
+            </FormControl>
+            <FormControl id="demo-phone" label="Phone" required validation={{ variant: 'danger', message: 'Enter a phone number with the area code' }}>
+              {(props) => <TextField {...props} />}
+            </FormControl>
+          </DocsExample>
+          <p>After a failed submit, inline validation can be used to give faster feedback.</p>
+        </DocsSubsection>
+
+        <DocsSubsection id="inline-validation" title="Inline validation">
+          <p>
+            It gives immediate feedback, but it has costs: a check on the server makes the form feel slower, and a screen
+            reader user can be interrupted by the message of the previous field when they move on.
+          </p>
+          <ul>
+            <li>For a field that is still valid, validate only after the person changed it and left the field.</li>
+            <li>
+              Once a field is invalid and was validated, it can validate while the person types or selects, so the error
+              disappears as soon as it is fixed.
+            </li>
+            <li>If the check can take more than a second, show that it is loading.</li>
+          </ul>
+        </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="submission" title="Submission">
+        <p>
+          A form sends and saves data the same way as the rest of the product: see the Saving pattern. The button says what it
+          does, with a verb: "Save job", not "OK".
+        </p>
+      </DocsSection>
+
+      <DocsSection id="degraded-forms" title="Handling degraded forms">
+        <p>A serious system error can stop a form from working as it should.</p>
+        <DocsSubsection id="failed-submission" title="Failed submission">
+          <p>
+            If the data cannot be saved, do not remove or disable the fields or the submit button. Tell the person that the
+            form is read-only and cannot be saved. If they send it anyway, show a dialog that explains it.
+          </p>
+        </DocsSubsection>
+        <DocsSubsection id="no-form-data" title="No form data is available">
+          <p>If none of the data can be read, remove the form and show a message that explains why it is not available.</p>
+        </DocsSubsection>
+        <DocsSubsection id="partial-form-data" title="Form data is partially available">
+          <p>
+            Disable only the fields whose data cannot be read, and show an error message under them. Disabling signals that
+            something is wrong, because those fields are not really empty.
+          </p>
+        </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="form-components" title="Form components">
+        <DocsTable
+          columns={['Component', 'Use', 'In Breu']}
+          rows={[
+            [c('TextField'), 'A single line of text', 'Ready'],
+            [c('Textarea'), 'Several lines of text', 'Ready'],
+            [c('Checkbox'), 'Several choices from a short list', 'Ready'],
+            [c('Radio'), 'One choice from a short list', 'Ready'],
+            [c('Select'), 'One option from a long list', 'Ready'],
+            [c('FieldGroup'), 'Groups checkboxes or radios under one title', 'Ready'],
+            [c('FormControl'), 'Joins label, input, caption and validation', 'Ready'],
+            [c('SegmentedControl'), 'Pick one view or period', 'Ready'],
+            ['Switch', 'On and off', 'In the HTML demo only'],
+            [c('Autocomplete'), 'Suggests values while the person types', 'Ready'],
+            [c('ActionMenu'), 'A button that opens a list of actions', 'Ready'],
+          ]}
+        />
+      </DocsSection>
+    </DocsPage>
+  )
+}
