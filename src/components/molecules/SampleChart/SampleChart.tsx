@@ -61,12 +61,13 @@ export function SampleChart() {
             </span>
           </div>
         </div>
-        <SegmentedControl
-          label="Period"
-          options={ranges.map((option) => `${option}M`)}
-          value={`${range}M`}
-          onChange={(option) => setRange(Number.parseInt(option) as (typeof ranges)[number])}
-        />
+        <SegmentedControl aria-label="Period" onChange={(index) => setRange(ranges[index])}>
+          {ranges.map((option) => (
+            <SegmentedControl.Button key={option} selected={option === range}>
+              {`${option}M`}
+            </SegmentedControl.Button>
+          ))}
+        </SegmentedControl>
       </figcaption>
 
       <div className="sample-chart__plot">

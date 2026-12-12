@@ -8,13 +8,21 @@ import { ScenarioPage, Sample } from '../scenario.tsx'
 import { c } from '../scenarios.tsx'
 import { transactions } from '../transactions.ts'
 
+const kinds = ['All', 'Income', 'Expenses']
+
 function FilterDemo() {
   const [kind, setKind] = useState('All')
   const shown = kind === 'All' ? transactions : transactions.filter((t) => t.kind === kind)
 
   return (
     <Sample column>
-      <SegmentedControl label="Filter transactions" options={['All', 'Income', 'Expenses']} value={kind} onChange={setKind} />
+      <SegmentedControl aria-label="Filter transactions" onChange={(index) => setKind(kinds[index])}>
+        {kinds.map((name) => (
+          <SegmentedControl.Button key={name} selected={kind === name}>
+            {name}
+          </SegmentedControl.Button>
+        ))}
+      </SegmentedControl>
       <p className="scenario-muted" role="status">
         {shown.length} transactions{kind === 'All' ? '' : ` · ${kind.toLowerCase()}`}
       </p>

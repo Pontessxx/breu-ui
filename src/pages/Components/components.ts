@@ -28,7 +28,7 @@ export const componentGroups: ComponentGroup[] = [
       entry('ActionMenu', 'A button that opens a list of actions.', 'Experimental', true),
       entry('Button', 'Starts an action on a page or in a form.', 'Ready', true),
       entry('IconButton', 'A button that shows an icon in place of a text label.', 'Ready', true),
-      entry('SegmentedControl', 'Chooses one option among a few, like a period or a view.'),
+      entry('SegmentedControl', 'Chooses one option among a few, like a period or a view.', 'Ready', true),
     ],
   },
   {

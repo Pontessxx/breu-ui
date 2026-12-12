@@ -42,6 +42,9 @@ import { Shots } from '../dev/Shots.tsx'
 import { IconButtonOverviewPage } from '../pages/Components/IconButton/IconButtonOverviewPage.tsx'
 import { IconButtonGuidelinesPage } from '../pages/Components/IconButton/IconButtonGuidelinesPage.tsx'
 import { IconButtonAccessibilityPage } from '../pages/Components/IconButton/IconButtonAccessibilityPage.tsx'
+import { SegmentedControlOverviewPage } from '../pages/Components/SegmentedControl/SegmentedControlOverviewPage.tsx'
+import { SegmentedControlGuidelinesPage } from '../pages/Components/SegmentedControl/SegmentedControlGuidelinesPage.tsx'
+import { SegmentedControlAccessibilityPage } from '../pages/Components/SegmentedControl/SegmentedControlAccessibilityPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -91,6 +94,9 @@ export const router = createBrowserRouter([
       { path: '/components/iconbutton', element: <IconButtonOverviewPage /> },
       { path: '/components/iconbutton/guidelines', element: <IconButtonGuidelinesPage /> },
       { path: '/components/iconbutton/accessibility', element: <IconButtonAccessibilityPage /> },
+      { path: '/components/segmentedcontrol', element: <SegmentedControlOverviewPage /> },
+      { path: '/components/segmentedcontrol/guidelines', element: <SegmentedControlGuidelinesPage /> },
+      { path: '/components/segmentedcontrol/accessibility', element: <SegmentedControlAccessibilityPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },

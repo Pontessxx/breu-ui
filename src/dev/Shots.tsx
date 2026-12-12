@@ -21,6 +21,7 @@ const setups: Record<string, Setup> = {
   select: { click: '[aria-haspopup]' },
   autocomplete: { story: 'OpenEnded', click: 'input' },
   switch: { story: 'On' },
+  segmentedcontrol: { story: 'WithLeadingVisuals' },
   iconbutton: { story: 'Group' },
   navgroup: { story: 'Open' },
   navitem: { story: 'WithIcon' },

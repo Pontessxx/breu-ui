@@ -268,7 +268,7 @@ export function SavingPage() {
             </div>
             <div className="saving-page__row">
               <span>Notifications</span>
-              <SegmentedControl label="Notifications" options={['All', 'Mentions', 'Off']} />
+              <SegmentedControl aria-label="Notifications"><SegmentedControl.Button>All</SegmentedControl.Button><SegmentedControl.Button>Mentions</SegmentedControl.Button><SegmentedControl.Button>Off</SegmentedControl.Button></SegmentedControl>
             </div>
           </DocsExample>
         </DocsSubsection>

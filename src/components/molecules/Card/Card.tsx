@@ -27,8 +27,10 @@ export function Card({ title, description, to, linkLabel = 'Learn more', image }
         <p className="card__description">{description}</p>
         {to ? (
           <Link className="card__link" to={to}>
-            {linkLabel}
-            <ChevronRight className="card__icon" aria-hidden="true" />
+            <span className="card__link-label">
+              {linkLabel}
+              <ChevronRight className="card__icon" aria-hidden="true" />
+            </span>
           </Link>
         ) : (
           <span className="card__soon">Documentation coming soon</span>

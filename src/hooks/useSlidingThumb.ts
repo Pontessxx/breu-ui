@@ -32,7 +32,7 @@ export function useSlidingThumb<T extends HTMLElement>(selector: string, key: st
   }, [thumb, ready])
 
   // A medida vem do navegador em pixels. Convertida, o CSS só vê rem.
-  const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
+  const rem = typeof document === 'undefined' ? 16 : Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
   const style = thumb
     ? ({ '--thumb-x': `${thumb.x / rem}rem`, '--thumb-w': `${thumb.width / rem}rem` } as CSSProperties)
     : undefined

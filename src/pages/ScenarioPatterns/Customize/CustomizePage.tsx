@@ -50,7 +50,7 @@ export function CustomizePage() {
           doSample={
             <Sample column>
               <Switch defaultChecked>Interview reminders</Switch>
-              <SegmentedControl label="Chart period" options={['6M', '12M']} />
+              <SegmentedControl aria-label="Chart period"><SegmentedControl.Button>6M</SegmentedControl.Button><SegmentedControl.Button>12M</SegmentedControl.Button></SegmentedControl>
             </Sample>
           }
           dontSample={
@@ -78,7 +78,7 @@ export function CustomizePage() {
         <DoDont
           do="Put the period control on top of the chart it changes."
           dont="Send the person to a settings page to change one chart."
-          doSample={<SegmentedControl label="Balance period" options={['6M', '12M']} />}
+          doSample={<SegmentedControl aria-label="Balance period"><SegmentedControl.Button>6M</SegmentedControl.Button><SegmentedControl.Button>12M</SegmentedControl.Button></SegmentedControl>}
           dontSample={<Button variant="ghost">Go to chart settings</Button>}
         />
       </DocsSubsection>

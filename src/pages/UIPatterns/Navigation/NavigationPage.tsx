@@ -143,7 +143,7 @@ export function NavigationPage() {
             change the URL.
           </p>
           <DocsExample>
-            <SegmentedControl label="View" options={['List', 'Board', 'Calendar']} />
+            <SegmentedControl aria-label="View"><SegmentedControl.Button>List</SegmentedControl.Button><SegmentedControl.Button>Board</SegmentedControl.Button><SegmentedControl.Button>Calendar</SegmentedControl.Button></SegmentedControl>
           </DocsExample>
         </DocsSubsection>
       </DocsSection>

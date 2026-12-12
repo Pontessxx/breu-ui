@@ -82,19 +82,12 @@
   }
 
   &__link {
-    display: inline-flex;
-    align-items: center;
-    gap: breu.space(2xs);
     align-self: flex-start;
     margin-top: breu.space(md);
     color: breu.color(accent);
     font-size: var(--font-size-md);
     font-weight: var(--font-weight-strong);
     text-decoration: none;
-
-    &:hover {
-      color: breu.color(accent-hover);
-    }
 
     // Estica a área de clique até as bordas do card.
     &::after {
@@ -114,6 +107,22 @@
     }
   }
 
+  // O texto fica acima da área de clique esticada, para o hover valer só quando o mouse está sobre ele.
+  &__link-label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(2xs);
+
+    &:hover {
+      color: breu.color(accent-hover);
+      text-decoration: underline;
+      text-decoration-thickness: var(--line-width);
+      text-underline-offset: 0.25rem;
+    }
+  }
+
   // Card sem página: não reage ao mouse, porque não leva a lugar nenhum.
   &__soon {
     align-self: flex-start;
@@ -125,5 +134,14 @@
   &__icon {
     width: breu.icon(sm);
     height: breu.icon(sm);
+    transition: transform breu.$duration-fast breu.$ease;
+
+    @include breu.reduced-motion {
+      transition: none;
+    }
+  }
+
+  &__link-label:hover &__icon {
+    transform: translateX(0.125rem);
   }
 }

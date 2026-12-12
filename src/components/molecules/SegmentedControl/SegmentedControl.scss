@@ -5,7 +5,9 @@
   isolation: isolate;
   display: inline-flex;
   gap: breu.space(2xs);
+  margin: 0;
   padding: breu.space(2xs);
+  list-style: none;
   border-radius: breu.radius(full);
   background: breu.color(bg-hover);
 
@@ -33,7 +35,28 @@
     }
   }
 
+  // Largura total: os segmentos dividem o espaço por igual.
+  &--full {
+    display: flex;
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  &--full &__item {
+    flex: 1;
+  }
+
+  &--full &__button {
+    width: 100%;
+  }
+
   &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: breu.space(xs);
     height: breu.control(sm);
     padding-inline: breu.space(sm);
     border: 0;
@@ -50,17 +73,35 @@
       color: breu.color(text);
     }
 
-    &:focus-visible {
-      @include breu.focus-ring;
+    @include breu.focus-ring;
+
+    &[aria-current='true'] {
+      color: breu.color(text);
     }
 
-    &[aria-pressed='true'] {
-      color: breu.color(text);
+    // Só o ícone: um quadrado, da altura do segmento.
+    &--icon {
+      width: breu.control(sm);
+      padding-inline: 0;
     }
   }
 
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  &__count {
+    padding-inline: breu.space(2xs);
+    border-radius: breu.radius(full);
+    background: breu.color(bg-press);
+    color: breu.color(text-secondary);
+    font-size: var(--font-size-xs);
+  }
+
   // Sem medida ainda (ex.: escondido), a opção escolhida leva o próprio fundo.
-  &:not(&--thumb) &__button[aria-pressed='true'] {
+  &:not(&--thumb) &__button[aria-current='true'] {
     background: breu.color(bg-raised);
     box-shadow: 0 0 0 var(--line-width) breu.color(border);
   }
