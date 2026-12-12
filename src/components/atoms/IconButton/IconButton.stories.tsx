@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Heart, Trash2 } from 'lucide-react'
+import { Bell, EllipsisVertical, Heart, Inbox, Trash2 } from 'lucide-react'
 import { IconButton } from './IconButton.tsx'
 
 const meta = {
@@ -17,3 +17,14 @@ export const Danger: Story = { args: { variant: 'danger', icon: Trash2, 'aria-la
 export const Small: Story = { args: { size: 'sm' } }
 export const Loading: Story = { args: { loading: true } }
 export const Inactive: Story = { args: { inactive: true } }
+
+/** O grupo da foto do card em /components. */
+export const Group: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '0.5rem' }}>
+      <IconButton icon={Bell} aria-label="Notifications" />
+      <IconButton icon={Inbox} aria-label="Inbox" />
+      <IconButton icon={EllipsisVertical} aria-label="More options" />
+    </div>
+  ),
+}

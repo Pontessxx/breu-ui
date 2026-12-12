@@ -41,6 +41,7 @@ export function ComponentStatusPage() {
           columns={['Component', 'Use']}
           rows={[
             [c('Button'), 'Primary, secondary, ghost and danger actions, in sizes sm to xl'],
+            [c('IconButton'), 'A button with only an icon, with the same variants and sizes'],
             [c('TextField'), 'One line of text, in sizes sm to xl'],
             [c('Textarea'), 'Text with several lines'],
             [c('Checkbox'), 'Several choices from a short list'],

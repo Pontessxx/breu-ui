@@ -38,9 +38,15 @@ import { ActionMenuAccessibilityPage } from '../pages/Components/ActionMenu/Acti
 import { ButtonOverviewPage } from '../pages/Components/Button/ButtonOverviewPage.tsx'
 import { ButtonGuidelinesPage } from '../pages/Components/Button/ButtonGuidelinesPage.tsx'
 import { ButtonAccessibilityPage } from '../pages/Components/Button/ButtonAccessibilityPage.tsx'
+import { Shots } from '../dev/Shots.tsx'
+import { IconButtonOverviewPage } from '../pages/Components/IconButton/IconButtonOverviewPage.tsx'
+import { IconButtonGuidelinesPage } from '../pages/Components/IconButton/IconButtonGuidelinesPage.tsx'
+import { IconButtonAccessibilityPage } from '../pages/Components/IconButton/IconButtonAccessibilityPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
+  // Só no desenvolvimento: a página usada para tirar as fotos dos componentes.
+  ...(import.meta.env.DEV ? [{ path: '/__shots/:slug', element: <Shots /> }] : []),
   {
     element: <AppLayout />,
     children: [
@@ -82,6 +88,9 @@ export const router = createBrowserRouter([
       { path: '/components/button', element: <ButtonOverviewPage /> },
       { path: '/components/button/guidelines', element: <ButtonGuidelinesPage /> },
       { path: '/components/button/accessibility', element: <ButtonAccessibilityPage /> },
+      { path: '/components/iconbutton', element: <IconButtonOverviewPage /> },
+      { path: '/components/iconbutton/guidelines', element: <IconButtonGuidelinesPage /> },
+      { path: '/components/iconbutton/accessibility', element: <IconButtonAccessibilityPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },

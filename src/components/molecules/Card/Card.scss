@@ -4,10 +4,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: breu.space(xs);
   // Numa grade, todos os cards da linha ficam com a altura do maior.
   height: 100%;
-  padding: breu.space(lg);
+  overflow: hidden;
   border: var(--line-width) solid breu.color(border);
   border-radius: breu.radius(md);
   background: breu.color(bg-raised);
@@ -27,6 +26,45 @@
     &:hover {
       transform: none;
     }
+  }
+
+  // A foto fica numa faixa de fundo suave, separada do texto por uma linha.
+  &__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 10;
+    border-block-end: var(--line-width) solid breu.color(border);
+    background: breu.color(bg-subtle);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    // Com duas fotos, cada tema mostra a sua.
+    &--dark {
+      display: none;
+    }
+  }
+
+  :root[data-theme='dark'] &__image--light,
+  [data-theme='dark'] &__image--light {
+    display: none;
+  }
+
+  :root[data-theme='dark'] &__image--dark,
+  [data-theme='dark'] &__image--dark {
+    display: block;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: breu.space(xs);
+    padding: breu.space(lg);
   }
 
   &__title {

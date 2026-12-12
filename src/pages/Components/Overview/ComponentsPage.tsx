@@ -5,6 +5,19 @@ import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import { componentGroups } from '../components.ts'
 import './ComponentsPage.scss'
 
+// As fotos ficam em src/assets/components/<slug>.png (ou .webp, .jpg, .svg). Com <slug>-dark.png, o tema escuro usa essa.
+const photos = import.meta.glob<string>('../../../assets/components/*.{png,webp,jpg,jpeg,svg}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+function photoOf(slug: string) {
+  const find = (name: string) => Object.entries(photos).find(([path]) => path.split('/').pop()?.replace(/\.[a-z]+$/, '') === name)?.[1]
+  const light = find(slug)
+  return light ? { light, dark: find(`${slug}-dark`) } : undefined
+}
+
 export function ComponentsPage() {
   return (
     <DocsPage title="Components" description="Reusable, accessible building blocks for designing and building Breu interfaces">
@@ -23,6 +36,7 @@ export function ComponentsPage() {
                   description={item.description}
                   to={item.docs ? `/components/${item.slug}` : undefined}
                   linkLabel={`Read ${item.name}`}
+                  image={photoOf(item.slug)}
                 />
               </li>
             ))}
