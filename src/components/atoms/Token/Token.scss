@@ -1,0 +1,53 @@
+@use 'breu';
+
+.token {
+  display: inline-flex;
+  align-items: center;
+  gap: breu.space(2xs);
+  max-width: 100%;
+  height: 1.5rem;
+  padding-inline: breu.space(xs);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(sm);
+  background: breu.color(bg-subtle);
+  color: breu.color(text);
+  font-size: var(--font-size-sm);
+  line-height: 1;
+
+  &--sm {
+    height: 1.25rem;
+  }
+
+  &__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__remove {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-inline-end: -0.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: breu.radius(sm);
+    background: transparent;
+    color: breu.color(text-muted);
+    cursor: pointer;
+
+    &:hover {
+      background: breu.color(bg-hover);
+      color: breu.color(text);
+    }
+
+    @include breu.focus-ring;
+  }
+
+  &__icon {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}

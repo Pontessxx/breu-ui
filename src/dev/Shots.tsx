@@ -21,7 +21,9 @@ type Setup = {
 const setups: Record<string, Setup> = {
   actionmenu: { args: { open: true } },
   select: { click: '[aria-haspopup]' },
-  autocomplete: { story: 'WithLeadingVisuals', press: { selector: 'input', key: 'ArrowDown' } },
+  autocomplete: { story: 'MultiSelectWithTokens', press: { selector: 'input', key: 'ArrowDown' } },
+  token: { story: 'Sizes' },
+  checkbox: { story: 'Default' },
   switch: { story: 'On' },
   segmentedcontrol: { story: 'WithLeadingVisuals' },
   iconbutton: { story: 'Group' },

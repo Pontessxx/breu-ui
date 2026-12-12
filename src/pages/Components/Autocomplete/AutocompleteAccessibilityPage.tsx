@@ -48,6 +48,7 @@ export function AutocompleteAccessibilityPage() {
             [c('↑'), 'Moves to the previous suggestion.'],
             [c('Enter'), 'Chooses the highlighted suggestion. In multiple mode, it toggles the suggestion and keeps the list open.'],
             [c('Esc'), 'Closes the list.'],
+            [c('Backspace'), 'With tokens and an empty field, removes the last token.'],
             [c('Tab'), 'Moves on to the next element and closes the list.'],
           ]}
         />

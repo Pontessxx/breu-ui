@@ -54,6 +54,31 @@ function MultipleExample() {
 
 export const MultiSelect: Story = { render: () => <MultipleExample /> }
 
+function TokensExample() {
+  const [selected, setSelected] = useState<string[]>(['main', 'release'])
+  return (
+    <Autocomplete>
+      <Autocomplete.Input
+        aria-label="Branches"
+        placeholder="Find branches"
+        tokens={branches.filter((item) => selected.includes(item.id))}
+        onTokenRemove={(id) => setSelected((ids) => ids.filter((value) => value !== id))}
+      />
+      <Autocomplete.Overlay>
+        <Autocomplete.Menu
+          aria-label="Branches"
+          selectionVariant="multiple"
+          items={branches}
+          selectedItemIds={selected}
+          onSelectedChange={(items) => setSelected((items as AutocompleteItem[]).map((item) => item.id))}
+        />
+      </Autocomplete.Overlay>
+    </Autocomplete>
+  )
+}
+
+export const MultiSelectWithTokens: Story = { render: () => <TokensExample /> }
+
 function AddNewExample() {
   const [items, setItems] = useState(branches)
   const [value, setValue] = useState('my-new-branch')

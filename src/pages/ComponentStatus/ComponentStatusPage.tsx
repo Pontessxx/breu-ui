@@ -22,6 +22,7 @@ export function ComponentStatusPage() {
         <DocsTable
           columns={['Component', 'Use']}
           rows={[
+            [c('Token'), 'A removable pill that shows a chosen value'],
             [c('Spinner'), 'An indeterminate loading indicator'],
             [c('Skeleton'), 'The shape of content that is loading'],
             [c('ProgressBar'), 'A determinate loading indicator'],

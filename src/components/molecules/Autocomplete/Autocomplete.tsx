@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from 'react'
 import { useClickOutside } from '../../../hooks/useClickOutside.ts'
 import type { Visual } from '../../atoms/Button/Button.tsx'
+import { Token } from '../../atoms/Token/Token.tsx'
 import { Spinner } from '../../atoms/Spinner/Spinner.tsx'
 import { TextField } from '../../atoms/TextField/TextField.tsx'
 import { AutocompleteContext, useAutocomplete } from './AutocompleteContext.ts'
@@ -53,10 +54,14 @@ type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'role' | 
   defaultValue?: string
   /** Altura e texto, da escala de controles. */
   controlSize?: 'sm' | 'md' | 'lg' | 'xl'
+  /** Os itens escolhidos, como tokens dentro do campo. Use no multi select. */
+  tokens?: AutocompleteItem[]
+  /** Chamado ao clicar no × de um token, ou ao apertar Backspace com o campo vazio (remove o último). */
+  onTokenRemove?: (id: string) => void
 }
 
 /** O campo de texto. Aceita as props de um `TextField`, como `id`, `placeholder` e `aria-invalid`. */
-function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, ...props }: InputProps) {
+function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, tokens, onTokenRemove, className = '', ...props }: InputProps) {
   const { text, setText, open, setOpen, active, setActive, panel, chooseRef, listId, optionId } = useAutocomplete()
   const controlled = typeof value === 'string'
   const initial = useRef(defaultValue)
@@ -87,6 +92,9 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, .
           chooseRef.current?.(active)
         }
         break
+      case 'Backspace':
+        if (tokens?.length && onTokenRemove && event.currentTarget.value === '') onTokenRemove(tokens[tokens.length - 1].id)
+        break
       case 'Escape':
         if (open) {
           event.preventDefault()
@@ -96,9 +104,10 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, .
     }
   }
 
-  return (
+  const field = (
     <TextField
       {...props}
+      className={`${className} ${tokens ? 'autocomplete__bare' : ''}`.trim()}
       role="combobox"
       autoComplete="off"
       aria-autocomplete="list"
@@ -118,6 +127,18 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, .
         setOpen(false)
       }}
     />
+  )
+
+  if (!tokens) return field
+  return (
+    <div className={`autocomplete__field autocomplete__field--${props.controlSize ?? 'md'}`} aria-invalid={props['aria-invalid']}>
+      {tokens.map((token) => (
+        <Token key={token.id} size="sm" onRemove={onTokenRemove ? () => onTokenRemove(token.id) : undefined}>
+          {token.text}
+        </Token>
+      ))}
+      {field}
+    </div>
   )
 }
 

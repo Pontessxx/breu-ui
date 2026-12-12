@@ -48,6 +48,9 @@ import { SegmentedControlAccessibilityPage } from '../pages/Components/Segmented
 import { AutocompleteOverviewPage } from '../pages/Components/Autocomplete/AutocompleteOverviewPage.tsx'
 import { AutocompleteGuidelinesPage } from '../pages/Components/Autocomplete/AutocompleteGuidelinesPage.tsx'
 import { AutocompleteAccessibilityPage } from '../pages/Components/Autocomplete/AutocompleteAccessibilityPage.tsx'
+import { CheckboxOverviewPage } from '../pages/Components/Checkbox/CheckboxOverviewPage.tsx'
+import { CheckboxGuidelinesPage } from '../pages/Components/Checkbox/CheckboxGuidelinesPage.tsx'
+import { CheckboxAccessibilityPage } from '../pages/Components/Checkbox/CheckboxAccessibilityPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -103,6 +106,9 @@ export const router = createBrowserRouter([
       { path: '/components/autocomplete', element: <AutocompleteOverviewPage /> },
       { path: '/components/autocomplete/guidelines', element: <AutocompleteGuidelinesPage /> },
       { path: '/components/autocomplete/accessibility', element: <AutocompleteAccessibilityPage /> },
+      { path: '/components/checkbox', element: <CheckboxOverviewPage /> },
+      { path: '/components/checkbox/guidelines', element: <CheckboxGuidelinesPage /> },
+      { path: '/components/checkbox/accessibility', element: <CheckboxAccessibilityPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },

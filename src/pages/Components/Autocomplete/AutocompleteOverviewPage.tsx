@@ -64,6 +64,35 @@ function MultipleExample() {
   )
 }
 
+function TokensExample() {
+  const [selected, setSelected] = useState<string[]>(['main', 'release'])
+  return (
+    <div style={{ minHeight: '14rem', width: '20rem' }}>
+      <FormControl label="Branches">
+        {(props) => (
+          <Autocomplete>
+            <Autocomplete.Input
+              {...props}
+              placeholder="Find branches"
+              tokens={branches.filter((item) => selected.includes(item.id))}
+              onTokenRemove={(id) => setSelected((ids) => ids.filter((value) => value !== id))}
+            />
+            <Autocomplete.Overlay>
+              <Autocomplete.Menu
+                aria-label="Branches"
+                selectionVariant="multiple"
+                items={branches}
+                selectedItemIds={selected}
+                onSelectedChange={(items) => setSelected((items as AutocompleteItem[]).map((item) => item.id))}
+              />
+            </Autocomplete.Overlay>
+          </Autocomplete>
+        )}
+      </FormControl>
+    </div>
+  )
+}
+
 function AddNewExample() {
   const [items, setItems] = useState(branches)
   const [value, setValue] = useState('my-new-branch')
@@ -166,6 +195,43 @@ const [selected, setSelected] = useState<string[]>(['main'])`}
 </FormControl>`}
           >
             <MultipleExample />
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="tokens" title="Multi select with tokens">
+          <p>
+            In multi select, pass the chosen items to {c('tokens')} on the input. Each one shows as a token inside the field,
+            with an × to remove it. {c('onTokenRemove')} gets the id, and it also runs on Backspace when the field is empty.
+            The menu keeps the check, so both views stay in step.
+          </p>
+          <CodeExample
+            imports={[AUTOCOMPLETE, FORM_CONTROL, REACT]}
+            name="TokensAutocomplete"
+            setup={`${BRANCHES_CODE}
+const [selected, setSelected] = useState<string[]>(['main', 'release'])`}
+            code={`<FormControl label="Branches">
+  {(props) => (
+    <Autocomplete>
+      <Autocomplete.Input
+        {...props}
+        placeholder="Find branches"
+        tokens={branches.filter((item) => selected.includes(item.id))}
+        onTokenRemove={(id) => setSelected((ids) => ids.filter((value) => value !== id))}
+      />
+      <Autocomplete.Overlay>
+        <Autocomplete.Menu
+          aria-label="Branches"
+          selectionVariant="multiple"
+          items={branches}
+          selectedItemIds={selected}
+          onSelectedChange={(items) => setSelected(items.map((item) => item.id))}
+        />
+      </Autocomplete.Overlay>
+    </Autocomplete>
+  )}
+</FormControl>`}
+          >
+            <TokensExample />
           </CodeExample>
         </DocsSubsection>
 
@@ -305,6 +371,8 @@ const canAdd = query !== '' && !items.some((item) => item.text.toLowerCase() ===
               [c('value'), c('string'), '–', 'Controls the text from outside. Use it with onChange.'],
               [c('defaultValue'), c('string'), '–', 'The text the first time, when the field keeps its own.'],
               [c('onChange'), c('(event) => void'), '–', 'Called as the text changes.'],
+              [c('tokens'), c('AutocompleteItem[]'), '–', 'The chosen items, shown as tokens inside the field.'],
+              [c('onTokenRemove'), c('(id: string) => void'), '–', 'Called by the × of a token, and by Backspace on an empty field.'],
             ]}
           />
         </DocsSubsection>

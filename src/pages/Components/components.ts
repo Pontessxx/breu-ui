@@ -35,7 +35,7 @@ export const componentGroups: ComponentGroup[] = [
     title: 'Form controls',
     items: [
       entry('Autocomplete', 'Filters a list as you type, and can add a new value.', 'Experimental', true),
-      entry('Checkbox', 'Chooses several options from a short list.'),
+      entry('Checkbox', 'Chooses several options from a short list.', 'Ready', true),
       entry('FieldGroup', 'Groups related controls under one legend.'),
       entry('FormControl', 'Joins a label, a caption and a message to a field.'),
       entry('Radio', 'Chooses one option from a short list.'),
@@ -64,6 +64,7 @@ export const componentGroups: ComponentGroup[] = [
       entry('InlineMessage', 'A short message next to a field or an action.'),
       entry('ProgressBar', 'Shows known progress.', 'Experimental'),
       entry('Skeleton', 'The shape of content that is loading.', 'Experimental'),
+      entry('Token', 'A removable pill that shows a chosen value.', 'Experimental'),
       entry('Spinner', 'Shows that something is loading, with no known end.', 'Experimental'),
       entry('Toast', 'A quick confirmation, with an optional undo.'),
     ],
