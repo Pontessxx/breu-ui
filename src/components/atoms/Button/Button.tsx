@@ -1,9 +1,10 @@
 import type { LucideIcon } from 'lucide-react'
-import type { ButtonHTMLAttributes, MouseEvent } from 'react'
+import type { ButtonHTMLAttributes, MouseEvent, Ref } from 'react'
 import { Spinner } from '../Spinner/Spinner.tsx'
 import './Button.scss'
 
 type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
+  ref?: Ref<HTMLButtonElement>
   /** Texto do botão: um verbo e, se preciso, o objeto. "Save job", não "OK". */
   children: string
   /** `primary`: a ação principal da tela, só uma. `danger`: ação destrutiva. */

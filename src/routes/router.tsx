@@ -29,6 +29,9 @@ import { FilterPage } from '../pages/ScenarioPatterns/Filter/FilterPage.tsx'
 import { SearchPage } from '../pages/ScenarioPatterns/Search/SearchPage.tsx'
 import { ViewPage } from '../pages/ScenarioPatterns/View/ViewPage.tsx'
 import { ComponentsPage } from '../pages/Components/Overview/ComponentsPage.tsx'
+import { ActionBarOverviewPage } from '../pages/Components/ActionBar/ActionBarOverviewPage.tsx'
+import { ActionBarGuidelinesPage } from '../pages/Components/ActionBar/ActionBarGuidelinesPage.tsx'
+import { ActionBarAccessibilityPage } from '../pages/Components/ActionBar/ActionBarAccessibilityPage.tsx'
 import { ButtonOverviewPage } from '../pages/Components/Button/ButtonOverviewPage.tsx'
 import { ButtonGuidelinesPage } from '../pages/Components/Button/ButtonGuidelinesPage.tsx'
 import { ButtonAccessibilityPage } from '../pages/Components/Button/ButtonAccessibilityPage.tsx'
@@ -67,6 +70,9 @@ export const router = createBrowserRouter([
       { path: '/scenario-patterns/search', element: <SearchPage /> },
       { path: '/scenario-patterns/view', element: <ViewPage /> },
       { path: '/components', element: <ComponentsPage /> },
+      { path: '/components/actionbar', element: <ActionBarOverviewPage /> },
+      { path: '/components/actionbar/guidelines', element: <ActionBarGuidelinesPage /> },
+      { path: '/components/actionbar/accessibility', element: <ActionBarAccessibilityPage /> },
       { path: '/components/button', element: <ButtonOverviewPage /> },
       { path: '/components/button/guidelines', element: <ButtonGuidelinesPage /> },
       { path: '/components/button/accessibility', element: <ButtonAccessibilityPage /> },

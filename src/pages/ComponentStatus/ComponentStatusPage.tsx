@@ -26,6 +26,7 @@ export function ComponentStatusPage() {
             [c('Skeleton'), 'The shape of content that is loading'],
             [c('ProgressBar'), 'A determinate loading indicator'],
             [c('Autocomplete'), 'Type to filter a list, or add a new value'],
+            [c('ActionBar'), 'A row of icon buttons with dividers and an overflow menu'],
             [c('ActionMenu'), 'A button that opens a list of actions'],
           ]}
         />

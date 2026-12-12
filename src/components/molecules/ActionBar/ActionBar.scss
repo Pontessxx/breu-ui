@@ -1,0 +1,84 @@
+@use 'breu';
+@use 'dropdown';
+
+.action-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: breu.space(2xs);
+  max-width: 100%;
+  min-width: 0;
+
+  &__entry {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  // `hidden` precisa vencer o `display` acima.
+  [hidden] {
+    display: none;
+  }
+
+  &__divider {
+    flex-shrink: 0;
+    align-self: stretch;
+    width: var(--line-width);
+    margin-block: breu.space(2xs);
+    margin-inline: breu.space(2xs);
+    background: breu.color(border);
+  }
+
+  &__more {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  // Desativado, mas ainda focável: dá para ler a dica e chegar nele com o teclado.
+  &__button[aria-disabled='true'] {
+    color: breu.color(text-muted);
+    cursor: not-allowed;
+
+    &:hover,
+    &:active {
+      background: none;
+      color: breu.color(text-muted);
+      transform: none;
+    }
+  }
+
+  &__list {
+    @include dropdown.list;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  &__rule {
+    height: var(--line-width);
+    margin-block: breu.space(2xs);
+    background: breu.color(border);
+  }
+
+  &__item {
+    @include dropdown.option;
+
+    &:hover,
+    &:focus-visible {
+      @include dropdown.option-active;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &[aria-disabled='true'] {
+      color: breu.color(text-muted);
+      cursor: not-allowed;
+    }
+  }
+
+  &__item-icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}
