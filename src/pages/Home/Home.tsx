@@ -5,7 +5,7 @@ import './Home.scss'
 // Texto de exemplo: troque pelo conteúdo real do Breu.
 const cards = [
   { title: 'Getting started', description: 'Standards, guidelines, and tools to get started with Breu.', to: '/react/installation' },
-  { title: 'Components', description: 'Design and development guidelines for Breu components.', to: '/component-status' },
+  { title: 'Components', description: 'Design and development guidelines for Breu components.', to: '/components' },
   { title: 'Primitives', description: 'Design tokens for color, spacing, and typography.', to: '/primitives/color' },
   { title: 'Patterns', description: 'Design guidelines covering common user workflows.', to: '/patterns/navigation' },
   { title: 'Icons', description: 'Lucide icons, from 1rem up.', to: '/foundations/icons' },

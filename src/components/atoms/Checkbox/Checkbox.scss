@@ -34,7 +34,7 @@
   &__check {
     width: 0.75rem;
     height: 0.75rem;
-    color: breu.color(on-primary);
+    color: breu.color(on-accent);
     stroke-width: 2.5;
     opacity: 0;
   }
@@ -43,9 +43,15 @@
     border-color: breu.color(text-muted);
   }
 
+  // Marcado é teal (accent), igual ao Radio: é uma escolha selecionada.
   &__input:checked + &__box {
-    border-color: breu.color(primary);
-    background: breu.color(primary);
+    border-color: breu.color(accent);
+    background: breu.color(accent);
+  }
+
+  &:hover &__input:checked + &__box {
+    border-color: breu.color(accent-hover);
+    background: breu.color(accent-hover);
   }
 
   &__input:checked + &__box &__check {

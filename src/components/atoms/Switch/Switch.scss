@@ -45,17 +45,19 @@
     background: breu.color(border-control);
   }
 
+  // Ligado é verde (success), não o teal: o teal fica para link, foco e seleção.
+  // A bolinha usa o fundo da página, que contrasta com o verde nos dois temas.
   &__input:checked + &__track {
-    background: breu.color(accent);
+    background: breu.color(success);
 
     &::after {
-      background: breu.color(on-accent);
+      background: breu.color(bg);
       transform: translateX(1rem);
     }
   }
 
   &:hover &__input:checked + &__track {
-    background: breu.color(accent-hover);
+    background: breu.color(success-hover);
   }
 
   // O input é quem recebe o foco; o anel aparece no desenho ao lado dele.

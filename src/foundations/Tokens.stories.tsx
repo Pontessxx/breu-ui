@@ -7,7 +7,7 @@ const colors = [
   'border', 'border-control', 'track',
   'primary', 'primary-hover', 'primary-press', 'on-primary',
   'accent', 'accent-hover', 'accent-subtle', 'on-accent',
-  'success', 'success-subtle', 'warning', 'warning-subtle',
+  'success', 'success-hover', 'success-subtle', 'warning', 'warning-subtle',
   'danger', 'danger-hover', 'danger-press', 'danger-subtle', 'info', 'info-subtle',
   'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'chart-6',
   'chart-income', 'chart-expense', 'chart-other', 'chart-grid', 'chart-axis',

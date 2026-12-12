@@ -56,5 +56,6 @@
     font-family: var(--font-mono);
     font-size: var(--font-size-md);
     vertical-align: middle;
+    white-space: nowrap; // um valor nunca quebra de linha
   }
 }

@@ -18,8 +18,9 @@
     background breu.$duration-fast breu.$ease,
     box-shadow breu.$duration-fast breu.$ease;
 
+  // Placeholder é texto: precisa de 4.5:1. O `text-disabled` não chega.
   &::placeholder {
-    color: breu.color(text-disabled);
+    color: breu.color(text-muted);
   }
 
   &:hover:not(:focus, :disabled) {

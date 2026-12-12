@@ -1,7 +1,11 @@
 import type { LucideIcon } from 'lucide-react'
+import { documentedComponents } from '../pages/Components/components.ts'
 
-/** `icon` é opcional: cada item mostra ou não o seu. */
-export type NavLeaf = { label: string; to: string; icon?: LucideIcon }
+/**
+ * `icon` é opcional: cada item mostra ou não o seu.
+ * `subpages`: o item continua marcado nas páginas dentro dele, como as abas de um componente.
+ */
+export type NavLeaf = { label: string; to: string; icon?: LucideIcon; subpages?: boolean }
 export type NavParent = { label: string; icon?: LucideIcon; children: NavLeaf[] }
 export type NavEntry = NavLeaf | NavParent
 /** Com `to`, o título da seção vira um link para a página de visão geral dela. */
@@ -44,6 +48,15 @@ export const navigation: NavSection[] = [
     ],
   },
   {
+    title: 'Components',
+    to: '/components',
+    items: documentedComponents.map((component) => ({
+      label: component.name,
+      to: `/components/${component.slug}`,
+      subpages: true,
+    })),
+  },
+  {
     title: 'UI Patterns',
     items: [
       { label: 'Data Visualization', to: '/patterns/data-visualization' },
@@ -78,7 +91,7 @@ export function findTrail(pathname: string): string[] | null {
       if (isParent(entry)) {
         const child = entry.children.find((c) => c.to === pathname)
         if (child) return [entry.label, child.label]
-      } else if (entry.to === pathname) {
+      } else if (entry.to === pathname || (entry.subpages && pathname.startsWith(`${entry.to}/`))) {
         return [section.title, entry.label]
       }
     }

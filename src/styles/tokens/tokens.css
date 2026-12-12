@@ -98,6 +98,7 @@
 
   /* Feedback */
   --color-success: var(--palette-green-700);
+  --color-success-hover: color-mix(in srgb, var(--palette-green-700) 82%, var(--palette-neutral-950));
   --color-success-subtle: var(--palette-green-100);
   --color-warning: var(--palette-amber-700);
   --color-warning-subtle: var(--palette-amber-100);
@@ -155,6 +156,7 @@
   --color-on-accent: var(--palette-neutral-950);
 
   --color-success: var(--palette-green-300);
+  --color-success-hover: color-mix(in srgb, var(--palette-green-300) 82%, var(--palette-neutral-0));
   --color-success-subtle: var(--palette-green-950);
   --color-warning: var(--palette-amber-300);
   --color-warning-subtle: var(--palette-amber-950);

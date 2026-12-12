@@ -28,6 +28,10 @@ import { EditPage } from '../pages/ScenarioPatterns/Edit/EditPage.tsx'
 import { FilterPage } from '../pages/ScenarioPatterns/Filter/FilterPage.tsx'
 import { SearchPage } from '../pages/ScenarioPatterns/Search/SearchPage.tsx'
 import { ViewPage } from '../pages/ScenarioPatterns/View/ViewPage.tsx'
+import { ComponentsPage } from '../pages/Components/Overview/ComponentsPage.tsx'
+import { ButtonOverviewPage } from '../pages/Components/Button/ButtonOverviewPage.tsx'
+import { ButtonGuidelinesPage } from '../pages/Components/Button/ButtonGuidelinesPage.tsx'
+import { ButtonAccessibilityPage } from '../pages/Components/Button/ButtonAccessibilityPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -62,6 +66,10 @@ export const router = createBrowserRouter([
       { path: '/scenario-patterns/filter', element: <FilterPage /> },
       { path: '/scenario-patterns/search', element: <SearchPage /> },
       { path: '/scenario-patterns/view', element: <ViewPage /> },
+      { path: '/components', element: <ComponentsPage /> },
+      { path: '/components/button', element: <ButtonOverviewPage /> },
+      { path: '/components/button/guidelines', element: <ButtonGuidelinesPage /> },
+      { path: '/components/button/accessibility', element: <ButtonAccessibilityPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },

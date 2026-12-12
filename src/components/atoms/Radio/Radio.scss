@@ -36,7 +36,7 @@
       width: 0.375rem;
       height: 0.375rem;
       border-radius: breu.radius(full);
-      background: breu.color(on-primary);
+      background: breu.color(on-accent);
       opacity: 0;
     }
   }
@@ -45,13 +45,19 @@
     border-color: breu.color(text-muted);
   }
 
+  // Marcado é teal (accent): é uma escolha selecionada, e o teal é a cor de seleção do Breu.
   &__input:checked + &__circle {
-    border-color: breu.color(primary);
-    background: breu.color(primary);
+    border-color: breu.color(accent);
+    background: breu.color(accent);
 
     &::after {
       opacity: 1;
     }
+  }
+
+  &:hover &__input:checked + &__circle {
+    border-color: breu.color(accent-hover);
+    background: breu.color(accent-hover);
   }
 
   // O input é quem recebe o foco; o anel aparece no desenho ao lado dele.

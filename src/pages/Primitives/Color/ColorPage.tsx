@@ -17,7 +17,7 @@ const semanticGroups = [
     id: 'feedback',
     title: 'Feedback',
     rows: color([
-      'success', 'success-subtle', 'warning', 'warning-subtle',
+      'success', 'success-hover', 'success-subtle', 'warning', 'warning-subtle',
       'danger', 'danger-hover', 'danger-press', 'danger-subtle', 'info', 'info-subtle',
     ]),
   },

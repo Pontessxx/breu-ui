@@ -17,7 +17,7 @@
     transform var(--duration-base) var(--ease-standard);
 
   // Hover "aproxima": o fundo sobe um degrau, a borda escurece e o card sobe 0.125rem. Igual ao `.card-demo` do DS.
-  &:hover {
+  &:not(&--static):hover {
     background: breu.color(bg-hover);
     border-color: breu.color(border-control);
     transform: translateY(-0.125rem);
@@ -74,6 +74,14 @@
       outline: var(--outline-focus-width) solid breu.color(accent);
       outline-offset: var(--outline-focus-offset);
     }
+  }
+
+  // Card sem página: não reage ao mouse, porque não leva a lugar nenhum.
+  &__soon {
+    align-self: flex-start;
+    margin-top: breu.space(md);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-md);
   }
 
   &__icon {

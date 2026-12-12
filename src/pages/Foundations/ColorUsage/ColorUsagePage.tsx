@@ -135,13 +135,13 @@ export function ColorUsagePage() {
         <Callout variant="danger">Error. The file could not be sent.</Callout>
         <Callout variant="info">For your information. Nothing needs to be done.</Callout>
         <DocsSubsection id="success" title="Success">
-          <TokenTable rows={[{ name: '--color-success', sample: 'text' }, { name: '--color-success-subtle' }]} />
+          <TokenTable rows={[{ name: '--color-success', sample: 'text' }, { name: '--color-success-hover', sample: 'text' }, { name: '--color-success-subtle' }]} />
         </DocsSubsection>
         <DocsSubsection id="warning" title="Warning">
           <TokenTable rows={[{ name: '--color-warning', sample: 'text' }, { name: '--color-warning-subtle' }]} />
         </DocsSubsection>
         <DocsSubsection id="danger" title="Danger">
-          <p>Danger is the only feedback color with hover and press steps, because it can be a button.</p>
+          <p>Danger has hover and press steps, because it can be a button. Success has a hover step, for the switch.</p>
           <TokenTable
             rows={[
               { name: '--color-danger', sample: 'text' },
@@ -185,7 +185,7 @@ export function ColorUsagePage() {
             ['Line', c('border, border-control, track'), 'Dividers, control edges and empty rails'],
             ['Primary', c('primary, on-primary'), 'The most important action of the screen'],
             ['Accent', c('accent, accent-subtle, on-accent'), 'Links, focus, the active item and selection'],
-            ['Success', c('success, success-subtle'), 'A completed or positive result'],
+            ['Success', c('success, success-hover, success-subtle'), 'A completed or positive result'],
             ['Warning', c('warning, warning-subtle'), 'Something that needs attention'],
             ['Danger', c('danger, danger-subtle'), 'Errors and destructive actions'],
             ['Info', c('info, info-subtle'), 'Neutral information'],

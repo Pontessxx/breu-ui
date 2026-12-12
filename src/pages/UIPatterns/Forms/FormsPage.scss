@@ -8,7 +8,7 @@
 
   // Um formulário de exemplo: um painel claro sobre o fundo do exemplo.
   &__panel {
-    padding: breu.space(md);
+    padding: breu.space(lg);
     border: var(--line-width) solid breu.color(border);
     border-radius: breu.radius(md);
     background: breu.color(bg-raised);
@@ -16,10 +16,13 @@
 
   &__form {
     display: grid;
-    gap: breu.space(md);
+    gap: breu.space(lg);
 
+    // Uma coluna: o painel tem a largura de um campo, mais o respiro das bordas.
     &--1 {
       grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      max-width: calc(20rem + #{breu.space(lg)} * 2 + var(--line-width) * 2);
     }
 
     // Duas colunas: o exemplo do que não fazer.
@@ -28,10 +31,11 @@
     }
   }
 
+  // Entre um campo ou grupo e o próximo, mais espaço do que dentro de um grupo.
   &__column {
     display: flex;
     flex-direction: column;
-    gap: breu.space(md);
+    gap: breu.space(lg);
   }
 
   // O botão do menu de ações vem com o rótulo em cima, como um campo.

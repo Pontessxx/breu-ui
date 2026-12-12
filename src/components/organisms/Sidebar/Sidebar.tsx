@@ -40,7 +40,7 @@ export function Sidebar({ title, sections: source }: SidebarProps) {
               isParent(entry) ? (
                 <NavGroup key={entry.label} label={entry.label} icon={entry.icon} items={entry.children} forceOpen={searching} />
               ) : (
-                <NavItem key={entry.to} to={entry.to} label={entry.label} icon={entry.icon} />
+                <NavItem key={entry.to} to={entry.to} label={entry.label} icon={entry.icon} end={!entry.subpages} />
               ),
             )}
           </section>

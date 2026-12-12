@@ -1,0 +1,90 @@
+@use 'breu';
+
+// Cartão de situação do componente: o que dá para usar e onde ver o código.
+.component-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: breu.space(sm);
+  width: fit-content;
+  min-width: 15rem;
+  padding: breu.space(md);
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: breu.space(xl);
+    width: 100%;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-strong);
+    line-height: var(--line-height-md);
+  }
+
+  &__icon {
+    width: breu.icon(lg);
+    height: breu.icon(lg);
+    color: breu.color(text-muted);
+  }
+
+  &__chip {
+    padding: 0 breu.space(xs);
+    border-radius: breu.radius(full);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-strong);
+    line-height: var(--line-height-md);
+
+    &--ready {
+      background: breu.color(success-subtle);
+      color: breu.color(success);
+    }
+
+    &--experimental {
+      background: breu.color(warning-subtle);
+      color: breu.color(warning);
+    }
+
+    &--deprecated {
+      background: breu.color(danger-subtle);
+      color: breu.color(danger);
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: breu.space(md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: breu.space(2xs);
+      font-size: var(--font-size-md);
+    }
+  }
+
+  &__external {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  // Avisa leitores de tela que o link abre outra aba, sem poluir a tela.
+  &__hint {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -39,7 +39,7 @@ export function SearchField({
         <input
           id={id}
           ref={inputRef}
-          className="search-field__input"
+          className={`search-field__input${value ? ' search-field__input--clearable' : ''}`}
           type="search"
           value={value}
           placeholder={placeholder}

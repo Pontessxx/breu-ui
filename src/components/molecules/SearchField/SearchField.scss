@@ -30,7 +30,7 @@
   &__input {
     width: 100%;
     height: breu.control(md);
-    padding: 0 calc(breu.space(xs) * 2 + breu.icon(sm)) 0 calc(breu.space(xs) * 2 + breu.icon(sm));
+    padding: 0 breu.space(xs) 0 calc(breu.space(xs) * 2 + breu.icon(sm));
     border: var(--line-width) solid breu.color(border-control);
     border-radius: breu.radius(md);
     background: breu.color(bg);
@@ -38,6 +38,11 @@
     font: inherit;
     font-size: var(--font-size-md);
     transition: border-color breu.$duration-fast breu.$ease;
+
+    // Com texto no campo aparece o botão de limpar: só então reservamos o espaço dele.
+    &--clearable {
+      padding-inline-end: calc(breu.control(sm) + breu.space(xs));
+    }
 
     // O "x" nativo do navegador não aceita as cores do Breu: usamos o nosso botão.
     &::-webkit-search-cancel-button {

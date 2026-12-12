@@ -1,0 +1,15 @@
+@use 'breu';
+
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.25rem), 1fr));
+  gap: breu.space(md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // O item estica o card até a altura da linha.
+  > li {
+    display: grid;
+  }
+}
