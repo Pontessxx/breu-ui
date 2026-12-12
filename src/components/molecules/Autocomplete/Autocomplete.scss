@@ -6,13 +6,20 @@
   display: block;
   width: 100%;
 
-  &__list {
+  &__overlay {
     @include dropdown.list;
+  }
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
   }
 
   &__option {
     @include dropdown.option;
 
+    // O mouse também destaca a sugestão, pelo hover.
+    &:hover,
     &--active {
       @include dropdown.option-active;
     }
@@ -21,9 +28,22 @@
   &__icon {
     width: breu.icon(sm);
     height: breu.icon(sm);
+    flex-shrink: 0;
   }
 
-  &__empty {
+  // O visto só aparece na sugestão escolhida.
+  &__check {
+    @include dropdown.check;
+  }
+
+  &__option[aria-selected='true'] &__check {
+    opacity: 1;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: breu.space(xs);
     padding: breu.space(xs);
     color: breu.color(text-muted);
     font-size: var(--font-size-md);

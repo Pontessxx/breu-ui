@@ -45,6 +45,9 @@ import { IconButtonAccessibilityPage } from '../pages/Components/IconButton/Icon
 import { SegmentedControlOverviewPage } from '../pages/Components/SegmentedControl/SegmentedControlOverviewPage.tsx'
 import { SegmentedControlGuidelinesPage } from '../pages/Components/SegmentedControl/SegmentedControlGuidelinesPage.tsx'
 import { SegmentedControlAccessibilityPage } from '../pages/Components/SegmentedControl/SegmentedControlAccessibilityPage.tsx'
+import { AutocompleteOverviewPage } from '../pages/Components/Autocomplete/AutocompleteOverviewPage.tsx'
+import { AutocompleteGuidelinesPage } from '../pages/Components/Autocomplete/AutocompleteGuidelinesPage.tsx'
+import { AutocompleteAccessibilityPage } from '../pages/Components/Autocomplete/AutocompleteAccessibilityPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -97,6 +100,9 @@ export const router = createBrowserRouter([
       { path: '/components/segmentedcontrol', element: <SegmentedControlOverviewPage /> },
       { path: '/components/segmentedcontrol/guidelines', element: <SegmentedControlGuidelinesPage /> },
       { path: '/components/segmentedcontrol/accessibility', element: <SegmentedControlAccessibilityPage /> },
+      { path: '/components/autocomplete', element: <AutocompleteOverviewPage /> },
+      { path: '/components/autocomplete/guidelines', element: <AutocompleteGuidelinesPage /> },
+      { path: '/components/autocomplete/accessibility', element: <AutocompleteAccessibilityPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },

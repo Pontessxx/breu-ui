@@ -13,13 +13,15 @@ type Setup = {
   args?: Record<string, unknown>
   /** Um clique no primeiro elemento que bate, para mostrar a lista aberta. */
   click?: string
+  /** Pressiona uma tecla no primeiro elemento que bate (para abrir listas por teclado). */
+  press?: { selector: string; key: string }
 }
 
 /** O que a foto de cada componente precisa mostrar além do story padrão. */
 const setups: Record<string, Setup> = {
   actionmenu: { args: { open: true } },
   select: { click: '[aria-haspopup]' },
-  autocomplete: { story: 'OpenEnded', click: 'input' },
+  autocomplete: { story: 'WithLeadingVisuals', press: { selector: 'input', key: 'ArrowDown' } },
   switch: { story: 'On' },
   segmentedcontrol: { story: 'WithLeadingVisuals' },
   iconbutton: { story: 'Group' },
@@ -72,6 +74,11 @@ export function Shots() {
     if (!Story) return
     const open = setTimeout(() => {
       if (setup.click) content.current?.querySelector<HTMLElement>(setup.click)?.click()
+      if (setup.press) {
+        const target = content.current?.querySelector<HTMLElement>(setup.press.selector)
+        target?.focus()
+        target?.dispatchEvent(new KeyboardEvent('keydown', { key: setup.press.key, bubbles: true }))
+      }
     }, 200)
     const center = setTimeout(() => {
       const frameBox = frame.current?.getBoundingClientRect()
@@ -95,7 +102,7 @@ export function Shots() {
       clearTimeout(open)
       clearTimeout(center)
     }
-  }, [Story, setup.click])
+  }, [Story, setup.click, setup.press])
 
   if (!path) return <p>Sem story para {slug}.</p>
   if (!Story) return null

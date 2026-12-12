@@ -34,7 +34,7 @@ export const componentGroups: ComponentGroup[] = [
   {
     title: 'Form controls',
     items: [
-      entry('Autocomplete', 'Filters a list as you type, and can add a new value.', 'Experimental'),
+      entry('Autocomplete', 'Filters a list as you type, and can add a new value.', 'Experimental', true),
       entry('Checkbox', 'Chooses several options from a short list.'),
       entry('FieldGroup', 'Groups related controls under one legend.'),
       entry('FormControl', 'Joins a label, a caption and a message to a field.'),

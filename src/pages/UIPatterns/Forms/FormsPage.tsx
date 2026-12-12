@@ -1,4 +1,5 @@
 import { HeartPulse, House, Music, ShoppingCart } from 'lucide-react'
+import { useState } from 'react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
 import { Switch } from '../../../components/atoms/Switch/Switch.tsx'
@@ -9,7 +10,8 @@ import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
 import { AnatomyDiagram } from '../../../components/molecules/AnatomyDiagram/AnatomyDiagram.tsx'
 import { ActionList } from '../../../components/molecules/ActionList/ActionList.tsx'
 import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.tsx'
-import { Autocomplete } from '../../../components/molecules/Autocomplete/Autocomplete.tsx'
+import { Autocomplete, type AutocompleteItem } from '../../../components/molecules/Autocomplete/Autocomplete.tsx'
+import type { ControlProps } from '../../../components/molecules/FormControl/FormControl.tsx'
 import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -57,6 +59,30 @@ function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
       <div className="forms-page__column">{first}</div>
       <div className="forms-page__column">{second}</div>
     </div>
+  )
+}
+
+const BRANCHES: AutocompleteItem[] = ['autocomplete-tests', 'a11y-improvements', 'main', 'release'].map((name) => ({ id: name, text: name }))
+
+/** Um Autocomplete de branches para as amostras da página. Com `openEnded`, aceita um nome novo. */
+function BranchField({ openEnded = false, defaultValue, ...control }: ControlProps & { openEnded?: boolean; defaultValue: string }) {
+  const [items, setItems] = useState(BRANCHES)
+  const [value, setValue] = useState(defaultValue)
+  const query = value.trim()
+  const canAdd = openEnded && query !== '' && !items.some((item) => item.text.toLowerCase() === query.toLowerCase())
+  return (
+    <Autocomplete>
+      <Autocomplete.Input {...control} value={value} onChange={(event) => setValue(event.target.value)} />
+      <Autocomplete.Overlay>
+        <Autocomplete.Menu
+          aria-label="Branches"
+          items={items}
+          selectedItemIds={[]}
+          addNewItem={canAdd ? { id: query, text: `Add “${query}”`, handleAddItem: (item) => setItems([...items, { id: item.id, text: item.id }]) } : undefined}
+          onSelectedChange={(item) => setValue((item as AutocompleteItem).text)}
+        />
+      </Autocomplete.Overlay>
+    </Autocomplete>
   )
 }
 
@@ -179,7 +205,7 @@ export function FormsPage() {
         <DocsSubsection id="open-ended-text" title="Open-ended text">
           <DocsExample layout="row">
             <ShowcaseItem title="Autocomplete (open-ended)">
-              <FormControl label="Name">{(props) => <Autocomplete {...props} openEnded options={['main', 'release']} defaultValue="my-new-branch" />}</FormControl>
+              <FormControl label="Name">{(props) => <BranchField {...props} openEnded defaultValue="my-new-branch" />}</FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Textarea">
               <FormControl label="Bio">
@@ -212,7 +238,7 @@ export function FormsPage() {
             </ShowcaseItem>
             <ShowcaseItem title="Autocomplete">
               <FormControl label="Branch">
-                {(props) => <Autocomplete {...props} options={['autocomplete-tests', 'a11y-improvements', 'main']} defaultValue="autocomplete-tests" />}
+                {(props) => <BranchField {...props} defaultValue="autocomplete-tests" />}
               </FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Select">
