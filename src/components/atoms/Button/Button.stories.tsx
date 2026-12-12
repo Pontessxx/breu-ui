@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Plus, Trash2 } from 'lucide-react'
+import { ArrowRight, Plus, Trash2 } from 'lucide-react'
 import { Button } from './Button.tsx'
 
 const meta = {
@@ -15,10 +15,12 @@ type Story = StoryObj<typeof meta>
 export const Primary: Story = {}
 export const Secondary: Story = { args: { variant: 'secondary', children: 'Cancel' } }
 export const Ghost: Story = { args: { variant: 'ghost', children: 'Skip' } }
-export const Danger: Story = { args: { variant: 'danger', children: 'Delete job', icon: Trash2 } }
-export const WithIcon: Story = { args: { icon: Plus, children: 'New job' } }
-export const IconOnly: Story = { args: { variant: 'ghost', icon: Trash2, iconOnly: true, children: 'Delete job' } }
-export const Loading: Story = { args: { loading: true, loadingText: 'Saving…' } }
+export const Danger: Story = { args: { variant: 'danger', children: 'Delete job', leadingVisual: Trash2 } }
+export const WithLeadingVisual: Story = { args: { leadingVisual: Plus, children: 'New job' } }
+export const WithTrailingVisual: Story = { args: { trailingVisual: ArrowRight, children: 'Continue' } }
+export const Block: Story = { args: { block: true } }
+export const Loading: Story = { args: { loading: true, loadingAnnouncement: 'Saving job' } }
+export const Inactive: Story = { args: { inactive: true } }
 export const Disabled: Story = { args: { disabled: true } }
 
 export const Sizes: Story = {

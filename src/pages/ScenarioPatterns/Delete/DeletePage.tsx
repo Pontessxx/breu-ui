@@ -1,5 +1,6 @@
 import { Trash2 } from 'lucide-react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
+import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { Toast } from '../../../components/molecules/Toast/Toast.tsx'
@@ -41,7 +42,7 @@ export function DeletePage() {
         <DoDont
           do="Remove a tag in one click, with undo."
           dont="Ask for confirmation for something small that can be undone."
-          doSample={<Button variant="ghost" size="sm" icon={Trash2} iconOnly>Remove tag Groceries</Button>}
+          doSample={<IconButton variant="ghost" size="sm" icon={Trash2} aria-label="Remove tag Groceries" />}
         />
       </DocsSubsection>
 

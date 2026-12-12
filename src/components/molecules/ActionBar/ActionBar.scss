@@ -32,6 +32,13 @@
     position: relative;
     display: inline-flex;
     flex-shrink: 0;
+
+    // Sem excesso, o botão fica fora de vista mas ainda mede, para saber quanto espaço reservar.
+    &--idle {
+      position: absolute;
+      visibility: hidden;
+      pointer-events: none;
+    }
   }
 
   // Desativado, mas ainda focável: dá para ler a dica e chegar nele com o teclado.
@@ -47,38 +54,4 @@
     }
   }
 
-  &__list {
-    @include dropdown.list;
-    inset-inline-start: auto;
-    inset-inline-end: 0;
-  }
-
-  &__rule {
-    height: var(--line-width);
-    margin-block: breu.space(2xs);
-    background: breu.color(border);
-  }
-
-  &__item {
-    @include dropdown.option;
-
-    &:hover,
-    &:focus-visible {
-      @include dropdown.option-active;
-    }
-
-    &:focus-visible {
-      outline: none;
-    }
-
-    &[aria-disabled='true'] {
-      color: breu.color(text-muted);
-      cursor: not-allowed;
-    }
-  }
-
-  &__item-icon {
-    width: breu.icon(sm);
-    height: breu.icon(sm);
-  }
 }

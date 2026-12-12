@@ -33,7 +33,7 @@ export function ButtonGuidelinesPage() {
           label="A button has a label and, optionally, an icon before it."
           rows={[
             { right: 'Label', children: <Button variant="primary">Save job</Button> },
-            { left: 'Icon', right: 'Label', children: <Button variant="primary" icon={Plus}>New job</Button> },
+            { left: 'Icon', right: 'Label', children: <Button variant="primary" leadingVisual={Plus}>New job</Button> },
           ]}
         />
         <ul>
@@ -111,8 +111,8 @@ export function ButtonGuidelinesPage() {
 
         <DocsSubsection id="icons" title="Icons">
           <p>
-            Prefer a visible label. Use {c('iconOnly')} only when the icon is well known and there is no room, like a trash can
-            in a table row. An icon-only button never has a visible label to help, so its accessible name must be clear.
+            Prefer a visible label. Use an {c('IconButton')} only when the icon is well known and there is no room, like a trash can
+            in a table row. It has no visible label to help, so its {c('aria-label')} must be clear.
           </p>
         </DocsSubsection>
 

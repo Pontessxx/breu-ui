@@ -91,8 +91,8 @@ export function CreatePage() {
         <DoDont
           do="Put the create button next to the list it adds to."
           dont="Show a disabled create button to someone without permission."
-          doSample={<Button icon={Plus} variant="primary">New transaction</Button>}
-          dontSample={<Button icon={Plus} variant="primary" disabled>New transaction</Button>}
+          doSample={<Button leadingVisual={Plus} variant="primary">New transaction</Button>}
+          dontSample={<Button leadingVisual={Plus} variant="primary" disabled>New transaction</Button>}
         />
       </DocsSubsection>
     </ScenarioPage>

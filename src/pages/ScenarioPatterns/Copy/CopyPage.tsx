@@ -73,8 +73,8 @@ export function CopyPage() {
         <DoDont
           do="Say what goes to the clipboard."
           dont="Use a bare “Copy” when the target is not obvious."
-          doSample={<Button icon={Copy}>Copy account number</Button>}
-          dontSample={<Button icon={Copy}>Copy</Button>}
+          doSample={<Button leadingVisual={Copy}>Copy account number</Button>}
+          dontSample={<Button leadingVisual={Copy}>Copy</Button>}
         />
       </DocsSubsection>
 

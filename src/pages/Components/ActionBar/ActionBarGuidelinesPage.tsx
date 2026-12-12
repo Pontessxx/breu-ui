@@ -8,12 +8,6 @@ import { ComponentPage } from '../../../components/templates/ComponentPage/Compo
 
 const c = (text: string) => <Code size="md">{text}</Code>
 
-const icons = [
-  { label: 'Bold', icon: Bold },
-  { label: 'Italic', icon: Italic },
-  { label: 'Code', icon: CodeIcon },
-  { label: 'Link', icon: Link },
-]
 
 export function ActionBarGuidelinesPage() {
   return (
@@ -38,10 +32,12 @@ export function ActionBarGuidelinesPage() {
               left: 'Buttons',
               right: 'Divider',
               children: (
-                <ActionBar
-                  aria-label="Message actions"
-                  items={[{ label: 'Search', icon: Search }, { label: 'Edit', icon: Pencil }, { divider: true }, { label: 'Favorite', icon: Heart }]}
-                />
+                <ActionBar aria-label="Message actions">
+                  <ActionBar.IconButton icon={Search} aria-label="Search" />
+                  <ActionBar.IconButton icon={Pencil} aria-label="Edit" />
+                  <ActionBar.Divider />
+                  <ActionBar.IconButton icon={Heart} aria-label="Favorite" />
+                </ActionBar>
               ),
             },
           ]}
@@ -69,18 +65,26 @@ export function ActionBarGuidelinesPage() {
 
         <DocsSubsection id="one-content-type" title="One type of content">
           <p>
-            All buttons in a bar show icons, or all show text. Mixing them makes the row uneven, so the component takes a
-            single {c('display')} for the whole bar.
+            All buttons in a bar show icons, or all show text. Mixing {c('ActionBar.IconButton')} and {c('ActionBar.Button')} makes
+            the row uneven.
           </p>
           <DoDont
             do="Icons only, each with a tooltip that names the action."
             dont="Some buttons with icons and others with text."
-            doSample={<ActionBar aria-label="Formatting" items={icons} />}
+            doSample={
+              <ActionBar aria-label="Formatting">
+                <ActionBar.IconButton icon={Bold} aria-label="Bold" />
+                <ActionBar.IconButton icon={Italic} aria-label="Italic" />
+                <ActionBar.IconButton icon={CodeIcon} aria-label="Code" />
+                <ActionBar.IconButton icon={Link} aria-label="Link" />
+              </ActionBar>
+            }
             dontSample={
-              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                <ActionBar aria-label="Icons" items={icons.slice(0, 2)} />
-                <ActionBar aria-label="Text" display="text" items={[{ label: 'Export' }]} />
-              </div>
+              <ActionBar aria-label="Formatting">
+                <ActionBar.IconButton icon={Bold} aria-label="Bold" />
+                <ActionBar.IconButton icon={Italic} aria-label="Italic" />
+                <ActionBar.Button>Export</ActionBar.Button>
+              </ActionBar>
             }
           />
         </DocsSubsection>
@@ -91,7 +95,7 @@ export function ActionBarGuidelinesPage() {
 
         <DocsSubsection id="variants" title="Button variants">
           <p>
-            Buttons are ghost: no border until hover. Do not use a primary button in an action bar, because it competes with
+            Icon buttons are ghost: no border until hover. Text buttons are secondary by default, and can be ghost or danger. Do not use a primary button in an action bar, because it competes with
             the main action of the page.
           </p>
         </DocsSubsection>

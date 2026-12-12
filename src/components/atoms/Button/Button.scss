@@ -30,7 +30,7 @@
 
   @include breu.focus-ring;
 
-  &:active:not(:disabled) {
+  &:active:not(:disabled):not(.button--inactive) {
     transform: scale(0.98);
   }
 
@@ -74,11 +74,11 @@
     background: breu.color(primary);
     color: breu.color(on-primary);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled):not(.button--inactive) {
       background: breu.color(primary-hover);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled):not(.button--inactive) {
       background: breu.color(primary-press);
     }
   }
@@ -88,12 +88,12 @@
     background: breu.color(bg-raised);
     color: breu.color(text);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled):not(.button--inactive) {
       border-color: breu.color(accent);
       color: breu.color(accent);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled):not(.button--inactive) {
       background: breu.color(accent-subtle);
     }
   }
@@ -101,12 +101,12 @@
   &--ghost {
     color: breu.color(text-secondary);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled):not(.button--inactive) {
       background: breu.color(bg-hover);
       color: breu.color(text);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled):not(.button--inactive) {
       background: breu.color(bg-press);
       color: breu.color(text);
     }
@@ -116,21 +116,28 @@
     background: breu.color(danger);
     color: breu.color(on-danger);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled):not(.button--inactive) {
       background: breu.color(danger-hover);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled):not(.button--inactive) {
       background: breu.color(danger-press);
     }
   }
 
   // ---------- Estados ----------
-  &:disabled {
+  &:disabled,
+  &--inactive {
     border-color: transparent;
     background: breu.color(bg-hover);
     color: breu.color(text-disabled);
     cursor: not-allowed;
+  }
+
+  // Largura do contêiner.
+  &--block {
+    display: flex;
+    width: 100%;
   }
 
   &--loading {
@@ -138,7 +145,7 @@
   }
 
   @include breu.reduced-motion {
-    &:active:not(:disabled) {
+    &:active:not(:disabled):not(.button--inactive) {
       transform: none;
     }
   }

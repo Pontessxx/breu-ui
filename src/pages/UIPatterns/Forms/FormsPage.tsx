@@ -7,6 +7,7 @@ import { Select } from '../../../components/atoms/Select/Select.tsx'
 import { Textarea } from '../../../components/atoms/Textarea/Textarea.tsx'
 import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
 import { AnatomyDiagram } from '../../../components/molecules/AnatomyDiagram/AnatomyDiagram.tsx'
+import { ActionList } from '../../../components/molecules/ActionList/ActionList.tsx'
 import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.tsx'
 import { Autocomplete } from '../../../components/molecules/Autocomplete/Autocomplete.tsx'
 import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
@@ -199,7 +200,14 @@ export function FormsPage() {
             <ShowcaseItem title="Action menu">
               <div className="forms-page__trigger-field">
                 <span className="form-control__label">Best item</span>
-                <ActionMenu label="Dropdown menu" items={[{ label: 'Menu item 1' }, { label: 'Menu item 2' }, { label: 'Menu item 3' }]} />
+                <ActionMenu>
+                  <ActionMenu.Button>Dropdown menu</ActionMenu.Button>
+                  <ActionMenu.Overlay>
+                    <ActionList.Item>Menu item 1</ActionList.Item>
+                    <ActionList.Item>Menu item 2</ActionList.Item>
+                    <ActionList.Item>Menu item 3</ActionList.Item>
+                  </ActionMenu.Overlay>
+                </ActionMenu>
               </div>
             </ShowcaseItem>
             <ShowcaseItem title="Autocomplete">

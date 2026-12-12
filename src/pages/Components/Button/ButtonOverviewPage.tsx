@@ -1,5 +1,6 @@
 import { ArrowRight, Plus, Trash2 } from 'lucide-react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
+import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -10,6 +11,7 @@ import { ComponentPage } from '../../../components/templates/ComponentPage/Compo
 const c = (text: string) => <Code size="md">{text}</Code>
 
 // A linha de import do componente, como o leitor a escreve ao copiar o Button para o projeto dele.
+const ICON_BUTTON = "import { IconButton } from './components/atoms/IconButton/IconButton.tsx'"
 const BUTTON = "import { Button } from './components/atoms/Button/Button.tsx'"
 
 export function ButtonOverviewPage() {
@@ -85,52 +87,70 @@ export function ButtonOverviewPage() {
           </CodeExample>
         </DocsSubsection>
 
-        <DocsSubsection id="with-an-icon" title="With an icon">
+        <DocsSubsection id="with-visuals" title="With an icon">
           <p>
-            An icon goes before the label, to help people recognize the action. It is decorative: the label always stays.
+            {c('leadingVisual')} puts an icon before the label and {c('trailingVisual')} after it, to help people recognize the
+            action. Both are decorative: the label always stays.
           </p>
           <CodeExample
             imports={["import { ArrowRight, Plus, Trash2 } from 'lucide-react'", BUTTON]}
-            name="ButtonsWithIcon"
-            code={`<Button variant="primary" icon={Plus}>New job</Button>
-<Button icon={ArrowRight}>Continue</Button>
-<Button variant="danger" icon={Trash2}>Delete job</Button>`}
+            name="ButtonsWithVisuals"
+            code={`<Button variant="primary" leadingVisual={Plus}>New job</Button>
+<Button trailingVisual={ArrowRight}>Continue</Button>
+<Button variant="danger" leadingVisual={Trash2}>Delete job</Button>`}
           >
-            <Button variant="primary" icon={Plus}>New job</Button>
-            <Button icon={ArrowRight}>Continue</Button>
-            <Button variant="danger" icon={Trash2}>Delete job</Button>
+            <Button variant="primary" leadingVisual={Plus}>New job</Button>
+            <Button trailingVisual={ArrowRight}>Continue</Button>
+            <Button variant="danger" leadingVisual={Trash2}>Delete job</Button>
           </CodeExample>
         </DocsSubsection>
 
-        <DocsSubsection id="icon-only" title="Icon only">
+        <DocsSubsection id="icon-button" title="Icon only">
           <p>
-            With {c('iconOnly')}, the button shows only the icon. The text you pass becomes its accessible name, so it is still
-            required.
+            For a button with no text, use {c('IconButton')}. It takes an {c('icon')} and a required {c('aria-label')}, which
+            is its accessible name and its tooltip. It has the same variants and sizes as Button.
           </p>
           <CodeExample
-            imports={["import { Plus, Trash2 } from 'lucide-react'", BUTTON]}
-            name="IconOnlyButtons"
-            code={`<Button variant="ghost" icon={Trash2} iconOnly>Delete job</Button>
-<Button variant="secondary" icon={Plus} iconOnly>New job</Button>`}
+            imports={["import { Plus, Trash2 } from 'lucide-react'", ICON_BUTTON]}
+            name="IconButtons"
+            code={`<IconButton variant="ghost" icon={Trash2} aria-label="Delete job" />
+<IconButton icon={Plus} aria-label="New job" />`}
           >
-            <Button variant="ghost" icon={Trash2} iconOnly>Delete job</Button>
-            <Button variant="secondary" icon={Plus} iconOnly>New job</Button>
+            <IconButton variant="ghost" icon={Trash2} aria-label="Delete job" />
+            <IconButton icon={Plus} aria-label="New job" />
           </CodeExample>
         </DocsSubsection>
 
         <DocsSubsection id="loading" title="Loading">
           <p>
-            While the action runs, set {c('loading')}. The button shows a spinner, ignores clicks and stays focusable. Use{' '}
-            {c('loadingText')} to change the label, like “Saving…”.
+            While the action runs, set {c('loading')}. The spinner takes the place of the icon, the button ignores clicks and
+            stays focusable. Use {c('loadingAnnouncement')} to tell screen readers what is happening, like “Saving job”.
           </p>
           <CodeExample
             imports={[BUTTON]}
             name="LoadingButtons"
-            code={`<Button variant="primary" loading loadingText="Saving…">Save job</Button>
+            code={`<Button variant="primary" loading loadingAnnouncement="Saving job">Save job</Button>
 <Button loading>Export</Button>`}
           >
-            <Button variant="primary" loading loadingText="Saving…">Save job</Button>
+            <Button variant="primary" loading loadingAnnouncement="Saving job">Save job</Button>
             <Button loading>Export</Button>
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="inactive" title="Inactive">
+          <p>
+            {c('inactive')} looks disabled, but the button stays focusable and still takes clicks. Use it when a system error
+            makes the action unavailable, like an outage, and explain why when the person clicks. See the guidelines.
+          </p>
+          <CodeExample imports={[BUTTON]} name="InactiveButton" code={`<Button inactive>Export</Button>`}>
+            <Button inactive>Export</Button>
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="block" title="Block">
+          <p>{c('block')} makes the button fill the width of its container.</p>
+          <CodeExample imports={[BUTTON]} name="BlockButton" code={`<Button block variant="primary">Save job</Button>`} layout="column">
+            <Button block variant="primary">Save job</Button>
           </CodeExample>
         </DocsSubsection>
 
@@ -156,15 +176,25 @@ export function ButtonOverviewPage() {
         <DocsTable
           columns={['Name', 'Type', 'Default', 'Description']}
           rows={[
-            [c('children'), c('string'), 'Required', 'The label. A verb and, if needed, the object: “Save job”.'],
+            [c('children'), c('ReactNode'), 'Required', 'The label. A verb and, if needed, the object: “Save job”.'],
             [c('variant'), c("'primary' | 'secondary' | 'ghost' | 'danger'"), c("'secondary'"), 'How much attention the button asks for.'],
             [c('size'), c("'sm' | 'md' | 'lg' | 'xl'"), c("'md'"), 'Height and text, from the control scale.'],
-            [c('icon'), c('LucideIcon'), '–', 'An icon before the label. It is hidden from screen readers.'],
-            [c('iconOnly'), c('boolean'), c('false'), 'Shows only the icon. The children become the accessible name.'],
+            [c('leadingVisual'), c('LucideIcon'), '–', 'An icon before the label. It is hidden from screen readers.'],
+            [c('trailingVisual'), c('LucideIcon'), '–', 'An icon after the label. It is hidden from screen readers.'],
+            [c('inactive'), c('boolean'), c('false'), 'Looks disabled but stays focusable and takes clicks.'],
             [c('loading'), c('boolean'), c('false'), 'Shows a spinner and ignores clicks. The button stays focusable.'],
-            [c('loadingText'), c('string'), '–', 'The label while loading, like “Saving…”.'],
+            [c('loadingAnnouncement'), c('string'), '–', 'What screen readers hear while loading, like “Saving job”.'],
+            [c('block'), c('boolean'), c('false'), 'Fills the width of the container.'],
             [c('type'), c("'button' | 'submit' | 'reset'"), c("'button'"), 'Use submit only for the button that sends a form.'],
             [c('disabled'), c('boolean'), c('false'), 'Turns the button off. Avoid it.'],
+          ]}
+        />
+        <p>IconButton takes the same {c('variant')}, {c('size')}, {c('inactive')} and {c('loading')}, plus:</p>
+        <DocsTable
+          columns={['Name', 'Type', 'Default', 'Description']}
+          rows={[
+            [c('icon'), c('LucideIcon'), 'Required', 'The icon, centered in the button.'],
+            [c('aria-label'), c('string'), 'Required', 'The accessible name and the tooltip: “Delete job”.'],
           ]}
         />
       </DocsSection>

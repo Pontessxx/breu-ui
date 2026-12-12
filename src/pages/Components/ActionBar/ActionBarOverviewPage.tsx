@@ -11,19 +11,19 @@ const c = (text: string) => <Code size="md">{text}</Code>
 const ACTION_BAR = "import { ActionBar } from './components/molecules/ActionBar/ActionBar.tsx'"
 const ICONS = "import { Bold, Code, Italic, Link } from 'lucide-react'"
 
-const formatting = [
-  { label: 'Bold', icon: Bold },
-  { label: 'Italic', icon: Italic },
-  { label: 'Code', icon: CodeIcon },
-  { label: 'Link', icon: Link },
-]
+const formatting = (
+  <>
+    <ActionBar.IconButton icon={Bold} aria-label="Bold" />
+    <ActionBar.IconButton icon={Italic} aria-label="Italic" />
+    <ActionBar.IconButton icon={CodeIcon} aria-label="Code" />
+    <ActionBar.IconButton icon={Link} aria-label="Link" />
+  </>
+)
 
-const FORMATTING = `[
-  { label: 'Bold', icon: Bold },
-  { label: 'Italic', icon: Italic },
-  { label: 'Code', icon: Code },
-  { label: 'Link', icon: Link },
-]`
+const FORMATTING = `  <ActionBar.IconButton icon={Bold} aria-label="Bold" />
+  <ActionBar.IconButton icon={Italic} aria-label="Italic" />
+  <ActionBar.IconButton icon={Code} aria-label="Code" />
+  <ActionBar.IconButton icon={Link} aria-label="Link" />`
 
 export function ActionBarOverviewPage() {
   return (
@@ -38,15 +38,15 @@ export function ActionBarOverviewPage() {
       <DocsSection id="examples" title="React examples">
         <DocsSubsection id="default" title="Default">
           <p>
-            Pass the actions as {c('items')}. Each item has a {c('label')} and an {c('icon')}. The label becomes the accessible
-            name and the tooltip. The {c('aria-label')} names the whole bar and is required.
+            Compose the bar with {c('ActionBar.IconButton')}. Each one needs an {c('icon')} and an {c('aria-label')}, which
+            is its accessible name and its tooltip. The {c('aria-label')} of the bar names the whole toolbar.
           </p>
           <CodeExample
             imports={[ICONS, ACTION_BAR]}
             name="DefaultActionBar"
-            code={`<ActionBar aria-label="Text formatting" items={${FORMATTING}} />`}
+            code={`<ActionBar aria-label="Text formatting">\n${FORMATTING}\n</ActionBar>`}
           >
-            <ActionBar aria-label="Text formatting" items={formatting} />
+            <ActionBar aria-label="Text formatting">{formatting}</ActionBar>
           </CodeExample>
         </DocsSubsection>
 
@@ -55,132 +55,113 @@ export function ActionBarOverviewPage() {
           <CodeExample
             imports={[ICONS, ACTION_BAR]}
             name="ActionBarSizes"
-            code={`<ActionBar aria-label="Small" size="sm" items={formatting} />
-<ActionBar aria-label="Medium" size="md" items={formatting} />
-<ActionBar aria-label="Large" size="lg" items={formatting} />`}
+            code={`<ActionBar aria-label="Small" size="sm">\n${FORMATTING}\n</ActionBar>\n<ActionBar aria-label="Large" size="lg">\n${FORMATTING}\n</ActionBar>`}
             layout="column"
           >
-            <ActionBar aria-label="Small" size="sm" items={formatting} />
-            <ActionBar aria-label="Medium" size="md" items={formatting} />
-            <ActionBar aria-label="Large" size="lg" items={formatting} />
+            <ActionBar aria-label="Small" size="sm">{formatting}</ActionBar>
+            <ActionBar aria-label="Medium" size="md">{formatting}</ActionBar>
+            <ActionBar aria-label="Large" size="lg">{formatting}</ActionBar>
           </CodeExample>
         </DocsSubsection>
 
         <DocsSubsection id="with-dividers" title="With dividers">
           <p>
-            An item with {c('divider: true')} draws a line between two groups of actions. Never put one at the start or at
-            the end of the bar.
+            {c('ActionBar.Divider')} draws a line between two groups of actions. Never put one at the start or at the end of
+            the bar.
           </p>
           <CodeExample
             imports={["import { Archive, Heart, Paperclip, Pencil, Search } from 'lucide-react'", ACTION_BAR]}
             name="ActionBarWithDividers"
-            code={`<ActionBar
-  aria-label="Message actions"
-  items={[
-    { label: 'Search', icon: Search },
-    { label: 'Edit', icon: Pencil },
-    { label: 'Archive', icon: Archive },
-    { divider: true },
-    { label: 'Favorite', icon: Heart },
-    { label: 'Attach file', icon: Paperclip },
-  ]}
-/>`}
+            code={`<ActionBar aria-label="Message actions">
+  <ActionBar.IconButton icon={Search} aria-label="Search" />
+  <ActionBar.IconButton icon={Pencil} aria-label="Edit" />
+  <ActionBar.IconButton icon={Archive} aria-label="Archive" />
+  <ActionBar.Divider />
+  <ActionBar.IconButton icon={Heart} aria-label="Favorite" />
+  <ActionBar.IconButton icon={Paperclip} aria-label="Attach file" />
+</ActionBar>`}
           >
-            <ActionBar
-              aria-label="Message actions"
-              items={[
-                { label: 'Search', icon: Search },
-                { label: 'Edit', icon: Pencil },
-                { label: 'Archive', icon: Archive },
-                { divider: true },
-                { label: 'Favorite', icon: Heart },
-                { label: 'Attach file', icon: Paperclip },
-              ]}
-            />
+            <ActionBar aria-label="Message actions">
+              <ActionBar.IconButton icon={Search} aria-label="Search" />
+              <ActionBar.IconButton icon={Pencil} aria-label="Edit" />
+              <ActionBar.IconButton icon={Archive} aria-label="Archive" />
+              <ActionBar.Divider />
+              <ActionBar.IconButton icon={Heart} aria-label="Favorite" />
+              <ActionBar.IconButton icon={Paperclip} aria-label="Attach file" />
+            </ActionBar>
           </CodeExample>
         </DocsSubsection>
 
         <DocsSubsection id="text-buttons" title="With text buttons">
           <p>
-            Set {c('display="text"')} to show the labels instead of icons. A bar shows icons or text, never both. See the
+            {c('ActionBar.Button')} shows a text label. A bar has icon buttons or text buttons, never both. See the
             guidelines.
           </p>
           <CodeExample
             imports={[ACTION_BAR]}
             name="TextActionBar"
-            code={`<ActionBar
-  aria-label="Job actions"
-  display="text"
-  items={[{ label: 'Edit' }, { label: 'Duplicate' }, { label: 'Export to CSV' }]}
-/>`}
+            code={`<ActionBar aria-label="Job actions">
+  <ActionBar.Button>Edit</ActionBar.Button>
+  <ActionBar.Button>Duplicate</ActionBar.Button>
+  <ActionBar.Button>Export to CSV</ActionBar.Button>
+</ActionBar>`}
           >
-            <ActionBar aria-label="Job actions" display="text" items={[{ label: 'Edit' }, { label: 'Duplicate' }, { label: 'Export to CSV' }]} />
+            <ActionBar aria-label="Job actions">
+              <ActionBar.Button>Edit</ActionBar.Button>
+              <ActionBar.Button>Duplicate</ActionBar.Button>
+              <ActionBar.Button>Export to CSV</ActionBar.Button>
+            </ActionBar>
           </CodeExample>
         </DocsSubsection>
 
         <DocsSubsection id="disabled" title="Disabled">
           <p>
-            A disabled item stays in the tab order and is announced as dimmed, so people can still find it and read its tooltip.
-            It ignores clicks.
+            A disabled button stays in the tab order and is announced as dimmed, so people can still find it and read its
+            tooltip. It ignores clicks.
           </p>
           <CodeExample
             imports={[ICONS, ACTION_BAR]}
             name="DisabledActionBar"
-            code={`<ActionBar
-  aria-label="Text formatting"
-  items={[
-    { label: 'Bold', icon: Bold },
-    { label: 'Italic', icon: Italic },
-    { label: 'Link', icon: Link, disabled: true },
-  ]}
-/>`}
+            code={`<ActionBar aria-label="Text formatting">
+  <ActionBar.IconButton icon={Bold} aria-label="Bold" />
+  <ActionBar.IconButton icon={Italic} aria-label="Italic" />
+  <ActionBar.IconButton icon={Link} aria-label="Link" disabled />
+</ActionBar>`}
           >
-            <ActionBar
-              aria-label="Text formatting"
-              items={[
-                { label: 'Bold', icon: Bold },
-                { label: 'Italic', icon: Italic },
-                { label: 'Link', icon: Link, disabled: true },
-              ]}
-            />
+            <ActionBar aria-label="Text formatting">
+              <ActionBar.IconButton icon={Bold} aria-label="Bold" />
+              <ActionBar.IconButton icon={Italic} aria-label="Italic" />
+              <ActionBar.IconButton icon={Link} aria-label="Link" disabled />
+            </ActionBar>
           </CodeExample>
         </DocsSubsection>
 
         <DocsSubsection id="overflow" title="Overflow">
           <p>
-            Items that do not fit move into a “…” menu, in the same order. A divider between them stays in the menu. The
-            example is in a 12rem column: resize the window to see more items collapse.
+            Buttons that do not fit move into a “…” menu, in the same order, with their labels as text. A divider between them
+            stays in the menu. The example is in a 12rem column: resize the window to see more buttons collapse.
           </p>
           <CodeExample
             imports={["import { Bold, Code, Heart, Italic, Link, Paperclip, Search } from 'lucide-react'", ACTION_BAR]}
             name="OverflowActionBar"
             code={`<div style={{ width: '12rem' }}>
-  <ActionBar
-    aria-label="Text formatting"
-    items={[
-      { label: 'Bold', icon: Bold },
-      { label: 'Italic', icon: Italic },
-      { label: 'Code', icon: Code },
-      { label: 'Link', icon: Link },
-      { divider: true },
-      { label: 'Favorite', icon: Heart },
-      { label: 'Attach file', icon: Paperclip },
-      { label: 'Search', icon: Search },
-    ]}
-  />
+  <ActionBar aria-label="Text formatting">
+${FORMATTING}
+    <ActionBar.Divider />
+    <ActionBar.IconButton icon={Heart} aria-label="Favorite" />
+    <ActionBar.IconButton icon={Paperclip} aria-label="Attach file" />
+    <ActionBar.IconButton icon={Search} aria-label="Search" />
+  </ActionBar>
 </div>`}
           >
             <div style={{ width: '12rem', padding: '0.5rem', border: 'var(--line-width) solid var(--color-border)' }}>
-              <ActionBar
-                aria-label="Text formatting"
-                items={[
-                  ...formatting,
-                  { divider: true },
-                  { label: 'Favorite', icon: Heart },
-                  { label: 'Attach file', icon: Paperclip },
-                  { label: 'Search', icon: Search },
-                ]}
-              />
+              <ActionBar aria-label="Text formatting">
+                {formatting}
+                <ActionBar.Divider />
+                <ActionBar.IconButton icon={Heart} aria-label="Favorite" />
+                <ActionBar.IconButton icon={Paperclip} aria-label="Attach file" />
+                <ActionBar.IconButton icon={Search} aria-label="Search" />
+              </ActionBar>
             </div>
           </CodeExample>
         </DocsSubsection>
@@ -192,25 +173,38 @@ export function ActionBarOverviewPage() {
             columns={['Name', 'Type', 'Default', 'Description']}
             rows={[
               [c('aria-label'), c('string'), 'Required', 'Names the toolbar for screen readers: “Text formatting”.'],
-              [c('items'), c('ActionBarItem[]'), 'Required', 'The buttons and dividers, in order.'],
-              [c('display'), c("'icon' | 'text'"), c("'icon'"), 'Shows only icons, or only text.'],
+              [c('children'), c('ReactNode'), 'Required', 'ActionBar.IconButton, ActionBar.Button and ActionBar.Divider.'],
               [c('size'), c("'sm' | 'md' | 'lg'"), c("'md'"), 'The size of the buttons.'],
-              [c('moreLabel'), c('string'), c("'More actions'"), 'The name of the button that opens the overflow menu.'],
             ]}
           />
         </DocsSubsection>
-        <DocsSubsection id="item" title="Item">
-          <p>An item is a button, or a divider.</p>
+        <DocsSubsection id="actionbar-iconbutton" title="ActionBar.IconButton">
+          <p>Takes the props of an IconButton, except the style ones, which the bar sets.</p>
           <DocsTable
             columns={['Name', 'Type', 'Default', 'Description']}
             rows={[
-              [c('label'), c('string'), 'Required', 'The name of the action. It is the accessible name, the tooltip and the text in the overflow menu.'],
-              [c('icon'), c('LucideIcon'), '–', 'Required when the bar shows icons.'],
+              [c('icon'), c('LucideIcon'), 'Required', 'The icon, centered in the button.'],
+              [c('aria-label'), c('string'), 'Required', 'The accessible name, the tooltip and the text in the overflow menu.'],
               [c('disabled'), c('boolean'), c('false'), 'Dims the button and ignores clicks. It stays focusable.'],
-              [c('onSelect'), c('() => void'), '–', 'Runs when the button is activated, in the bar or in the menu.'],
-              [c('divider'), c('true'), '–', 'Makes the item a divider. It takes no other prop.'],
+              [c('onClick'), c('(event) => void'), '–', 'Runs when the button is activated, in the bar or in the menu.'],
             ]}
           />
+        </DocsSubsection>
+        <DocsSubsection id="actionbar-button" title="ActionBar.Button">
+          <p>Takes the props of a Button, except {c('size')}, {c('block')} and {c('loading')}.</p>
+          <DocsTable
+            columns={['Name', 'Type', 'Default', 'Description']}
+            rows={[
+              [c('children'), c('ReactNode'), 'Required', 'The label. It is also the text in the overflow menu.'],
+              [c('leadingVisual'), c('LucideIcon'), '–', 'An icon before the label. It is also shown in the overflow menu.'],
+              [c('trailingVisual'), c('LucideIcon'), '–', 'An icon after the label, like a chevron. Not shown in the overflow menu.'],
+              [c('variant'), c("'secondary' | 'ghost' | 'danger'"), c("'secondary'"), 'Never primary: it competes with the main action.'],
+              [c('disabled'), c('boolean'), c('false'), 'Dims the button and ignores clicks. It stays focusable.'],
+            ]}
+          />
+        </DocsSubsection>
+        <DocsSubsection id="actionbar-divider" title="ActionBar.Divider">
+          <p>It takes no props.</p>
         </DocsSubsection>
       </DocsSection>
     </ComponentPage>

@@ -24,7 +24,7 @@ export function ButtonAccessibilityPage() {
       <DocsSection id="built-in" title="Built-in accessibility">
         <ul>
           <li>The button is a native {c('<button>')}. Keyboard, focus and screen reader behavior come from the browser.</li>
-          <li>The children are the accessible name. With {c('iconOnly')}, they become the {c('aria-label')}.</li>
+          <li>The children are the accessible name. An {c('IconButton')} has no text, so its {c('aria-label')} is required.</li>
           <li>The default type is {c('button')}, so a button inside a form does not send it by accident.</li>
           <li>
             With {c('loading')}, the button gets {c('aria-busy="true"')}, shows a spinner named with the label, ignores clicks
@@ -51,7 +51,7 @@ export function ButtonAccessibilityPage() {
       <DocsSection id="target-size" title="Target size">
         <p>
           The {c('sm')} button is 1.5rem (24px) tall, the minimum of WCAG 2.2 level AA. On small screens, {c('sm')}, {c('md')} and{' '}
-          {c('lg')} grow to 2.75rem, so a finger can reach them. An icon-only button is as wide as it is tall.
+          {c('lg')} grow to 2.75rem, so a finger can reach them. An IconButton is as wide as it is tall.
         </p>
       </DocsSection>
 
@@ -108,7 +108,7 @@ export function ButtonAccessibilityPage() {
           <li>Press Tab: focus reaches the button and the ring is visible.</li>
           <li>Press Enter and Space: the action runs.</li>
           <li>With a screen reader, the button is announced with its label and the role “button”.</li>
-          <li>An icon-only button is announced with a name that makes sense out of context.</li>
+          <li>An IconButton is announced with a name that makes sense out of context.</li>
           <li>While loading, the button keeps focus and the result is announced.</li>
           <li>The button is at least 1.5rem tall, and 2.75rem on a small screen.</li>
         </ul>

@@ -1,5 +1,6 @@
 import { Pencil } from 'lucide-react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
+import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
 import { DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
@@ -48,7 +49,7 @@ export function EditPage() {
               </div>
             </Sample>
           }
-          dontSample={<Button variant="ghost" icon={Pencil} iconOnly>Edit</Button>}
+          dontSample={<IconButton variant="ghost" icon={Pencil} aria-label="Edit" />}
         />
       </DocsSubsection>
 

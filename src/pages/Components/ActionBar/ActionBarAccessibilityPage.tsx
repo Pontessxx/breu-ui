@@ -24,7 +24,7 @@ export function ActionBarAccessibilityPage() {
 
       <DocsSection id="built-in" title="Built-in accessibility">
         <ul>
-          <li>Every button has an accessible name, from its {c('label')}. An icon is hidden from screen readers.</li>
+          <li>Every button has an accessible name, from the {c('aria-label')} of an icon button, or from the text of a button. An icon is hidden from screen readers.</li>
           <li>A disabled item has {c('aria-disabled')}. It stays focusable, so people can still reach it.</li>
           <li>The overflow button has {c('aria-haspopup="menu"')} and {c('aria-expanded')}, and opens a list with the role {c('menu')}.</li>
           <li>Dividers are separators and are hidden from the tab order.</li>

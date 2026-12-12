@@ -28,9 +28,9 @@ export const SeveralElements: Story = {
 <Button variant="danger">Delete job</Button>
 <Button variant="primary" size="sm">Small</Button>
 <Button variant="primary" size="lg">Large</Button>
-<Button variant="primary" loading loadingText="Saving…">Save job</Button>
+<Button variant="primary" loading loadingAnnouncement="Saving job">Save job</Button>
 <Button variant="primary" disabled>Save job</Button>
-<Button variant="ghost" iconOnly>Delete job</Button>`,
+<Button variant="ghost" leadingVisual={Trash2}>Delete job</Button>`,
     children: (
       <>
         <Button variant="primary">Save job</Button>

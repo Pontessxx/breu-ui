@@ -32,6 +32,9 @@ import { ComponentsPage } from '../pages/Components/Overview/ComponentsPage.tsx'
 import { ActionBarOverviewPage } from '../pages/Components/ActionBar/ActionBarOverviewPage.tsx'
 import { ActionBarGuidelinesPage } from '../pages/Components/ActionBar/ActionBarGuidelinesPage.tsx'
 import { ActionBarAccessibilityPage } from '../pages/Components/ActionBar/ActionBarAccessibilityPage.tsx'
+import { ActionMenuOverviewPage } from '../pages/Components/ActionMenu/ActionMenuOverviewPage.tsx'
+import { ActionMenuGuidelinesPage } from '../pages/Components/ActionMenu/ActionMenuGuidelinesPage.tsx'
+import { ActionMenuAccessibilityPage } from '../pages/Components/ActionMenu/ActionMenuAccessibilityPage.tsx'
 import { ButtonOverviewPage } from '../pages/Components/Button/ButtonOverviewPage.tsx'
 import { ButtonGuidelinesPage } from '../pages/Components/Button/ButtonGuidelinesPage.tsx'
 import { ButtonAccessibilityPage } from '../pages/Components/Button/ButtonAccessibilityPage.tsx'
@@ -73,6 +76,9 @@ export const router = createBrowserRouter([
       { path: '/components/actionbar', element: <ActionBarOverviewPage /> },
       { path: '/components/actionbar/guidelines', element: <ActionBarGuidelinesPage /> },
       { path: '/components/actionbar/accessibility', element: <ActionBarAccessibilityPage /> },
+      { path: '/components/actionmenu', element: <ActionMenuOverviewPage /> },
+      { path: '/components/actionmenu/guidelines', element: <ActionMenuGuidelinesPage /> },
+      { path: '/components/actionmenu/accessibility', element: <ActionMenuAccessibilityPage /> },
       { path: '/components/button', element: <ButtonOverviewPage /> },
       { path: '/components/button/guidelines', element: <ButtonGuidelinesPage /> },
       { path: '/components/button/accessibility', element: <ButtonAccessibilityPage /> },

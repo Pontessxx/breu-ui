@@ -1,0 +1,118 @@
+@use 'breu';
+@use 'dropdown';
+
+.action-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    @include dropdown.option;
+
+    flex-wrap: wrap;
+
+    &:hover,
+    &:focus-visible {
+      @include dropdown.option-active;
+    }
+
+    // Foco do teclado, como no DS: fundo de hover e o anel por dentro.
+    &:focus-visible {
+      outline: var(--outline-focus-width) solid breu.color(accent);
+      outline-offset: -0.125rem;
+    }
+
+    &--danger {
+      color: breu.color(danger);
+
+      &:hover,
+      &:focus-visible {
+        background: breu.color(danger);
+        color: breu.color(on-danger);
+      }
+    }
+
+    &--blocked {
+      color: breu.color(text-disabled);
+      cursor: not-allowed;
+
+      &:hover,
+      &:focus-visible {
+        background: none;
+        color: breu.color(text-disabled);
+      }
+    }
+  }
+
+  &__leading,
+  &__trailing {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    svg {
+      width: breu.icon(sm);
+      height: breu.icon(sm);
+    }
+  }
+
+  &__trailing {
+    margin-inline-start: auto;
+    color: breu.color(text-muted);
+  }
+
+  &__description {
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+
+    &--block {
+      flex-basis: 100%;
+      padding-block-end: breu.space(2xs);
+    }
+  }
+
+  // O visto: ocupa o lugar, mas só aparece no item marcado.
+  &__check {
+    @include dropdown.check;
+  }
+
+  &__item[aria-checked='true'] &__check,
+  &__item[aria-selected='true'] &__check {
+    opacity: 1;
+  }
+
+  // Item que abre um submenu: fica marcado enquanto o submenu está aberto.
+  &__item[aria-expanded='true'] {
+    @include dropdown.option-active;
+  }
+
+  // Uma linha entre os itens.
+  &--dividers > li + li {
+    border-block-start: var(--line-width) solid breu.color(border);
+  }
+
+  // O motivo, numa linha abaixo do texto do item.
+  &__inactive {
+    flex-basis: 100%;
+    padding-block-end: breu.space(2xs);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  &__group,
+  &__group-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__heading {
+    @include dropdown.group;
+  }
+
+  &__divider {
+    height: var(--line-width);
+    // Vai de ponta a ponta do menu, como o `.menu-sep` do DS.
+    margin: breu.space(2xs) calc(-1 * #{breu.space(2xs)});
+    background: breu.color(border);
+  }
+}
