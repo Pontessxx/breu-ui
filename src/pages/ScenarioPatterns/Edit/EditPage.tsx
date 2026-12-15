@@ -1,7 +1,7 @@
 import { Pencil } from 'lucide-react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
-import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
+import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
 import { DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { ScenarioPage, Sample } from '../scenario.tsx'
@@ -42,7 +42,7 @@ export function EditPage() {
           dont="Put the save button far from the field it saves."
           doSample={
             <Sample column>
-              <TextField aria-label="Category name" defaultValue="Groceries" />
+              <TextInput aria-label="Category name" defaultValue="Groceries" />
               <div className="scenario-actions">
                 <Button variant="primary" size="sm">Save</Button>
                 <Button variant="secondary" size="sm">Cancel</Button>

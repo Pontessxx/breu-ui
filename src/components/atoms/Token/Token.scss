@@ -14,8 +14,21 @@
   font-size: var(--font-size-sm);
   line-height: 1;
 
+  // O texto e o botão crescem com a altura, para o token acompanhar o campo em que está.
   &--sm {
     height: 1.25rem;
+  }
+
+  &--lg {
+    height: 1.75rem;
+    padding-inline: breu.space(sm);
+    font-size: var(--font-size-md);
+  }
+
+  &--xl {
+    height: 2rem;
+    padding-inline: breu.space(sm);
+    font-size: var(--font-size-lg);
   }
 
   &__text {
@@ -38,9 +51,15 @@
     color: breu.color(text-muted);
     cursor: pointer;
 
+    // Remover é destrutivo: o hover usa as mesmas cores do botão danger.
     &:hover {
-      background: breu.color(bg-hover);
-      color: breu.color(text);
+      background: breu.color(danger-hover);
+      color: breu.color(on-danger);
+    }
+
+    &:active {
+      background: breu.color(danger-press);
+      color: breu.color(on-danger);
     }
 
     @include breu.focus-ring;
@@ -49,5 +68,17 @@
   &__icon {
     width: 0.75rem;
     height: 0.75rem;
+  }
+
+  &--lg &__remove,
+  &--xl &__remove {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &--lg &__icon,
+  &--xl &__icon {
+    width: 1rem;
+    height: 1rem;
   }
 }

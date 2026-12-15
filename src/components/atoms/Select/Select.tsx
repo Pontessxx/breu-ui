@@ -112,7 +112,11 @@ function Badge({ option }: { option: OptionProps }) {
  * Compõe-se com `Select.Option` e `Select.OptGroup`.
  */
 export function Select({ children, value, defaultValue, onChange, placeholder = 'Select', controlSize = 'md', block = false, validationStatus, name, 'aria-label': ariaLabel, ...fieldProps }: SelectProps) {
-  const control = useFormControlProps({ ...fieldProps, 'aria-invalid': validationStatus === 'error' ? true : fieldProps['aria-invalid'] })
+  const control = useFormControlProps({
+    ...fieldProps,
+    'aria-invalid': validationStatus === 'error' ? true : fieldProps['aria-invalid'],
+    'data-validation': validationStatus === 'success' ? 'success' : undefined,
+  })
   const { id: idProp, required, 'aria-describedby': describedBy, 'aria-invalid': invalid } = control
   const disabled = control.disabled ?? false
 
@@ -217,6 +221,7 @@ export function Select({ children, value, defaultValue, onChange, placeholder = 
         aria-label={ariaLabel}
         aria-describedby={describedBy}
         aria-invalid={invalid}
+        data-validation={control['data-validation']}
         aria-required={required || undefined}
         disabled={disabled}
         onClick={() => (open ? setOpen(false) : show())}

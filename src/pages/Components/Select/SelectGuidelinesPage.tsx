@@ -15,7 +15,7 @@ export function SelectGuidelinesPage() {
       storybookId="atoms-select"
     >
       <p>
-        Use a Select to choose one option from a list that people already know. To type a value, use a TextField. To type
+        Use a Select to choose one option from a list that people already know. To type a value, use a TextInput. To type
         and pick from suggestions, use an Autocomplete. To run an action, use an ActionMenu.
       </p>
 

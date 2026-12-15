@@ -20,6 +20,8 @@ export const Sizes: Story = {
     <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
       <Token size="sm" onRemove={() => {}}>small</Token>
       <Token size="md" onRemove={() => {}}>medium</Token>
+      <Token size="lg" onRemove={() => {}}>large</Token>
+      <Token size="xl" onRemove={() => {}}>extra large</Token>
     </div>
   ),
 }

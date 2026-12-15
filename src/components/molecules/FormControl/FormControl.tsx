@@ -18,7 +18,7 @@ type FormControlProps = {
 
 /**
  * Liga um rótulo, um campo, uma legenda e uma validação, sem que quem usa passe ids.
- * O campo (TextField, Textarea, Select, Autocomplete.Input) lê tudo do contexto.
+ * O campo (TextInput, Textarea, Select, Autocomplete.Input) lê tudo do contexto.
  */
 export function FormControl({ id: idProp, width, required = false, disabled = false, children }: FormControlProps) {
   const generated = useId()
@@ -31,9 +31,10 @@ export function FormControl({ id: idProp, width, required = false, disabled = fa
   const validation = parts.find((part) => part.type === Validation)
   const describedBy = [validation ? validationId : undefined, caption ? captionId : undefined].filter(Boolean).join(' ') || undefined
   const invalid = isValidElement<ValidationProps>(validation) && validation.props.variant === 'danger'
+  const success = isValidElement<ValidationProps>(validation) && validation.props.variant === 'success'
 
   return (
-    <FormControlContext.Provider value={{ id, required: required || undefined, disabled: disabled || undefined, invalid, describedBy, captionId, validationId }}>
+    <FormControlContext.Provider value={{ id, required: required || undefined, disabled: disabled || undefined, invalid, success, describedBy, captionId, validationId }}>
       <div className="form-control" style={width ? { maxWidth: width } : undefined}>
         {children}
       </div>

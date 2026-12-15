@@ -60,6 +60,18 @@ import { RadioAccessibilityPage } from '../pages/Components/Radio/RadioAccessibi
 import { SelectOverviewPage } from '../pages/Components/Select/SelectOverviewPage.tsx'
 import { SelectGuidelinesPage } from '../pages/Components/Select/SelectGuidelinesPage.tsx'
 import { SelectAccessibilityPage } from '../pages/Components/Select/SelectAccessibilityPage.tsx'
+import { TextInputOverviewPage } from '../pages/Components/TextInput/TextInputOverviewPage.tsx'
+import { TextInputGuidelinesPage } from '../pages/Components/TextInput/TextInputGuidelinesPage.tsx'
+import { TextInputAccessibilityPage } from '../pages/Components/TextInput/TextInputAccessibilityPage.tsx'
+import { TextareaOverviewPage } from '../pages/Components/Textarea/TextareaOverviewPage.tsx'
+import { TextareaGuidelinesPage } from '../pages/Components/Textarea/TextareaGuidelinesPage.tsx'
+import { TextareaAccessibilityPage } from '../pages/Components/Textarea/TextareaAccessibilityPage.tsx'
+import { TextInputWithTokensOverviewPage } from '../pages/Components/TextInputWithTokens/TextInputWithTokensOverviewPage.tsx'
+import { TextInputWithTokensGuidelinesPage } from '../pages/Components/TextInputWithTokens/TextInputWithTokensGuidelinesPage.tsx'
+import { TextInputWithTokensAccessibilityPage } from '../pages/Components/TextInputWithTokens/TextInputWithTokensAccessibilityPage.tsx'
+import { ToggleSwitchOverviewPage } from '../pages/Components/ToggleSwitch/ToggleSwitchOverviewPage.tsx'
+import { ToggleSwitchGuidelinesPage } from '../pages/Components/ToggleSwitch/ToggleSwitchGuidelinesPage.tsx'
+import { ToggleSwitchAccessibilityPage } from '../pages/Components/ToggleSwitch/ToggleSwitchAccessibilityPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -127,6 +139,18 @@ export const router = createBrowserRouter([
       { path: '/components/select', element: <SelectOverviewPage /> },
       { path: '/components/select/guidelines', element: <SelectGuidelinesPage /> },
       { path: '/components/select/accessibility', element: <SelectAccessibilityPage /> },
+      { path: '/components/textinput', element: <TextInputOverviewPage /> },
+      { path: '/components/textinput/guidelines', element: <TextInputGuidelinesPage /> },
+      { path: '/components/textinput/accessibility', element: <TextInputAccessibilityPage /> },
+      { path: '/components/textarea', element: <TextareaOverviewPage /> },
+      { path: '/components/textarea/guidelines', element: <TextareaGuidelinesPage /> },
+      { path: '/components/textarea/accessibility', element: <TextareaAccessibilityPage /> },
+      { path: '/components/textinputwithtokens', element: <TextInputWithTokensOverviewPage /> },
+      { path: '/components/textinputwithtokens/guidelines', element: <TextInputWithTokensGuidelinesPage /> },
+      { path: '/components/textinputwithtokens/accessibility', element: <TextInputWithTokensAccessibilityPage /> },
+      { path: '/components/toggleswitch', element: <ToggleSwitchOverviewPage /> },
+      { path: '/components/toggleswitch/guidelines', element: <ToggleSwitchGuidelinesPage /> },
+      { path: '/components/toggleswitch/accessibility', element: <ToggleSwitchAccessibilityPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },

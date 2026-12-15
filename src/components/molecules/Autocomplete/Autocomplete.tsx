@@ -4,7 +4,7 @@ import { useClickOutside } from '../../../hooks/useClickOutside.ts'
 import type { Visual } from '../../atoms/Button/Button.tsx'
 import { Token } from '../../atoms/Token/Token.tsx'
 import { Spinner } from '../../atoms/Spinner/Spinner.tsx'
-import { TextField } from '../../atoms/TextField/TextField.tsx'
+import { TextInput } from '../../atoms/TextInput/TextInput.tsx'
 import { AutocompleteContext, useAutocomplete } from './AutocompleteContext.ts'
 import './Autocomplete.scss'
 
@@ -60,7 +60,7 @@ type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'role' | 
   onTokenRemove?: (id: string) => void
 }
 
-/** O campo de texto. Aceita as props de um `TextField`, como `id`, `placeholder` e `aria-invalid`. */
+/** O campo de texto. Aceita as props de um `TextInput`, como `id`, `placeholder` e `aria-invalid`. */
 function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, tokens, onTokenRemove, className = '', ...props }: InputProps) {
   const { text, setText, open, setOpen, active, setActive, panel, chooseRef, listId, optionId } = useAutocomplete()
   const controlled = typeof value === 'string'
@@ -105,7 +105,7 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, t
   }
 
   const field = (
-    <TextField
+    <TextInput
       {...props}
       className={`${className} ${tokens ? 'autocomplete__bare' : ''}`.trim()}
       role="combobox"

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Select } from '../../atoms/Select/Select.tsx'
-import { TextField } from '../../atoms/TextField/TextField.tsx'
+import { TextInput } from '../../atoms/TextInput/TextInput.tsx'
 import { Textarea } from '../../atoms/Textarea/Textarea.tsx'
 import { FormControl } from './FormControl.tsx'
 
@@ -13,7 +13,7 @@ export const Default: Story = {
   render: () => (
     <FormControl>
       <FormControl.Label>Project name</FormControl.Label>
-      <TextField />
+      <TextInput />
     </FormControl>
   ),
 }
@@ -22,7 +22,7 @@ export const Required: Story = {
   render: () => (
     <FormControl required>
       <FormControl.Label>Name</FormControl.Label>
-      <TextField />
+      <TextInput />
     </FormControl>
   ),
 }
@@ -31,7 +31,7 @@ export const WithCaption: Story = {
   render: () => (
     <FormControl>
       <FormControl.Label>Name</FormControl.Label>
-      <TextField />
+      <TextInput />
       <FormControl.Caption>This will be publicly visible</FormControl.Caption>
     </FormControl>
   ),
@@ -41,7 +41,7 @@ export const WithError: Story = {
   render: () => (
     <FormControl required>
       <FormControl.Label>Name</FormControl.Label>
-      <TextField defaultValue="Mona L!$a" />
+      <TextInput defaultValue="Mona L!$a" />
       <FormControl.Caption>This will be publicly visible</FormControl.Caption>
       <FormControl.Validation variant="danger">Names may not contain symbols</FormControl.Validation>
     </FormControl>
@@ -52,7 +52,7 @@ export const WithSuccess: Story = {
   render: () => (
     <FormControl>
       <FormControl.Label>Project name</FormControl.Label>
-      <TextField defaultValue="breu-ui" />
+      <TextInput defaultValue="breu-ui" />
       <FormControl.Validation variant="success">This name is available</FormControl.Validation>
     </FormControl>
   ),
@@ -62,7 +62,7 @@ export const Disabled: Story = {
   render: () => (
     <FormControl disabled>
       <FormControl.Label>Name</FormControl.Label>
-      <TextField defaultValue="Mona Lisa" />
+      <TextInput defaultValue="Mona Lisa" />
     </FormControl>
   ),
 }
@@ -71,7 +71,7 @@ export const HiddenLabel: Story = {
   render: () => (
     <FormControl>
       <FormControl.Label visuallyHidden>Search</FormControl.Label>
-      <TextField placeholder="Search" />
+      <TextInput placeholder="Search" />
     </FormControl>
   ),
 }

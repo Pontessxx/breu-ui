@@ -1,17 +1,19 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Select } from '../../../components/atoms/Select/Select.tsx'
-import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
+import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
 import { Textarea } from '../../../components/atoms/Textarea/Textarea.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
+import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { FormControl } from '../../../components/molecules/FormControl/FormControl.tsx'
+import { ShowcaseItem } from '../../../components/molecules/ShowcaseItem/ShowcaseItem.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
 
 const c = (text: string) => <Code size="md">{text}</Code>
 
 const FORM_CONTROL = "import { FormControl } from './components/molecules/FormControl/FormControl.tsx'"
-const TEXT_FIELD = "import { TextField } from './components/atoms/TextField/TextField.tsx'"
+const TEXT_INPUT = "import { TextInput } from './components/atoms/TextInput/TextInput.tsx'"
 
 export function FormControlOverviewPage() {
   return (
@@ -24,10 +26,41 @@ export function FormControlOverviewPage() {
       storybookId="molecules-formcontrol"
     >
       <p>
-        Use FormControl whenever you collect input. It keeps the layout the same in every form and sets the ARIA attributes
-        for you: you do not pass ids. The field inside it (a {c('TextField')}, {c('Textarea')}, {c('Select')} or{' '}
-        {c('Autocomplete.Input')}) reads them from the FormControl.
+        Use FormControl whenever you collect input. It does not draw an input: it wraps one. It adds the label, the required
+        mark, the caption and the validation message around a field, and links them to it, so you do not pass ids or ARIA
+        attributes. The field inside (a {c('TextInput')}, {c('Textarea')}, {c('Select')} or {c('Autocomplete.Input')}) reads
+        them from the FormControl.
       </p>
+
+      <DocsSection id="formcontrol-and-textinput" title="FormControl and TextInput">
+        <p>
+          They are different pieces, and they work together. The {c('TextInput')} is the box where people type. The{' '}
+          {c('FormControl')} is what is around the box.
+        </p>
+        <DocsTable
+          columns={['', 'FormControl', 'TextInput']}
+          rows={[
+            ['What it is', 'The label, caption and message around a field', 'The input box'],
+            ['Draws', 'Label, asterisk, caption, validation message', 'Border, value, placeholder, icons, button'],
+            ['Works alone', 'No: it needs a field inside', 'Yes, but it has no label, so pass aria-label'],
+            ['Works with', 'TextInput, Textarea, Select, Autocomplete', 'Any form, with or without FormControl'],
+          ]}
+        />
+        <DocsExample layout="row">
+          <ShowcaseItem title="TextInput alone" caption="Only the box">
+            <div style={{ width: '100%', maxWidth: '16rem' }}>
+              <TextInput aria-label="Name" defaultValue="Mona Lisa" />
+            </div>
+          </ShowcaseItem>
+          <ShowcaseItem title="Inside a FormControl" caption="Label, caption and message, all linked">
+            <FormControl required>
+              <FormControl.Label>Name</FormControl.Label>
+              <TextInput defaultValue="Mona Lisa" />
+              <FormControl.Caption>This will be publicly visible</FormControl.Caption>
+            </FormControl>
+          </ShowcaseItem>
+        </DocsExample>
+      </DocsSection>
 
       <DocsSection id="examples" title="React examples">
         <DocsSubsection id="default" title="Default">
@@ -36,16 +69,16 @@ export function FormControlOverviewPage() {
             click on it focuses the field.
           </p>
           <CodeExample
-            imports={[FORM_CONTROL, TEXT_FIELD]}
+            imports={[FORM_CONTROL, TEXT_INPUT]}
             name="DefaultFormControl"
             code={`<FormControl>
   <FormControl.Label>Name</FormControl.Label>
-  <TextField />
+  <TextInput />
 </FormControl>`}
           >
             <FormControl>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField />
+              <TextInput />
             </FormControl>
           </CodeExample>
         </DocsSubsection>
@@ -56,16 +89,16 @@ export function FormControlOverviewPage() {
             attribute, so the screen and the code say the same thing.
           </p>
           <CodeExample
-            imports={[FORM_CONTROL, TEXT_FIELD]}
+            imports={[FORM_CONTROL, TEXT_INPUT]}
             name="RequiredFormControl"
             code={`<FormControl required>
   <FormControl.Label>Name</FormControl.Label>
-  <TextField />
+  <TextInput />
 </FormControl>`}
           >
             <FormControl required>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField />
+              <TextInput />
             </FormControl>
           </CodeExample>
         </DocsSubsection>
@@ -77,18 +110,18 @@ export function FormControlOverviewPage() {
             {c('aria-invalid')} and the red border.
           </p>
           <CodeExample
-            imports={[FORM_CONTROL, TEXT_FIELD]}
+            imports={[FORM_CONTROL, TEXT_INPUT]}
             name="FormControlWithValidation"
             code={`<FormControl required>
   <FormControl.Label>Name</FormControl.Label>
-  <TextField defaultValue="Mona L!$a" />
+  <TextInput defaultValue="Mona L!$a" />
   <FormControl.Caption>This will be publicly visible</FormControl.Caption>
   <FormControl.Validation variant="danger">Names may not contain symbols</FormControl.Validation>
 </FormControl>`}
           >
             <FormControl required>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField defaultValue="Mona L!$a" />
+              <TextInput defaultValue="Mona L!$a" />
               <FormControl.Caption>This will be publicly visible</FormControl.Caption>
               <FormControl.Validation variant="danger">Names may not contain symbols</FormControl.Validation>
             </FormControl>
@@ -98,17 +131,17 @@ export function FormControlOverviewPage() {
         <DocsSubsection id="success" title="Success">
           <p>Use {c('variant="success"')} to confirm a value, like a name that is free. It does not change the field.</p>
           <CodeExample
-            imports={[FORM_CONTROL, TEXT_FIELD]}
+            imports={[FORM_CONTROL, TEXT_INPUT]}
             name="FormControlSuccess"
             code={`<FormControl>
   <FormControl.Label>Project name</FormControl.Label>
-  <TextField defaultValue="breu-ui" />
+  <TextInput defaultValue="breu-ui" />
   <FormControl.Validation variant="success">This name is available</FormControl.Validation>
 </FormControl>`}
           >
             <FormControl>
               <FormControl.Label>Project name</FormControl.Label>
-              <TextField defaultValue="breu-ui" />
+              <TextInput defaultValue="breu-ui" />
               <FormControl.Validation variant="success">This name is available</FormControl.Validation>
             </FormControl>
           </CodeExample>
@@ -117,16 +150,16 @@ export function FormControlOverviewPage() {
         <DocsSubsection id="disabled" title="Disabled">
           <p>{c('disabled')} on the FormControl turns off the field inside it.</p>
           <CodeExample
-            imports={[FORM_CONTROL, TEXT_FIELD]}
+            imports={[FORM_CONTROL, TEXT_INPUT]}
             name="DisabledFormControl"
             code={`<FormControl disabled>
   <FormControl.Label>Name</FormControl.Label>
-  <TextField defaultValue="Mona Lisa" />
+  <TextInput defaultValue="Mona Lisa" />
 </FormControl>`}
           >
             <FormControl disabled>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField defaultValue="Mona Lisa" />
+              <TextInput defaultValue="Mona Lisa" />
             </FormControl>
           </CodeExample>
         </DocsSubsection>
@@ -137,16 +170,16 @@ export function FormControlOverviewPage() {
             label leaves the screen, but a screen reader still reads it. Do not remove the label.
           </p>
           <CodeExample
-            imports={[FORM_CONTROL, TEXT_FIELD]}
+            imports={[FORM_CONTROL, TEXT_INPUT]}
             name="HiddenLabelFormControl"
             code={`<FormControl>
   <FormControl.Label visuallyHidden>Search</FormControl.Label>
-  <TextField placeholder="Search" />
+  <TextInput placeholder="Search" />
 </FormControl>`}
           >
             <FormControl>
               <FormControl.Label visuallyHidden>Search</FormControl.Label>
-              <TextField placeholder="Search" />
+              <TextInput placeholder="Search" />
             </FormControl>
           </CodeExample>
         </DocsSubsection>

@@ -12,7 +12,7 @@
     width: 100%;
   }
 
-  // Tamanhos: a altura, o texto e o espaço dos lados vêm da escala de controles, como no TextField.
+  // Tamanhos: a altura, o texto e o espaço dos lados vêm da escala de controles, como no TextInput.
   @each $step in (sm, md, lg, xl) {
     &--#{$step} &__trigger {
       height: breu.control($step);
@@ -50,6 +50,14 @@
     &:focus {
       border-color: breu.color(accent);
       box-shadow: 0 0 0 var(--line-width) breu.color(accent);
+    }
+
+    &[data-validation='success'] {
+      border-color: breu.color(success);
+
+      &:focus {
+        box-shadow: 0 0 0 var(--line-width) breu.color(success);
+      }
     }
 
     &[aria-invalid='true'] {

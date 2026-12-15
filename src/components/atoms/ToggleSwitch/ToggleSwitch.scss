@@ -1,0 +1,165 @@
+@use 'breu';
+
+// Medidas do DS: trilho 2.25 × 1.25rem, bolinha 1rem, a 0.125rem da borda. O pequeno: 1.75 × 1rem, bolinha 0.75rem.
+// Três colunas: o rótulo (com a legenda sob ele), o estado em texto e o trilho, que fica à direita.
+// A linha tem 1.5rem, o alvo mínimo de toque.
+.toggle-switch {
+  --track-width: 2.25rem;
+  --track-height: 1.25rem;
+  --knob: 1rem;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  width: 100%;
+  column-gap: breu.space(xs);
+  align-items: center;
+  font-size: var(--font-size-md);
+
+  &--sm {
+    --track-width: 1.75rem;
+    --track-height: 1rem;
+    --knob: 0.75rem;
+  }
+
+  // Com legenda, o trilho fica centrado na altura do rótulo e da legenda juntos.
+  &--captioned &__track {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  &--captioned &__status {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  &--captioned &__input {
+    inset-block-start: 50%;
+    translate: 0 -50%;
+  }
+
+  &__input {
+    position: absolute;
+    inset-block-start: calc((1.5rem - var(--track-height)) / 2);
+    inset-inline-end: 0;
+    width: var(--track-width);
+    height: var(--track-height);
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__track {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative;
+    flex-shrink: 0;
+    width: var(--track-width);
+    height: var(--track-height);
+    border-radius: breu.radius(full);
+    background: breu.color(track);
+    pointer-events: none;
+    transition: background breu.$duration-fast breu.$ease;
+
+    // Bolinha. Sem sombra: o Breu separa com cor, não com sombra.
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0.125rem;
+      left: 0.125rem;
+      width: var(--knob);
+      height: var(--knob);
+      border-radius: 50%;
+      background: var(--palette-neutral-0);
+      transition: transform var(--duration-base) var(--ease-standard);
+    }
+  }
+
+  &__label {
+    grid-column: 1;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(xs);
+    min-height: 1.5rem;
+    cursor: pointer;
+  }
+
+  // "On" ou "Off" em texto: o estado não depende só da cor.
+  &__status {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  &__status-on {
+    display: none;
+  }
+
+  &:has(&__input:checked) &__status-on {
+    display: inline;
+  }
+
+  &:has(&__input:checked) &__status-off {
+    display: none;
+  }
+
+  &__caption {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+  }
+
+  &:hover &__track {
+    background: breu.color(border-control);
+  }
+
+  // Ligado é verde (success), não o teal: o teal fica para link, foco e seleção.
+  // A bolinha usa o fundo da página, que contrasta com o verde nos dois temas.
+  &__input:checked ~ &__track {
+    background: breu.color(success);
+
+    &::after {
+      background: breu.color(bg);
+      transform: translateX(calc(var(--track-width) - var(--knob) - 0.25rem));
+    }
+  }
+
+  &:hover &__input:checked ~ &__track {
+    background: breu.color(success-hover);
+  }
+
+  // O input é quem recebe o foco; o anel aparece no desenho ao lado dele.
+  &__input:focus-visible ~ &__track {
+    outline: var(--outline-focus-width) solid breu.color(accent);
+    outline-offset: var(--outline-focus-offset);
+  }
+
+  &__input:disabled ~ &__track {
+    opacity: 0.45;
+  }
+
+  &__input:disabled,
+  &__input:disabled ~ &__label {
+    cursor: not-allowed;
+  }
+
+  &__input:disabled ~ &__label {
+    color: breu.color(text-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__track,
+    &__track::after {
+      transition-duration: 0.01ms;
+    }
+  }
+}

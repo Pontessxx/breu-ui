@@ -20,7 +20,7 @@ export function CheckboxGuidelinesPage() {
       <p>
         Use a checkbox when people can pick none, one or several options from a short list, or turn one setting on or off
         with a Save step after. For exactly one choice from a list, use Radio. For a setting that applies the moment it
-        changes, use Switch.
+        changes, use ToggleSwitch.
       </p>
 
       <DocsSection id="anatomy" title="Anatomy">

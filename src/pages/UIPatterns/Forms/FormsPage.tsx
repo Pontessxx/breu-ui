@@ -2,11 +2,11 @@ import { HeartPulse, House, Music, ShoppingCart } from 'lucide-react'
 import { useState } from 'react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
-import { Switch } from '../../../components/atoms/Switch/Switch.tsx'
+import { ToggleSwitch } from '../../../components/atoms/ToggleSwitch/ToggleSwitch.tsx'
 import { Radio } from '../../../components/atoms/Radio/Radio.tsx'
 import { Select } from '../../../components/atoms/Select/Select.tsx'
 import { Textarea } from '../../../components/atoms/Textarea/Textarea.tsx'
-import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
+import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
 import { AnatomyDiagram } from '../../../components/molecules/AnatomyDiagram/AnatomyDiagram.tsx'
 import { ActionList } from '../../../components/molecules/ActionList/ActionList.tsx'
 import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.tsx'
@@ -30,11 +30,11 @@ function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
     <>
       <FormControl>
         <FormControl.Label>Name</FormControl.Label>
-        <TextField defaultValue="Mona Lisa" />
+        <TextInput defaultValue="Mona Lisa" />
       </FormControl>
       <FormControl>
         <FormControl.Label>GitHub handle</FormControl.Label>
-        <TextField defaultValue="monalisa" />
+        <TextInput defaultValue="monalisa" />
       </FormControl>
       <FieldGroup legend="Preferred component interface">
         <Radio name={`${name}-interface`} defaultChecked>Figma library</Radio>
@@ -118,7 +118,7 @@ export function FormsPage() {
                   </span>
                 ),
               },
-              { left: 'Input', children: <TextField aria-label="Name" aria-invalid="true" defaultValue="Mona L!$a" readOnly /> },
+              { left: 'Input', children: <TextInput aria-label="Name" aria-invalid="true" defaultValue="Mona L!$a" readOnly /> },
               { left: 'Validation', children: <InlineMessage variant="danger">Names may not contain symbols</InlineMessage> },
               { left: 'Caption', children: <p className="form-control__caption">This will be publicly visible</p> },
             ]}
@@ -162,7 +162,7 @@ export function FormsPage() {
           <DocsExample>
             <FormControl required>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField />
+              <TextInput />
             </FormControl>
           </DocsExample>
         </DocsSubsection>
@@ -183,12 +183,12 @@ export function FormsPage() {
           <DocsExample layout="row">
             <FormControl>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField />
+              <TextInput />
               <FormControl.Caption>This will be publicly visible</FormControl.Caption>
             </FormControl>
             <FormControl>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField />
+              <TextInput />
               <FormControl.Caption>Enter your name</FormControl.Caption>
             </FormControl>
           </DocsExample>
@@ -210,7 +210,7 @@ export function FormsPage() {
           <DocsExample>
             <FormControl required>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField defaultValue="Mona L!$a" />
+              <TextInput defaultValue="Mona L!$a" />
               <FormControl.Validation variant="danger">Names may not contain symbols</FormControl.Validation>
             </FormControl>
           </DocsExample>
@@ -235,7 +235,7 @@ export function FormsPage() {
             <ShowcaseItem title="Text input">
               <FormControl>
                 <FormControl.Label>Name</FormControl.Label>
-                <TextField defaultValue="Mona Lisa" />
+                <TextInput defaultValue="Mona Lisa" />
               </FormControl>
             </ShowcaseItem>
           </DocsExample>
@@ -292,10 +292,10 @@ export function FormsPage() {
                 <Checkbox>Environments</Checkbox>
               </FieldGroup>
             </ShowcaseItem>
-            <ShowcaseItem title="Switch">
+            <ShowcaseItem title="ToggleSwitch">
               <FieldGroup legend="Reminders">
-                <Switch defaultChecked>Interview reminders</Switch>
-                <Switch>Weekly summary</Switch>
+                <ToggleSwitch defaultChecked>Interview reminders</ToggleSwitch>
+                <ToggleSwitch>Weekly summary</ToggleSwitch>
               </FieldGroup>
             </ShowcaseItem>
           </DocsExample>
@@ -339,14 +339,14 @@ export function FormsPage() {
               <div className="forms-page__sizing-row">
                 <FormControl width="12rem">
                   <FormControl.Label>First name</FormControl.Label>
-                  <TextField defaultValue="Mona" />
+                  <TextInput defaultValue="Mona" />
                 </FormControl>
                 <span className="forms-page__note">Default width, because it is unlikely to need more space</span>
               </div>
               <div className="forms-page__sizing-row">
                 <FormControl width="9rem">
                   <FormControl.Label>Date of birth</FormControl.Label>
-                  <TextField defaultValue="10/19/2007" />
+                  <TextInput defaultValue="10/19/2007" />
                 </FormControl>
                 <span className="forms-page__note">Sized to fit 10 characters</span>
               </div>
@@ -363,7 +363,7 @@ export function FormsPage() {
               <div className="forms-page__sizing-row">
                 <FormControl width="100%">
                   <FormControl.Label>Email address</FormControl.Label>
-                  <TextField defaultValue="monalisa@example.com" />
+                  <TextInput defaultValue="monalisa@example.com" />
                 </FormControl>
                 <span className="forms-page__note">Widened to fit long addresses</span>
               </div>
@@ -400,7 +400,7 @@ export function FormsPage() {
           <DocsExample layout="row">
             {(['sm', 'md', 'lg', 'xl'] as const).map((step) => (
               <ShowcaseItem key={step} title={step}>
-                <TextField controlSize={step} aria-label={`Size ${step}`} defaultValue="Mona Lisa" />
+                <TextInput controlSize={step} aria-label={`Size ${step}`} defaultValue="Mona Lisa" />
               </ShowcaseItem>
             ))}
           </DocsExample>
@@ -439,12 +439,12 @@ export function FormsPage() {
           <DocsExample layout="row">
             <FormControl>
               <FormControl.Label>Email</FormControl.Label>
-              <TextField defaultValue="mona@" />
+              <TextInput defaultValue="mona@" />
               <FormControl.Validation variant="danger">Enter an email like name@example.com</FormControl.Validation>
             </FormControl>
             <FormControl>
               <FormControl.Label>Project name</FormControl.Label>
-              <TextField defaultValue="breu-ui" />
+              <TextInput defaultValue="breu-ui" />
               <FormControl.Validation variant="success">This name is available</FormControl.Validation>
             </FormControl>
           </DocsExample>
@@ -489,17 +489,17 @@ export function FormsPage() {
             </Callout>
             <FormControl id="demo-name" required>
               <FormControl.Label>Name</FormControl.Label>
-              <TextField />
+              <TextInput />
               <FormControl.Validation variant="danger">Enter your name</FormControl.Validation>
             </FormControl>
             <FormControl id="demo-email" required>
               <FormControl.Label>Email</FormControl.Label>
-              <TextField />
+              <TextInput />
               <FormControl.Validation variant="danger">Enter an email like name@example.com</FormControl.Validation>
             </FormControl>
             <FormControl id="demo-phone" required>
               <FormControl.Label>Phone</FormControl.Label>
-              <TextField />
+              <TextInput />
               <FormControl.Validation variant="danger">Enter a phone number with the area code</FormControl.Validation>
             </FormControl>
           </DocsExample>
@@ -552,7 +552,7 @@ export function FormsPage() {
         <DocsTable
           columns={['Component', 'Use', 'In Breu']}
           rows={[
-            [c('TextField'), 'A single line of text', 'Ready'],
+            [c('TextInput'), 'A single line of text', 'Ready'],
             [c('Textarea'), 'Several lines of text', 'Ready'],
             [c('Checkbox'), 'Several choices from a short list', 'Ready'],
             [c('Radio'), 'One choice from a short list', 'Ready'],
@@ -560,7 +560,7 @@ export function FormsPage() {
             [c('FieldGroup'), 'Groups checkboxes or radios under one title', 'Ready'],
             [c('FormControl'), 'Joins label, input, caption and validation', 'Ready'],
             [c('SegmentedControl'), 'Pick one view or period', 'Ready'],
-            [c('Switch'), 'On and off, with an immediate effect', 'Ready'],
+            [c('ToggleSwitch'), 'On and off, with an immediate effect', 'Ready'],
             [c('Autocomplete'), 'Suggests values while the person types', 'Ready'],
             [c('ActionMenu'), 'A button that opens a list of actions', 'Ready'],
           ]}

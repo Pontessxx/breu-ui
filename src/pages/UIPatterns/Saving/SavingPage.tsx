@@ -1,12 +1,12 @@
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
-import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
+import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
 import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { InlineMessage } from '../../../components/molecules/InlineMessage/InlineMessage.tsx'
 import { SegmentedControl } from '../../../components/molecules/SegmentedControl/SegmentedControl.tsx'
-import { Switch } from '../../../components/atoms/Switch/Switch.tsx'
+import { ToggleSwitch } from '../../../components/atoms/ToggleSwitch/ToggleSwitch.tsx'
 import { ShowcaseItem } from '../../../components/molecules/ShowcaseItem/ShowcaseItem.tsx'
 import { Toast } from '../../../components/molecules/Toast/Toast.tsx'
 import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
@@ -45,8 +45,8 @@ export function SavingPage() {
         </p>
         <DocsExample layout="row">
           <div className="saving-page__form">
-            <TextField aria-label="Display name" defaultValue="Ana Souza" />
-            <TextField aria-label="Bio" placeholder="Bio" />
+            <TextInput aria-label="Display name" defaultValue="Ana Souza" />
+            <TextInput aria-label="Bio" placeholder="Bio" />
             <div className="saving-page__actions">
               <SampleButton kind="primary">Save public profile</SampleButton>
             </div>
@@ -227,7 +227,7 @@ export function SavingPage() {
           <DocsExample layout="row">
             <div className="saving-page__dialog">
               <p className="saving-page__title">Add SSH key</p>
-              <TextField aria-label="Key" placeholder="Paste your key" />
+              <TextInput aria-label="Key" placeholder="Paste your key" />
               <div className="saving-page__actions saving-page__actions--end">
                 <SampleButton kind="secondary">Cancel</SampleButton>
                 <SampleButton kind="primary">Add key</SampleButton>
@@ -241,7 +241,7 @@ export function SavingPage() {
           </p>
           <DocsExample layout="row">
             <div className="saving-page__form">
-              <TextField aria-label="Title" defaultValue="Fix the loading state of the table" />
+              <TextInput aria-label="Title" defaultValue="Fix the loading state of the table" />
               <div className="saving-page__actions">
                 <SampleButton kind="primary">Save</SampleButton>
                 <SampleButton kind="secondary">Cancel</SampleButton>
@@ -264,7 +264,7 @@ export function SavingPage() {
           </p>
           <DocsExample layout="row">
             <div className="saving-page__row">
-              <Switch defaultChecked>Interview reminders</Switch>
+              <ToggleSwitch defaultChecked>Interview reminders</ToggleSwitch>
             </div>
             <div className="saving-page__row">
               <span>Notifications</span>

@@ -22,6 +22,7 @@ export function ComponentStatusPage() {
         <DocsTable
           columns={['Component', 'Use']}
           rows={[
+            [c('TextInputWithTokens'), 'A text input for a value that is a list'],
             [c('Token'), 'A removable pill that shows a chosen value'],
             [c('Spinner'), 'An indeterminate loading indicator'],
             [c('Skeleton'), 'The shape of content that is loading'],
@@ -43,15 +44,14 @@ export function ComponentStatusPage() {
           rows={[
             [c('Button'), 'Primary, secondary, ghost and danger actions, in sizes sm to xl'],
             [c('IconButton'), 'A button with only an icon, with the same variants and sizes'],
-            [c('TextField'), 'One line of text, in sizes sm to xl'],
+            [c('TextInput'), 'One line of text, in sizes sm to xl'],
             [c('Textarea'), 'Text with several lines'],
             [c('Checkbox'), 'Several choices from a short list'],
             [c('Radio'), 'One choice from a short list'],
-            [c('Switch'), 'On and off, with an immediate effect'],
+            [c('ToggleSwitch'), 'On and off, with an immediate effect'],
             [c('Select'), 'One choice from a list, with the Breu dropdown'],
             [c('SegmentedControl'), 'One choice among a few, like a period or a view'],
-            [c('SearchField'), 'A field to search or filter'],
-            [c('FormControl'), 'Label, caption and validation around a field'],
+            [c('FormControl'), 'The label, caption and validation around a field'],
             [c('Callout'), 'An alert in four states: info, success, warning and danger'],
             [c('InlineMessage'), 'A short message next to a field or an action'],
             [c('Toast'), 'A quick confirmation, with an optional undo'],

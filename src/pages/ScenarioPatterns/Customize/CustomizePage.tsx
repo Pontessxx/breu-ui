@@ -1,6 +1,6 @@
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
-import { Switch } from '../../../components/atoms/Switch/Switch.tsx'
+import { ToggleSwitch } from '../../../components/atoms/ToggleSwitch/ToggleSwitch.tsx'
 import { DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { SegmentedControl } from '../../../components/molecules/SegmentedControl/SegmentedControl.tsx'
@@ -26,7 +26,7 @@ export function CustomizePage() {
       ]}
       guidelines={[
         <>Check whether the preference already exists somewhere else before adding a new one.</>,
-        <>Use the lightest control: a {c('Switch')} or a {c('SegmentedControl')} for a small choice, a dialog for several options or to reorder things.</>,
+        <>Use the lightest control: a {c('ToggleSwitch')} or a {c('SegmentedControl')} for a small choice, a dialog for several options or to reorder things.</>,
         <>Match saving to the control: a switch and a segmented control save at once; checkboxes, radios and fields need a save button. See the Saving pattern.</>,
         <>Hide advanced options behind progressive disclosure.</>,
         <>If the change is out of view, announce it in a live region. If the save fails, keep the choice and show a {c('Callout')} in the danger state.</>,
@@ -49,7 +49,7 @@ export function CustomizePage() {
           dont="Auto-save a group of checkboxes."
           doSample={
             <Sample column>
-              <Switch defaultChecked>Interview reminders</Switch>
+              <ToggleSwitch defaultChecked>Interview reminders</ToggleSwitch>
               <SegmentedControl aria-label="Chart period"><SegmentedControl.Button>6M</SegmentedControl.Button><SegmentedControl.Button>12M</SegmentedControl.Button></SegmentedControl>
             </Sample>
           }

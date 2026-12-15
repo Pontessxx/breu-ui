@@ -25,7 +25,7 @@ export function AutocompleteGuidelinesPage() {
             <b>Label.</b> Required. It can be visually hidden, but it never goes away.
           </li>
           <li>
-            <b>Input.</b> A text field, with the same sizes and states as the TextField.
+            <b>Input.</b> A text field, with the same sizes and states as the TextInput.
           </li>
           <li>
             <b>Overlay.</b> The box under the field. It appears while there is something to show.

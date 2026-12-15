@@ -350,7 +350,7 @@ const canAdd = query !== '' && !items.some((item) => item.text.toLowerCase() ===
         </DocsSubsection>
         <DocsSubsection id="autocomplete-input" title="Autocomplete.Input">
           <p>
-            Takes the props of a TextField, like {c('id')}, {c('placeholder')} and {c('aria-invalid')}. Inside a{' '}
+            Takes the props of a TextInput, like {c('id')}, {c('placeholder')} and {c('aria-invalid')}. Inside a{' '}
             {c('FormControl')} it gets the label, the caption and the error with no extra props.
           </p>
           <DocsTable

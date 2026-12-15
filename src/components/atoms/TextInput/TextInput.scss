@@ -1,0 +1,183 @@
+@use 'breu';
+
+.text-input {
+  width: 100%;
+  height: breu.control(md);
+  padding-inline: var(--control-md-padding-inline-normal);
+  border: var(--line-width) solid breu.color(border-control);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+  color: breu.color(text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  outline: none;
+  transition:
+    border-color breu.$duration-fast breu.$ease,
+    background breu.$duration-fast breu.$ease,
+    box-shadow breu.$duration-fast breu.$ease;
+
+  // Tamanhos: a altura, o texto e o espaço dos lados vêm da escala de controles.
+  @each $step in (sm, md, lg, xl) {
+    &--#{$step} {
+      height: breu.control($step);
+      padding-inline: var(--control-#{$step}-padding-inline-normal);
+      font-size: var(--font-size-#{$step});
+    }
+  }
+
+  // Placeholder é texto: precisa de 4.5:1. O `text-disabled` não chega.
+  &::placeholder {
+    color: breu.color(text-muted);
+  }
+
+  &:hover:not(:focus, :disabled) {
+    border-color: breu.color(text-muted);
+    background: breu.color(bg-hover);
+  }
+
+  &:focus {
+    border-color: breu.color(accent);
+    box-shadow: 0 0 0 var(--line-width) breu.color(accent);
+  }
+
+  &[data-validation='success'] {
+    border-color: breu.color(success);
+
+    &:focus {
+      box-shadow: 0 0 0 var(--line-width) breu.color(success);
+    }
+  }
+
+  &[aria-invalid='true'] {
+    border-color: breu.color(danger);
+
+    &:focus {
+      box-shadow: 0 0 0 var(--line-width) breu.color(danger);
+    }
+  }
+
+  &:disabled {
+    border-color: breu.color(border);
+    background: breu.color(bg-subtle);
+    color: breu.color(text-disabled);
+  }
+}
+
+// Com um ícone, um texto, um botão ou o spinner dentro, a caixa passa a ser o `.text-input-box`
+// e o input fica sem borda dentro dela.
+.text-input-box {
+  display: flex;
+  align-items: center;
+  gap: breu.space(xs);
+  width: 100%;
+  height: breu.control(md);
+  padding-inline: var(--control-md-padding-inline-normal);
+  border: var(--line-width) solid breu.color(border-control);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+  color: breu.color(text);
+  transition:
+    border-color breu.$duration-fast breu.$ease,
+    background breu.$duration-fast breu.$ease,
+    box-shadow breu.$duration-fast breu.$ease;
+
+  @each $step in (sm, md, lg, xl) {
+    &--#{$step} {
+      height: breu.control($step);
+      padding-inline: var(--control-#{$step}-padding-inline-normal);
+      font-size: var(--font-size-#{$step});
+    }
+  }
+
+  &:hover:not(:focus-within, &--disabled) {
+    border-color: breu.color(text-muted);
+    background: breu.color(bg-hover);
+  }
+
+  &:focus-within {
+    border-color: breu.color(accent);
+    box-shadow: 0 0 0 var(--line-width) breu.color(accent);
+  }
+
+  &--success {
+    border-color: breu.color(success);
+
+    &:focus-within {
+      border-color: breu.color(success);
+      box-shadow: 0 0 0 var(--line-width) breu.color(success);
+    }
+  }
+
+  &--invalid {
+    border-color: breu.color(danger);
+
+    &:focus-within {
+      border-color: breu.color(danger);
+      box-shadow: 0 0 0 var(--line-width) breu.color(danger);
+    }
+  }
+
+  &--disabled {
+    border-color: breu.color(border);
+    background: breu.color(bg-subtle);
+    color: breu.color(text-disabled);
+  }
+
+  &__visual {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: breu.color(text-muted);
+  }
+
+  &__icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  // Um texto curto, como "$" ou "%", no tamanho do campo.
+  &__visual--text {
+    font-size: inherit;
+  }
+
+  // Texto só para leitores de tela.
+  &__status {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // O botão de dentro encosta na borda do campo.
+  .button {
+    margin-inline-end: calc(breu.space(xs) * -1);
+  }
+}
+
+.text-input--bare {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  &:hover:not(:focus, :disabled),
+  &:focus,
+  &[aria-invalid='true'],
+  &[aria-invalid='true']:focus,
+  &[data-validation='success'],
+  &[data-validation='success']:focus,
+  &:disabled {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.text-input--mono {
+  font-family: var(--font-mono);
+}

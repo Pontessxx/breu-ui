@@ -1,5 +1,5 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
-import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
+import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { FormControl } from '../../../components/molecules/FormControl/FormControl.tsx'
@@ -60,14 +60,14 @@ export function FormControlGuidelinesPage() {
             doSample={
               <FormControl>
                 <FormControl.Label>Name</FormControl.Label>
-                <TextField />
+                <TextInput />
                 <FormControl.Caption>This will be publicly visible</FormControl.Caption>
               </FormControl>
             }
             dontSample={
               <FormControl>
                 <FormControl.Label>Name</FormControl.Label>
-                <TextField />
+                <TextInput />
                 <FormControl.Caption>Enter your name</FormControl.Caption>
               </FormControl>
             }

@@ -7,7 +7,7 @@ type TokenProps = {
   children: string
   /** Mostra o botão de remover e roda ao clicar nele. Sem isso, o token só informa. */
   onRemove?: (event: MouseEvent<HTMLButtonElement>) => void
-  size?: 'sm' | 'md'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
 }
 
 /** Uma pílula com um valor escolhido. Com `onRemove`, ganha um × para tirá-lo. */

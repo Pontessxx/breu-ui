@@ -12,6 +12,22 @@
   font-size: var(--font-size-md);
   line-height: var(--line-height-md);
   resize: vertical;
+
+  &--resize-none {
+    resize: none;
+  }
+
+  &--resize-both {
+    resize: both;
+  }
+
+  &--resize-horizontal {
+    resize: horizontal;
+  }
+
+  &--resize-vertical {
+    resize: vertical;
+  }
   outline: none;
   transition:
     border-color breu.$duration-fast breu.$ease,
@@ -33,6 +49,14 @@
     box-shadow: 0 0 0 var(--line-width) breu.color(accent);
   }
 
+  &[data-validation='success'] {
+    border-color: breu.color(success);
+
+    &:focus {
+      box-shadow: 0 0 0 var(--line-width) breu.color(success);
+    }
+  }
+
   &[aria-invalid='true'] {
     border-color: breu.color(danger);
 
@@ -46,5 +70,33 @@
     background: breu.color(bg-subtle);
     color: breu.color(text-disabled);
     resize: none;
+  }
+}
+
+// Com `characterLimit`, a caixa ganha a contagem logo abaixo.
+.textarea-box {
+  position: relative;
+  width: 100%;
+
+  &__counter {
+    margin: breu.space(2xs) 0 0;
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+
+    &--over {
+      color: breu.color(danger);
+    }
+  }
+
+  // Lido só por leitores de tela. A contagem visível fica escondida deles, para não repetir a cada tecla.
+  &__live {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    margin: calc(var(--line-width) * -1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

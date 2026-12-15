@@ -1,11 +1,110 @@
-import type { TextareaHTMLAttributes } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import type { ChangeEvent, CSSProperties, Ref, TextareaHTMLAttributes } from 'react'
 import { useFormControlProps } from '../../../hooks/FormControlContext.ts'
 import './Textarea.scss'
 
-type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>
+type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  /** Em quais direções a caixa pode ser redimensionada. O padrão é `vertical`. */
+  resize?: 'none' | 'both' | 'horizontal' | 'vertical'
+  /** A caixa cresce com o texto, em vez de rolar. Use com `maxHeight` para ela não crescer sem fim. */
+  autoSize?: boolean
+  /** A altura mínima, em rem, como `6rem`. */
+  minHeight?: string
+  /** A altura máxima, em rem, como `16rem`. O texto que passar disso rola. */
+  maxHeight?: string
+  /** O máximo de caracteres. Mostra quantos faltam, ou quantos passaram. O campo não bloqueia a digitação. */
+  characterLimit?: number
+  /** Só informa aria-invalid e a cor da borda. Para a mensagem, use `FormControl.Validation`. */
+  validationStatus?: 'error' | 'success'
+  ref?: Ref<HTMLTextAreaElement>
+}
 
-/** Texto de várias linhas. Segue as mesmas regras de erro do TextField: `aria-invalid="true"`. */
-export function Textarea({ className = '', rows = 3, ...props }: TextareaProps) {
-  const control = useFormControlProps(props)
-  return <textarea className={`textarea ${className}`.trim()} rows={rows} {...props} {...control} />
+/**
+ * Texto de várias linhas. Só a caixa: o rótulo, a legenda e a mensagem vêm do `FormControl`.
+ * Para marcar erro, use `aria-invalid="true"` (ou `validationStatus`), como no TextInput.
+ */
+export function Textarea({
+  className = '',
+  rows = 3,
+  resize = 'vertical',
+  autoSize = false,
+  minHeight,
+  maxHeight,
+  characterLimit,
+  validationStatus,
+  onChange,
+  style,
+  ref,
+  ...props
+}: TextareaProps) {
+  const own = useRef<HTMLTextAreaElement | null>(null)
+  const counterId = useId()
+  const [length, setLength] = useState(String(props.value ?? props.defaultValue ?? '').length)
+  const [announce, setAnnounce] = useState('')
+  const control = useFormControlProps({
+    ...props,
+    'aria-invalid': validationStatus === 'error' ? true : props['aria-invalid'],
+    'data-validation': validationStatus === 'success' ? 'success' : undefined,
+  })
+
+  const controlled = props.value !== undefined
+  const count = controlled ? String(props.value).length : length
+  const over = characterLimit !== undefined && count > characterLimit
+
+  // Com autoSize, a altura segue o conteúdo. É medida na hora: não existe valor fixo para ela.
+  useLayoutEffect(() => {
+    const node = own.current
+    if (!autoSize || !node) return
+    node.style.height = 'auto'
+    // O scrollHeight não conta a borda, então ela entra na conta.
+    node.style.height = `${node.scrollHeight + (node.offsetHeight - node.clientHeight)}px`
+  }, [autoSize, count, props.value])
+
+  // Quem usa leitor de tela ouve o restante só depois de uma pausa, não a cada tecla.
+  useEffect(() => {
+    if (characterLimit === undefined) return
+    const timer = setTimeout(() => {
+      const left = characterLimit - count
+      setAnnounce(left >= 0 ? `${left} characters remaining` : `${-left} characters over the limit`)
+    }, 600)
+    return () => clearTimeout(timer)
+  }, [characterLimit, count])
+
+  const setRef = (node: HTMLTextAreaElement | null) => {
+    own.current = node
+    if (typeof ref === 'function') ref(node)
+    else if (ref) ref.current = node
+  }
+
+  const describedBy = [control['aria-describedby'], characterLimit !== undefined ? counterId : undefined].filter(Boolean).join(' ') || undefined
+  const textarea = (
+    <textarea
+      {...props}
+      {...control}
+      ref={setRef}
+      aria-invalid={over ? true : control['aria-invalid']}
+      aria-describedby={describedBy}
+      className={`textarea textarea--resize-${autoSize ? 'none' : resize} ${className}`.trim()}
+      rows={rows}
+      style={{ minHeight, maxHeight, ...style } as CSSProperties}
+      onChange={(event: ChangeEvent<HTMLTextAreaElement>) => {
+        setLength(event.target.value.length)
+        onChange?.(event)
+      }}
+    />
+  )
+
+  if (characterLimit === undefined) return textarea
+  const left = characterLimit - count
+  return (
+    <div className="textarea-box">
+      {textarea}
+      <p id={counterId} className={`textarea-box__counter${over ? ' textarea-box__counter--over' : ''}`}>
+        <span aria-hidden="true">{left >= 0 ? `${left} characters remaining` : `${-left} characters over the limit`}</span>
+        <span className="textarea-box__live" role="status">
+          {announce}
+        </span>
+      </p>
+    </div>
+  )
 }

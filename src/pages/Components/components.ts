@@ -36,13 +36,13 @@ export const componentGroups: ComponentGroup[] = [
     items: [
       entry('Autocomplete', 'Filters a list as you type, and can add a new value.', 'Experimental', true),
       entry('Checkbox', 'Chooses several options from a short list.', 'Ready', true),
-      entry('FormControl', 'Joins a label, a caption and a message to a field.', 'Ready', true),
+      entry('FormControl', 'Wraps a field with a label, a caption and a message.', 'Ready', true),
       entry('Radio', 'Chooses one option from a short list.', 'Ready', true),
-      entry('SearchField', 'A field to search or filter.'),
       entry('Select', 'Chooses one option from a list, with the Breu dropdown.', 'Ready', true),
-      entry('Switch', 'Turns something on or off, with an immediate effect.'),
-      entry('Textarea', 'Text with several lines.'),
-      entry('TextField', 'One line of text, in four sizes.'),
+      entry('Textarea', 'Text with several lines.', 'Ready', true),
+      entry('TextInput', 'One line of text, in four sizes.', 'Ready', true),
+      entry('TextInputWithTokens', 'A text input for a value that is a list.', 'Experimental', true),
+      entry('ToggleSwitch', 'Turns something on or off, with an immediate effect.', 'Ready', true),
     ],
   },
   {

@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
-import { TextField } from '../../../components/atoms/TextField/TextField.tsx'
+import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
 import { DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { FormControl } from '../../../components/molecules/FormControl/FormControl.tsx'
@@ -26,7 +26,7 @@ export function CreatePage() {
         'Create a saved report.',
       ]}
       guidelines={[
-        <>Match the surface to the task: an inline row or a {c('TextField')} for one value, a dialog for a few fields, a page for a large or multi-step form.</>,
+        <>Match the surface to the task: an inline row or a {c('TextInput')} for one value, a dialog for a few fields, a page for a large or multi-step form.</>,
         <>Use a {c('Button')} with the {c('Plus')} icon for a generic create, with a name that says what it creates, like “New budget”.</>,
         <>Wrap each field in a {c('FormControl')}. The submit button is primary, says the action, like “Create budget”, and stays enabled.</>,
         <>Show the loading state on the button while it saves. Follow the Saving and Loading patterns.</>,
@@ -42,7 +42,7 @@ export function CreatePage() {
           dont="Open a full page to ask for a single name."
           doSample={
             <Sample>
-              <TextField aria-label="Category name" placeholder="Category name" controlSize="sm" />
+              <TextInput aria-label="Category name" placeholder="Category name" controlSize="sm" />
               <Button size="sm" variant="primary">Add category</Button>
             </Sample>
           }
@@ -72,7 +72,7 @@ export function CreatePage() {
             <Sample column>
               <FormControl width="16rem">
                 <FormControl.Label>Budget name</FormControl.Label>
-                <TextField defaultValue="Groceries" />
+                <TextInput defaultValue="Groceries" />
               </FormControl>
               <div className="scenario-actions">
                 <Button variant="primary">Create budget</Button>
