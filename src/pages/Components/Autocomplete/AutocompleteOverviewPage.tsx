@@ -20,21 +20,20 @@ const BRANCHES_CODE = `const branches = ['autocomplete-tests', 'a11y-improvement
 function SingleExample() {
   const [selected, setSelected] = useState<string[]>([])
   return (
-    <div style={{ minHeight: '14rem', width: '20rem' }}>
-      <FormControl label="Branch">
-        {(props) => (
-          <Autocomplete>
-            <Autocomplete.Input {...props} placeholder="Find a branch" />
-            <Autocomplete.Overlay>
-              <Autocomplete.Menu
-                aria-label="Branches"
-                items={branches}
-                selectedItemIds={selected}
-                onSelectedChange={(item) => setSelected([(item as AutocompleteItem).id])}
-              />
-            </Autocomplete.Overlay>
-          </Autocomplete>
-        )}
+    <div style={{ minHeight: '14rem', width: '100%', maxWidth: '20rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <FormControl>
+        <FormControl.Label>Branch</FormControl.Label>
+        <Autocomplete>
+          <Autocomplete.Input placeholder="Find a branch" />
+          <Autocomplete.Overlay>
+            <Autocomplete.Menu
+              aria-label="Branches"
+              items={branches}
+              selectedItemIds={selected}
+              onSelectedChange={(item) => setSelected([(item as AutocompleteItem).id])}
+            />
+          </Autocomplete.Overlay>
+        </Autocomplete>
       </FormControl>
     </div>
   )
@@ -43,22 +42,22 @@ function SingleExample() {
 function MultipleExample() {
   const [selected, setSelected] = useState<string[]>(['main'])
   return (
-    <div style={{ minHeight: '14rem', width: '20rem' }}>
-      <FormControl label="Branches" caption={`${selected.length} selected`}>
-        {(props) => (
-          <Autocomplete>
-            <Autocomplete.Input {...props} placeholder="Find branches" />
-            <Autocomplete.Overlay>
-              <Autocomplete.Menu
-                aria-label="Branches"
-                selectionVariant="multiple"
-                items={branches}
-                selectedItemIds={selected}
-                onSelectedChange={(items) => setSelected((items as AutocompleteItem[]).map((item) => item.id))}
-              />
-            </Autocomplete.Overlay>
-          </Autocomplete>
-        )}
+    <div style={{ minHeight: '14rem', width: '100%', maxWidth: '20rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <FormControl>
+        <FormControl.Label>Branches</FormControl.Label>
+        <Autocomplete>
+          <Autocomplete.Input placeholder="Find branches" />
+          <Autocomplete.Overlay>
+            <Autocomplete.Menu
+              aria-label="Branches"
+              selectionVariant="multiple"
+              items={branches}
+              selectedItemIds={selected}
+              onSelectedChange={(items) => setSelected((items as AutocompleteItem[]).map((item) => item.id))}
+            />
+          </Autocomplete.Overlay>
+        </Autocomplete>
+        <FormControl.Caption>{`${selected.length} selected`}</FormControl.Caption>
       </FormControl>
     </div>
   )
@@ -67,27 +66,25 @@ function MultipleExample() {
 function TokensExample() {
   const [selected, setSelected] = useState<string[]>(['main', 'release'])
   return (
-    <div style={{ minHeight: '14rem', width: '20rem' }}>
-      <FormControl label="Branches">
-        {(props) => (
-          <Autocomplete>
-            <Autocomplete.Input
-              {...props}
-              placeholder="Find branches"
-              tokens={branches.filter((item) => selected.includes(item.id))}
-              onTokenRemove={(id) => setSelected((ids) => ids.filter((value) => value !== id))}
+    <div style={{ minHeight: '14rem', width: '100%', maxWidth: '20rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <FormControl>
+        <FormControl.Label>Branches</FormControl.Label>
+        <Autocomplete>
+          <Autocomplete.Input
+            placeholder="Find branches"
+            tokens={branches.filter((item) => selected.includes(item.id))}
+            onTokenRemove={(id) => setSelected((ids) => ids.filter((value) => value !== id))}
+          />
+          <Autocomplete.Overlay>
+            <Autocomplete.Menu
+              aria-label="Branches"
+              selectionVariant="multiple"
+              items={branches}
+              selectedItemIds={selected}
+              onSelectedChange={(items) => setSelected((items as AutocompleteItem[]).map((item) => item.id))}
             />
-            <Autocomplete.Overlay>
-              <Autocomplete.Menu
-                aria-label="Branches"
-                selectionVariant="multiple"
-                items={branches}
-                selectedItemIds={selected}
-                onSelectedChange={(items) => setSelected((items as AutocompleteItem[]).map((item) => item.id))}
-              />
-            </Autocomplete.Overlay>
-          </Autocomplete>
-        )}
+          </Autocomplete.Overlay>
+        </Autocomplete>
       </FormControl>
     </div>
   )
@@ -99,26 +96,25 @@ function AddNewExample() {
   const query = value.trim()
   const canAdd = query !== '' && !items.some((item) => item.text.toLowerCase() === query.toLowerCase())
   return (
-    <div style={{ minHeight: '14rem', width: '20rem' }}>
-      <FormControl label="Branch">
-        {(props) => (
-          <Autocomplete>
-            <Autocomplete.Input {...props} value={value} onChange={(event) => setValue(event.target.value)} />
-            <Autocomplete.Overlay>
-              <Autocomplete.Menu
-                aria-label="Branches"
-                items={items}
-                selectedItemIds={[]}
-                addNewItem={
-                  canAdd
-                    ? { id: query, text: `Add “${query}”`, handleAddItem: (item) => setItems([...items, { id: item.id, text: item.id }]) }
-                    : undefined
-                }
-                onSelectedChange={(item) => setValue((item as AutocompleteItem).text)}
-              />
-            </Autocomplete.Overlay>
-          </Autocomplete>
-        )}
+    <div style={{ minHeight: '14rem', width: '100%', maxWidth: '20rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <FormControl>
+        <FormControl.Label>Branch</FormControl.Label>
+        <Autocomplete>
+          <Autocomplete.Input value={value} onChange={(event) => setValue(event.target.value)} />
+          <Autocomplete.Overlay>
+            <Autocomplete.Menu
+              aria-label="Branches"
+              items={items}
+              selectedItemIds={[]}
+              addNewItem={
+                canAdd
+                  ? { id: query, text: `Add “${query}”`, handleAddItem: (item) => setItems([...items, { id: item.id, text: item.id }]) }
+                  : undefined
+              }
+              onSelectedChange={(item) => setValue((item as AutocompleteItem).text)}
+            />
+          </Autocomplete.Overlay>
+        </Autocomplete>
       </FormControl>
     </div>
   )
@@ -147,20 +143,19 @@ export function AutocompleteOverviewPage() {
             name="DefaultAutocomplete"
             setup={`${BRANCHES_CODE}
 const [selected, setSelected] = useState<string[]>([])`}
-            code={`<FormControl label="Branch">
-  {(props) => (
-    <Autocomplete>
-      <Autocomplete.Input {...props} placeholder="Find a branch" />
-      <Autocomplete.Overlay>
-        <Autocomplete.Menu
-          aria-label="Branches"
-          items={branches}
-          selectedItemIds={selected}
-          onSelectedChange={(item) => setSelected([item.id])}
-        />
-      </Autocomplete.Overlay>
-    </Autocomplete>
-  )}
+            code={`<FormControl>
+  <FormControl.Label>Branch</FormControl.Label>
+  <Autocomplete>
+    <Autocomplete.Input placeholder="Find a branch" />
+    <Autocomplete.Overlay>
+      <Autocomplete.Menu
+        aria-label="Branches"
+        items={branches}
+        selectedItemIds={selected}
+        onSelectedChange={(item) => setSelected([item.id])}
+      />
+    </Autocomplete.Overlay>
+  </Autocomplete>
 </FormControl>`}
           >
             <SingleExample />
@@ -177,21 +172,21 @@ const [selected, setSelected] = useState<string[]>([])`}
             name="MultiSelectAutocomplete"
             setup={`${BRANCHES_CODE}
 const [selected, setSelected] = useState<string[]>(['main'])`}
-            code={`<FormControl label="Branches" caption={\`\${selected.length} selected\`}>
-  {(props) => (
-    <Autocomplete>
-      <Autocomplete.Input {...props} placeholder="Find branches" />
-      <Autocomplete.Overlay>
-        <Autocomplete.Menu
-          aria-label="Branches"
-          selectionVariant="multiple"
-          items={branches}
-          selectedItemIds={selected}
-          onSelectedChange={(items) => setSelected(items.map((item) => item.id))}
-        />
-      </Autocomplete.Overlay>
-    </Autocomplete>
-  )}
+            code={`<FormControl>
+  <FormControl.Label>Branches</FormControl.Label>
+  <Autocomplete>
+    <Autocomplete.Input placeholder="Find branches" />
+    <Autocomplete.Overlay>
+      <Autocomplete.Menu
+        aria-label="Branches"
+        selectionVariant="multiple"
+        items={branches}
+        selectedItemIds={selected}
+        onSelectedChange={(items) => setSelected(items.map((item) => item.id))}
+      />
+    </Autocomplete.Overlay>
+  </Autocomplete>
+  <FormControl.Caption>{\`\${selected.length} selected\`}</FormControl.Caption>
 </FormControl>`}
           >
             <MultipleExample />
@@ -209,26 +204,24 @@ const [selected, setSelected] = useState<string[]>(['main'])`}
             name="TokensAutocomplete"
             setup={`${BRANCHES_CODE}
 const [selected, setSelected] = useState<string[]>(['main', 'release'])`}
-            code={`<FormControl label="Branches">
-  {(props) => (
-    <Autocomplete>
-      <Autocomplete.Input
-        {...props}
-        placeholder="Find branches"
-        tokens={branches.filter((item) => selected.includes(item.id))}
-        onTokenRemove={(id) => setSelected((ids) => ids.filter((value) => value !== id))}
+            code={`<FormControl>
+  <FormControl.Label>Branches</FormControl.Label>
+  <Autocomplete>
+    <Autocomplete.Input
+      placeholder="Find branches"
+      tokens={branches.filter((item) => selected.includes(item.id))}
+      onTokenRemove={(id) => setSelected((ids) => ids.filter((value) => value !== id))}
+    />
+    <Autocomplete.Overlay>
+      <Autocomplete.Menu
+        aria-label="Branches"
+        selectionVariant="multiple"
+        items={branches}
+        selectedItemIds={selected}
+        onSelectedChange={(items) => setSelected(items.map((item) => item.id))}
       />
-      <Autocomplete.Overlay>
-        <Autocomplete.Menu
-          aria-label="Branches"
-          selectionVariant="multiple"
-          items={branches}
-          selectedItemIds={selected}
-          onSelectedChange={(items) => setSelected(items.map((item) => item.id))}
-        />
-      </Autocomplete.Overlay>
-    </Autocomplete>
-  )}
+    </Autocomplete.Overlay>
+  </Autocomplete>
 </FormControl>`}
           >
             <TokensExample />
@@ -241,35 +234,33 @@ const [selected, setSelected] = useState<string[]>(['main', 'release'])`}
             imports={["import { GitBranch } from 'lucide-react'", AUTOCOMPLETE, FORM_CONTROL]}
             name="AutocompleteWithIcons"
             setup={BRANCHES_CODE}
-            code={`<FormControl label="Branch">
-  {(props) => (
-    <Autocomplete>
-      <Autocomplete.Input {...props} placeholder="Find a branch" />
-      <Autocomplete.Overlay>
-        <Autocomplete.Menu
-          aria-label="Branches"
-          items={branches.map((item) => ({ ...item, leadingVisual: GitBranch }))}
-          selectedItemIds={['main']}
-        />
-      </Autocomplete.Overlay>
-    </Autocomplete>
-  )}
+            code={`<FormControl>
+  <FormControl.Label>Branch</FormControl.Label>
+  <Autocomplete>
+    <Autocomplete.Input placeholder="Find a branch" />
+    <Autocomplete.Overlay>
+      <Autocomplete.Menu
+        aria-label="Branches"
+        items={branches.map((item) => ({ ...item, leadingVisual: GitBranch }))}
+        selectedItemIds={['main']}
+      />
+    </Autocomplete.Overlay>
+  </Autocomplete>
 </FormControl>`}
           >
-            <div style={{ minHeight: '14rem', width: '20rem' }}>
-              <FormControl label="Branch">
-                {(props) => (
-                  <Autocomplete>
-                    <Autocomplete.Input {...props} placeholder="Find a branch" />
-                    <Autocomplete.Overlay>
-                      <Autocomplete.Menu
-                        aria-label="Branches"
-                        items={branches.map((item) => ({ ...item, leadingVisual: GitBranch }))}
-                        selectedItemIds={['main']}
-                      />
-                    </Autocomplete.Overlay>
-                  </Autocomplete>
-                )}
+            <div style={{ minHeight: '14rem', width: '100%', maxWidth: '20rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <FormControl>
+                <FormControl.Label>Branch</FormControl.Label>
+                <Autocomplete>
+                  <Autocomplete.Input placeholder="Find a branch" />
+                  <Autocomplete.Overlay>
+                    <Autocomplete.Menu
+                      aria-label="Branches"
+                      items={branches.map((item) => ({ ...item, leadingVisual: GitBranch }))}
+                      selectedItemIds={['main']}
+                    />
+                  </Autocomplete.Overlay>
+                </Autocomplete>
               </FormControl>
             </div>
           </CodeExample>
@@ -289,29 +280,28 @@ const [items, setItems] = useState(branches)
 const [value, setValue] = useState('my-new-branch')
 const query = value.trim()
 const canAdd = query !== '' && !items.some((item) => item.text.toLowerCase() === query.toLowerCase())`}
-            code={`<FormControl label="Branch">
-  {(props) => (
-    <Autocomplete>
-      <Autocomplete.Input {...props} value={value} onChange={(event) => setValue(event.target.value)} />
-      <Autocomplete.Overlay>
-        <Autocomplete.Menu
-          aria-label="Branches"
-          items={items}
-          selectedItemIds={[]}
-          addNewItem={
-            canAdd
-              ? {
-                  id: query,
-                  text: \`Add “\${query}”\`,
-                  handleAddItem: (item) => setItems([...items, { id: item.id, text: item.id }]),
-                }
-              : undefined
-          }
-          onSelectedChange={(item) => setValue(item.text)}
-        />
-      </Autocomplete.Overlay>
-    </Autocomplete>
-  )}
+            code={`<FormControl>
+  <FormControl.Label>Branch</FormControl.Label>
+  <Autocomplete>
+    <Autocomplete.Input value={value} onChange={(event) => setValue(event.target.value)} />
+    <Autocomplete.Overlay>
+      <Autocomplete.Menu
+        aria-label="Branches"
+        items={items}
+        selectedItemIds={[]}
+        addNewItem={
+          canAdd
+            ? {
+                id: query,
+                text: \`Add “\${query}”\`,
+                handleAddItem: (item) => setItems([...items, { id: item.id, text: item.id }]),
+              }
+            : undefined
+        }
+        onSelectedChange={(item) => setValue(item.text)}
+      />
+    </Autocomplete.Overlay>
+  </Autocomplete>
 </FormControl>`}
           >
             <AddNewExample />
@@ -326,27 +316,25 @@ const canAdd = query !== '' && !items.some((item) => item.text.toLowerCase() ===
           <CodeExample
             imports={[AUTOCOMPLETE, FORM_CONTROL]}
             name="LoadingAutocomplete"
-            code={`<FormControl label="Branch">
-  {(props) => (
-    <Autocomplete>
-      <Autocomplete.Input {...props} defaultValue="rel" />
-      <Autocomplete.Overlay>
-        <Autocomplete.Menu aria-label="Branches" items={[]} selectedItemIds={[]} loading />
-      </Autocomplete.Overlay>
-    </Autocomplete>
-  )}
+            code={`<FormControl>
+  <FormControl.Label>Branch</FormControl.Label>
+  <Autocomplete>
+    <Autocomplete.Input defaultValue="rel" />
+    <Autocomplete.Overlay>
+      <Autocomplete.Menu aria-label="Branches" items={[]} selectedItemIds={[]} loading />
+    </Autocomplete.Overlay>
+  </Autocomplete>
 </FormControl>`}
           >
-            <div style={{ minHeight: '8rem', width: '20rem' }}>
-              <FormControl label="Branch">
-                {(props) => (
-                  <Autocomplete>
-                    <Autocomplete.Input {...props} defaultValue="rel" />
-                    <Autocomplete.Overlay>
-                      <Autocomplete.Menu aria-label="Branches" items={[]} selectedItemIds={[]} loading />
-                    </Autocomplete.Overlay>
-                  </Autocomplete>
-                )}
+            <div style={{ minHeight: '8rem', width: '100%', maxWidth: '20rem', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <FormControl>
+                <FormControl.Label>Branch</FormControl.Label>
+                <Autocomplete>
+                  <Autocomplete.Input defaultValue="rel" />
+                  <Autocomplete.Overlay>
+                    <Autocomplete.Menu aria-label="Branches" items={[]} selectedItemIds={[]} loading />
+                  </Autocomplete.Overlay>
+                </Autocomplete>
               </FormControl>
             </div>
           </CodeExample>
@@ -362,8 +350,8 @@ const canAdd = query !== '' && !items.some((item) => item.text.toLowerCase() ===
         </DocsSubsection>
         <DocsSubsection id="autocomplete-input" title="Autocomplete.Input">
           <p>
-            Takes the props of a TextField, like {c('id')}, {c('placeholder')} and {c('aria-invalid')}. Pass the props that{' '}
-            {c('FormControl')} gives, so the label, the caption and the error stay linked to the field.
+            Takes the props of a TextField, like {c('id')}, {c('placeholder')} and {c('aria-invalid')}. Inside a{' '}
+            {c('FormControl')} it gets the label, the caption and the error with no extra props.
           </p>
           <DocsTable
             columns={['Name', 'Type', 'Default', 'Description']}

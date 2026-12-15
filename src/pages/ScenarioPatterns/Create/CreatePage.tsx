@@ -70,8 +70,9 @@ export function CreatePage() {
           dont="Use a generic label that could be anything."
           doSample={
             <Sample column>
-              <FormControl label="Budget name" width="16rem">
-                {(props) => <TextField {...props} defaultValue="Groceries" />}
+              <FormControl width="16rem">
+                <FormControl.Label>Budget name</FormControl.Label>
+                <TextField defaultValue="Groceries" />
               </FormControl>
               <div className="scenario-actions">
                 <Button variant="primary">Create budget</Button>

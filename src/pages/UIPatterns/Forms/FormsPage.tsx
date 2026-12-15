@@ -11,7 +11,6 @@ import { AnatomyDiagram } from '../../../components/molecules/AnatomyDiagram/Ana
 import { ActionList } from '../../../components/molecules/ActionList/ActionList.tsx'
 import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.tsx'
 import { Autocomplete, type AutocompleteItem } from '../../../components/molecules/Autocomplete/Autocomplete.tsx'
-import type { ControlProps } from '../../../components/molecules/FormControl/FormControl.tsx'
 import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -29,8 +28,14 @@ const c = (text: string) => <Code size="md">{text}</Code>
 function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
   const first = (
     <>
-      <FormControl label="Name">{(props) => <TextField {...props} defaultValue="Mona Lisa" />}</FormControl>
-      <FormControl label="GitHub handle">{(props) => <TextField {...props} defaultValue="monalisa" />}</FormControl>
+      <FormControl>
+        <FormControl.Label>Name</FormControl.Label>
+        <TextField defaultValue="Mona Lisa" />
+      </FormControl>
+      <FormControl>
+        <FormControl.Label>GitHub handle</FormControl.Label>
+        <TextField defaultValue="monalisa" />
+      </FormControl>
       <FieldGroup legend="Preferred component interface">
         <Radio name={`${name}-interface`} defaultChecked>Figma library</Radio>
         <Radio name={`${name}-interface`}>CSS</Radio>
@@ -45,12 +50,16 @@ function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
         <Radio name={`${name}-discipline`}>Engineering</Radio>
         <Radio name={`${name}-discipline`}>Product</Radio>
       </FieldGroup>
-      <FormControl label="Timezone">
-        {(props) => (
-          <Select {...props} defaultValue="est" options={[{ value: 'est', label: '(UTC-05:00) Eastern Time' }]} />
-        )}
+      <FormControl>
+        <FormControl.Label>Timezone</FormControl.Label>
+        <Select defaultValue="est">
+          <Select.Option value="est">(UTC-05:00) Eastern Time</Select.Option>
+        </Select>
       </FormControl>
-      <FormControl label="Bio">{(props) => <Textarea {...props} placeholder="Tell us a little bit about yourself" />}</FormControl>
+      <FormControl>
+        <FormControl.Label>Bio</FormControl.Label>
+        <Textarea placeholder="Tell us a little bit about yourself" />
+      </FormControl>
     </>
   )
 
@@ -65,14 +74,14 @@ function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
 const BRANCHES: AutocompleteItem[] = ['autocomplete-tests', 'a11y-improvements', 'main', 'release'].map((name) => ({ id: name, text: name }))
 
 /** Um Autocomplete de branches para as amostras da página. Com `openEnded`, aceita um nome novo. */
-function BranchField({ openEnded = false, defaultValue, ...control }: ControlProps & { openEnded?: boolean; defaultValue: string }) {
+function BranchField({ openEnded = false, defaultValue }: { openEnded?: boolean; defaultValue: string }) {
   const [items, setItems] = useState(BRANCHES)
   const [value, setValue] = useState(defaultValue)
   const query = value.trim()
   const canAdd = openEnded && query !== '' && !items.some((item) => item.text.toLowerCase() === query.toLowerCase())
   return (
     <Autocomplete>
-      <Autocomplete.Input {...control} value={value} onChange={(event) => setValue(event.target.value)} />
+      <Autocomplete.Input value={value} onChange={(event) => setValue(event.target.value)} />
       <Autocomplete.Overlay>
         <Autocomplete.Menu
           aria-label="Branches"
@@ -151,8 +160,9 @@ export function FormsPage() {
             says what is missing.
           </p>
           <DocsExample>
-            <FormControl label="Name" required>
-              {(props) => <TextField {...props} />}
+            <FormControl required>
+              <FormControl.Label>Name</FormControl.Label>
+              <TextField />
             </FormControl>
           </DocsExample>
         </DocsSubsection>
@@ -171,11 +181,15 @@ export function FormsPage() {
             redundant, remove it.
           </p>
           <DocsExample layout="row">
-            <FormControl label="Name" caption="This will be publicly visible">
-              {(props) => <TextField {...props} />}
+            <FormControl>
+              <FormControl.Label>Name</FormControl.Label>
+              <TextField />
+              <FormControl.Caption>This will be publicly visible</FormControl.Caption>
             </FormControl>
-            <FormControl label="Name" caption="Enter your name">
-              {(props) => <TextField {...props} />}
+            <FormControl>
+              <FormControl.Label>Name</FormControl.Label>
+              <TextField />
+              <FormControl.Caption>Enter your name</FormControl.Caption>
             </FormControl>
           </DocsExample>
           <DocsTable
@@ -194,8 +208,10 @@ export function FormsPage() {
             message.
           </p>
           <DocsExample>
-            <FormControl label="Name" required validation={{ variant: 'danger', message: 'Names may not contain symbols' }}>
-              {(props) => <TextField {...props} defaultValue="Mona L!$a" />}
+            <FormControl required>
+              <FormControl.Label>Name</FormControl.Label>
+              <TextField defaultValue="Mona L!$a" />
+              <FormControl.Validation variant="danger">Names may not contain symbols</FormControl.Validation>
             </FormControl>
           </DocsExample>
         </DocsSubsection>
@@ -205,15 +221,22 @@ export function FormsPage() {
         <DocsSubsection id="open-ended-text" title="Open-ended text">
           <DocsExample layout="row">
             <ShowcaseItem title="Autocomplete (open-ended)">
-              <FormControl label="Name">{(props) => <BranchField {...props} openEnded defaultValue="my-new-branch" />}</FormControl>
+              <FormControl>
+                <FormControl.Label>Name</FormControl.Label>
+                <BranchField openEnded defaultValue="my-new-branch" />
+              </FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Textarea">
-              <FormControl label="Bio">
-                {(props) => <Textarea {...props} defaultValue="I am part cat and part octopus. I love coding and dressing up." />}
+              <FormControl>
+                <FormControl.Label>Bio</FormControl.Label>
+                <Textarea defaultValue="I am part cat and part octopus. I love coding and dressing up." />
               </FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Text input">
-              <FormControl label="Name">{(props) => <TextField {...props} defaultValue="Mona Lisa" />}</FormControl>
+              <FormControl>
+                <FormControl.Label>Name</FormControl.Label>
+                <TextField defaultValue="Mona Lisa" />
+              </FormControl>
             </ShowcaseItem>
           </DocsExample>
           <p>
@@ -237,25 +260,22 @@ export function FormsPage() {
               </div>
             </ShowcaseItem>
             <ShowcaseItem title="Autocomplete">
-              <FormControl label="Branch">
-                {(props) => <BranchField {...props} defaultValue="autocomplete-tests" />}
+              <FormControl>
+                <FormControl.Label>Branch</FormControl.Label>
+                <BranchField defaultValue="autocomplete-tests" />
               </FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Select">
-              <FormControl label="Category">
-                {(props) => (
-                  <Select
-                    {...props}
-                    groupLabel="Expenses"
-                    defaultValue="food"
-                    options={[
-                      { value: 'food', label: 'Food', icon: ShoppingCart, color: 'var(--color-chart-2)' },
-                      { value: 'housing', label: 'Housing', icon: House, color: 'var(--color-chart-1)' },
-                      { value: 'health', label: 'Health', icon: HeartPulse, color: 'var(--color-chart-3)' },
-                      { value: 'leisure', label: 'Leisure', icon: Music, color: 'var(--color-chart-4)' },
-                    ]}
-                  />
-                )}
+              <FormControl>
+                <FormControl.Label>Category</FormControl.Label>
+                <Select defaultValue="food">
+                    <Select.OptGroup label="Expenses">
+                      <Select.Option value="food" leadingVisual={ShoppingCart} color="var(--color-chart-2)">Food</Select.Option>
+                      <Select.Option value="housing" leadingVisual={House} color="var(--color-chart-1)">Housing</Select.Option>
+                      <Select.Option value="health" leadingVisual={HeartPulse} color="var(--color-chart-3)">Health</Select.Option>
+                      <Select.Option value="leisure" leadingVisual={Music} color="var(--color-chart-4)">Leisure</Select.Option>
+                    </Select.OptGroup>
+                </Select>
               </FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Radio group">
@@ -317,41 +337,40 @@ export function FormsPage() {
           <div className="forms-page__sizing">
             <div className="forms-page__panel forms-page__sizing-rows">
               <div className="forms-page__sizing-row">
-                <FormControl label="First name" width="12rem">
-                  {(props) => <TextField {...props} defaultValue="Mona" />}
+                <FormControl width="12rem">
+                  <FormControl.Label>First name</FormControl.Label>
+                  <TextField defaultValue="Mona" />
                 </FormControl>
                 <span className="forms-page__note">Default width, because it is unlikely to need more space</span>
               </div>
               <div className="forms-page__sizing-row">
-                <FormControl label="Date of birth" width="9rem">
-                  {(props) => <TextField {...props} defaultValue="10/19/2007" />}
+                <FormControl width="9rem">
+                  <FormControl.Label>Date of birth</FormControl.Label>
+                  <TextField defaultValue="10/19/2007" />
                 </FormControl>
                 <span className="forms-page__note">Sized to fit 10 characters</span>
               </div>
               <div className="forms-page__sizing-row">
-                <FormControl label="Continent">
-                  {(props) => (
-                    <Select
-                      {...props}
-                      defaultValue="na"
-                      options={[
-                        { value: 'na', label: 'North America' },
-                        { value: 'sa', label: 'South America' },
-                      ]}
-                    />
-                  )}
+                <FormControl>
+                  <FormControl.Label>Continent</FormControl.Label>
+                  <Select defaultValue="na">
+                      <Select.Option value="na">North America</Select.Option>
+                      <Select.Option value="sa">South America</Select.Option>
+                  </Select>
                 </FormControl>
                 <span className="forms-page__note">Sized to fit the longest option</span>
               </div>
               <div className="forms-page__sizing-row">
-                <FormControl label="Email address" width="100%">
-                  {(props) => <TextField {...props} defaultValue="monalisa@example.com" />}
+                <FormControl width="100%">
+                  <FormControl.Label>Email address</FormControl.Label>
+                  <TextField defaultValue="monalisa@example.com" />
                 </FormControl>
                 <span className="forms-page__note">Widened to fit long addresses</span>
               </div>
               <div className="forms-page__sizing-row">
-                <FormControl label="Bio" width="12rem">
-                  {(props) => <Textarea {...props} rows={2} />}
+                <FormControl width="12rem">
+                  <FormControl.Label>Bio</FormControl.Label>
+                  <Textarea rows={2} />
                 </FormControl>
                 <span className="forms-page__note">Shortened to encourage brevity</span>
               </div>
@@ -418,11 +437,15 @@ export function FormsPage() {
             <b>Success.</b> Optional, for when extra assurance helps, like confirming that a project name is free.
           </p>
           <DocsExample layout="row">
-            <FormControl label="Email" validation={{ variant: 'danger', message: 'Enter an email like name@example.com' }}>
-              {(props) => <TextField {...props} defaultValue="mona@" />}
+            <FormControl>
+              <FormControl.Label>Email</FormControl.Label>
+              <TextField defaultValue="mona@" />
+              <FormControl.Validation variant="danger">Enter an email like name@example.com</FormControl.Validation>
             </FormControl>
-            <FormControl label="Project name" validation={{ variant: 'success', message: 'This name is available' }}>
-              {(props) => <TextField {...props} defaultValue="breu-ui" />}
+            <FormControl>
+              <FormControl.Label>Project name</FormControl.Label>
+              <TextField defaultValue="breu-ui" />
+              <FormControl.Validation variant="success">This name is available</FormControl.Validation>
             </FormControl>
           </DocsExample>
         </DocsSubsection>
@@ -464,14 +487,20 @@ export function FormsPage() {
                 </li>
               </ul>
             </Callout>
-            <FormControl id="demo-name" label="Name" required validation={{ variant: 'danger', message: 'Enter your name' }}>
-              {(props) => <TextField {...props} />}
+            <FormControl id="demo-name" required>
+              <FormControl.Label>Name</FormControl.Label>
+              <TextField />
+              <FormControl.Validation variant="danger">Enter your name</FormControl.Validation>
             </FormControl>
-            <FormControl id="demo-email" label="Email" required validation={{ variant: 'danger', message: 'Enter an email like name@example.com' }}>
-              {(props) => <TextField {...props} />}
+            <FormControl id="demo-email" required>
+              <FormControl.Label>Email</FormControl.Label>
+              <TextField />
+              <FormControl.Validation variant="danger">Enter an email like name@example.com</FormControl.Validation>
             </FormControl>
-            <FormControl id="demo-phone" label="Phone" required validation={{ variant: 'danger', message: 'Enter a phone number with the area code' }}>
-              {(props) => <TextField {...props} />}
+            <FormControl id="demo-phone" required>
+              <FormControl.Label>Phone</FormControl.Label>
+              <TextField />
+              <FormControl.Validation variant="danger">Enter a phone number with the area code</FormControl.Validation>
             </FormControl>
           </DocsExample>
           <p>After a failed submit, inline validation can be used to give faster feedback.</p>

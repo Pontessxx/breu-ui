@@ -51,6 +51,15 @@ import { AutocompleteAccessibilityPage } from '../pages/Components/Autocomplete/
 import { CheckboxOverviewPage } from '../pages/Components/Checkbox/CheckboxOverviewPage.tsx'
 import { CheckboxGuidelinesPage } from '../pages/Components/Checkbox/CheckboxGuidelinesPage.tsx'
 import { CheckboxAccessibilityPage } from '../pages/Components/Checkbox/CheckboxAccessibilityPage.tsx'
+import { FormControlOverviewPage } from '../pages/Components/FormControl/FormControlOverviewPage.tsx'
+import { FormControlGuidelinesPage } from '../pages/Components/FormControl/FormControlGuidelinesPage.tsx'
+import { FormControlAccessibilityPage } from '../pages/Components/FormControl/FormControlAccessibilityPage.tsx'
+import { RadioOverviewPage } from '../pages/Components/Radio/RadioOverviewPage.tsx'
+import { RadioGuidelinesPage } from '../pages/Components/Radio/RadioGuidelinesPage.tsx'
+import { RadioAccessibilityPage } from '../pages/Components/Radio/RadioAccessibilityPage.tsx'
+import { SelectOverviewPage } from '../pages/Components/Select/SelectOverviewPage.tsx'
+import { SelectGuidelinesPage } from '../pages/Components/Select/SelectGuidelinesPage.tsx'
+import { SelectAccessibilityPage } from '../pages/Components/Select/SelectAccessibilityPage.tsx'
 import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 
 export const router = createBrowserRouter([
@@ -109,6 +118,15 @@ export const router = createBrowserRouter([
       { path: '/components/checkbox', element: <CheckboxOverviewPage /> },
       { path: '/components/checkbox/guidelines', element: <CheckboxGuidelinesPage /> },
       { path: '/components/checkbox/accessibility', element: <CheckboxAccessibilityPage /> },
+      { path: '/components/formcontrol', element: <FormControlOverviewPage /> },
+      { path: '/components/formcontrol/guidelines', element: <FormControlGuidelinesPage /> },
+      { path: '/components/formcontrol/accessibility', element: <FormControlAccessibilityPage /> },
+      { path: '/components/radio', element: <RadioOverviewPage /> },
+      { path: '/components/radio/guidelines', element: <RadioGuidelinesPage /> },
+      { path: '/components/radio/accessibility', element: <RadioAccessibilityPage /> },
+      { path: '/components/select', element: <SelectOverviewPage /> },
+      { path: '/components/select/guidelines', element: <SelectGuidelinesPage /> },
+      { path: '/components/select/accessibility', element: <SelectAccessibilityPage /> },
       { path: '*', element: <Placeholder /> },
     ],
   },

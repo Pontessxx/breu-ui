@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from 'react'
+import { useFormControlProps } from '../../../hooks/FormControlContext.ts'
 import './TextField.scss'
 
 type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
@@ -11,5 +12,6 @@ type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
  * o próprio atributo muda a borda, então visual e leitor de tela nunca se desencontram.
  */
 export function TextField({ controlSize = 'md', className = '', ...props }: TextFieldProps) {
-  return <input className={`text-field text-field--${controlSize} ${className}`.trim()} {...props} />
+  const control = useFormControlProps(props)
+  return <input className={`text-field text-field--${controlSize} ${className}`.trim()} {...props} {...control} />
 }

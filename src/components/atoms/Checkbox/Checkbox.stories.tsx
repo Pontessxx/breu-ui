@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { GitBranch } from 'lucide-react'
 import { useState } from 'react'
+import { FieldGroup } from '../../molecules/FieldGroup/FieldGroup.tsx'
 import { Checkbox } from './Checkbox.tsx'
 
 const meta = { title: 'Atoms/Checkbox', component: Checkbox, args: { children: 'Recurring' } } satisfies Meta<typeof Checkbox>
@@ -40,3 +41,13 @@ function SelectAll() {
 }
 
 export const SelectAllExample: Story = { render: () => <SelectAll /> }
+
+export const InGroup: Story = {
+  render: () => (
+    <FieldGroup legend="Include">
+      <Checkbox defaultChecked>Releases</Checkbox>
+      <Checkbox defaultChecked>Packages</Checkbox>
+      <Checkbox>Environments</Checkbox>
+    </FieldGroup>
+  ),
+}

@@ -35,7 +35,6 @@ export function ComponentsPage() {
                   title={item.name}
                   description={item.description}
                   to={item.docs ? `/components/${item.slug}` : undefined}
-                  linkLabel={`Read ${item.name}`}
                   image={photoOf(item.slug)}
                 />
               </li>

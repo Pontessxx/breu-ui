@@ -1,23 +1,28 @@
 @use 'breu';
 
+// Duas colunas: o círculo e o conteúdo. A linha tem 1.5rem, o alvo mínimo de toque.
 .radio {
   position: relative;
-  display: inline-flex;
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  column-gap: breu.space(xs);
   align-items: center;
-  gap: breu.space(xs);
   font-size: var(--font-size-md);
-  cursor: pointer;
 
   &__input {
     position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-start: 0;
     width: 1rem;
     height: 1rem;
     margin: 0;
     opacity: 0;
-    cursor: inherit;
+    cursor: pointer;
   }
 
   &__circle {
+    grid-column: 1;
+    grid-row: 1;
     display: grid;
     flex-shrink: 0;
     place-items: center;
@@ -26,6 +31,7 @@
     border: var(--line-width) solid breu.color(border-control);
     border-radius: breu.radius(full);
     background: breu.color(bg-raised);
+    pointer-events: none;
     transition:
       background breu.$duration-fast breu.$ease,
       border-color breu.$duration-fast breu.$ease;
@@ -39,6 +45,32 @@
       background: breu.color(on-accent);
       opacity: 0;
     }
+  }
+
+  &__label {
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(xs);
+    min-height: 1.5rem;
+    cursor: pointer;
+  }
+
+  &__visual {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+    flex-shrink: 0;
+    color: breu.color(text-muted);
+  }
+
+  &__caption {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
   }
 
   &:hover &__circle {
@@ -66,9 +98,18 @@
     outline-offset: var(--outline-focus-offset);
   }
 
+  &__input:disabled,
+  &__input:disabled ~ &__label {
+    cursor: not-allowed;
+  }
+
   &__input:disabled + &__circle {
     border-color: breu.color(border);
     background: breu.color(bg-subtle);
+  }
+
+  &__input:disabled:checked + &__circle {
+    background: breu.color(border);
   }
 
   &__input:disabled ~ &__label {

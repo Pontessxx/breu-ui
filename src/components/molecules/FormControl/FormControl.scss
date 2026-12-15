@@ -24,3 +24,15 @@
     line-height: var(--line-height-sm);
   }
 }
+
+.form-control__label--hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  margin: -0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

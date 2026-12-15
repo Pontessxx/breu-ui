@@ -81,15 +81,12 @@
     line-height: var(--line-height-md);
   }
 
+  // O link é o título. O ::after estica a área de clique até as bordas do card.
   &__link {
-    align-self: flex-start;
-    margin-top: breu.space(md);
-    color: breu.color(accent);
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-strong);
+    color: inherit;
     text-decoration: none;
+    transition: color breu.$duration-fast breu.$ease;
 
-    // Estica a área de clique até as bordas do card.
     &::after {
       content: '';
       position: absolute;
@@ -107,41 +104,21 @@
     }
   }
 
-  // O texto fica acima da área de clique esticada, para o hover valer só quando o mouse está sobre ele.
-  &__link-label {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: breu.space(2xs);
-
-    &:hover {
-      color: breu.color(accent-hover);
-      text-decoration: underline;
-      text-decoration-thickness: var(--line-width);
-      text-underline-offset: 0.25rem;
-    }
+  // Sobre o card, o título vira teal: mostra para onde o clique vai.
+  &:hover &__link {
+    color: breu.color(accent-hover);
   }
 
-  // Card sem página: não reage ao mouse, porque não leva a lugar nenhum.
+  // Card sem página: título e descrição ficam na cor de desabilitado, e o card não reage ao mouse, porque não leva a lugar nenhum.
+  &--static &__title,
+  &--static &__description {
+    color: breu.color(text-disabled);
+  }
+
   &__soon {
     align-self: flex-start;
     margin-top: breu.space(md);
     color: breu.color(text-muted);
     font-size: var(--font-size-md);
-  }
-
-  &__icon {
-    width: breu.icon(sm);
-    height: breu.icon(sm);
-    transition: transform breu.$duration-fast breu.$ease;
-
-    @include breu.reduced-motion {
-      transition: none;
-    }
-  }
-
-  &__link-label:hover &__icon {
-    transform: translateX(0.125rem);
   }
 }

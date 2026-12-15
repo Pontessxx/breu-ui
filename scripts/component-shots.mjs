@@ -1,8 +1,9 @@
 // Tira as fotos dos componentes para os cards de /components, com o Chrome em modo headless.
 // Uso: com `npm run dev` ligado, `node scripts/component-shots.mjs [slug ...]`.
-// Grava src/assets/components/<slug>.png (tema claro) e <slug>-dark.png (tema escuro).
+// Grava src/assets/components/<slug>.webp (tema claro) e <slug>-dark.webp (tema escuro).
+// O Chrome só grava PNG: a foto é convertida para WebP sem perdas com o Pillow (python). Sem ele, o PNG fica no lugar.
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, rmSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
@@ -26,7 +27,8 @@ mkdirSync(OUT, { recursive: true })
 
 for (const slug of slugs) {
   for (const theme of ['light', 'dark']) {
-    const file = resolve(OUT, `${slug}${theme === 'dark' ? '-dark' : ''}.png`)
+    const name = `${slug}${theme === 'dark' ? '-dark' : ''}`
+    const file = resolve(OUT, `${name}.png`)
     execFileSync(
       CHROME,
       [
@@ -41,6 +43,12 @@ for (const slug of slugs) {
       ],
       { stdio: 'ignore' },
     )
-    console.log('ok', file)
+    try {
+      execFileSync('python', ['-I', '-c', "import sys; from PIL import Image; Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'WEBP', lossless=True, method=6)", file, file.replace(/\.png$/, '.webp')], { stdio: 'ignore' })
+      rmSync(file)
+      console.log('ok', file.replace(/\.png$/, '.webp'))
+    } catch {
+      console.log('ok (png, sem conversão)', file)
+    }
   }
 }

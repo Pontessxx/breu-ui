@@ -23,7 +23,6 @@ export function ScenarioPatternsPage() {
                 title={scenario.title}
                 description={scenario.summary}
                 to={`/scenario-patterns/${scenario.slug}`}
-                linkLabel={`Read ${scenario.title.toLowerCase()}`}
               />
             </li>
           ))}

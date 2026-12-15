@@ -52,7 +52,6 @@ export function ComponentStatusPage() {
             [c('SegmentedControl'), 'One choice among a few, like a period or a view'],
             [c('SearchField'), 'A field to search or filter'],
             [c('FormControl'), 'Label, caption and validation around a field'],
-            [c('FieldGroup'), 'A group of related controls with one legend'],
             [c('Callout'), 'An alert in four states: info, success, warning and danger'],
             [c('InlineMessage'), 'A short message next to a field or an action'],
             [c('Toast'), 'A quick confirmation, with an optional undo'],

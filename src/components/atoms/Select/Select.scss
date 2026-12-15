@@ -7,6 +7,20 @@
   align-self: flex-start;
   max-width: 100%;
 
+  &--block {
+    display: block;
+    width: 100%;
+  }
+
+  // Tamanhos: a altura, o texto e o espaço dos lados vêm da escala de controles, como no TextField.
+  @each $step in (sm, md, lg, xl) {
+    &--#{$step} &__trigger {
+      height: breu.control($step);
+      padding-inline-start: var(--control-#{$step}-padding-inline-normal);
+      font-size: var(--font-size-#{$step});
+    }
+  }
+
   &__trigger {
     display: flex;
     align-items: center;
@@ -132,6 +146,12 @@
 
   &__check {
     @include dropdown.check;
+  }
+
+  // Opção desligada: sem hover, sem clique, na cor de desabilitado.
+  &__option[aria-disabled='true'] {
+    color: breu.color(text-disabled);
+    cursor: not-allowed;
   }
 
   &__option[aria-selected='true'] &__check {
