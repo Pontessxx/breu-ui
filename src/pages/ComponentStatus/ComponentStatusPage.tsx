@@ -61,6 +61,12 @@ export function ComponentStatusPage() {
             [c('InlineMessage'), 'A short message next to a field or an action'],
             [c('Toast'), 'A quick confirmation, with an optional undo'],
             [c('UnderlineNav'), 'Links to related views, shown side by side'],
+            [c('AnchoredOverlay'), 'A floating surface next to an element, that follows it'],
+            [c('ConfirmationDialog'), 'Confirm or cancel an important or destructive action'],
+            [c('Dialog'), 'A surface that takes over the page for a task or a decision'],
+            [c('Overlay'), 'The base of the floating surfaces. Private: prefer the others'],
+            [c('Popover'), 'Calls attention to an element, with a caret that points at it'],
+            [c('Tooltip'), 'Context for a control, on hover and on focus'],
             [c('Pagination'), 'Move between pages of a list'],
             [c('Card'), 'A block that links to another page'],
           ]}

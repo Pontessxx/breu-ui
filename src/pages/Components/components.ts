@@ -58,6 +58,17 @@ export const componentGroups: ComponentGroup[] = [
     ],
   },
   {
+    title: 'Overlays',
+    items: [
+      entry('AnchoredOverlay', 'Opens a floating surface next to an element, and keeps it there.', 'Experimental', true),
+      entry('ConfirmationDialog', 'Asks people to confirm or cancel an important or destructive action.', 'Experimental', true),
+      entry('Dialog', 'A surface that takes over the page, for a task or a decision.', 'Experimental', true),
+      entry('Overlay', 'The base of floating surfaces: Esc, click outside and focus.', 'Experimental', true),
+      entry('Popover', 'Calls attention to an element, with a caret that points at it.', 'Experimental', true),
+      entry('Tooltip', 'Adds context to a control on hover and on keyboard focus.', 'Experimental', true),
+    ],
+  },
+  {
     title: 'Feedback',
     items: [
       entry('Callout', 'An alert in four states: info, success, warning and danger.'),

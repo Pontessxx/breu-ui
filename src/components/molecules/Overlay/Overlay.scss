@@ -1,0 +1,46 @@
+@use 'breu';
+
+// A superfície flutuante. Sem sombra: no Breu, a borda e o fundo elevado separam a superfície da página.
+.overlay {
+  position: fixed;
+  z-index: 60; // acima do modal (50) e do cabeçalho (40)
+  top: var(--overlay-top);
+  left: var(--overlay-left);
+  max-width: calc(100vw - #{breu.space(md)});
+  max-height: calc(100svh - #{breu.space(md)});
+  border: var(--line-width) solid breu.color(border-control);
+  border-radius: var(--overlay-radius);
+  background: breu.color(bg-raised);
+  color: breu.color(text);
+  overflow: auto;
+  animation: dropdown-in var(--duration-base) var(--ease-enter);
+
+  &:focus {
+    outline: none;
+  }
+
+  &--hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @include breu.reduced-motion {
+    animation: none;
+  }
+
+  @each $name, $value in (small: --overlay-width-sm, medium: --overlay-width-md, large: --overlay-width-lg, xlarge: --overlay-width-xl) {
+    &--width-#{$name} {
+      width: var(#{$value});
+    }
+  }
+
+  @each $name, $value in (small: --overlay-height-sm, medium: --overlay-height-md, large: --overlay-height-lg, xlarge: --overlay-height-xl) {
+    &--height-#{$name} {
+      height: var(#{$value});
+    }
+
+    &--max-#{$name} {
+      max-height: min(var(#{$value}), calc(100svh - #{breu.space(md)}));
+    }
+  }
+}

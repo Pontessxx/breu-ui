@@ -76,6 +76,24 @@ import { PaginationAccessibilityPage } from '../pages/Components/Pagination/Pagi
 import { LinkOverviewPage } from '../pages/Components/Link/LinkOverviewPage.tsx'
 import { LinkGuidelinesPage } from '../pages/Components/Link/LinkGuidelinesPage.tsx'
 import { LinkAccessibilityPage } from '../pages/Components/Link/LinkAccessibilityPage.tsx'
+import { AnchoredOverlayOverviewPage } from '../pages/Components/AnchoredOverlay/AnchoredOverlayOverviewPage.tsx'
+import { AnchoredOverlayGuidelinesPage } from '../pages/Components/AnchoredOverlay/AnchoredOverlayGuidelinesPage.tsx'
+import { AnchoredOverlayAccessibilityPage } from '../pages/Components/AnchoredOverlay/AnchoredOverlayAccessibilityPage.tsx'
+import { ConfirmationDialogOverviewPage } from '../pages/Components/ConfirmationDialog/ConfirmationDialogOverviewPage.tsx'
+import { ConfirmationDialogGuidelinesPage } from '../pages/Components/ConfirmationDialog/ConfirmationDialogGuidelinesPage.tsx'
+import { ConfirmationDialogAccessibilityPage } from '../pages/Components/ConfirmationDialog/ConfirmationDialogAccessibilityPage.tsx'
+import { DialogOverviewPage } from '../pages/Components/Dialog/DialogOverviewPage.tsx'
+import { DialogGuidelinesPage } from '../pages/Components/Dialog/DialogGuidelinesPage.tsx'
+import { DialogAccessibilityPage } from '../pages/Components/Dialog/DialogAccessibilityPage.tsx'
+import { OverlayOverviewPage } from '../pages/Components/Overlay/OverlayOverviewPage.tsx'
+import { OverlayGuidelinesPage } from '../pages/Components/Overlay/OverlayGuidelinesPage.tsx'
+import { OverlayAccessibilityPage } from '../pages/Components/Overlay/OverlayAccessibilityPage.tsx'
+import { PopoverOverviewPage } from '../pages/Components/Popover/PopoverOverviewPage.tsx'
+import { PopoverGuidelinesPage } from '../pages/Components/Popover/PopoverGuidelinesPage.tsx'
+import { PopoverAccessibilityPage } from '../pages/Components/Popover/PopoverAccessibilityPage.tsx'
+import { TooltipOverviewPage } from '../pages/Components/Tooltip/TooltipOverviewPage.tsx'
+import { TooltipGuidelinesPage } from '../pages/Components/Tooltip/TooltipGuidelinesPage.tsx'
+import { TooltipAccessibilityPage } from '../pages/Components/Tooltip/TooltipAccessibilityPage.tsx'
 import { UnderlineNavOverviewPage } from '../pages/Components/UnderlineNav/UnderlineNavOverviewPage.tsx'
 import { UnderlineNavGuidelinesPage } from '../pages/Components/UnderlineNav/UnderlineNavGuidelinesPage.tsx'
 import { UnderlineNavAccessibilityPage } from '../pages/Components/UnderlineNav/UnderlineNavAccessibilityPage.tsx'
@@ -177,6 +195,24 @@ export const router = createBrowserRouter([
       { path: '/components/link', element: <LinkOverviewPage /> },
       { path: '/components/link/guidelines', element: <LinkGuidelinesPage /> },
       { path: '/components/link/accessibility', element: <LinkAccessibilityPage /> },
+      { path: '/components/anchoredoverlay', element: <AnchoredOverlayOverviewPage /> },
+      { path: '/components/anchoredoverlay/guidelines', element: <AnchoredOverlayGuidelinesPage /> },
+      { path: '/components/anchoredoverlay/accessibility', element: <AnchoredOverlayAccessibilityPage /> },
+      { path: '/components/confirmationdialog', element: <ConfirmationDialogOverviewPage /> },
+      { path: '/components/confirmationdialog/guidelines', element: <ConfirmationDialogGuidelinesPage /> },
+      { path: '/components/confirmationdialog/accessibility', element: <ConfirmationDialogAccessibilityPage /> },
+      { path: '/components/dialog', element: <DialogOverviewPage /> },
+      { path: '/components/dialog/guidelines', element: <DialogGuidelinesPage /> },
+      { path: '/components/dialog/accessibility', element: <DialogAccessibilityPage /> },
+      { path: '/components/overlay', element: <OverlayOverviewPage /> },
+      { path: '/components/overlay/guidelines', element: <OverlayGuidelinesPage /> },
+      { path: '/components/overlay/accessibility', element: <OverlayAccessibilityPage /> },
+      { path: '/components/popover', element: <PopoverOverviewPage /> },
+      { path: '/components/popover/guidelines', element: <PopoverGuidelinesPage /> },
+      { path: '/components/popover/accessibility', element: <PopoverAccessibilityPage /> },
+      { path: '/components/tooltip', element: <TooltipOverviewPage /> },
+      { path: '/components/tooltip/guidelines', element: <TooltipGuidelinesPage /> },
+      { path: '/components/tooltip/accessibility', element: <TooltipAccessibilityPage /> },
       { path: '/components/underlinenav', element: <UnderlineNavOverviewPage /> },
       { path: '/components/underlinenav/guidelines', element: <UnderlineNavGuidelinesPage /> },
       { path: '/components/underlinenav/accessibility', element: <UnderlineNavAccessibilityPage /> },

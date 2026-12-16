@@ -15,6 +15,16 @@ type Setup = {
   click?: string
   /** Pressiona uma tecla no primeiro elemento que bate (para abrir listas por teclado). */
   press?: { selector: string; key: string }
+  /** Foca o primeiro elemento que bate (para mostrar uma dica que abre com o foco). */
+  focus?: string
+  /** Passa o mouse sobre o primeiro elemento que bate (para mostrar uma dica que abre com o hover). */
+  hover?: string
+  /**
+   * Sem o quadro de zoom 2: a página toda ganha `font-size: 200%`, e como tudo é rem, fica em escala 2. (O `zoom` do CSS
+   * não serve aqui: o `getBoundingClientRect` devolve medidas com zoom e o `position: fixed` as aplica de novo.) Serve para o que se solta no `body` (diálogos, popovers,
+   * dicas), que não ficaria dentro do quadro. A janela de 800 x 500 tem 25rem x 15.625rem.
+   */
+  fullPage?: boolean
 }
 
 /** O que a foto de cada componente precisa mostrar além do story padrão. */
@@ -41,6 +51,12 @@ const setups: Record<string, Setup> = {
   skeleton: { story: 'Box' },
   spinner: { story: 'Sizes' },
   toast: { story: 'WithUndo' },
+  overlay: { story: 'Open', fullPage: true },
+  anchoredoverlay: { story: 'Open', fullPage: true },
+  dialog: { story: 'Open', fullPage: true },
+  confirmationdialog: { story: 'Open', fullPage: true },
+  popover: { story: 'Onboarding', fullPage: true },
+  tooltip: { story: 'Default', hover: 'button', fullPage: true },
 }
 
 const FALLBACK = ['Default', 'Primary']
@@ -72,6 +88,14 @@ export function Shots() {
   }, [theme])
 
   useEffect(() => {
+    if (!setup.fullPage) return
+    document.documentElement.style.fontSize = '200%'
+    return () => {
+      document.documentElement.style.fontSize = ''
+    }
+  }, [setup.fullPage])
+
+  useEffect(() => {
     if (!path) return
     stories[path]().then((module) => {
       const composed = composeStories(module as Parameters<typeof composeStories>[0]) as Record<string, ComponentType<Record<string, unknown>>>
@@ -85,13 +109,16 @@ export function Shots() {
     if (!Story) return
     const open = setTimeout(() => {
       if (setup.click) content.current?.querySelector<HTMLElement>(setup.click)?.click()
+      if (setup.hover) content.current?.querySelector<HTMLElement>(setup.hover)?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+      if (setup.focus) content.current?.querySelector<HTMLElement>(setup.focus)?.focus()
       if (setup.press) {
         const target = content.current?.querySelector<HTMLElement>(setup.press.selector)
         target?.focus()
         target?.dispatchEvent(new KeyboardEvent('keydown', { key: setup.press.key, bubbles: true }))
       }
-    }, 200)
+    }, 900)
     const center = setTimeout(() => {
+      if (setup.fullPage) return
       const frameBox = frame.current?.getBoundingClientRect()
       if (!frameBox || !content.current) return
       const boxes = [...content.current.querySelectorAll('*')]
@@ -113,10 +140,21 @@ export function Shots() {
       clearTimeout(open)
       clearTimeout(center)
     }
-  }, [Story, setup.click, setup.press])
+  }, [Story, setup.click, setup.press, setup.focus, setup.hover, setup.fullPage])
 
   if (!path) return <p>Sem story para {slug}.</p>
   if (!Story) return null
+
+  if (setup.fullPage) {
+    return (
+      <>
+        <style>{'devframes-dock-embedded { display: none !important; }'}</style>
+        <div ref={content} style={{ display: 'grid', placeItems: 'center', position: 'fixed', top: 0, left: 0, width: '25rem', height: '15.625rem', background: 'var(--color-bg-subtle)' }}>
+          <Story {...setup.args} />
+        </div>
+      </>
+    )
+  }
 
   // A foto é um quadro de 25rem x 15.625rem (16:10) com zoom 2: a janela do Chrome não passa de 800 x 500, e o zoom
   // dá a nitidez de uma tela 2x. O selo das devtools do Vite não entra na foto.

@@ -1,0 +1,172 @@
+@use 'breu';
+
+$caret: 0.75rem; // o lado do quadrado que, girado, vira o triângulo
+
+.popover {
+  position: absolute;
+  z-index: 60;
+  display: none;
+
+  &--open {
+    display: block;
+  }
+
+  &--relative {
+    position: relative;
+    z-index: auto;
+  }
+
+  &__content {
+    position: relative;
+    padding: var(--overlay-padding);
+    border: var(--line-width) solid breu.color(border-control);
+    border-radius: var(--overlay-radius);
+    background: breu.color(bg-raised);
+    color: breu.color(text);
+    font-size: var(--font-size-md);
+
+    @each $name, $value in (xsmall: 16rem, small: --overlay-width-sm, medium: --overlay-width-md, large: --overlay-width-lg, xlarge: --overlay-width-xl) {
+      &--width-#{$name} {
+        @if type-of($value) == string {
+          width: var(#{$value});
+        } @else {
+          width: $value;
+        }
+        max-width: calc(100vw - #{breu.space(md)});
+      }
+    }
+
+    &--width-auto {
+      width: auto;
+    }
+
+    @each $name, $value in (small: --overlay-height-sm, medium: --overlay-height-md, large: --overlay-height-lg, xlarge: --overlay-height-xl) {
+      &--height-#{$name} {
+        height: var(#{$value});
+      }
+    }
+
+    &--height-fit-content {
+      height: fit-content;
+    }
+
+    @each $name in (auto, hidden, scroll, visible) {
+      &--overflow-#{$name} {
+        overflow: #{$name};
+      }
+    }
+
+    // O triângulo. Um quadrado girado, com borda só nos dois lados que ficam para fora.
+    &::before {
+      content: '';
+      position: absolute;
+      width: $caret;
+      height: $caret;
+      background: breu.color(bg-raised);
+      transform: rotate(45deg);
+    }
+  }
+}
+
+// O espaço do triângulo entre o conteúdo e o elemento apontado, e o lado em que ele fica.
+@mixin caret-on($side, $edges...) {
+  .popover--caret-#{$side} .popover__content::before {
+    @content;
+
+    @each $edge in $edges {
+      border-#{$edge}: var(--line-width) solid breu.color(border-control);
+    }
+  }
+}
+
+.popover--caret-top,
+.popover--caret-top-left,
+.popover--caret-top-right {
+  .popover__content {
+    margin-block-start: breu.space(xs);
+  }
+}
+
+.popover--caret-bottom,
+.popover--caret-bottom-left,
+.popover--caret-bottom-right {
+  .popover__content {
+    margin-block-end: breu.space(xs);
+  }
+}
+
+.popover--caret-left,
+.popover--caret-left-top,
+.popover--caret-left-bottom {
+  .popover__content {
+    margin-inline-start: breu.space(xs);
+  }
+}
+
+.popover--caret-right,
+.popover--caret-right-top,
+.popover--caret-right-bottom {
+  .popover__content {
+    margin-inline-end: breu.space(xs);
+  }
+}
+
+@include caret-on(top, top, left) {
+  inset-block-start: calc($caret / -2 - var(--line-width) / 2);
+  inset-inline-start: calc(50% - #{$caret} / 2);
+}
+
+@include caret-on(top-left, top, left) {
+  inset-block-start: calc($caret / -2 - var(--line-width) / 2);
+  inset-inline-start: breu.space(md);
+}
+
+@include caret-on(top-right, top, left) {
+  inset-block-start: calc($caret / -2 - var(--line-width) / 2);
+  inset-inline-end: breu.space(md);
+}
+
+@include caret-on(bottom, bottom, right) {
+  inset-block-end: calc($caret / -2 - var(--line-width) / 2);
+  inset-inline-start: calc(50% - #{$caret} / 2);
+}
+
+@include caret-on(bottom-left, bottom, right) {
+  inset-block-end: calc($caret / -2 - var(--line-width) / 2);
+  inset-inline-start: breu.space(md);
+}
+
+@include caret-on(bottom-right, bottom, right) {
+  inset-block-end: calc($caret / -2 - var(--line-width) / 2);
+  inset-inline-end: breu.space(md);
+}
+
+@include caret-on(left, left, bottom) {
+  inset-inline-start: calc($caret / -2 - var(--line-width) / 2);
+  inset-block-start: calc(50% - #{$caret} / 2);
+}
+
+@include caret-on(left-top, left, bottom) {
+  inset-inline-start: calc($caret / -2 - var(--line-width) / 2);
+  inset-block-start: breu.space(md);
+}
+
+@include caret-on(left-bottom, left, bottom) {
+  inset-inline-start: calc($caret / -2 - var(--line-width) / 2);
+  inset-block-end: breu.space(md);
+}
+
+@include caret-on(right, top, right) {
+  inset-inline-end: calc($caret / -2 - var(--line-width) / 2);
+  inset-block-start: calc(50% - #{$caret} / 2);
+}
+
+@include caret-on(right-top, top, right) {
+  inset-inline-end: calc($caret / -2 - var(--line-width) / 2);
+  inset-block-start: breu.space(md);
+}
+
+@include caret-on(right-bottom, top, right) {
+  inset-inline-end: calc($caret / -2 - var(--line-width) / 2);
+  inset-block-end: breu.space(md);
+}
