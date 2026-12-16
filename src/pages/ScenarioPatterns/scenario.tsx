@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../../components/atoms/Link/Link.tsx'
 import { DocsSection } from '../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsPage } from '../../components/templates/DocsPage/DocsPage.tsx'
 import { scenarios } from './scenarios.tsx'
@@ -41,7 +41,7 @@ export function ScenarioPage({ title, description, intro, where, related, guidel
               const scenario = scenarios.find((s) => s.slug === slug)!
               return (
                 <li key={slug}>
-                  <Link to={`/scenario-patterns/${slug}`}>{scenario.title}</Link>: {scenario.summary}
+                  <Link inline to={`/scenario-patterns/${slug}`}>{scenario.title}</Link>: {scenario.summary}
                 </li>
               )
             })}

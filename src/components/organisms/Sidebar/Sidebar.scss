@@ -4,7 +4,7 @@
   display: none;
   position: sticky;
   top: 4rem; // altura do Header
-  width: 15rem;
+  width: 16rem;
   height: calc(100svh - 4rem);
   flex-shrink: 0;
   padding: breu.space(lg) breu.space(md);
@@ -30,6 +30,11 @@
 
   &__nav {
     margin-top: breu.space(md);
+  }
+
+  // As seções da barra já se separam por borda e respiro.
+  &__section.nav-list__group {
+    margin-top: 0;
   }
 
   &__section {

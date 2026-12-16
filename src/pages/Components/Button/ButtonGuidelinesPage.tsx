@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { AnatomyDiagram } from '../../../components/molecules/AnatomyDiagram/AnatomyDiagram.tsx'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
@@ -90,14 +90,14 @@ export function ButtonGuidelinesPage() {
         <DocsSubsection id="placement" title="Placement">
           <p>
             In a form, the submit button goes at the bottom left and cancel to its right. In a dialog, submit goes at the
-            bottom right and cancel to its left. See the <Link to="/patterns/saving">Saving</Link> pattern.
+            bottom right and cancel to its left. See the <Link inline to="/patterns/saving">Saving</Link> pattern.
           </p>
         </DocsSubsection>
 
         <DocsSubsection id="danger" title="Danger variant">
           <p>
             Use danger for an action that destroys data. Ask for confirmation before it runs, unless it can be undone. The
-            label names the action: “Delete account”, not “Yes”. See the <Link to="/scenario-patterns/delete">Delete</Link>{' '}
+            label names the action: “Delete account”, not “Yes”. See the <Link inline to="/scenario-patterns/delete">Delete</Link>{' '}
             scenario.
           </p>
         </DocsSubsection>

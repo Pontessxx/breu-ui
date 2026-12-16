@@ -1,0 +1,49 @@
+@use 'breu';
+
+.link {
+  display: inline;
+  color: breu.color(accent);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  transition: color breu.$duration-fast breu.$ease;
+
+  &:hover {
+    color: breu.color(accent-hover);
+    text-decoration: underline;
+  }
+
+  @include breu.focus-ring;
+
+  // Mais discreto: o texto comum, e a cor de link só ao passar o mouse.
+  &--muted {
+    color: breu.color(text-secondary);
+
+    &:hover {
+      color: breu.color(accent);
+    }
+  }
+
+  // Dentro de um texto, a cor sozinha não basta: o sublinhado fica sempre.
+  &--inline {
+    text-decoration: underline;
+  }
+
+  &__external {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-inline-start: breu.space(2xs);
+    vertical-align: -0.125em;
+  }
+
+  // Lido só por leitores de tela.
+  &__hint {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    margin: calc(var(--line-width) * -1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

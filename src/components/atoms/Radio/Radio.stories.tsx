@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Palette } from 'lucide-react'
-import { FieldGroup } from '../../molecules/FieldGroup/FieldGroup.tsx'
+import { RadioGroup } from '../../molecules/RadioGroup/RadioGroup.tsx'
 import { Radio } from './Radio.tsx'
 
 const meta = { title: 'Atoms/Radio', component: Radio, args: { children: 'Design', name: 'discipline' } } satisfies Meta<typeof Radio>
@@ -17,10 +17,11 @@ export const WithLeadingVisual: Story = { args: { leadingVisual: Palette } }
 
 export const InGroup: Story = {
   render: () => (
-    <FieldGroup legend="Primary discipline">
-      <Radio name="group-discipline" defaultChecked>Design</Radio>
-      <Radio name="group-discipline">Engineering</Radio>
-      <Radio name="group-discipline">Product</Radio>
-    </FieldGroup>
+    <RadioGroup name="group-discipline">
+      <RadioGroup.Label>Primary discipline</RadioGroup.Label>
+      <Radio defaultChecked>Design</Radio>
+      <Radio>Engineering</Radio>
+      <Radio>Product</Radio>
+    </RadioGroup>
   ),
 }

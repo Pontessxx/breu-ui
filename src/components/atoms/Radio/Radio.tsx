@@ -1,4 +1,5 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
+import { useContext, useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react'
+import { RadioGroupContext } from '../../../hooks/FieldGroupContext.ts'
 import type { Visual } from '../Button/Button.tsx'
 import './Radio.scss'
 
@@ -13,10 +14,11 @@ type RadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'children
 }
 
 /**
- * Uma escolha entre várias. Nunca use sozinho: ponha dentro de um FieldGroup, com o mesmo `name` em todas.
+ * Uma escolha entre várias. Nunca use sozinho: ponha dentro de um `RadioGroup`, que dá o `name` e o `required` a todas.
  * Um rádio não se desmarca, então só use quando a escolha é obrigatória.
  */
 export function Radio({ children, caption, leadingVisual: LeadingVisual, className = '', id, ref, ...props }: RadioProps) {
+  const group = useContext(RadioGroupContext)
   const generated = useId()
   const inputId = id ?? generated
   const captionId = `${inputId}-caption`
@@ -24,7 +26,7 @@ export function Radio({ children, caption, leadingVisual: LeadingVisual, classNa
 
   return (
     <div className={`radio ${className}`.trim()}>
-      <input {...props} id={inputId} ref={ref} className="radio__input" type="radio" aria-describedby={describedBy} />
+      <input {...props} name={props.name ?? group?.name} required={props.required ?? (group?.required || undefined)} id={inputId} ref={ref} className="radio__input" type="radio" aria-describedby={describedBy} />
       <span className="radio__circle" aria-hidden="true" />
       {children && (
         <label className="radio__label" htmlFor={inputId}>

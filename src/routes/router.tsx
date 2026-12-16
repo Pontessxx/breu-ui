@@ -14,6 +14,7 @@ import { ThemingPage } from '../pages/React/Theming/ThemingPage.tsx'
 import { DataVisualizationPage } from '../pages/UIPatterns/DataVisualization/DataVisualizationPage.tsx'
 import { NavigationPage } from '../pages/UIPatterns/Navigation/NavigationPage.tsx'
 import { NotificationMessagingPage } from '../pages/UIPatterns/NotificationMessaging/NotificationMessagingPage.tsx'
+import { UIPatternsPage } from '../pages/UIPatterns/Overview/UIPatternsPage.tsx'
 import { FormsPage } from '../pages/UIPatterns/Forms/FormsPage.tsx'
 import { SavingPage } from '../pages/UIPatterns/Saving/SavingPage.tsx'
 import { LoadingPage } from '../pages/UIPatterns/Loading/LoadingPage.tsx'
@@ -63,6 +64,27 @@ import { SelectAccessibilityPage } from '../pages/Components/Select/SelectAccess
 import { TextInputOverviewPage } from '../pages/Components/TextInput/TextInputOverviewPage.tsx'
 import { TextInputGuidelinesPage } from '../pages/Components/TextInput/TextInputGuidelinesPage.tsx'
 import { TextInputAccessibilityPage } from '../pages/Components/TextInput/TextInputAccessibilityPage.tsx'
+import { NavListOverviewPage } from '../pages/Components/NavList/NavListOverviewPage.tsx'
+import { NavListGuidelinesPage } from '../pages/Components/NavList/NavListGuidelinesPage.tsx'
+import { NavListAccessibilityPage } from '../pages/Components/NavList/NavListAccessibilityPage.tsx'
+import { BreadcrumbsOverviewPage } from '../pages/Components/Breadcrumbs/BreadcrumbsOverviewPage.tsx'
+import { BreadcrumbsGuidelinesPage } from '../pages/Components/Breadcrumbs/BreadcrumbsGuidelinesPage.tsx'
+import { BreadcrumbsAccessibilityPage } from '../pages/Components/Breadcrumbs/BreadcrumbsAccessibilityPage.tsx'
+import { PaginationOverviewPage } from '../pages/Components/Pagination/PaginationOverviewPage.tsx'
+import { PaginationGuidelinesPage } from '../pages/Components/Pagination/PaginationGuidelinesPage.tsx'
+import { PaginationAccessibilityPage } from '../pages/Components/Pagination/PaginationAccessibilityPage.tsx'
+import { LinkOverviewPage } from '../pages/Components/Link/LinkOverviewPage.tsx'
+import { LinkGuidelinesPage } from '../pages/Components/Link/LinkGuidelinesPage.tsx'
+import { LinkAccessibilityPage } from '../pages/Components/Link/LinkAccessibilityPage.tsx'
+import { UnderlineNavOverviewPage } from '../pages/Components/UnderlineNav/UnderlineNavOverviewPage.tsx'
+import { UnderlineNavGuidelinesPage } from '../pages/Components/UnderlineNav/UnderlineNavGuidelinesPage.tsx'
+import { UnderlineNavAccessibilityPage } from '../pages/Components/UnderlineNav/UnderlineNavAccessibilityPage.tsx'
+import { CheckboxGroupOverviewPage } from '../pages/Components/CheckboxGroup/CheckboxGroupOverviewPage.tsx'
+import { CheckboxGroupGuidelinesPage } from '../pages/Components/CheckboxGroup/CheckboxGroupGuidelinesPage.tsx'
+import { CheckboxGroupAccessibilityPage } from '../pages/Components/CheckboxGroup/CheckboxGroupAccessibilityPage.tsx'
+import { RadioGroupOverviewPage } from '../pages/Components/RadioGroup/RadioGroupOverviewPage.tsx'
+import { RadioGroupGuidelinesPage } from '../pages/Components/RadioGroup/RadioGroupGuidelinesPage.tsx'
+import { RadioGroupAccessibilityPage } from '../pages/Components/RadioGroup/RadioGroupAccessibilityPage.tsx'
 import { TextareaOverviewPage } from '../pages/Components/Textarea/TextareaOverviewPage.tsx'
 import { TextareaGuidelinesPage } from '../pages/Components/Textarea/TextareaGuidelinesPage.tsx'
 import { TextareaAccessibilityPage } from '../pages/Components/Textarea/TextareaAccessibilityPage.tsx'
@@ -88,6 +110,7 @@ export const router = createBrowserRouter([
       { path: '/foundations/icons', element: <IconsPage /> },
       { path: '/react/installation', element: <InstallationPage /> },
       { path: '/react/theming', element: <ThemingPage /> },
+      { path: '/patterns', element: <UIPatternsPage /> },
       { path: '/patterns/data-visualization', element: <DataVisualizationPage /> },
       { path: '/patterns/navigation', element: <NavigationPage /> },
       { path: '/patterns/notification-messaging', element: <NotificationMessagingPage /> },
@@ -142,6 +165,27 @@ export const router = createBrowserRouter([
       { path: '/components/textinput', element: <TextInputOverviewPage /> },
       { path: '/components/textinput/guidelines', element: <TextInputGuidelinesPage /> },
       { path: '/components/textinput/accessibility', element: <TextInputAccessibilityPage /> },
+      { path: '/components/navlist', element: <NavListOverviewPage /> },
+      { path: '/components/navlist/guidelines', element: <NavListGuidelinesPage /> },
+      { path: '/components/navlist/accessibility', element: <NavListAccessibilityPage /> },
+      { path: '/components/breadcrumbs', element: <BreadcrumbsOverviewPage /> },
+      { path: '/components/breadcrumbs/guidelines', element: <BreadcrumbsGuidelinesPage /> },
+      { path: '/components/breadcrumbs/accessibility', element: <BreadcrumbsAccessibilityPage /> },
+      { path: '/components/pagination', element: <PaginationOverviewPage /> },
+      { path: '/components/pagination/guidelines', element: <PaginationGuidelinesPage /> },
+      { path: '/components/pagination/accessibility', element: <PaginationAccessibilityPage /> },
+      { path: '/components/link', element: <LinkOverviewPage /> },
+      { path: '/components/link/guidelines', element: <LinkGuidelinesPage /> },
+      { path: '/components/link/accessibility', element: <LinkAccessibilityPage /> },
+      { path: '/components/underlinenav', element: <UnderlineNavOverviewPage /> },
+      { path: '/components/underlinenav/guidelines', element: <UnderlineNavGuidelinesPage /> },
+      { path: '/components/underlinenav/accessibility', element: <UnderlineNavAccessibilityPage /> },
+      { path: '/components/checkboxgroup', element: <CheckboxGroupOverviewPage /> },
+      { path: '/components/checkboxgroup/guidelines', element: <CheckboxGroupGuidelinesPage /> },
+      { path: '/components/checkboxgroup/accessibility', element: <CheckboxGroupAccessibilityPage /> },
+      { path: '/components/radiogroup', element: <RadioGroupOverviewPage /> },
+      { path: '/components/radiogroup/guidelines', element: <RadioGroupGuidelinesPage /> },
+      { path: '/components/radiogroup/accessibility', element: <RadioGroupAccessibilityPage /> },
       { path: '/components/textarea', element: <TextareaOverviewPage /> },
       { path: '/components/textarea/guidelines', element: <TextareaGuidelinesPage /> },
       { path: '/components/textarea/accessibility', element: <TextareaAccessibilityPage /> },

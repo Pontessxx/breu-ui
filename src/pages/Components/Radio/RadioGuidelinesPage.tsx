@@ -3,7 +3,8 @@ import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Radio } from '../../../components/atoms/Radio/Radio.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
-import { FieldGroup } from '../../../components/molecules/FieldGroup/FieldGroup.tsx'
+import { CheckboxGroup } from '../../../components/molecules/CheckboxGroup/CheckboxGroup.tsx'
+import { RadioGroup } from '../../../components/molecules/RadioGroup/RadioGroup.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
 
 const c = (text: string) => <Code size="md">{text}</Code>
@@ -44,8 +45,8 @@ export function RadioGuidelinesPage() {
       <DocsSection id="usage" title="Usage">
         <DocsSubsection id="groups" title="Groups">
           <p>
-            A radio never stands alone, because it cannot be turned off. Put at least two in a {c('FieldGroup')}, with a
-            legend that says what they choose, and the same {c('name')}. Put the validation on the group, not on each radio.
+            A radio never stands alone, because it cannot be turned off. Put at least two in a {c('RadioGroup')}, with a
+            label that says what they choose. Put the validation on the group, not on each radio.
           </p>
         </DocsSubsection>
         <DocsSubsection id="default-choice" title="Default choice">
@@ -60,16 +61,18 @@ export function RadioGuidelinesPage() {
             do="Radios for options that exclude each other."
             dont="Checkboxes for options that exclude each other."
             doSample={
-              <FieldGroup legend="Plan">
-                <Radio name="guidelines-do" defaultChecked>Monthly</Radio>
-                <Radio name="guidelines-do">Yearly</Radio>
-              </FieldGroup>
+              <RadioGroup name="guidelines-do">
+                <RadioGroup.Label>Plan</RadioGroup.Label>
+                <Radio defaultChecked>Monthly</Radio>
+                <Radio>Yearly</Radio>
+              </RadioGroup>
             }
             dontSample={
-              <FieldGroup legend="Plan">
+              <CheckboxGroup>
+                <CheckboxGroup.Label>Plan</CheckboxGroup.Label>
                 <Checkbox>Monthly</Checkbox>
                 <Checkbox>Yearly</Checkbox>
-              </FieldGroup>
+              </CheckboxGroup>
             }
           />
         </DocsSubsection>

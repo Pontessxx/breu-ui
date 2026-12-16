@@ -23,6 +23,11 @@ export function ComponentStatusPage() {
           columns={['Component', 'Use']}
           rows={[
             [c('TextInputWithTokens'), 'A text input for a value that is a list'],
+            [c('CheckboxGroup'), 'A set of checkboxes with one label, caption and message'],
+            [c('RadioGroup'), 'A short list of options where only one is chosen'],
+            [c('Link'), 'Take people to another page, site or file'],
+            [c('Breadcrumbs'), 'Where the page is in the site, with a link to each level'],
+            [c('NavList'), 'A vertical list of navigation links, with groups and nested items'],
             [c('Token'), 'A removable pill that shows a chosen value'],
             [c('Spinner'), 'An indeterminate loading indicator'],
             [c('Skeleton'), 'The shape of content that is loading'],
@@ -46,8 +51,8 @@ export function ComponentStatusPage() {
             [c('IconButton'), 'A button with only an icon, with the same variants and sizes'],
             [c('TextInput'), 'One line of text, in sizes sm to xl'],
             [c('Textarea'), 'Text with several lines'],
-            [c('Checkbox'), 'Several choices from a short list'],
-            [c('Radio'), 'One choice from a short list'],
+            [c('Checkbox'), 'A choice that is on or off'],
+            [c('Radio'), 'One option of a RadioGroup'],
             [c('ToggleSwitch'), 'On and off, with an immediate effect'],
             [c('Select'), 'One choice from a list, with the Breu dropdown'],
             [c('SegmentedControl'), 'One choice among a few, like a period or a view'],
@@ -55,12 +60,8 @@ export function ComponentStatusPage() {
             [c('Callout'), 'An alert in four states: info, success, warning and danger'],
             [c('InlineMessage'), 'A short message next to a field or an action'],
             [c('Toast'), 'A quick confirmation, with an optional undo'],
-            [c('NavItem'), 'A link in a side menu, with an optional icon'],
-            [c('NavGroup'), 'A group of links that opens and closes'],
-            [c('Tabs'), 'Switch between views of the same content'],
-            [c('Breadcrumbs'), 'Where the page is in the site'],
+            [c('UnderlineNav'), 'Links to related views, shown side by side'],
             [c('Pagination'), 'Move between pages of a list'],
-            [c('MenuList'), 'A list of options, static or selectable'],
             [c('Card'), 'A block that links to another page'],
           ]}
         />

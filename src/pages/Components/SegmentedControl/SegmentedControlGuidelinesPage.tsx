@@ -1,5 +1,5 @@
 import { Eye, FileCode, Users } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
@@ -27,14 +27,14 @@ export function SegmentedControlGuidelinesPage() {
         <DocsSubsection id="saved-settings" title="For settings that save on their own">
           <p>
             The choice takes effect when it is made, so use it for a setting that saves by itself. See the{' '}
-            <Link to="/patterns/saving">Saving</Link> pattern.
+            <Link inline to="/patterns/saving">Saving</Link> pattern.
           </p>
         </DocsSubsection>
         <DocsSubsection id="content-visibility" title="To change what is shown">
           <p>
             Good uses are a sort, a filter that has a segment for the whole list, and a format for the same content, like a
             period on a chart. A segment is a button: do not use it when choosing one changes the URL. For that, use{' '}
-            {c('Tabs')} or links. See the <Link to="/patterns/navigation">Navigation</Link> pattern.
+            {c('UnderlineNav')} or links. See the <Link inline to="/patterns/navigation">Navigation</Link> pattern.
           </p>
         </DocsSubsection>
       </DocsSection>

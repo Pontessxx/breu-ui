@@ -37,9 +37,8 @@
       line-height: var(--line-height-lg);
     }
 
-    // Texto corrido fica numa medida legível; as tabelas usam a largura toda.
+    // O texto corrido usa a mesma largura das tabelas e dos exemplos.
     > p {
-      max-width: 70ch;
       margin: 0;
     }
   }

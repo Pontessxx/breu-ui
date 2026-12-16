@@ -1,11 +1,6 @@
 @use 'breu';
 
 .forms-page {
-  // A legenda do checkbox fica alinhada ao texto, depois da caixa.
-  &__checkbox-caption {
-    margin-inline-start: calc(1rem + #{breu.space(xs)});
-  }
-
   // Um formulário de exemplo: um painel claro sobre o fundo do exemplo.
   &__panel {
     padding: breu.space(lg);
@@ -36,13 +31,6 @@
     display: flex;
     flex-direction: column;
     gap: breu.space(lg);
-  }
-
-  // O botão do menu de ações vem com o rótulo em cima, como um campo.
-  &__trigger-field {
-    display: flex;
-    flex-direction: column;
-    gap: breu.space(2xs);
   }
 
   // Tamanho do campo: os exemplos à esquerda, a explicação à direita.

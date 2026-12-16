@@ -26,7 +26,14 @@ export function DocsPage({ title, description, children }: DocsPageProps) {
   return (
     <div className="docs-page">
       <article className="docs-page__article">
-        <Breadcrumbs items={[{ label: 'Home', to: '/' }, ...trail.map((label) => ({ label }))]} />
+        <Breadcrumbs>
+          <Breadcrumbs.Item to="/">Home</Breadcrumbs.Item>
+          {trail.map((label, index) => (
+            <Breadcrumbs.Item key={label} selected={index === trail.length - 1}>
+              {label}
+            </Breadcrumbs.Item>
+          ))}
+        </Breadcrumbs>
         <h1 className="docs-page__title">{title}</h1>
         {description && <p className="docs-page__description">{description}</p>}
         <div ref={contentRef} className="docs-page__content">

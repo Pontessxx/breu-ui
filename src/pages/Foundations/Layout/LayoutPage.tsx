@@ -110,7 +110,7 @@ export function LayoutPage() {
             rows={[
               ['Base and sm', 'A bottom bar with up to 5 items, with the main action in the center'],
               ['md', 'A rail of 4rem with icons only, and a tooltip'],
-              ['lg and xl', 'A sidebar of 15rem, or a horizontal header'],
+              ['lg and xl', 'A sidebar of 16rem, or a horizontal header'],
             ]}
           />
           <p>Use breadcrumbs for hierarchy, and pagination for long lists.</p>

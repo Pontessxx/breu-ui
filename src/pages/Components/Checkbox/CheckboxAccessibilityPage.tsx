@@ -53,7 +53,7 @@ export function CheckboxAccessibilityPage() {
             <b>Do not rely on the icon.</b> A leading icon is not announced. The label must say it all.
           </li>
           <li>
-            <b>Name the group.</b> Put related checkboxes in a {c('FieldGroup')}, so the legend is read before each option.
+            <b>Name the group.</b> Put related checkboxes in a {c('CheckboxGroup')}, so the label is read before each option.
           </li>
           <li>
             <b>Validate the group.</b> One message, in the group. {c('validationStatus="error"')} only sets{' '}

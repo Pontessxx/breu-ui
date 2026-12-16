@@ -1,7 +1,8 @@
-import { Atom, ExternalLink } from 'lucide-react'
+import { Atom } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { REPO_BRANCH, REPO_URL, STORYBOOK_URL } from '../../../config.ts'
-import { PageTabs } from '../../molecules/PageTabs/PageTabs.tsx'
+import { Link } from '../../atoms/Link/Link.tsx'
+import { UnderlineNav } from '../../molecules/UnderlineNav/UnderlineNav.tsx'
 import { DocsPage } from '../DocsPage/DocsPage.tsx'
 import './ComponentPage.scss'
 
@@ -34,29 +35,22 @@ export function ComponentPage({ name, slug, description, status, source, storybo
         <span className={`component-status__chip component-status__chip--${status.toLowerCase()}`}>{status}</span>
         <ul className="component-status__links">
           <li>
-            <a href={`${STORYBOOK_URL}/?path=/docs/${storybookId}--docs`} target="_blank" rel="noopener noreferrer">
+            <Link href={`${STORYBOOK_URL}/?path=/docs/${storybookId}--docs`} external>
               Storybook
-              <ExternalLink className="component-status__external" aria-hidden="true" />
-              <span className="component-status__hint">(opens in a new tab)</span>
-            </a>
+            </Link>
           </li>
           <li>
-            <a href={`${REPO_URL}/tree/${REPO_BRANCH}/${source}`} target="_blank" rel="noopener noreferrer">
+            <Link href={`${REPO_URL}/tree/${REPO_BRANCH}/${source}`} external>
               Source
-              <ExternalLink className="component-status__external" aria-hidden="true" />
-              <span className="component-status__hint">(opens in a new tab)</span>
-            </a>
+            </Link>
           </li>
         </ul>
       </section>
-      <PageTabs
-        label={`${name} documentation`}
-        items={[
-          { label: 'Overview', to: base, end: true },
-          { label: 'Guidelines', to: `${base}/guidelines` },
-          { label: 'Accessibility', to: `${base}/accessibility` },
-        ]}
-      />
+      <UnderlineNav aria-label={`${name} documentation`}>
+        <UnderlineNav.Item to={base}>Overview</UnderlineNav.Item>
+        <UnderlineNav.Item to={`${base}/guidelines`}>Guidelines</UnderlineNav.Item>
+        <UnderlineNav.Item to={`${base}/accessibility`}>Accessibility</UnderlineNav.Item>
+      </UnderlineNav>
       {children}
     </DocsPage>
   )

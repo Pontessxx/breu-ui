@@ -14,6 +14,7 @@
   }
 
   &__item {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: breu.space(xs);
@@ -24,7 +25,17 @@
     height: breu.icon(sm);
   }
 
+  &__list--nowrap {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  &__text {
+    white-space: nowrap;
+  }
+
   &__link {
+    white-space: nowrap;
     border-radius: breu.radius(sm);
     color: inherit;
     text-decoration: none;
@@ -37,8 +48,11 @@
     }
   }
 
-  &__current {
+  // A página atual: o último item, com `aria-current`.
+  &__link[aria-current='page'],
+  &__text[aria-current='page'] {
     color: breu.color(text);
     font-weight: var(--font-weight-heavy);
+    pointer-events: none;
   }
 }

@@ -3,19 +3,38 @@
 .pagination {
   position: relative;
   isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: breu.space(2xs);
+  display: inline-block;
+  max-width: 100%;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap; // em tela estreita as páginas descem, não somem nem rolam de lado
+    align-items: center;
+    gap: breu.space(2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__gap {
+    display: inline-grid;
+    place-items: center;
+    min-width: breu.control(sm);
+    height: breu.control(sm);
+    color: breu.color(text-secondary);
+    user-select: none;
+  }
 
   // O destaque da página atual: um fundo que desliza até ela.
   &--thumb::before {
     content: '';
     position: absolute;
     z-index: -1;
-    inset-block: 0;
+    inset-block-start: 0;
     inset-inline-start: 0;
     width: var(--thumb-w);
-    transform: translateX(var(--thumb-x));
+    height: var(--thumb-h);
+    transform: translate(var(--thumb-x), var(--thumb-y));
     border-radius: breu.radius(full);
     background: breu.color(primary);
   }
@@ -23,7 +42,8 @@
   &--ready::before {
     transition:
       transform var(--duration-base) var(--ease-standard),
-      width var(--duration-base) var(--ease-standard);
+      width var(--duration-base) var(--ease-standard),
+      height var(--duration-base) var(--ease-standard);
 
     @include breu.reduced-motion {
       transition: none;
@@ -44,6 +64,7 @@
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     @include breu.tnum;
+    text-decoration: none;
     cursor: pointer;
     transition: background breu.$duration-fast breu.$ease, color breu.$duration-fast breu.$ease;
 
@@ -60,7 +81,8 @@
       color: breu.color(on-primary);
     }
 
-    &:disabled {
+    &:disabled,
+    &[aria-disabled='true'] {
       color: breu.color(text-disabled);
       cursor: default;
     }

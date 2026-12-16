@@ -4,20 +4,54 @@ import { Breadcrumbs } from './Breadcrumbs.tsx'
 const meta = {
   title: 'Molecules/Breadcrumbs',
   component: Breadcrumbs,
-  tags: ['autodocs'],
-  args: {
-    items: [{ label: 'Home', to: '/' }, { label: 'Transactions', to: '/transactions' }, { label: 'Detail' }],
-  },
+  args: { children: null },
 } satisfies Meta<typeof Breadcrumbs>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
-
-export const SingleLevel: Story = { args: { items: [{ label: 'Home' }] } }
-
-/** Itens do meio sem `to` viram texto simples (ex.: o nome de uma seção). */
-export const WithSection: Story = {
-  args: { items: [{ label: 'Home', to: '/' }, { label: 'Foundations' }, { label: 'Colors' }] },
+export const Default: Story = {
+  render: (args) => (
+    <Breadcrumbs {...args}>
+      <Breadcrumbs.Item to="/">Home</Breadcrumbs.Item>
+      <Breadcrumbs.Item to="/about">About</Breadcrumbs.Item>
+      <Breadcrumbs.Item to="/about/team" selected>Team</Breadcrumbs.Item>
+    </Breadcrumbs>
+  ),
 }
+
+export const SingleLevel: Story = {
+  render: (args) => (
+    <Breadcrumbs {...args}>
+      <Breadcrumbs.Item to="/" selected>Home</Breadcrumbs.Item>
+    </Breadcrumbs>
+  ),
+}
+
+/** Um item sem `to` nem `href` vira texto, como o nome de uma seção que não tem página. */
+export const WithSection: Story = {
+  render: (args) => (
+    <Breadcrumbs {...args}>
+      <Breadcrumbs.Item to="/">Home</Breadcrumbs.Item>
+      <Breadcrumbs.Item>Foundations</Breadcrumbs.Item>
+      <Breadcrumbs.Item selected>Colors</Breadcrumbs.Item>
+    </Breadcrumbs>
+  ),
+}
+
+const DEEP = ['Home', 'Products', 'Hardware', 'Keyboards', 'Mechanical', 'Switches', 'Linear switches']
+const deep = (overflow: 'wrap' | 'menu' | 'menu-with-root') => (
+  <div style={{ width: '22rem', border: 'var(--line-width) dashed var(--color-border)', padding: '0.5rem' }}>
+    <Breadcrumbs overflow={overflow}>
+      {DEEP.map((label, index) => (
+        <Breadcrumbs.Item key={label} to={`/${index}`} selected={index === DEEP.length - 1}>
+          {label}
+        </Breadcrumbs.Item>
+      ))}
+    </Breadcrumbs>
+  </div>
+)
+
+export const OverflowWrap: Story = { render: () => deep('wrap') }
+export const OverflowMenu: Story = { render: () => deep('menu') }
+export const OverflowMenuWithRoot: Story = { render: () => deep('menu-with-root') }

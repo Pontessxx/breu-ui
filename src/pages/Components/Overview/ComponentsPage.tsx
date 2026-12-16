@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Card } from '../../../components/molecules/Card/Card.tsx'
 import { DocsSection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
@@ -24,7 +24,7 @@ export function ComponentsPage() {
       <p>
         Each component page has three parts: an overview with live examples and the props, guidelines on when and how to use
         it, and accessibility. Components without a link have no page yet. For the status of each one, see{' '}
-        <Link to="/component-status">Component status</Link>.
+        <Link inline to="/component-status">Component status</Link>.
       </p>
       {componentGroups.map((group) => (
         <DocsSection key={group.title} id={group.title.toLowerCase().replace(/\s+/g, '-')} title={group.title}>

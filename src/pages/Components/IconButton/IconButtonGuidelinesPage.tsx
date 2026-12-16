@@ -1,5 +1,5 @@
 import { Bell, Heart, Trash2 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -20,7 +20,7 @@ export function IconButtonGuidelinesPage() {
     >
       <p>
         Use an IconButton when the purpose of the button is clear from the icon alone, like a trash can or a bell. When it is
-        not, use a <Link to="/components/button">Button</Link> with a visible label.
+        not, use a <Link inline to="/components/button">Button</Link> with a visible label.
       </p>
 
       <DocsSection id="best-practices" title="Best practices">
@@ -71,7 +71,7 @@ export function IconButtonGuidelinesPage() {
       <DocsSection id="options" title="Options">
         <p>
           An IconButton has the same sizes and variants as the Button. The{' '}
-          <Link to="/components/button/guidelines">Button guidelines</Link> say when to use each one: one primary per page, danger
+          <Link inline to="/components/button/guidelines">Button guidelines</Link> say when to use each one: one primary per page, danger
           only for what destroys data, and {c('ghost')} for toolbars and rows.
         </p>
       </DocsSection>

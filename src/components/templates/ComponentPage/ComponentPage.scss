@@ -66,25 +66,7 @@
     list-style: none;
 
     a {
-      display: inline-flex;
-      align-items: center;
-      gap: breu.space(2xs);
       font-size: var(--font-size-md);
     }
-  }
-
-  &__external {
-    width: breu.icon(sm);
-    height: breu.icon(sm);
-  }
-
-  // Avisa leitores de tela que o link abre outra aba, sem poluir a tela.
-  &__hint {
-    position: absolute;
-    width: var(--line-width);
-    height: var(--line-width);
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 }

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
@@ -66,7 +66,7 @@ export function ButtonAccessibilityPage() {
         <p>
           A disabled button cannot be reached with the keyboard, so people who use it never learn that it exists or why it is
           off. Keep the button enabled and explain the problem when it is pressed. See the{' '}
-          <Link to="/patterns/saving">Saving</Link> pattern.
+          <Link inline to="/patterns/saving">Saving</Link> pattern.
         </p>
       </DocsSection>
 
@@ -78,7 +78,7 @@ export function ButtonAccessibilityPage() {
         <p>
           The button does not announce the result by itself. Pair it with a live region that is always on the page, like a{' '}
           {c('role="status"')} element, and write the message there while the action runs, like “Saving job”. If the action
-          fails, move focus to the error. See the <Link to="/patterns/loading">Loading</Link> pattern.
+          fails, move focus to the error. See the <Link inline to="/patterns/loading">Loading</Link> pattern.
         </p>
       </DocsSection>
 

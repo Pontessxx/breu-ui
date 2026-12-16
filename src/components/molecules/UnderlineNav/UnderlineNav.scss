@@ -1,0 +1,93 @@
+@use 'breu';
+
+.underline-nav {
+  border-block-end: var(--line-width) solid breu.color(border);
+
+  &__list {
+    position: relative; // a medida do estouro (offsetLeft) é relativa à lista
+    display: flex;
+    align-items: center;
+    gap: breu.space(2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    // Sem overflow: o menu "…" abre dentro da lista e seria cortado. O que estoura é movido antes de pintar.
+
+    > li {
+      flex-shrink: 0;
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(xs);
+    height: breu.control(md);
+    padding-inline: breu.space(sm);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color breu.$duration-fast breu.$ease;
+
+    // O traço sob a página atual cresce do centro.
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: breu.space(xs);
+      inset-block-end: calc(var(--line-width) * -1);
+      height: 0.125rem;
+      border-radius: breu.radius(sm);
+      background: breu.color(accent);
+      transform: scaleX(0);
+      transition: transform var(--duration-base) var(--ease-standard);
+    }
+
+    &:hover {
+      color: breu.color(text);
+    }
+
+    @include breu.focus-ring;
+
+    &[aria-current] {
+      color: breu.color(text);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+
+    @include breu.reduced-motion {
+      &::after {
+        transition: none;
+      }
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  &__counter {
+    display: inline-grid;
+    place-items: center;
+    // Círculo para 1 ou 2 dígitos. Com mais, estica sem perder a altura.
+    min-width: 1.25rem;
+    height: 1.25rem;
+    border-radius: breu.radius(full);
+    background: breu.color(bg-hover);
+    color: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    line-height: 1;
+  }
+
+  &__link[aria-current] &__counter {
+    background: breu.color(primary);
+    color: breu.color(on-primary);
+  }
+}

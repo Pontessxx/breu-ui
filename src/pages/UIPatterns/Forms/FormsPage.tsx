@@ -1,6 +1,7 @@
 import { HeartPulse, House, Music, ShoppingCart } from 'lucide-react'
 import { useState } from 'react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
 import { ToggleSwitch } from '../../../components/atoms/ToggleSwitch/ToggleSwitch.tsx'
 import { Radio } from '../../../components/atoms/Radio/Radio.tsx'
@@ -12,12 +13,14 @@ import { ActionList } from '../../../components/molecules/ActionList/ActionList.
 import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.tsx'
 import { Autocomplete, type AutocompleteItem } from '../../../components/molecules/Autocomplete/Autocomplete.tsx'
 import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
-import { FieldGroup } from '../../../components/molecules/FieldGroup/FieldGroup.tsx'
+import { CheckboxGroup } from '../../../components/molecules/CheckboxGroup/CheckboxGroup.tsx'
+import { RadioGroup } from '../../../components/molecules/RadioGroup/RadioGroup.tsx'
 import { FormControl } from '../../../components/molecules/FormControl/FormControl.tsx'
 import { ShowcaseItem } from '../../../components/molecules/ShowcaseItem/ShowcaseItem.tsx'
-import { InlineMessage } from '../../../components/molecules/InlineMessage/InlineMessage.tsx'
+import { TextInputWithTokens, type TextInputToken } from '../../../components/molecules/TextInputWithTokens/TextInputWithTokens.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import './FormsPage.scss'
@@ -36,20 +39,22 @@ function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
         <FormControl.Label>GitHub handle</FormControl.Label>
         <TextInput defaultValue="monalisa" />
       </FormControl>
-      <FieldGroup legend="Preferred component interface">
-        <Radio name={`${name}-interface`} defaultChecked>Figma library</Radio>
-        <Radio name={`${name}-interface`}>CSS</Radio>
-        <Radio name={`${name}-interface`}>React components</Radio>
-      </FieldGroup>
+      <RadioGroup name={`${name}-interface`}>
+        <RadioGroup.Label>Preferred component interface</RadioGroup.Label>
+        <Radio defaultChecked>Figma library</Radio>
+        <Radio>CSS</Radio>
+        <Radio>React components</Radio>
+      </RadioGroup>
     </>
   )
   const second = (
     <>
-      <FieldGroup legend="Primary discipline">
-        <Radio name={`${name}-discipline`} defaultChecked>Design</Radio>
-        <Radio name={`${name}-discipline`}>Engineering</Radio>
-        <Radio name={`${name}-discipline`}>Product</Radio>
-      </FieldGroup>
+      <RadioGroup name={`${name}-discipline`}>
+        <RadioGroup.Label>Primary discipline</RadioGroup.Label>
+        <Radio defaultChecked>Design</Radio>
+        <Radio>Engineering</Radio>
+        <Radio>Product</Radio>
+      </RadioGroup>
       <FormControl>
         <FormControl.Label>Timezone</FormControl.Label>
         <Select defaultValue="est">
@@ -95,6 +100,40 @@ function BranchField({ openEnded = false, defaultValue }: { openEnded?: boolean;
   )
 }
 
+const TAGS: TextInputToken[] = ['react', 'css'].map((text) => ({ id: text, text }))
+
+/** Um campo de tags para a amostra: tirar um token o remove da lista. */
+function TagsField() {
+  const [tags, setTags] = useState(TAGS)
+  return (
+    <FormControl>
+      <FormControl.Label>Tags</FormControl.Label>
+      <TextInputWithTokens tokens={tags} onTokenRemove={(id) => setTags(tags.filter((tag) => tag.id !== id))} />
+    </FormControl>
+  )
+}
+
+/** Um interruptor que mostra, embaixo, o campo que depende dele. */
+function ProgressiveDemo() {
+  const [on, setOn] = useState(true)
+  return (
+    <div style={{ width: '100%', maxWidth: '20rem', display: 'grid', gap: '1rem' }}>
+      <ToggleSwitch checked={on} onChange={(event) => setOn(event.target.checked)} caption="Get a summary of what happened">
+        Email notifications
+      </ToggleSwitch>
+      {on && (
+        <FormControl>
+          <FormControl.Label>How often</FormControl.Label>
+          <Select defaultValue="weekly">
+            <Select.Option value="daily">Every day</Select.Option>
+            <Select.Option value="weekly">Every week</Select.Option>
+          </Select>
+        </FormControl>
+      )}
+    </div>
+  )
+}
+
 export function FormsPage() {
   return (
     <DocsPage title="Forms" description="How to ask for information with the least effort for the person filling it in">
@@ -113,21 +152,42 @@ export function FormsPage() {
                 left: 'Label',
                 right: 'Required field indicator',
                 children: (
-                  <span className="form-control__label">
-                    Name<span className="form-control__required"> *</span>
-                  </span>
+                  <FormControl required>
+                    <FormControl.Label>Name</FormControl.Label>
+                  </FormControl>
                 ),
               },
               { left: 'Input', children: <TextInput aria-label="Name" aria-invalid="true" defaultValue="Mona L!$a" readOnly /> },
-              { left: 'Validation', children: <InlineMessage variant="danger">Names may not contain symbols</InlineMessage> },
-              { left: 'Caption', children: <p className="form-control__caption">This will be publicly visible</p> },
+              {
+                left: 'Validation',
+                children: (
+                  <FormControl>
+                    <FormControl.Validation variant="danger">Names may not contain symbols</FormControl.Validation>
+                  </FormControl>
+                ),
+              },
+              {
+                left: 'Caption',
+                children: (
+                  <FormControl>
+                    <FormControl.Caption>This will be publicly visible</FormControl.Caption>
+                  </FormControl>
+                ),
+              },
             ]}
           />
           <AnatomyDiagram
             label="Anatomy of a checkbox: input, label and caption"
             rows={[
-              { left: 'Input', right: 'Label', children: <Checkbox defaultChecked readOnly>Option one</Checkbox> },
-              { left: 'Caption', children: <p className="forms-page__checkbox-caption form-control__caption">Most common selection</p> },
+              {
+                left: 'Input',
+                right: 'Label and caption',
+                children: (
+                  <Checkbox defaultChecked readOnly caption="Most common selection">
+                    Option one
+                  </Checkbox>
+                ),
+              },
             ]}
           />
         </DocsExample>
@@ -141,12 +201,16 @@ export function FormsPage() {
             A placeholder is never a replacement for a label. It disappears when someone types, its color is often too light
             to read, and screen readers do not take it as a label.
           </p>
-          <DocsTable
-            columns={['Do', "Don't"]}
-            rows={[
-              ['Give every field a visible label, above it', 'Use the placeholder as the only label'],
-              ['Project name', 'Please enter the name of your project here'],
-            ]}
+          <DoDont
+            do="Give every field a visible label, above it. Keep it short: Project name."
+            dont="Do not use the placeholder as the only label, or write the label as a sentence."
+            doSample={
+              <FormControl>
+                <FormControl.Label>Project name</FormControl.Label>
+                <TextInput />
+              </FormControl>
+            }
+            dontSample={<TextInput aria-label="Project name" placeholder="Please enter the name of your project here" />}
           />
         </DocsSubsection>
 
@@ -192,9 +256,23 @@ export function FormsPage() {
               <FormControl.Caption>Enter your name</FormControl.Caption>
             </FormControl>
           </DocsExample>
-          <DocsTable
-            columns={['Do', "Don't"]}
-            rows={[['A caption that adds new information: "This will be publicly visible"', 'A caption that repeats the label: "Enter your name" under "Name"']]}
+          <DoDont
+            do="Write a caption that adds new information, like who can see the value."
+            dont="Do not write a caption that repeats the label."
+            doSample={
+              <FormControl>
+                <FormControl.Label>Name</FormControl.Label>
+                <TextInput />
+                <FormControl.Caption>This will be publicly visible</FormControl.Caption>
+              </FormControl>
+            }
+            dontSample={
+              <FormControl>
+                <FormControl.Label>Name</FormControl.Label>
+                <TextInput />
+                <FormControl.Caption>Enter your name</FormControl.Caption>
+              </FormControl>
+            }
           />
         </DocsSubsection>
 
@@ -244,20 +322,29 @@ export function FormsPage() {
             values, use autocomplete, so the person can pick one or type their own.
           </p>
         </DocsSubsection>
+        <DocsSubsection id="list-of-values" title="A list of values">
+          <DocsExample layout="row">
+            <ShowcaseItem title="TextInputWithTokens">
+              <TagsField />
+            </ShowcaseItem>
+          </DocsExample>
+          <p>
+            Use tokens when the value is a list the person builds, like tags or recipients. Each item is a token inside the
+            field, and can be removed with its × or with Backspace. When the items come from a known list, use the tokens of
+            the Autocomplete, which also suggests values.
+          </p>
+        </DocsSubsection>
         <DocsSubsection id="selectable-options" title="A set of selectable options">
           <DocsExample layout="row">
             <ShowcaseItem title="Action menu">
-              <div className="forms-page__trigger-field">
-                <span className="form-control__label">Best item</span>
-                <ActionMenu>
-                  <ActionMenu.Button>Dropdown menu</ActionMenu.Button>
-                  <ActionMenu.Overlay>
-                    <ActionList.Item>Menu item 1</ActionList.Item>
-                    <ActionList.Item>Menu item 2</ActionList.Item>
-                    <ActionList.Item>Menu item 3</ActionList.Item>
-                  </ActionMenu.Overlay>
-                </ActionMenu>
-              </div>
+              <ActionMenu>
+                <ActionMenu.Button>Best item</ActionMenu.Button>
+                <ActionMenu.Overlay>
+                  <ActionList.Item>Menu item 1</ActionList.Item>
+                  <ActionList.Item>Menu item 2</ActionList.Item>
+                  <ActionList.Item>Menu item 3</ActionList.Item>
+                </ActionMenu.Overlay>
+              </ActionMenu>
             </ShowcaseItem>
             <ShowcaseItem title="Autocomplete">
               <FormControl>
@@ -279,24 +366,26 @@ export function FormsPage() {
               </FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Radio group">
-              <FieldGroup legend="Primary discipline">
-                <Radio name="methods-discipline" defaultChecked>Design</Radio>
-                <Radio name="methods-discipline">Engineering</Radio>
-                <Radio name="methods-discipline">Product</Radio>
-              </FieldGroup>
+              <RadioGroup name="methods-discipline">
+                <RadioGroup.Label>Primary discipline</RadioGroup.Label>
+                <Radio defaultChecked>Design</Radio>
+                <Radio>Engineering</Radio>
+                <Radio>Product</Radio>
+              </RadioGroup>
             </ShowcaseItem>
             <ShowcaseItem title="Checkbox group">
-              <FieldGroup legend="Include">
+              <CheckboxGroup>
+                <CheckboxGroup.Label>Include</CheckboxGroup.Label>
                 <Checkbox defaultChecked>Releases</Checkbox>
                 <Checkbox defaultChecked>Packages</Checkbox>
                 <Checkbox>Environments</Checkbox>
-              </FieldGroup>
+              </CheckboxGroup>
             </ShowcaseItem>
             <ShowcaseItem title="ToggleSwitch">
-              <FieldGroup legend="Reminders">
+              <div style={{ display: 'grid', gap: '0.75rem' }}>
                 <ToggleSwitch defaultChecked>Interview reminders</ToggleSwitch>
                 <ToggleSwitch>Weekly summary</ToggleSwitch>
-              </FieldGroup>
+              </div>
             </ShowcaseItem>
           </DocsExample>
           <p>
@@ -407,13 +496,33 @@ export function FormsPage() {
         </DocsSubsection>
 
         <DocsSubsection id="grouping" title="Grouping form controls">
-          <p>Fields that are closely related are grouped visually and have one label for the group.</p>
+          <p>
+            Fields that are closely related are grouped visually and have one label for the group. A group of checkboxes or
+            radios has a title and, when needed, one caption and one validation message for the whole set.
+          </p>
+          <DocsExample layout="row">
+            <CheckboxGroup>
+              <CheckboxGroup.Label>Notify me about</CheckboxGroup.Label>
+              <Checkbox defaultChecked>Releases</Checkbox>
+              <Checkbox>Packages</Checkbox>
+              <Checkbox>Environments</Checkbox>
+            </CheckboxGroup>
+            <RadioGroup name="grouping-discipline">
+              <RadioGroup.Label>Primary discipline</RadioGroup.Label>
+              <Radio defaultChecked>Design</Radio>
+              <Radio>Engineering</Radio>
+              <Radio>Product</Radio>
+            </RadioGroup>
+          </DocsExample>
         </DocsSubsection>
         <DocsSubsection id="progressive-disclosure" title="Progressively disclosed form controls">
           <p>
             Show or hide controls based on earlier choices, to keep the form short. For example, a switch can reveal the
             options that depend on it.
           </p>
+          <DocsExample>
+            <ProgressiveDemo />
+          </DocsExample>
           <p>
             A checked checkbox or radio can reveal a related control under it. If the parent gives enough context, the
             nested label can be hidden from view, but it must still have text for screen readers. If it does not, show the
@@ -477,13 +586,13 @@ export function FormsPage() {
             <Callout variant="danger" title="3 fields need attention">
               <ul className="forms-page__summary">
                 <li>
-                  <a href="#demo-name">Enter your name</a>
+                  <Link inline href="#demo-name">Enter your name</Link>
                 </li>
                 <li>
-                  <a href="#demo-email">Enter an email like name@example.com</a>
+                  <Link inline href="#demo-email">Enter an email like name@example.com</Link>
                 </li>
                 <li>
-                  <a href="#demo-phone">Enter a phone number with the area code</a>
+                  <Link inline href="#demo-phone">Enter a phone number with the area code</Link>
                 </li>
               </ul>
             </Callout>
@@ -550,18 +659,20 @@ export function FormsPage() {
 
       <DocsSection id="form-components" title="Form components">
         <DocsTable
-          columns={['Component', 'Use', 'In Breu']}
+          columns={['Component', 'Use', 'Status']}
           rows={[
+            [c('FormControl'), 'Joins the label, the input, the caption and the validation message', 'Ready'],
             [c('TextInput'), 'A single line of text', 'Ready'],
             [c('Textarea'), 'Several lines of text', 'Ready'],
-            [c('Checkbox'), 'Several choices from a short list', 'Ready'],
-            [c('Radio'), 'One choice from a short list', 'Ready'],
-            [c('Select'), 'One option from a long list', 'Ready'],
-            [c('FieldGroup'), 'Groups checkboxes or radios under one title', 'Ready'],
-            [c('FormControl'), 'Joins label, input, caption and validation', 'Ready'],
-            [c('SegmentedControl'), 'Pick one view or period', 'Ready'],
+            [c('TextInputWithTokens'), 'A list of values, as tokens inside the field', 'Experimental'],
+            [c('Autocomplete'), 'Suggests values while the person types, with one or many choices', 'Experimental'],
+            [c('Select'), 'One option from a list', 'Ready'],
+            [c('Checkbox'), 'One choice that is on or off', 'Ready'],
+            [c('CheckboxGroup'), 'Several choices from a short list, with one label', 'Experimental'],
+            [c('Radio'), 'One option of a group', 'Ready'],
+            [c('RadioGroup'), 'One choice from a short list, with one label', 'Experimental'],
             [c('ToggleSwitch'), 'On and off, with an immediate effect', 'Ready'],
-            [c('Autocomplete'), 'Suggests values while the person types', 'Ready'],
+            [c('SegmentedControl'), 'One view or period among a few', 'Ready'],
             [c('ActionMenu'), 'A button that opens a list of actions', 'Ready'],
           ]}
         />

@@ -4,21 +4,22 @@ import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
-import { FieldGroup } from '../../../components/molecules/FieldGroup/FieldGroup.tsx'
+import { CheckboxGroup } from '../../../components/molecules/CheckboxGroup/CheckboxGroup.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
 
 const c = (text: string) => <Code size="md">{text}</Code>
 
 const CHECKBOX = "import { Checkbox } from './components/atoms/Checkbox/Checkbox.tsx'"
-const FIELD_GROUP = "import { FieldGroup } from './components/molecules/FieldGroup/FieldGroup.tsx'"
+const CHECKBOX_GROUP = "import { CheckboxGroup } from './components/molecules/CheckboxGroup/CheckboxGroup.tsx'"
 const REACT = "import { useState } from 'react'"
 
 function SelectAllExample() {
   const [items, setItems] = useState([true, false, false])
   const count = items.filter(Boolean).length
   return (
-    <FieldGroup legend="Choices">
+    <CheckboxGroup>
+      <CheckboxGroup.Label>Choices</CheckboxGroup.Label>
       <Checkbox
         checked={count === items.length}
         indeterminate={count > 0 && count < items.length}
@@ -31,7 +32,7 @@ function SelectAllExample() {
           {`Choice ${index + 1}`}
         </Checkbox>
       ))}
-    </FieldGroup>
+    </CheckboxGroup>
   )
 }
 
@@ -48,7 +49,7 @@ export function CheckboxOverviewPage() {
       <DocsSection id="best-practices" title="Best practices">
         <ul>
           <li>
-            A single Checkbox does not have its own error style or message. Show the validation on the {c('FieldGroup')}, once
+            A single Checkbox does not have its own error style or message. Show the validation on the {c('CheckboxGroup')}, once
             for the whole set.
           </li>
           <li>
@@ -98,40 +99,46 @@ export function CheckboxOverviewPage() {
 
         <DocsSubsection id="group" title="In a group of checkboxes">
           <p>
-            Put related checkboxes in a {c('FieldGroup')}. It adds the legend that names the set, an optional caption and one
-            validation message.
+            Put related checkboxes in a {c('CheckboxGroup')}. It adds a label that names the set, an optional caption and one
+            validation message. Its own page has the details.
           </p>
           <CodeExample
-            imports={[CHECKBOX, FIELD_GROUP]}
-            name="CheckboxGroup"
-            code={`<FieldGroup legend="Choices">
+            imports={[CHECKBOX, CHECKBOX_GROUP]}
+            name="CheckboxChoices"
+            code={`<CheckboxGroup>
+  <CheckboxGroup.Label>Choices</CheckboxGroup.Label>
   <Checkbox>Choice one</Checkbox>
   <Checkbox>Choice two</Checkbox>
   <Checkbox>Choice three</Checkbox>
-</FieldGroup>`}
+</CheckboxGroup>`}
           >
-            <FieldGroup legend="Choices">
+            <CheckboxGroup>
+              <CheckboxGroup.Label>Choices</CheckboxGroup.Label>
               <Checkbox>Choice one</Checkbox>
               <Checkbox>Choice two</Checkbox>
               <Checkbox>Choice three</Checkbox>
-            </FieldGroup>
+            </CheckboxGroup>
           </CodeExample>
         </DocsSubsection>
 
         <DocsSubsection id="validation" title="Group validation">
           <p>The message belongs to the group. Do not repeat it on each checkbox.</p>
           <CodeExample
-            imports={[CHECKBOX, FIELD_GROUP]}
+            imports={[CHECKBOX, CHECKBOX_GROUP]}
             name="CheckboxGroupValidation"
-            code={`<FieldGroup legend="Choices" validation={{ variant: 'danger', message: 'Choose at least one option.' }}>
+            code={`<CheckboxGroup>
+  <CheckboxGroup.Label>Choices</CheckboxGroup.Label>
   <Checkbox>Choice one</Checkbox>
   <Checkbox>Choice two</Checkbox>
-</FieldGroup>`}
+  <CheckboxGroup.Validation variant="danger">Choose at least one option.</CheckboxGroup.Validation>
+</CheckboxGroup>`}
           >
-            <FieldGroup legend="Choices" validation={{ variant: 'danger', message: 'Choose at least one option.' }}>
+            <CheckboxGroup>
+              <CheckboxGroup.Label>Choices</CheckboxGroup.Label>
               <Checkbox>Choice one</Checkbox>
               <Checkbox>Choice two</Checkbox>
-            </FieldGroup>
+              <CheckboxGroup.Validation variant="danger">Choose at least one option.</CheckboxGroup.Validation>
+            </CheckboxGroup>
           </CodeExample>
         </DocsSubsection>
 
@@ -151,11 +158,12 @@ export function CheckboxOverviewPage() {
             clicked.
           </p>
           <CodeExample
-            imports={[CHECKBOX, FIELD_GROUP, REACT]}
+            imports={[CHECKBOX, CHECKBOX_GROUP, REACT]}
             name="SelectAll"
             setup={`const [items, setItems] = useState([true, false, false])
 const count = items.filter(Boolean).length`}
-            code={`<FieldGroup legend="Choices">
+            code={`<CheckboxGroup>
+  <CheckboxGroup.Label>Choices</CheckboxGroup.Label>
   <Checkbox
     checked={count === items.length}
     indeterminate={count > 0 && count < items.length}
@@ -168,7 +176,7 @@ const count = items.filter(Boolean).length`}
       {\`Choice \${index + 1}\`}
     </Checkbox>
   ))}
-</FieldGroup>`}
+</CheckboxGroup>`}
           >
             <SelectAllExample />
           </CodeExample>
@@ -177,17 +185,19 @@ const count = items.filter(Boolean).length`}
         <DocsSubsection id="disabled" title="Disabled">
           <p>A disabled checkbox keeps its state, shows it dimmed and leaves the tab order.</p>
           <CodeExample
-            imports={[CHECKBOX, FIELD_GROUP]}
+            imports={[CHECKBOX, CHECKBOX_GROUP]}
             name="DisabledCheckbox"
-            code={`<FieldGroup legend="Choices">
+            code={`<CheckboxGroup>
+  <CheckboxGroup.Label>Choices</CheckboxGroup.Label>
   <Checkbox disabled>Unavailable</Checkbox>
   <Checkbox disabled defaultChecked>Unavailable and on</Checkbox>
-</FieldGroup>`}
+</CheckboxGroup>`}
           >
-            <FieldGroup legend="Choices">
+            <CheckboxGroup>
+              <CheckboxGroup.Label>Choices</CheckboxGroup.Label>
               <Checkbox disabled>Unavailable</Checkbox>
               <Checkbox disabled defaultChecked>Unavailable and on</Checkbox>
-            </FieldGroup>
+            </CheckboxGroup>
           </CodeExample>
         </DocsSubsection>
       </DocsSection>
@@ -208,17 +218,6 @@ const count = items.filter(Boolean).length`}
               [c('validationStatus'), c("'error' | 'success'"), '–', 'Only sets aria-invalid. A single checkbox has no error style.'],
               [c('onChange'), c('(event) => void'), '–', 'Called when the state changes.'],
               [c('ref'), c('Ref<HTMLInputElement>'), '–', 'A ref to the input.'],
-            ]}
-          />
-        </DocsSubsection>
-        <DocsSubsection id="field-group" title="FieldGroup">
-          <DocsTable
-            columns={['Name', 'Type', 'Default', 'Description']}
-            rows={[
-              [c('legend'), c('string'), 'Required', 'Names the group. A screen reader reads it before each option.'],
-              [c('caption'), c('string'), '–', 'Support text. It leaves when there is a validation.'],
-              [c('validation'), c('{ variant, message }'), '–', 'One message for the whole group. Variant is danger or success.'],
-              [c('children'), c('ReactNode'), 'Required', 'The checkboxes, or radios.'],
             ]}
           />
         </DocsSubsection>

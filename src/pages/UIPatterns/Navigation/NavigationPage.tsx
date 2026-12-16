@@ -1,19 +1,26 @@
 import { Copy, Pencil, Trash2 } from 'lucide-react'
+import { useState } from 'react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Breadcrumbs } from '../../../components/molecules/Breadcrumbs/Breadcrumbs.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
-import { MenuList } from '../../../components/molecules/MenuList/MenuList.tsx'
-import { NavItem } from '../../../components/molecules/NavItem/NavItem.tsx'
+import { ActionList } from '../../../components/molecules/ActionList/ActionList.tsx'
+import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.tsx'
+import { NavList } from '../../../components/molecules/NavList/NavList.tsx'
 import { Pagination } from '../../../components/molecules/Pagination/Pagination.tsx'
 import { SegmentedControl } from '../../../components/molecules/SegmentedControl/SegmentedControl.tsx'
-import { Tabs } from '../../../components/molecules/Tabs/Tabs.tsx'
+import { UnderlineNav } from '../../../components/molecules/UnderlineNav/UnderlineNav.tsx'
 import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import './NavigationPage.scss'
 
 const c = (text: string) => <Code size="md">{text}</Code>
+
+function PaginationDemo() {
+  const [page, setPage] = useState(2)
+  return <Pagination pageCount={5} currentPage={page} onPageChange={(_event, next) => setPage(next)} />
+}
 
 export function NavigationPage() {
   return (
@@ -77,9 +84,11 @@ export function NavigationPage() {
             weight.
           </p>
           <DocsExample narrow>
-            <NavItem to="/primitives/color" label="Color" />
-            <NavItem to="/primitives/size" label="Size" />
-            <NavItem to="/primitives/typography" label="Typography" />
+            <NavList aria-label="Primitives">
+              <NavList.Item to="/primitives/color">Color</NavList.Item>
+              <NavList.Item to="/primitives/size">Size</NavList.Item>
+              <NavList.Item to="/primitives/typography">Typography</NavList.Item>
+            </NavList>
           </DocsExample>
         </DocsSubsection>
 
@@ -96,7 +105,11 @@ export function NavigationPage() {
             tab changes the URL, or every tab only changes the panel.
           </p>
           <DocsExample>
-            <Tabs label="Applications" items={[{ label: 'Applied', count: 12 }, { label: 'Interview', count: 4 }, { label: 'Offer' }]} />
+            <UnderlineNav aria-label="Applications">
+              <UnderlineNav.Item href="#applied" aria-current="page" counter={12}>Applied</UnderlineNav.Item>
+              <UnderlineNav.Item href="#interview" counter={4}>Interview</UnderlineNav.Item>
+              <UnderlineNav.Item href="#offer">Offer</UnderlineNav.Item>
+            </UnderlineNav>
           </DocsExample>
         </DocsSubsection>
 
@@ -107,13 +120,24 @@ export function NavigationPage() {
             or may not change.
           </p>
           <DocsExample narrow>
-            <MenuList
-              items={[
-                { label: 'Edit', icon: Pencil },
-                { label: 'Duplicate', icon: Copy },
-                { label: 'Delete', icon: Trash2, danger: true },
-              ]}
-            />
+            <ActionMenu>
+              <ActionMenu.Button>Actions</ActionMenu.Button>
+              <ActionMenu.Overlay>
+                <ActionList.Item>
+                  <ActionList.LeadingVisual><Pencil /></ActionList.LeadingVisual>
+                  Edit
+                </ActionList.Item>
+                <ActionList.Item>
+                  <ActionList.LeadingVisual><Copy /></ActionList.LeadingVisual>
+                  Duplicate
+                </ActionList.Item>
+                <ActionList.Divider />
+                <ActionList.Item variant="danger">
+                  <ActionList.LeadingVisual><Trash2 /></ActionList.LeadingVisual>
+                  Delete
+                </ActionList.Item>
+              </ActionMenu.Overlay>
+            </ActionMenu>
           </DocsExample>
         </DocsSubsection>
 
@@ -123,7 +147,11 @@ export function NavigationPage() {
             the URL. The last item is the current page, and it is not a link.
           </p>
           <DocsExample>
-            <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Foundations', to: '/foundations/layout' }, { label: 'Layout' }]} />
+            <Breadcrumbs>
+              <Breadcrumbs.Item to="/">Home</Breadcrumbs.Item>
+              <Breadcrumbs.Item to="/foundations/layout">Foundations</Breadcrumbs.Item>
+              <Breadcrumbs.Item to="/foundations/layout" selected>Layout</Breadcrumbs.Item>
+            </Breadcrumbs>
           </DocsExample>
         </DocsSubsection>
 
@@ -133,7 +161,7 @@ export function NavigationPage() {
             right below the collection it controls.
           </p>
           <DocsExample>
-            <Pagination pages={5} />
+            <PaginationDemo />
           </DocsExample>
         </DocsSubsection>
 
@@ -153,8 +181,8 @@ export function NavigationPage() {
         <DocsTable
           columns={['If picking it…', 'Use']}
           rows={[
-            ['Changes the URL, and loads another page', 'Tabs where every tab is a link'],
-            ['Only changes the panel on the same page', 'Tabs with panels'],
+            ['Changes the URL, and loads another page', 'UnderlineNav, where every tab is a link'],
+            ['Only changes the panel on the same page', 'Tabs with panels (not in Breu yet)'],
             ['Is a filter, a sort, or a format, not a place', 'Segmented control'],
             ['Has no room, with many tabs', 'A menu for the ones that do not fit'],
           ]}
@@ -197,7 +225,7 @@ export function NavigationPage() {
           rows={[
             ['Base and sm', 'A bottom bar with up to 5 items, with the main action in the center'],
             ['md', 'A rail of 4rem with icons only, and a tooltip'],
-            ['lg and xl', 'A sidebar of 15rem, or a horizontal header'],
+            ['lg and xl', 'A sidebar of 16rem, or a horizontal header'],
           ]}
         />
         <p>
@@ -240,7 +268,16 @@ export function NavigationPage() {
             items is a good ceiling when you are unsure.
           </p>
           <DocsExample narrow>
-            <MenuList title="Filter" selectable items={[{ label: 'All' }, { label: 'Open' }, { label: 'Closed' }]} />
+            <ActionMenu>
+              <ActionMenu.Button>Filter</ActionMenu.Button>
+              <ActionMenu.Overlay>
+                <ActionList selectionVariant="single">
+                  <ActionList.Item selected>All</ActionList.Item>
+                  <ActionList.Item>Open</ActionList.Item>
+                  <ActionList.Item>Closed</ActionList.Item>
+                </ActionList>
+              </ActionMenu.Overlay>
+            </ActionMenu>
           </DocsExample>
           <h4 className="navigation-page__heading">Menu trigger options</h4>
           <p>

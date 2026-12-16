@@ -29,7 +29,7 @@ export function RadioAccessibilityPage() {
           <li>Role, checked state and disabled state come from the native input.</li>
           <li>Radios with the same {c('name')} are one group: choosing one turns the others off.</li>
           <li>The caption is linked to the input by {c('aria-describedby')}.</li>
-          <li>The {c('FieldGroup')} is a {c('fieldset')} with a {c('legend')}, so a screen reader reads the name of the group before each option.</li>
+          <li>The {c('RadioGroup')} is a {c('fieldset')} with a {c('legend')}, so a screen reader reads the name of the group before each option.</li>
           <li>The drawn circle and the icons are hidden from assistive technology.</li>
           <li>The focus ring shows only for the keyboard, with at least 3:1 of contrast.</li>
           <li>The border of the circle has at least 3:1 against the background. The label and the caption have at least 4.5:1.</li>
@@ -53,7 +53,7 @@ export function RadioAccessibilityPage() {
       <DocsSection id="implementation-requirements" title="Implementation requirements">
         <ul>
           <li>
-            <b>Use a group.</b> Put at least two radios in a {c('FieldGroup')}, with the same {c('name')}.
+            <b>Use a group.</b> Put at least two radios in a {c('RadioGroup')}. It gives them the same {c('name')}.
           </li>
           <li>
             <b>Do not hide the label.</b> It must be visible. Without text, pass {c('aria-label')}, and only when the context

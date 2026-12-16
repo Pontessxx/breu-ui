@@ -11,7 +11,14 @@ export function Placeholder() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: 'Home', to: '/' }, ...trail.map((label) => ({ label }))]} />
+      <Breadcrumbs>
+        <Breadcrumbs.Item to="/">Home</Breadcrumbs.Item>
+        {trail.map((label, index) => (
+          <Breadcrumbs.Item key={label} selected={index === trail.length - 1}>
+            {label}
+          </Breadcrumbs.Item>
+        ))}
+      </Breadcrumbs>
       <h1 className="placeholder__title">{title}</h1>
     </>
   )

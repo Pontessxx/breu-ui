@@ -2,7 +2,7 @@ import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
-import { FieldGroup } from '../../../components/molecules/FieldGroup/FieldGroup.tsx'
+import { CheckboxGroup } from '../../../components/molecules/CheckboxGroup/CheckboxGroup.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
 
 const c = (text: string) => <Code size="md">{text}</Code>
@@ -43,7 +43,7 @@ export function CheckboxGuidelinesPage() {
       <DocsSection id="usage" title="Usage">
         <DocsSubsection id="groups" title="Groups">
           <p>
-            Related checkboxes go in a {c('FieldGroup')}, with a legend that says what they choose. Put the group validation
+            Related checkboxes go in a {c('CheckboxGroup')}, with a label that says what they choose. Put the group validation
             and the required mark on it, not on each box.
           </p>
         </DocsSubsection>
@@ -67,8 +67,8 @@ export function CheckboxGuidelinesPage() {
           <DoDont
             do='Use checkboxes for options that are independent.'
             dont='Do not use a checkbox to choose between two exclusive options. Use Radio.'
-            doSample={<FieldGroup legend="Notify me about"><Checkbox defaultChecked>Releases</Checkbox><Checkbox>Packages</Checkbox></FieldGroup>}
-            dontSample={<FieldGroup legend="Plan"><Checkbox>Monthly</Checkbox><Checkbox>Yearly</Checkbox></FieldGroup>}
+            doSample={<CheckboxGroup><CheckboxGroup.Label>Notify me about</CheckboxGroup.Label><Checkbox defaultChecked>Releases</Checkbox><Checkbox>Packages</Checkbox></CheckboxGroup>}
+            dontSample={<CheckboxGroup><CheckboxGroup.Label>Plan</CheckboxGroup.Label><Checkbox>Monthly</Checkbox><Checkbox>Yearly</Checkbox></CheckboxGroup>}
           />
         </DocsSubsection>
         <DocsSubsection id="indeterminate" title="Indeterminate">

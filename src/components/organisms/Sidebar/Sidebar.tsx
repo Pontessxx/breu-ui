@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { filterNavigation, isParent, type NavSection } from '../../../routes/navigation.ts'
-import { NavGroup } from '../../molecules/NavGroup/NavGroup.tsx'
-import { NavItem } from '../../molecules/NavItem/NavItem.tsx'
+import type { LucideIcon } from 'lucide-react'
+import { NavList } from '../../molecules/NavList/NavList.tsx'
 import { SearchField } from '../../molecules/SearchField/SearchField.tsx'
 import './Sidebar.scss'
 
@@ -10,6 +10,15 @@ type SidebarProps = {
   title: string
   /** Seções do menu. Sem elas, usa a navegação do site. */
   sections?: NavSection[]
+}
+
+/** O ícone de um item do menu, quando ele tem um. */
+function Visual({ icon: Icon }: { icon?: LucideIcon }) {
+  return Icon ? (
+    <NavList.LeadingVisual>
+      <Icon />
+    </NavList.LeadingVisual>
+  ) : null
 }
 
 export function Sidebar({ title, sections: source }: SidebarProps) {
@@ -24,29 +33,45 @@ export function Sidebar({ title, sections: source }: SidebarProps) {
       </Link>
       <SearchField label={`Search ${title}`} placeholder={`Search ${title}`} value={query} onChange={setQuery} />
 
-      <nav className="sidebar__nav" aria-label="Main">
-        {sections.map((section) => (
-          <section key={section.title} className="sidebar__section">
-            <h2 className="sidebar__heading">
-              {section.to ? (
-                <NavLink className={({ isActive }) => `sidebar__heading-link${isActive ? ' sidebar__heading-link--active' : ''}`} to={section.to} end>
-                  {section.title}
-                </NavLink>
-              ) : (
-                section.title
+      <div className="sidebar__nav">
+        <NavList aria-label="Main">
+          {sections.map((section) => (
+            <NavList.Group key={section.title} className="sidebar__section">
+              <NavList.GroupHeading as="h2" className="sidebar__heading">
+                {section.to ? (
+                  <NavLink className={({ isActive }) => `sidebar__heading-link${isActive ? ' sidebar__heading-link--active' : ''}`} to={section.to} end>
+                    {section.title}
+                  </NavLink>
+                ) : (
+                  section.title
+                )}
+              </NavList.GroupHeading>
+              {section.items.map((entry) =>
+                isParent(entry) ? (
+                  <NavList.Item key={entry.label} open={searching || undefined}>
+                    <Visual icon={entry.icon} />
+                    {entry.label}
+                    <NavList.SubNav>
+                      {entry.children.map((leaf) => (
+                        <NavList.Item key={leaf.to} to={leaf.to}>
+                          <Visual icon={leaf.icon} />
+                          {leaf.label}
+                        </NavList.Item>
+                      ))}
+                    </NavList.SubNav>
+                  </NavList.Item>
+                ) : (
+                  <NavList.Item key={entry.to} to={entry.to} end={!entry.subpages}>
+                    <Visual icon={entry.icon} />
+                    {entry.label}
+                  </NavList.Item>
+                ),
               )}
-            </h2>
-            {section.items.map((entry) =>
-              isParent(entry) ? (
-                <NavGroup key={entry.label} label={entry.label} icon={entry.icon} items={entry.children} forceOpen={searching} />
-              ) : (
-                <NavItem key={entry.to} to={entry.to} label={entry.label} icon={entry.icon} end={!entry.subpages} />
-              ),
-            )}
-          </section>
-        ))}
+            </NavList.Group>
+          ))}
+        </NavList>
         {sections.length === 0 && <p className="sidebar__empty">No results</p>}
-      </nav>
+      </div>
     </aside>
   )
 }
