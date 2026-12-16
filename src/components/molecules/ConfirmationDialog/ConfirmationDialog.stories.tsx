@@ -17,17 +17,19 @@ function Demo({ initial = false, danger = false, ...props }: { initial?: boolean
   const [open, setOpen] = useState(initial)
   return (
     <>
-      <Button variant={danger ? 'danger' : 'secondary'} onClick={() => setOpen(true)}>Delete job</Button>
+      <Button variant={danger ? 'danger' : 'secondary'} onClick={() => setOpen(true)}>{danger ? 'Delete job' : 'Archive job'}</Button>
       {open && (
         <ConfirmationDialog
-          title="Delete job?"
-          confirmButtonContent="Delete job"
+          title={danger ? 'Delete job?' : 'Archive job?'}
+          confirmButtonContent={danger ? 'Delete job' : 'Archive job'}
           confirmButtonType={danger ? 'danger' : 'primary'}
           width="small"
           {...props}
           onClose={() => setOpen(false)}
         >
-          The Senior Frontend Engineer application and its interview history will be deleted. This can’t be undone.
+          {danger
+            ? 'The Senior Frontend Engineer application and its interview history will be deleted. This can’t be undone.'
+            : 'The Senior Frontend Engineer application leaves your board. You can restore it later.'}
         </ConfirmationDialog>
       )}
     </>

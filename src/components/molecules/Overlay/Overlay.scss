@@ -19,6 +19,12 @@
     outline: none;
   }
 
+  // Sobre o conteúdo (e listas, 30), sob o cabeçalho preso (40).
+  &--in-page {
+    position: absolute;
+    z-index: 35;
+  }
+
   &--hidden {
     opacity: 0;
     pointer-events: none;

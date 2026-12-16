@@ -17,7 +17,7 @@ function Copy({ title, confirm, cancel = 'Cancel', body }: { title: string; conf
       <span style={{ color: 'var(--color-text-secondary)' }}>{body}</span>
       <div style={{ display: 'flex', gap: '0.5rem' }}>
         <Button size="sm">{cancel}</Button>
-        <Button size="sm" variant="primary">{confirm}</Button>
+        <Button size="sm" variant={confirm.startsWith('Delete') ? 'danger' : 'primary'}>{confirm}</Button>
       </div>
     </div>
   )
@@ -29,7 +29,7 @@ function SizeDemo({ width, title }: { width: 'small' | 'medium' | 'large'; title
     <>
       <Button onClick={() => setOpen(true)}>{title}</Button>
       {open && (
-        <ConfirmationDialog title="Delete repository?" confirmButtonContent="Delete" width={width} onClose={() => setOpen(false)}>
+        <ConfirmationDialog title="Delete repository?" confirmButtonContent="Delete repository" confirmButtonType="danger" width={width} onClose={() => setOpen(false)}>
           This deletes my-repo and all of its issues.
         </ConfirmationDialog>
       )}
@@ -94,7 +94,7 @@ export function ConfirmationDialogGuidelinesPage() {
 
         <DocsSubsection id="buttons" title="Button labels">
           <p>
-            An imperative verb that says what happens, in one to three words: “Delete repository”. Not “Yes” and “No”: they
+            An imperative verb that says what happens, in one to three words: “Delete repository”. If it deletes, it is the danger button, never the primary one. Not “Yes” and “No”: they
             make people read the question again to know what they are answering.
           </p>
         </DocsSubsection>

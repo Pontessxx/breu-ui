@@ -29,7 +29,7 @@ function DialogDemo() {
         ref={trigger}
         onClick={() => {
           const box = trigger.current!.getBoundingClientRect()
-          setAt({ top: box.bottom, left: box.left })
+          setAt({ top: box.bottom + window.scrollY, left: box.left + window.scrollX })
         }}
       >
         Open overlay
@@ -40,6 +40,7 @@ function DialogDemo() {
           aria-label="Confirm the change"
           top={at.top}
           left={at.left}
+          inPage
           width="small"
           trapFocus
           initialFocusRef={confirm}
@@ -69,13 +70,13 @@ function MenuDemo() {
         ref={trigger}
         onClick={() => {
           const box = trigger.current!.getBoundingClientRect()
-          setAt({ top: box.bottom, left: box.left })
+          setAt({ top: box.bottom + window.scrollY, left: box.left + window.scrollX })
         }}
       >
         Open overlay
       </Button>
       {at && (
-        <Overlay role="menu" aria-label="Actions" top={at.top} left={at.left} returnFocusRef={trigger} ignoreClickRefs={[trigger]} onEscape={close} onClickOutside={close}>
+        <Overlay role="menu" aria-label="Actions" top={at.top} left={at.left} inPage returnFocusRef={trigger} ignoreClickRefs={[trigger]} onEscape={close} onClickOutside={close}>
           <ActionList>
             <ActionList.Item onSelect={close}>Copy link</ActionList.Item>
             <ActionList.Item onSelect={close}>Edit</ActionList.Item>
@@ -132,7 +133,7 @@ const close = () => setAt(null)`}
   ref={trigger}
   onClick={() => {
     const box = trigger.current!.getBoundingClientRect()
-    setAt({ top: box.bottom, left: box.left })
+    setAt({ top: box.bottom + window.scrollY, left: box.left + window.scrollX })
   }}
 >
   Open overlay
@@ -143,6 +144,7 @@ const close = () => setAt(null)`}
     aria-label="Confirm the change"
     top={at.top}
     left={at.left}
+    inPage
     width="small"
     trapFocus
     initialFocusRef={confirm}
@@ -176,7 +178,7 @@ const close = () => setAt(null)`}
   ref={trigger}
   onClick={() => {
     const box = trigger.current!.getBoundingClientRect()
-    setAt({ top: box.bottom, left: box.left })
+    setAt({ top: box.bottom + window.scrollY, left: box.left + window.scrollX })
   }}
 >
   Open overlay
@@ -187,6 +189,7 @@ const close = () => setAt(null)`}
     aria-label="Actions"
     top={at.top}
     left={at.left}
+    inPage
     returnFocusRef={trigger}
     ignoreClickRefs={[trigger]}
     onEscape={close}
@@ -241,8 +244,9 @@ const close = () => setAt(null)`}
               [c('height'), c("'auto' | 'small' | 'medium' | 'large' | 'xlarge'"), c('auto'), 'small 16rem, medium 20rem, large 27rem, xlarge 37.5rem. Auto fits the content.'],
               [c('maxHeight'), c("'small' | 'medium' | 'large' | 'xlarge'"), 'Window', 'The same scale. Past it, the content scrolls.'],
               [c('visibility'), c("'visible' | 'hidden'"), c('visible'), 'Hidden is invisible and ignores clicks, but can be measured and can take focus. For measuring before showing.'],
-              [c('top'), c('number'), c('0'), 'Distance from the top of the window, in pixels.'],
-              [c('left'), c('number'), c('0'), 'Distance from the left of the window, in pixels.'],
+              [c('top'), c('number'), c('0'), 'Distance from the top of the window, in pixels. With inPage, from the top of the page.'],
+              [c('left'), c('number'), c('0'), 'Distance from the left of the window, in pixels. With inPage, from the left of the page.'],
+              [c('inPage'), c('boolean'), c('false'), 'Scrolls with the page, under a sticky header. Without it the overlay stays put on the screen.'],
             ]}
           />
         </DocsSubsection>

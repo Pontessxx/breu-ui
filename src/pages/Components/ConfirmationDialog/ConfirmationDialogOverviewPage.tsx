@@ -20,12 +20,12 @@ function Demo({ danger = false, ...props }: { danger?: boolean } & Partial<Confi
   const [last, setLast] = useState('')
   return (
     <div style={{ display: 'grid', gap: '0.5rem', justifyItems: 'start' }}>
-      <Button variant={danger ? 'danger' : 'secondary'} onClick={() => setOpen(true)}>{danger ? 'Delete job' : 'Open dialog'}</Button>
+      <Button variant={danger ? 'danger' : 'secondary'} onClick={() => setOpen(true)}>{danger ? 'Delete job' : 'Archive job'}</Button>
       {last && <span>It closed with: {last}</span>}
       {open && (
         <ConfirmationDialog
-          title="Delete job?"
-          confirmButtonContent="Delete job"
+          title={danger ? 'Delete job?' : 'Archive job?'}
+          confirmButtonContent={danger ? 'Delete job' : 'Archive job'}
           confirmButtonType={danger ? 'danger' : 'primary'}
           {...props}
           onClose={(gesture) => {
@@ -33,7 +33,9 @@ function Demo({ danger = false, ...props }: { danger?: boolean } & Partial<Confi
             setOpen(false)
           }}
         >
-          The Senior Frontend Engineer application and its interview history will be deleted. This can’t be undone.
+          {danger
+            ? 'The Senior Frontend Engineer application and its interview history will be deleted. This can’t be undone.'
+            : 'The Senior Frontend Engineer application leaves your board. You can restore it later.'}
         </ConfirmationDialog>
       )}
     </div>
@@ -88,18 +90,17 @@ export function ConfirmationDialogOverviewPage() {
             imports={[REACT, IMPORT, BUTTON]}
             name="DefaultConfirmationDialog"
             setup="const [open, setOpen] = useState(false)"
-            code={`<Button onClick={() => setOpen(true)}>Open dialog</Button>
+            code={`<Button onClick={() => setOpen(true)}>Archive job</Button>
 {open && (
   <ConfirmationDialog
-    title="Delete job?"
-    confirmButtonContent="Delete job"
+    title="Archive job?"
+    confirmButtonContent="Archive job"
     onClose={(gesture) => {
       setOpen(false)
-      if (gesture === 'confirm') deleteJob()
+      if (gesture === 'confirm') archiveJob()
     }}
   >
-    The Senior Frontend Engineer application and its interview history will be deleted.
-    This can’t be undone.
+    The Senior Frontend Engineer application leaves your board. You can restore it later.
   </ConfirmationDialog>
 )}`}
           >

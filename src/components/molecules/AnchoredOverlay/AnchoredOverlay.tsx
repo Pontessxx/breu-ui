@@ -104,6 +104,7 @@ export function AnchoredOverlay({
           height={height}
           top={position?.top}
           left={position?.left}
+          inPage={position ? !position.pinned : false}
           visibility={position ? 'visible' : 'hidden'}
           className={className}
           trapFocus

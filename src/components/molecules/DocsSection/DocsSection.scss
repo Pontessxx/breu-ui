@@ -2,6 +2,8 @@
 
 .docs-section {
   display: grid;
+  // Sem isto, um conteúdo largo (um bloco de código) estica a coluna e passa por cima do índice da página.
+  grid-template-columns: minmax(0, 1fr);
   gap: breu.space(md);
   margin-top: breu.space(3xl);
 

@@ -83,7 +83,7 @@ export function PopoverOverviewPage() {
   <Popover.Content width="xsmall">bottom-left</Popover.Content>
 </Popover>`}
           >
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(10rem, 1fr))', gap: '2rem', width: '100%', padding: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(17rem, 1fr))', gap: '2rem', width: '100%', padding: '1rem' }}>
               {CARETS.map((caret) => (
                 <Popover key={caret} relative open caret={caret}>
                   <Popover.Content width="xsmall">{caret}</Popover.Content>

@@ -33,7 +33,7 @@ const CARETS: PopoverCaret[] = ['top', 'bottom', 'left', 'right', 'top-left', 't
 
 export const Carets: Story = {
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(17rem, 1fr))', gap: '2rem' }}>
       {CARETS.map((caret) => (
         <Popover key={caret} relative open caret={caret}>
           <Popover.Content width="xsmall">{caret}</Popover.Content>

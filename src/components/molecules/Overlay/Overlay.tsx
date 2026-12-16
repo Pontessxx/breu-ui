@@ -27,6 +27,8 @@ export type OverlayProps = OverlayBehavior & {
    * Não usa `visibility: hidden`, que impediria o foco de entrar.
    */
   visibility?: 'visible' | 'hidden'
+  /** `top` e `left` são do documento: o overlay rola com a página, por baixo do cabeçalho preso. */
+  inPage?: boolean
   /** Posição, em pixels da janela. Valores medidos em tempo de execução, como os de `AnchoredOverlay`. */
   top?: number
   left?: number
@@ -51,6 +53,7 @@ export function Overlay({
   height = 'auto',
   maxHeight,
   visibility = 'visible',
+  inPage = false,
   top = 0,
   left = 0,
   className = '',
@@ -59,7 +62,7 @@ export function Overlay({
   const own = useRef<HTMLDivElement | null>(null)
   useOverlayBehavior(own, behavior)
 
-  const classes = ['overlay', visibility === 'hidden' && 'overlay--hidden', `overlay--width-${width}`, `overlay--height-${height}`, maxHeight && `overlay--max-${maxHeight}`, className]
+  const classes = ['overlay', visibility === 'hidden' && 'overlay--hidden', inPage && 'overlay--in-page', `overlay--width-${width}`, `overlay--height-${height}`, maxHeight && `overlay--max-${maxHeight}`, className]
     .filter(Boolean)
     .join(' ')
 

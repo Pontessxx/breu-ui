@@ -36,6 +36,38 @@ function Demo(props: Partial<AnchoredOverlayProps>) {
   )
 }
 
+const APPLICATIONS = [
+  'Frontend Engineer', 'Product Designer', 'UX Researcher', 'Design Engineer', 'Web Developer', 'Mobile Developer',
+  'Data Analyst', 'QA Engineer', 'Technical Writer', 'Product Manager', 'Support Engineer', 'DevOps Engineer',
+]
+
+/** Conteúdo mais alto que o overlay, para mostrar a rolagem que a altura fixa traz. */
+function SizeDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div style={{ ...frame, minHeight: '22rem', alignItems: 'flex-start', paddingBlockStart: '1rem' }}>
+      <AnchoredOverlay
+        aria-label="Applications"
+        width="small"
+        height="small"
+        open={open}
+        onOpen={() => setOpen(true)}
+        onClose={() => setOpen(false)}
+        renderAnchor={(anchor) => <Button {...anchor}>Show applications</Button>}
+      >
+        <ul style={{ margin: 0, padding: '0.5rem 1rem', listStyle: 'none' }}>
+          {APPLICATIONS.map((job) => (
+            <li key={job} style={{ paddingBlock: '0.5rem' }}>{job}</li>
+          ))}
+        </ul>
+        <div style={{ display: 'grid', padding: '0 1rem 1rem' }}>
+          <Button onClick={() => setOpen(false)}>Close</Button>
+        </div>
+      </AnchoredOverlay>
+    </div>
+  )
+}
+
 function DetachedDemo() {
   const [open, setOpen] = useState(false)
   const target = useRef<HTMLSpanElement>(null)
@@ -99,20 +131,23 @@ export function AnchoredOverlayOverviewPage() {
           <CodeExample
             imports={[REACT, IMPORT, BUTTON]}
             name="AnchoredOverlayWithSize"
-            setup="const [open, setOpen] = useState(false)"
+            setup={"const [open, setOpen] = useState(false)\nconst applications = ['Frontend Engineer', 'Product Designer', 'UX Researcher']"}
             code={`<AnchoredOverlay
-  aria-label="Details"
+  aria-label="Applications"
   width="small"
   height="small"
   open={open}
   onOpen={() => setOpen(true)}
   onClose={() => setOpen(false)}
-  renderAnchor={(anchor) => <Button {...anchor}>Toggle overlay</Button>}
+  renderAnchor={(anchor) => <Button {...anchor}>Show applications</Button>}
 >
-  …
+  <ul>
+    {applications.map((job) => <li key={job}>{job}</li>)}
+  </ul>
+  <Button onClick={() => setOpen(false)}>Close</Button>
 </AnchoredOverlay>`}
           >
-            <Demo width="small" height="small" />
+            <SizeDemo />
           </CodeExample>
         </DocsSubsection>
 

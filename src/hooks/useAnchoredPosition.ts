@@ -108,18 +108,33 @@ export function computePosition(anchor: DOMRect, size: Size, viewport: Size, opt
 
   const maxLeft = Math.max(margin, viewport.width - size.width - margin)
   const maxTop = Math.max(margin, viewport.height - size.height - margin)
+  // Só segura dentro da janela enquanto a âncora aparece. Quando ela rola para fora, o elemento vai junto: preso na
+  // borda, ficaria solto na tela, sem a âncora que o explica.
+  const visible = anchor.bottom > 0 && anchor.top < viewport.height && anchor.right > 0 && anchor.left < viewport.width
   return {
     side: chosen.side,
-    left: Math.round(Math.min(Math.max(chosen.left, margin), maxLeft)),
-    top: Math.round(Math.min(Math.max(chosen.top, margin), maxTop)),
+    left: Math.round(visible ? Math.min(Math.max(chosen.left, margin), maxLeft) : chosen.left),
+    top: Math.round(visible ? Math.min(Math.max(chosen.top, margin), maxTop) : chosen.top),
   }
 }
 
 const remSize = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
 
+/** A âncora está numa camada que não rola com a página (cabeçalho preso, diálogo)? */
+function isPinned(element: HTMLElement) {
+  for (let node: HTMLElement | null = element; node && node !== document.body; node = node.parentElement) {
+    const { position } = getComputedStyle(node)
+    if (position === 'fixed' || position === 'sticky') return true
+  }
+  return false
+}
+
 /**
  * Mantém a posição de `floatingRef` junto a `anchorRef` enquanto `enabled`: mede na hora (antes de pintar) e de novo
- * quando a janela muda, algo rola ou o tamanho de um dos dois muda. Devolve `null` até a primeira medida.
+ * quando a janela muda, um container rola ou o tamanho de um dos dois muda. Devolve `null` até a primeira medida.
+ *
+ * Se a âncora rola com a página, `pinned` é `false` e `top`/`left` são medidas do documento: o elemento vai com
+ * `position: absolute` e rola junto, sem flutuar na tela. Numa camada presa (`pinned`), são medidas da janela.
  */
 export function useAnchoredPosition(
   anchorRef: RefObject<HTMLElement | null>,
@@ -127,7 +142,7 @@ export function useAnchoredPosition(
   enabled: boolean,
   options: AnchoredPositionOptions,
 ) {
-  const [position, setPosition] = useState<AnchoredPosition | null>(null)
+  const [position, setPosition] = useState<(AnchoredPosition & { pinned: boolean }) | null>(null)
   const { side, align, anchorOffset, alignmentOffset } = options
 
   useLayoutEffect(() => {
@@ -136,18 +151,29 @@ export function useAnchoredPosition(
       const anchor = anchorRef.current
       const floating = floatingRef.current
       if (!anchor || !floating) return
-      const next = computePosition(
+      const pinned = isPinned(anchor)
+      const measured = computePosition(
         anchor.getBoundingClientRect(),
         { width: floating.offsetWidth, height: floating.offsetHeight },
         { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight },
         { side, align, anchorOffset, alignmentOffset },
         remSize(),
       )
-      setPosition((current) => (current && current.top === next.top && current.left === next.left && current.side === next.side ? current : next))
+      const next = {
+        side: measured.side,
+        top: measured.top + (pinned ? 0 : Math.round(window.scrollY)),
+        left: measured.left + (pinned ? 0 : Math.round(window.scrollX)),
+        pinned,
+      }
+      setPosition((current) => (current && current.top === next.top && current.left === next.left && current.side === next.side && current.pinned === next.pinned ? current : next))
+    }
+    // A rolagem da própria página não mede de novo: o elemento já rola junto, e medir o faria pular de lado.
+    const onScroll = (event: Event) => {
+      if (event.target !== document) update()
     }
     update()
     window.addEventListener('resize', update)
-    window.addEventListener('scroll', update, { capture: true, passive: true })
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true })
     const observer = new ResizeObserver(update)
     if (anchorRef.current) observer.observe(anchorRef.current)
     if (floatingRef.current) observer.observe(floatingRef.current)
@@ -157,7 +183,7 @@ export function useAnchoredPosition(
     void document.fonts?.ready.then(() => active && update())
     return () => {
       window.removeEventListener('resize', update)
-      window.removeEventListener('scroll', update, { capture: true })
+      window.removeEventListener('scroll', onScroll, { capture: true })
       active = false
       observer.disconnect()
     }

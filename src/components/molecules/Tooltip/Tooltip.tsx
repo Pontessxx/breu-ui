@@ -164,6 +164,8 @@ export function Tooltip({ text, type = 'description', direction = 's', delay = '
               top: position?.top ?? 0,
               left: position?.left ?? 0,
               visibility: position ? 'visible' : 'hidden',
+              // Numa âncora que rola com a página, a dica rola junto, por baixo do cabeçalho preso.
+              ...(position && !position.pinned && { position: 'absolute', zIndex: 35 }),
             }}
           >
             {text}

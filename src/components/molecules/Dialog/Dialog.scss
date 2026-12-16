@@ -9,6 +9,9 @@
   place-items: center;
   padding: breu.space(md);
   background: var(--color-scrim);
+  // Desfoca a página atrás: o foco fica no diálogo.
+  -webkit-backdrop-filter: blur(0.25rem);
+  backdrop-filter: blur(0.25rem);
   animation: dialog-fade var(--duration-base) var(--ease-standard);
 
   &--align-top {
