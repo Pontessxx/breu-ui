@@ -3,8 +3,8 @@ import { createPortal } from 'react-dom'
 import { useOverlayBehavior, type OverlayBehavior } from '../../../hooks/useOverlayBehavior.ts'
 import './Overlay.scss'
 
-export type OverlayWidth = 'auto' | 'small' | 'medium' | 'large' | 'xlarge'
-export type OverlayHeight = 'auto' | 'small' | 'medium' | 'large' | 'xlarge'
+export type OverlayWidth = 'auto' | 'sm' | 'md' | 'lg' | 'xl'
+export type OverlayHeight = 'auto' | 'sm' | 'md' | 'lg' | 'xl'
 
 export type OverlayProps = OverlayBehavior & {
   ref?: Ref<HTMLDivElement>
@@ -16,9 +16,9 @@ export type OverlayProps = OverlayBehavior & {
   /** O id do título visível, no lugar de `aria-label`. */
   'aria-labelledby'?: string
   'aria-describedby'?: string
-  /** Largura da escala de overlay do Breu: small 20rem, medium 30rem, large 40rem, xlarge 60rem. `auto` ajusta ao conteúdo. */
+  /** Largura da escala de overlay do Breu: sm 20rem, md 30rem, lg 40rem, xl 60rem. `auto` ajusta ao conteúdo. */
   width?: OverlayWidth
-  /** Altura da escala: small 16rem, medium 20rem, large 27rem, xlarge 37.5rem. `auto` ajusta ao conteúdo. */
+  /** Altura da escala: sm 16rem, md 20rem, lg 27rem, xl 37.5rem. `auto` ajusta ao conteúdo. */
   height?: OverlayHeight
   /** Altura máxima, na mesma escala. Passando dela, o conteúdo rola. O padrão é a altura da janela. */
   maxHeight?: Exclude<OverlayHeight, 'auto'>

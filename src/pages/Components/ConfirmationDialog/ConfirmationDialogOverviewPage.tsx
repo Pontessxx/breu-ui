@@ -164,8 +164,8 @@ export function ConfirmationDialogOverviewPage() {
 
         <DocsSubsection id="sizes" title="Sizes">
           <p>
-            {c('width')} takes {c('small')} (20rem), {c('medium')} (30rem, the default), {c('large')} (40rem) and
-            {' '}{c('xlarge')} (60rem). Small is for a short question, and large is for a detailed explanation.
+            {c('width')} takes {c('sm')} (20rem), {c('md')} (30rem, the default), {c('lg')} (40rem) and
+            {' '}{c('xl')} (60rem). Use {c('sm')} for a short question, and {c('lg')} for a detailed explanation.
           </p>
         </DocsSubsection>
 
@@ -211,8 +211,8 @@ const [state, setState] = useState('Editing')`}
               [c('cancelButtonContent'), c('ReactNode'), c('Cancel'), 'The text of the cancel button.'],
               [c('confirmButtonType'), c("'primary' | 'danger' | 'normal'"), c('primary'), 'The style of the confirm button. Normal is the secondary button.'],
               [c('overrideButtonFocus'), c("'confirm' | 'cancel'"), '–', 'Who has focus at the start. The default is confirm, or cancel with danger. Rarely change it.'],
-              [c('width'), c("'small' | 'medium' | 'large' | 'xlarge'"), c('medium'), 'The width.'],
-              [c('height'), c("'auto' | 'small' | 'large'"), c('auto'), 'The height.'],
+              [c('width'), c("'sm' | 'md' | 'lg' | 'xl'"), c('md'), 'The width.'],
+              [c('height'), c("'auto' | 'sm' | 'lg'"), c('auto'), 'The height.'],
               [c('className'), c('string'), '–', 'A class on the dialog.'],
             ]}
           />

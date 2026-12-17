@@ -5,21 +5,20 @@ const meta = {
   title: 'Atoms/Spinner',
   component: Spinner,
   tags: ['autodocs'],
-  args: { size: 'sm', label: 'Loading' },
+  args: { size: 'md', srText: 'Loading' },
 } satisfies Meta<typeof Spinner>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
-
+export const Delayed: Story = { args: { delay: 'long' } }
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-      <Spinner size="sm" />
-      <Spinner size="md" />
+    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', justifyContent: 'center' }}>
       <Spinner size="lg" />
-      <Spinner size="xl" />
+      <Spinner size="md" />
+      <Spinner size="sm" />
     </div>
   ),
 }

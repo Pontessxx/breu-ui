@@ -1,0 +1,68 @@
+@use 'breu';
+
+.avatar-stack {
+  --overlap: -0.3;
+
+  display: inline-flex;
+  isolation: isolate;
+  border-radius: breu.radius(full);
+  vertical-align: middle;
+
+  @include breu.focus-ring;
+
+  &--right {
+    flex-direction: row-reverse;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    // Um anel da cor da página separa um do outro, sem sombra.
+    border: 0.125rem solid breu.color(bg);
+    border-radius: breu.radius(full);
+    background: breu.color(bg);
+    transition:
+      margin var(--duration-fast) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard);
+
+    &:has(.avatar--square) {
+      border-radius: breu.radius(md);
+    }
+
+    & + & {
+      margin-inline-start: calc(var(--avatar-size) * var(--overlap));
+    }
+
+    // Fechada, mostra até quatro.
+    &:nth-child(n + 5) {
+      margin-inline-start: calc(var(--avatar-size) * -1 - 0.25rem);
+      opacity: 0;
+    }
+  }
+
+  &--right &__item + &__item {
+    margin-inline: 0 calc(var(--avatar-size) * var(--overlap));
+  }
+
+  &--right &__item:nth-child(n + 5) {
+    margin-inline: 0 calc(var(--avatar-size) * -1 - 0.25rem);
+  }
+
+  &--cascade &__item:nth-child(n + 3) {
+    --overlap: -0.45;
+  }
+
+  &--expand:is(:hover, :focus-visible) &__item {
+    opacity: 1;
+  }
+
+  &--expand:is(:hover, :focus-visible) &__item + &__item {
+    margin-inline: 0;
+  }
+
+  @include breu.reduced-motion {
+    .avatar-stack__item {
+      transition: none;
+    }
+  }
+}

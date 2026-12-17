@@ -33,5 +33,5 @@ function Demo({ initial = false, ...props }: { initial?: boolean } & Partial<Anc
 
 export const Default: Story = { render: () => <Demo /> }
 export const Open: Story = { render: () => <Demo initial /> }
-export const WidthAndHeight: Story = { render: () => <Demo width="small" height="small" /> }
+export const WidthAndHeight: Story = { render: () => <Demo width="sm" height="sm" /> }
 export const CustomPosition: Story = { render: () => <Demo side="outside-right" align="end" anchorOffset={1.25} alignmentOffset={0.25} /> }

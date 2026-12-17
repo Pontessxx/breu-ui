@@ -1,0 +1,52 @@
+@use 'breu';
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: breu.space(2xs);
+  border: var(--line-width) solid transparent;
+  border-radius: breu.radius(full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  &--md {
+    height: 1.5rem;
+    padding-inline: breu.space(xs);
+  }
+
+  &--sm {
+    height: 1.25rem;
+    padding-inline: breu.space(2xs);
+  }
+
+  &--default {
+    background: breu.color(bg-hover);
+    color: breu.color(text-secondary);
+  }
+
+  &--primary {
+    background: breu.color(primary);
+    color: breu.color(on-primary);
+  }
+
+  &--secondary {
+    border-color: breu.color(border-control);
+    color: breu.color(text-secondary);
+  }
+
+  @each $name in (accent, info, success, warning, danger) {
+    &--#{$name} {
+      background: breu.color(#{$name}-subtle);
+      color: breu.color($name);
+    }
+  }
+
+  &__icon {
+    color: var(--label-icon, currentColor);
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}

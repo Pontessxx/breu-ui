@@ -1,77 +1,314 @@
 @use 'breu';
 
-.toast {
+// Acima do modal (50) e do overlay (60), abaixo da dica (70).
+.toaster {
+  position: fixed;
+  z-index: 65;
   display: flex;
+  width: 100%;
+  inset-inline: 0;
+  padding: breu.space(xs) breu.space(md);
+  pointer-events: none;
+
+  &--bottom-start,
+  &--bottom-center,
+  &--bottom-end {
+    bottom: 0;
+  }
+
+  &--top-start,
+  &--top-center,
+  &--top-end {
+    top: 0;
+    --toast-from: -100%;
+  }
+
+  &--top-start,
+  &--bottom-start {
+    justify-content: flex-start;
+  }
+
+  &--top-center,
+  &--bottom-center {
+    justify-content: center;
+  }
+
+  &--top-end,
+  &--bottom-end {
+    justify-content: flex-end;
+  }
+
+  &__region {
+    width: 100%;
+    max-width: 24rem;
+    outline: none;
+
+    &:focus-visible {
+      outline: var(--outline-focus-width) solid var(--color-accent);
+      outline-offset: var(--outline-focus-offset);
+    }
+  }
+
+  // A altura cobre a pilha aberta ou fechada, para o ponteiro não "sair" no vão entre dois toasts.
+  &__list {
+    --peek: 0.75rem;
+
+    position: relative;
+    height: calc(var(--front) + (var(--shown) - 1) * var(--peek));
+    margin: breu.space(xs) 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: auto;
+
+    &[data-expanded] {
+      height: calc(var(--total) + (var(--shown) - 1) * #{breu.space(xs)});
+    }
+
+    &[data-empty] {
+      height: 0;
+      pointer-events: none;
+    }
+  }
+
+  // Todos no mesmo lugar; `--depth` afasta cada um do da frente.
+  &__slot {
+    --direction: -1;
+
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    transform: translateY(calc(var(--direction) * var(--depth) * var(--peek))) scale(calc(1 - var(--depth) * 0.05));
+    transform-origin: top;
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard),
+      visibility var(--duration-fast);
+
+    [data-expanded] > & {
+      transform: translateY(calc(var(--direction) * (var(--above) + var(--depth) * #{breu.space(xs)})));
+    }
+
+    // Atrás, só a borda aparece, na altura do da frente.
+    &[data-behind] .toast {
+      height: var(--front);
+
+      > * {
+        opacity: 0;
+      }
+    }
+
+    &[data-waiting],
+    &[data-leaving] {
+      opacity: 0;
+    }
+
+    &[data-waiting] {
+      visibility: hidden;
+    }
+
+    &[data-leaving] {
+      pointer-events: none;
+    }
+  }
+
+  &--top-start,
+  &--top-center,
+  &--top-end {
+    .toaster__slot {
+      --direction: 1;
+
+      top: 0;
+      bottom: auto;
+      transform-origin: bottom;
+    }
+  }
+
+  &__announcer {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.toast {
+  --toast-tone: var(--color-info);
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: breu.space(sm);
-  width: fit-content;
-  min-width: 18.75rem;
+  overflow: hidden;
   padding: breu.space(sm) breu.space(sm) breu.space(sm) breu.space(md);
+  // Cores invertidas, para se destacar da página. A borda só aparece em alto contraste forçado.
+  border: var(--line-width) solid transparent;
   border-radius: breu.radius(md);
   background: breu.color(primary);
   color: breu.color(on-primary);
   font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+  text-align: start;
 
-  &__ok {
+  &--success {
+    --toast-tone: var(--color-success);
+  }
+
+  &--warning {
+    --toast-tone: var(--color-warning);
+  }
+
+  &--critical {
+    --toast-tone: var(--color-danger);
+  }
+
+  &--loading {
+    --toast-tone: var(--color-accent);
+  }
+
+  // Só dentro da pilha há entrada e arraste.
+  .toaster & {
+    // Separa um toast do outro na pilha, sem sombra.
+    border-color: color-mix(in srgb, currentColor 24%, transparent);
+    transform: translateX(var(--toast-drag, 0));
+    touch-action: pan-y;
+    user-select: none;
+    animation: toast-in var(--duration-base) var(--ease-enter);
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .toaster &--dragging {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  .toaster [data-leaving] & {
+    transform: translateX(var(--toast-drag, 2rem));
+  }
+
+  &__visual {
     display: grid;
     flex-shrink: 0;
     place-items: center;
-    width: breu.icon(md);
-    height: breu.icon(md);
+    height: var(--control-sm);
+  }
+
+  // O estado, num círculo com a cor dele.
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
     border-radius: breu.radius(full);
-    background: breu.color(success);
+    background: var(--toast-tone);
     color: breu.color(bg);
-  }
 
-  &__ok-icon {
-    width: 0.75rem;
-    height: 0.75rem;
-    stroke-width: 2.5;
-  }
-
-  &__undo {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: breu.space(2xs);
-    height: breu.control(md);
-    margin-inline-start: auto;
-    padding-inline: breu.space(xs);
-    border: 0;
-    border-radius: breu.radius(md);
-    background: none;
-    color: inherit;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-strong);
-    cursor: pointer;
-    transition: background breu.$duration-fast breu.$ease;
-
-    // Linha fina que separa o botão do texto.
-    &::before {
-      content: '';
-      position: absolute;
-      inset-block: breu.space(2xs);
-      inset-inline-start: calc(breu.space(xs) * -0.75);
-      width: var(--line-width);
-      background: color-mix(in srgb, currentColor 20%, transparent);
+    svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      stroke-width: 2.5;
     }
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    min-height: var(--control-sm);
+  }
+
+  &__description {
+    color: color-mix(in srgb, currentColor 80%, transparent);
+  }
+
+  // Os botões herdam a cor do toast.
+  .button {
+    border-color: transparent;
+    background: transparent;
+    color: inherit;
 
     &:hover {
       background: color-mix(in srgb, currentColor 12%, transparent);
+      color: inherit;
     }
 
     &:active {
       background: color-mix(in srgb, currentColor 18%, transparent);
     }
+  }
 
-    &:focus-visible {
-      @include breu.focus-ring;
+  // Ao lado do texto, separada por um filete, como no toast do DS.
+  .button.toast__action {
+    position: relative;
+    flex-shrink: 0;
+    height: 1.75rem;
+    padding-inline: breu.space(xs);
+    border-radius: breu.radius(md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-strong);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: 0.25rem;
+      left: -0.375rem;
+      width: var(--line-width);
+      background: color-mix(in srgb, currentColor 20%, transparent);
     }
   }
 
-  &__undo-icon {
-    width: breu.icon(sm);
-    height: breu.icon(sm);
+  &__dismiss {
+    flex-shrink: 0;
+  }
+
+  .progress-bar.toast__progress {
+    flex: 1 0 100%;
+    background: color-mix(in srgb, currentColor 24%, transparent);
+  }
+
+  &__timer {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 0.1875rem;
+    background: var(--toast-tone);
+    transform-origin: left;
+    animation: toast-timer linear forwards;
+  }
+
+  @include breu.reduced-motion {
+    .toaster & {
+      animation: none;
+      transition: none;
+    }
+
+    // Sem movimento, a barra do tempo some; o tempo continua o mesmo.
+    &__timer {
+      display: none;
+    }
+  }
+}
+
+@include breu.reduced-motion {
+  .toaster__slot {
+    transition: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--toast-from, 100%));
+  }
+}
+
+@keyframes toast-timer {
+  to {
+    transform: scaleX(0);
   }
 }

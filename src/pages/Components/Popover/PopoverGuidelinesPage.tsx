@@ -25,7 +25,7 @@ export function PopoverGuidelinesPage() {
       <DocsSection id="anatomy" title="Anatomy">
         <div style={{ padding: '0.5rem 0 1rem' }}>
           <Popover relative open caret="top-left">
-            <Popover.Content width="small">
+            <Popover.Content width="sm">
               <p style={{ margin: '0 0 0.75rem' }}>Content, with text, links or buttons.</p>
               <Button size="sm">Got it</Button>
             </Popover.Content>

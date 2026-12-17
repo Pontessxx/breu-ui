@@ -91,7 +91,7 @@ function Validation({ variant, children }: ValidationProps) {
   const { validationId } = useControl()
   return (
     <div id={validationId}>
-      <InlineMessage variant={variant}>{children}</InlineMessage>
+      <InlineMessage size="sm" variant={variant === 'danger' ? 'critical' : variant}>{children}</InlineMessage>
     </div>
   )
 }

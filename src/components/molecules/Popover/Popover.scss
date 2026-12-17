@@ -25,7 +25,7 @@ $caret: 0.75rem; // o lado do quadrado que, girado, vira o triângulo
     color: breu.color(text);
     font-size: var(--font-size-md);
 
-    @each $name, $value in (xsmall: 16rem, small: --overlay-width-sm, medium: --overlay-width-md, large: --overlay-width-lg, xlarge: --overlay-width-xl) {
+    @each $name, $value in (xs: 16rem, sm: --overlay-width-sm, md: --overlay-width-md, lg: --overlay-width-lg, xl: --overlay-width-xl) {
       &--width-#{$name} {
         @if type-of($value) == string {
           width: var(#{$value});
@@ -40,7 +40,7 @@ $caret: 0.75rem; // o lado do quadrado que, girado, vira o triângulo
       width: auto;
     }
 
-    @each $name, $value in (small: --overlay-height-sm, medium: --overlay-height-md, large: --overlay-height-lg, xlarge: --overlay-height-xl) {
+    @each $name, $value in (sm: --overlay-height-sm, md: --overlay-height-md, lg: --overlay-height-lg, xl: --overlay-height-xl) {
       &--height-#{$name} {
         height: var(#{$value});
       }

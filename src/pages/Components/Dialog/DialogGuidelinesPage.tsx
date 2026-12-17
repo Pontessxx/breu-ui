@@ -16,7 +16,7 @@ function AnatomyDemo() {
     <>
       <Button ref={trigger} onClick={() => setOpen(true)}>Open a dialog to see the parts</Button>
       {open && (
-        <Dialog width="small" returnFocusRef={trigger} onClose={() => setOpen(false)}>
+        <Dialog width="sm" returnFocusRef={trigger} onClose={() => setOpen(false)}>
           <Dialog.Header>
             <Dialog.Title>Move job</Dialog.Title>
             <Dialog.Subtitle>Choose the stage it goes to</Dialog.Subtitle>

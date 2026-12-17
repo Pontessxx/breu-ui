@@ -21,7 +21,7 @@ function Demo({ initial = false }: { initial?: boolean }) {
           aria-label="Confirm the change"
           top={96}
           left={32}
-          width="small"
+          width="sm"
           trapFocus
           initialFocusRef={confirm}
           returnFocusRef={trigger}

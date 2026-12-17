@@ -28,7 +28,7 @@ export function CopyPage() {
         <>Use the {c('CopyButton')} first. It writes to the clipboard and swaps the icon when it worked.</>,
         <>Put it right next to the content, as an icon button. For a long value, show it in a read-only field and select it all on focus.</>,
         <>Give it a label that names the content, like “Copy account number”, and announce the result in a live region.</>,
-        <>If the clipboard write fails, show an {c('InlineMessage')} in the danger state and let the person select the text by hand.</>,
+        <>If the clipboard write fails, show an {c('InlineMessage')} in the critical state and let the person select the text by hand.</>,
       ]}
     >
       <DocsSubsection id="single-click" title="Make the copy a single click, next to the content">
@@ -86,7 +86,7 @@ export function CopyPage() {
         <DoDont
           do="Say that it failed and how to get the value."
           dont="Do nothing, so the person pastes an old value."
-          doSample={<InlineMessage variant="danger">Could not copy. Select the number and press Ctrl+C.</InlineMessage>}
+          doSample={<InlineMessage variant="critical">Could not copy. Select the number and press Ctrl+C.</InlineMessage>}
         />
       </DocsSubsection>
     </ScenarioPage>

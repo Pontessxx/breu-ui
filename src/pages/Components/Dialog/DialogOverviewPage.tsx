@@ -145,7 +145,7 @@ export function DialogOverviewPage() {
           <p>
             The height follows the content, up to the height of the window. After that, the body scrolls, and the header and
             the footer stay. A body that scrolls enters the tab order, so the keyboard can scroll it. {c('height')} fixes the
-            height: {c('small')} is 27rem and {c('large')} is 37.5rem.
+            height: {c('sm')} is 27rem and {c('lg')} is 37.5rem.
           </p>
           <CodeExample
             imports={[REACT, IMPORT, BUTTON]}
@@ -153,7 +153,7 @@ export function DialogOverviewPage() {
             setup={STATE}
             code={`${OPEN}
 {open && (
-  <Dialog height="small" returnFocusRef={trigger} onClose={() => setOpen(false)}>
+  <Dialog height="sm" returnFocusRef={trigger} onClose={() => setOpen(false)}>
     <Dialog.Header>
       <Dialog.Title>My dialog</Dialog.Title>
     </Dialog.Header>
@@ -166,7 +166,7 @@ export function DialogOverviewPage() {
   </Dialog>
 )}`}
           >
-            <Demo footer long height="small" />
+            <Demo footer long height="sm" />
           </CodeExample>
         </DocsSubsection>
 
@@ -232,10 +232,10 @@ export function DialogOverviewPage() {
           <DocsTable
             columns={['Width', 'Size']}
             rows={[
-              [c('small'), '20rem'],
-              [c('medium'), '30rem. The default.'],
-              [c('large'), '40rem'],
-              [c('xlarge'), '60rem'],
+              [c('sm'), '20rem'],
+              [c('md'), '30rem. The default.'],
+              [c('lg'), '40rem'],
+              [c('xl'), '60rem'],
               ['A CSS length', 'Any width, like ' + '36rem'],
             ]}
           />
@@ -249,8 +249,8 @@ export function DialogOverviewPage() {
             rows={[
               [c('children'), c('ReactNode'), 'Required', 'The Dialog.Header, Dialog.Body and Dialog.Footer.'],
               [c('onClose'), c("(gesture: 'close-button' | 'escape' | 'backdrop') => void"), 'Required', 'Called when someone asks to close it. The gesture says how.'],
-              [c('width'), c("'small' | 'medium' | 'large' | 'xlarge' | string"), c('medium'), 'The width. A CSS length is accepted too.'],
-              [c('height'), c("'auto' | 'small' | 'large'"), c('auto'), 'Auto follows the content. Small is 27rem, large is 37.5rem.'],
+              [c('width'), c("'sm' | 'md' | 'lg' | 'xl' | string"), c('md'), 'The width. A CSS length is accepted too.'],
+              [c('height'), c("'auto' | 'sm' | 'lg'"), c('auto'), 'Auto follows the content. sm is 27rem, lg is 37.5rem.'],
               [c('position'), c("'center' | 'left' | 'right' | 'bottom' | 'fullscreen' | { narrow?, regular? }"), c('center'), 'Where it shows. An object sets one for each size of screen.'],
               [c('align'), c("'top' | 'center' | 'bottom'"), c('center'), 'Vertical alignment. Only with position center.'],
               [c('role'), c("'dialog' | 'alertdialog'"), c('dialog'), 'Alertdialog is for what needs an answer, like a confirmation.'],

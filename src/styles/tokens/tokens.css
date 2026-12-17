@@ -61,6 +61,11 @@
   --palette-blue-300: #86ABF5;
   --palette-blue-700: #1D4ED8;
   --palette-blue-950: #161F33;
+
+  --palette-violet-100: #E9E4FB;
+  --palette-violet-300: #A898F0;
+  --palette-violet-700: #5E41D4;
+  --palette-violet-950: #1E1830;
 }
 
 /* ---------- 2. Semânticos: claro ---------- */
@@ -109,6 +114,8 @@
   --color-on-danger: var(--palette-neutral-0);      /* texto sobre danger (botão destrutivo) */
   --color-info: var(--palette-blue-700);
   --color-info-subtle: var(--palette-blue-100);
+  --color-violet: var(--palette-violet-700);
+  --color-violet-subtle: var(--palette-violet-100);
 
   /* Gráficos — ordem fixa */
   --color-chart-1: #2F6FD0;
@@ -167,6 +174,8 @@
   --color-on-danger: var(--palette-neutral-950);
   --color-info: var(--palette-blue-300);
   --color-info-subtle: var(--palette-blue-950);
+  --color-violet: var(--palette-violet-300);
+  --color-violet-subtle: var(--palette-violet-950);
 
   --color-chart-1: #4A8CEB;
   --color-chart-2: #E2702E;

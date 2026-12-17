@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
+import { ToastProvider } from './components/molecules/Toast/ToastProvider.tsx'
 import { router } from './routes/router.tsx'
 import { initTheme } from './theme/theme.ts'
 import './styles/tokens/tokens.css'
@@ -10,6 +11,8 @@ initTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <ToastProvider>
+      <RouterProvider router={router} />
+    </ToastProvider>
   </StrictMode>,
 )

@@ -12,7 +12,7 @@ import { AnatomyDiagram } from '../../../components/molecules/AnatomyDiagram/Ana
 import { ActionList } from '../../../components/molecules/ActionList/ActionList.tsx'
 import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.tsx'
 import { Autocomplete, type AutocompleteItem } from '../../../components/molecules/Autocomplete/Autocomplete.tsx'
-import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -583,19 +583,22 @@ export function FormsPage() {
             alert receives focus when it appears.
           </p>
           <DocsExample>
-            <Callout variant="danger" title="3 fields need attention">
-              <ul className="forms-page__summary">
+            <Banner variant="critical">
+              <Banner.Title as="h3">3 fields need attention</Banner.Title>
+              <Banner.Description>
+                <ul className="forms-page__summary">
                 <li>
-                  <Link inline href="#demo-name">Enter your name</Link>
+                <Link inline href="#demo-name">Enter your name</Link>
                 </li>
                 <li>
-                  <Link inline href="#demo-email">Enter an email like name@example.com</Link>
+                <Link inline href="#demo-email">Enter an email like name@example.com</Link>
                 </li>
                 <li>
-                  <Link inline href="#demo-phone">Enter a phone number with the area code</Link>
+                <Link inline href="#demo-phone">Enter a phone number with the area code</Link>
                 </li>
-              </ul>
-            </Callout>
+                </ul>
+              </Banner.Description>
+            </Banner>
             <FormControl id="demo-name" required>
               <FormControl.Label>Name</FormControl.Label>
               <TextInput />

@@ -48,8 +48,8 @@ function SizeDemo() {
     <div style={{ ...frame, minHeight: '22rem', alignItems: 'flex-start', paddingBlockStart: '1rem' }}>
       <AnchoredOverlay
         aria-label="Applications"
-        width="small"
-        height="small"
+        width="sm"
+        height="sm"
         open={open}
         onOpen={() => setOpen(true)}
         onClose={() => setOpen(false)}
@@ -125,7 +125,7 @@ export function AnchoredOverlayOverviewPage() {
 
         <DocsSubsection id="size" title="Width and height">
           <p>
-            {c('width')} and {c('height')} use the scale of overlays: small, medium, large and xlarge. The content scrolls when
+            {c('width')} and {c('height')} use the scale of overlays: sm, md, lg and xl. The content scrolls when
             it does not fit.
           </p>
           <CodeExample
@@ -134,8 +134,8 @@ export function AnchoredOverlayOverviewPage() {
             setup={"const [open, setOpen] = useState(false)\nconst applications = ['Frontend Engineer', 'Product Designer', 'UX Researcher']"}
             code={`<AnchoredOverlay
   aria-label="Applications"
-  width="small"
-  height="small"
+  width="sm"
+  height="sm"
   open={open}
   onOpen={() => setOpen(true)}
   onClose={() => setOpen(false)}
@@ -239,8 +239,8 @@ const target = useRef<HTMLSpanElement>(null)`}
               [c('role'), c("'dialog' | 'menu' | 'listbox' | 'region'"), c('dialog'), 'The role of the overlay.'],
               [c('aria-label'), c('string'), '–', 'The name of the overlay. Required, unless aria-labelledby gives one.'],
               [c('aria-labelledby'), c('string'), '–', 'The id of a visible title.'],
-              [c('width'), c("'auto' | 'small' | 'medium' | 'large' | 'xlarge'"), c('auto'), 'small 20rem, medium 30rem, large 40rem, xlarge 60rem.'],
-              [c('height'), c("'auto' | 'small' | 'medium' | 'large' | 'xlarge'"), c('auto'), 'small 16rem, medium 20rem, large 27rem, xlarge 37.5rem.'],
+              [c('width'), c("'auto' | 'sm' | 'md' | 'lg' | 'xl'"), c('auto'), 'sm 20rem, md 30rem, lg 40rem, xl 60rem.'],
+              [c('height'), c("'auto' | 'sm' | 'md' | 'lg' | 'xl'"), c('auto'), 'sm 16rem, md 20rem, lg 27rem, xl 37.5rem.'],
               [c('className'), c('string'), '–', 'A class on the overlay.'],
               [c('children'), c('ReactNode'), 'Required', 'The content.'],
             ]}

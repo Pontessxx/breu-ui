@@ -1,0 +1,19 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Avatar } from './Avatar.tsx'
+
+const meta = { title: 'Atoms/Avatar', component: Avatar, tags: ['autodocs'], args: { alt: 'Ana Souza' } } satisfies Meta<typeof Avatar>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+      {[24, 32, 48, 64].map((size) => (
+        <Avatar key={size} size={size} alt="Ana Souza" />
+      ))}
+      <Avatar size={64} square alt="Nubank" />
+    </div>
+  ),
+}

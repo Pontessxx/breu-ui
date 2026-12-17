@@ -80,13 +80,13 @@ export function PopoverOverviewPage() {
             imports={[IMPORT]}
             name="PopoverCarets"
             code={`<Popover relative open caret="bottom-left">
-  <Popover.Content width="xsmall">bottom-left</Popover.Content>
+  <Popover.Content width="xs">bottom-left</Popover.Content>
 </Popover>`}
           >
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(17rem, 1fr))', gap: '2rem', width: '100%', padding: '1rem' }}>
               {CARETS.map((caret) => (
                 <Popover key={caret} relative open caret={caret}>
-                  <Popover.Content width="xsmall">{caret}</Popover.Content>
+                  <Popover.Content width="xs">{caret}</Popover.Content>
                 </Popover>
               ))}
             </div>
@@ -95,21 +95,21 @@ export function PopoverOverviewPage() {
 
         <DocsSubsection id="width" title="Width and height">
           <p>
-            {c('width')} on the content takes {c('xsmall')} (16rem), {c('small')} (20rem, the default), {c('medium')},
-            {' '}{c('large')} and {c('xlarge')}, or {c('auto')}. {c('height')} is {c('fit-content')} by default. When the
+            {c('width')} on the content takes {c('xs')} (16rem), {c('sm')} (20rem, the default), {c('md')},
+            {' '}{c('lg')} and {c('xl')}, or {c('auto')}. {c('height')} is {c('fit-content')} by default. When the
             content is taller, {c('overflow')} decides: it scrolls by default, which clips the caret.
           </p>
           <CodeExample
             imports={[IMPORT]}
             name="PopoverWithSize"
             code={`<Popover relative open>
-  <Popover.Content width="medium" height="small">
+  <Popover.Content width="md" height="sm">
     …
   </Popover.Content>
 </Popover>`}
           >
             <Popover relative open>
-              <Popover.Content width="medium" height="small">
+              <Popover.Content width="md" height="sm">
                 {Array.from({ length: 6 }, (_, index) => <p key={index} style={{ margin: '0 0 0.75rem' }}>A line of a content that is taller than the popover.</p>)}
               </Popover.Content>
             </Popover>
@@ -171,8 +171,8 @@ const close = () => {
             columns={['Name', 'Type', 'Default', 'Description']}
             rows={[
               [c('children'), c('ReactNode'), 'Required', 'The content.'],
-              [c('width'), c("'xsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'auto'"), c('small'), 'xsmall 16rem, small 20rem, medium 30rem, large 40rem, xlarge 60rem.'],
-              [c('height'), c("'small' | 'medium' | 'large' | 'xlarge' | 'fit-content' | 'auto'"), c('fit-content'), 'small 16rem, medium 20rem, large 27rem, xlarge 37.5rem.'],
+              [c('width'), c("'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'"), c('sm'), 'xs 16rem, sm 20rem, md 30rem, lg 40rem, xl 60rem.'],
+              [c('height'), c("'sm' | 'md' | 'lg' | 'xl' | 'fit-content' | 'auto'"), c('fit-content'), 'sm 16rem, md 20rem, lg 27rem, xl 37.5rem.'],
               [c('overflow'), c("'auto' | 'hidden' | 'scroll' | 'visible'"), c('visible'), 'What happens to the content that does not fit. Defaults to auto when the height is fixed.'],
               [c('onClickOutside'), c('(event: PointerEvent) => void'), '–', 'Called on a click outside the content, while it is open.'],
               [c('onEscape'), c('(event: KeyboardEvent) => void'), '–', 'Called when Esc is pressed, while it is open.'],

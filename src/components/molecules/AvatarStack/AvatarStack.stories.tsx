@@ -1,0 +1,20 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Avatar } from '../../atoms/Avatar/Avatar.tsx'
+import { AvatarStack } from './AvatarStack.tsx'
+
+const people = ['Ana Souza', 'Bruno Lima', 'Carla Dias', 'Diego Alves', 'Elisa Rocha']
+const children = people.map((name) => <Avatar key={name} alt={name} size={40} />)
+
+const meta = {
+  title: 'Molecules/AvatarStack',
+  component: AvatarStack,
+  tags: ['autodocs'],
+  args: { children, 'aria-label': 'Interviewers' },
+} satisfies Meta<typeof AvatarStack>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+export const Stack: Story = { args: { variant: 'stack' } }
+export const Square: Story = { args: { shape: 'square' } }

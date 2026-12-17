@@ -1,0 +1,32 @@
+@use 'breu';
+@use 'skeleton';
+
+.skeleton-text {
+  display: block;
+  width: 100%;
+
+  @each $name, $size in (display: 4xl, titleLarge: 3xl, titleMedium: 2xl, titleSmall: xl, bodyLarge: lg, bodyMedium: md, bodySmall: sm, subtitle: lg) {
+    &--#{$name} {
+      font-size: var(--font-size-#{$size});
+    }
+  }
+
+  // A linha tem a altura do texto real, e a barra a do corpo da letra: trocar pelo texto não move a página.
+  &__line {
+    display: flex;
+    align-items: center;
+    height: 1.4em;
+  }
+
+  &__bar {
+    @include skeleton.pulse;
+
+    width: 100%;
+    height: 1em;
+    border-radius: breu.radius(sm);
+  }
+
+  &__line:last-child:not(:first-child) &__bar {
+    width: 65%;
+  }
+}

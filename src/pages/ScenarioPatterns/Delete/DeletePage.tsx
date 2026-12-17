@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { Trash2, Undo2 } from 'lucide-react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -30,7 +30,7 @@ export function DeletePage() {
         <>Show the loading state when the delete is slow.</>,
         <>After deleting the main item of a page, go to the page above it. After deleting one item of a list, move focus to the next one.</>,
         <>Do not show a success message by default, but announce the result. Offer undo with a {c('Toast')} when you can.</>,
-        <>If it fails, keep the dialog open and show a {c('Callout')} in the danger state.</>,
+        <>If it fails, keep the dialog open and show a {c('Banner')} in the critical state.</>,
       ]}
     >
       <DocsSubsection id="match-friction" title="Match the friction to the cost of a mistake">
@@ -52,7 +52,10 @@ export function DeletePage() {
           When it makes sense, offer a reversible option, like “Archive”, next to the permanent “Delete”.
         </p>
         <Sample>
-          <Toast undo>Transaction deleted</Toast>
+          <Toast variant="success">
+            <Toast.Title>Transaction deleted</Toast.Title>
+            <Toast.Action leadingVisual={Undo2}>Undo</Toast.Action>
+          </Toast>
         </Sample>
       </DocsSubsection>
 

@@ -1,5 +1,5 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
-import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { TokenTable } from '../../../components/organisms/TokenTable/TokenTable.tsx'
@@ -37,9 +37,12 @@ export function ColorUsagePage() {
               ['Semantic', c('--color-*'), 'The role of each color, with one value per mode.', 'Always'],
             ]}
           />
-          <Callout variant="warning" title="No hex values">
-            Never write a hex value or a palette token inside a component. The color would not change with the mode.
-          </Callout>
+          <Banner variant="warning">
+            <Banner.Title as="h3">No hex values</Banner.Title>
+            <Banner.Description>
+              Never write a hex value or a palette token inside a component. The color would not change with the mode.
+            </Banner.Description>
+          </Banner>
         </DocsSubsection>
       </DocsSection>
 
@@ -70,10 +73,13 @@ export function ColorUsagePage() {
             rail of a switch or a progress bar.
           </p>
           <TokenTable rows={[{ name: '--color-border' }, { name: '--color-border-control' }, { name: '--color-track' }]} />
-          <Callout variant="info">
-            The off state of the switch is the one accepted exception to the contrast rule. That is why a switch always
-            has a label next to it.
-          </Callout>
+          <Banner hideTitle>
+            <Banner.Title as="h3">Note</Banner.Title>
+            <Banner.Description>
+              The off state of the switch is the one accepted exception to the contrast rule. That is why a switch always
+              has a label next to it.
+            </Banner.Description>
+          </Banner>
         </DocsSubsection>
         <DocsSubsection id="text-and-icons" title="Text and icons">
           <p>
@@ -130,10 +136,30 @@ export function ColorUsagePage() {
           text and icons, and a <b>subtle</b> tint, for the background. Use them together to give a message soft emphasis.
           Never use color alone: add text or an icon.
         </p>
-        <Callout variant="success">Saved. The solid color on the icon and the subtle tint behind it.</Callout>
-        <Callout variant="warning">Careful. This action changes data that is already published.</Callout>
-        <Callout variant="danger">Error. The file could not be sent.</Callout>
-        <Callout variant="info">For your information. Nothing needs to be done.</Callout>
+        <Banner variant="success" hideTitle>
+          <Banner.Title as="h3">Success</Banner.Title>
+          <Banner.Description>
+            Saved. The solid color on the icon and the subtle tint behind it.
+          </Banner.Description>
+        </Banner>
+        <Banner variant="warning" hideTitle>
+          <Banner.Title as="h3">Warning</Banner.Title>
+          <Banner.Description>
+            Careful. This action changes data that is already published.
+          </Banner.Description>
+        </Banner>
+        <Banner variant="critical" hideTitle>
+          <Banner.Title as="h3">Error</Banner.Title>
+          <Banner.Description>
+            Error. The file could not be sent.
+          </Banner.Description>
+        </Banner>
+        <Banner hideTitle>
+          <Banner.Title as="h3">Note</Banner.Title>
+          <Banner.Description>
+            For your information. Nothing needs to be done.
+          </Banner.Description>
+        </Banner>
         <DocsSubsection id="success" title="Success">
           <TokenTable rows={[{ name: '--color-success', sample: 'text' }, { name: '--color-success-hover', sample: 'text' }, { name: '--color-success-subtle' }]} />
         </DocsSubsection>

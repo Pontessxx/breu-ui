@@ -1,8 +1,9 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { ProgressBar } from '../../../components/atoms/ProgressBar/ProgressBar.tsx'
-import { Skeleton } from '../../../components/atoms/Skeleton/Skeleton.tsx'
+import { SkeletonAvatar } from '../../../components/atoms/SkeletonAvatar/SkeletonAvatar.tsx'
+import { SkeletonText } from '../../../components/atoms/SkeletonText/SkeletonText.tsx'
 import { Spinner } from '../../../components/atoms/Spinner/Spinner.tsx'
-import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { InlineMessage } from '../../../components/molecules/InlineMessage/InlineMessage.tsx'
@@ -17,11 +18,10 @@ const c = (text: string) => <Code size="md">{text}</Code>
 function SkeletonCard() {
   return (
     <div className="loading-page__skeleton-card">
-      <Skeleton shape="avatar" />
+      <SkeletonAvatar size="2rem" />
       <div className="loading-page__skeleton-lines">
-        <Skeleton width="45%" />
-        <Skeleton />
-        <Skeleton width="80%" />
+        <SkeletonText maxWidth="45%" />
+        <SkeletonText lines={2} />
       </div>
     </div>
   )
@@ -34,10 +34,13 @@ export function LoadingPage() {
         Speed comes first. When a wait cannot be avoided, show what is happening, so that people do not think the product
         stopped. Without any sign, a slow request looks like a failure.
       </p>
-      <Callout variant="info" title="Not defined in the design system yet">
-        The Breu design system does not have loading rules yet. The time limits, the skeleton pulse and the sizes on this
-        page are a proposal, based on the Primer pattern, and need to be confirmed.
-      </Callout>
+      <Banner>
+        <Banner.Title as="h3">Not defined in the design system yet</Banner.Title>
+        <Banner.Description>
+          The Breu design system does not have loading rules yet. The time limits, the skeleton pulse and the sizes on this
+          page are a proposal, based on the Primer pattern, and need to be confirmed.
+        </Banner.Description>
+      </Banner>
 
       <DocsSection id="loading-indicators" title="Loading indicators">
         <p>
@@ -51,7 +54,7 @@ export function LoadingPage() {
           </p>
           <DocsExample layout="row">
             <div className="loading-page__sample">
-              <ProgressBar value={64} label="Uploading photos" />
+              <ProgressBar progress={64} aria-label="Uploading 9 of 14 photos" />
               <span className="loading-page__row">Uploading 9 of 14 photos</span>
             </div>
           </DocsExample>
@@ -69,7 +72,6 @@ export function LoadingPage() {
             <Spinner size="sm" />
             <Spinner size="md" />
             <Spinner size="lg" />
-            <Spinner size="xl" />
           </DocsExample>
           <h4>Content skeleton</h4>
           <p>
@@ -86,7 +88,7 @@ export function LoadingPage() {
           <p>Text can go with any indicator to add context. Say what is loading and keep it short.</p>
           <DocsExample layout="row">
             <span className="loading-page__row">
-              <Spinner size="sm" /> Loading status checks
+              <Spinner size="sm" srText={null} /> Loading status checks
             </span>
           </DocsExample>
         </DocsSubsection>
@@ -115,18 +117,20 @@ export function LoadingPage() {
         <div className="loading-page__stages">
           <ShowcaseItem title="1. Initiated" caption="The moment before loading, like a click or a submit. The button already says what is happening.">
             <button type="button" className="loading-page__button">
-              <Spinner size="sm" label="Saving" />
+              <Spinner size="sm" srText="Saving" />
               Saving…
             </button>
           </ShowcaseItem>
           <ShowcaseItem title="2. In progress" caption="The wait. Use the indicator that fits the time.">
-            <ProgressBar value={40} label="Saving changes" />
+            <ProgressBar progress={40} aria-label="Saving changes" />
           </ShowcaseItem>
           <ShowcaseItem title="3. Completed" caption="If the page does not change, confirm it with a cue, like a toast.">
-            <Toast>Changes saved</Toast>
+            <Toast variant="success">
+              <Toast.Title>Changes saved</Toast.Title>
+            </Toast>
           </ShowcaseItem>
           <ShowcaseItem title="4. Failed" caption="Say what went wrong and what to do. Offer a retry if it is possible.">
-            <InlineMessage variant="danger">Could not save. Check your connection and try again.</InlineMessage>
+            <InlineMessage variant="critical">Could not save. Check your connection and try again.</InlineMessage>
           </ShowcaseItem>
         </div>
       </DocsSection>
@@ -145,7 +149,7 @@ export function LoadingPage() {
           </ShowcaseItem>
           <ShowcaseItem title="Don’t" tone="dont" caption="Do not wait for the whole collection before showing anything.">
             <div className="loading-page__center">
-              <Spinner size="lg" />
+              <Spinner size="md" />
             </div>
           </ShowcaseItem>
         </DocsExample>
@@ -167,7 +171,7 @@ export function LoadingPage() {
           <p>Center the indicator in the area, and keep it visible in the viewport.</p>
           <DocsExample>
             <div className="loading-page__center">
-              <Spinner size="lg" label="Loading status checks" />
+              <Spinner size="md" srText="Loading status checks" />
             </div>
           </DocsExample>
         </DocsSubsection>
@@ -176,14 +180,14 @@ export function LoadingPage() {
           <DocsExample layout="row">
             <ShowcaseItem title="Do" tone="do" caption="Reduce the number of indicators on a page.">
               <span className="loading-page__row">
-                <Spinner size="sm" /> Loading details
+                <Spinner size="sm" srText={null} /> Loading details
               </span>
             </ShowcaseItem>
             <ShowcaseItem title="Don’t" tone="dont" caption="Do not show an indicator for every piece of content.">
               <div className="loading-page__stack">
-                <span className="loading-page__row"><Spinner size="sm" /> Loading name</span>
-                <span className="loading-page__row"><Spinner size="sm" /> Loading status</span>
-                <span className="loading-page__row"><Spinner size="sm" /> Loading owner</span>
+                <span className="loading-page__row"><Spinner size="sm" srText={null} /> Loading name</span>
+                <span className="loading-page__row"><Spinner size="sm" srText={null} /> Loading status</span>
+                <span className="loading-page__row"><Spinner size="sm" srText={null} /> Loading owner</span>
               </div>
             </ShowcaseItem>
           </DocsExample>
@@ -193,15 +197,15 @@ export function LoadingPage() {
       <DocsSection id="accessibility" title="Accessibility">
         <DocsSubsection id="conveying-indicators" title="Conveying loading indicators">
           <p>
-            Every indicator must reach assistive technology. The {c('Spinner')} has {c('role="img"')} and an{' '}
-            {c('aria-label')}, and the {c('ProgressBar')} has {c('role="progressbar"')} with its values. Use a generic
+            Every indicator must reach assistive technology. The {c('Spinner')} carries a hidden text, set
+            by {c('srText')}, and the {c('ProgressBar')} has {c('role="progressbar"')} with its values. Use a generic
             label like “Loading”, but be specific when you can, like “Loading status checks”.
           </p>
         </DocsSubsection>
         <DocsSubsection id="over-announcing" title="Avoid over-announcing">
           <p>
             With many indicators, especially skeletons, announce once for the whole group, not once for each piece. The{' '}
-            {c('Skeleton')} is hidden from assistive technology on purpose: put the announcement on the region around it.
+            {c('SkeletonText')}, {c('SkeletonBox')} and {c('SkeletonAvatar')} are hidden from assistive technology on purpose: put the announcement on the region around it.
           </p>
         </DocsSubsection>
         <DocsSubsection id="conveying-status" title="Conveying status">

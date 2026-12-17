@@ -13,10 +13,10 @@ export type DialogProps = {
   children: ReactNode
   /** Chamado quando alguém pede para fechar. Quem usa deixa de renderizar o diálogo. */
   onClose: (gesture: 'close-button' | 'escape' | 'backdrop') => void
-  /** Largura: `small` 20rem, `medium` 30rem (padrão), `large` 40rem, `xlarge` 60rem. Aceita também um comprimento CSS, como `'36rem'`. */
-  width?: 'small' | 'medium' | 'large' | 'xlarge' | (string & {})
-  /** `auto` cresce com o conteúdo (padrão). `small` 27rem de altura, `large` 37.5rem. Passando da altura, o corpo rola. */
-  height?: 'auto' | 'small' | 'large'
+  /** Largura: `sm` 20rem, `md` 30rem (padrão), `lg` 40rem, `xl` 60rem. Aceita também um comprimento CSS, como `'36rem'`. */
+  width?: 'sm' | 'md' | 'lg' | 'xl' | (string & {})
+  /** `auto` cresce com o conteúdo (padrão). `sm` 27rem de altura, `lg` 37.5rem. Passando da altura, o corpo rola. */
+  height?: 'auto' | 'sm' | 'lg'
   /** Onde o diálogo aparece. Um valor só, ou um por tamanho de tela: `{ narrow: 'bottom', regular: 'center' }`. O padrão é `center`. */
   position?: DialogPosition | { narrow?: DialogPosition; regular?: DialogPosition }
   /** O alinhamento vertical, só com `position="center"`. O padrão é `center`. */
@@ -34,7 +34,7 @@ export type DialogProps = {
   className?: string
 }
 
-const WIDTHS = { small: 'sm', medium: 'md', large: 'lg', xlarge: 'xl' } as const
+const WIDTHS = ['sm', 'md', 'lg', 'xl']
 
 /**
  * Uma superfície que pede a atenção toda: o resto da página fica parado, escurecido e inerte até o diálogo fechar.
@@ -45,7 +45,7 @@ const WIDTHS = { small: 'sm', medium: 'md', large: 'lg', xlarge: 'xl' } as const
 export function Dialog({
   children,
   onClose,
-  width = 'medium',
+  width = 'md',
   height = 'auto',
   position = 'center',
   align = 'center',
@@ -80,12 +80,12 @@ export function Dialog({
   // Com subtítulo, ele descreve o diálogo. Num alertdialog sem subtítulo, o corpo é a descrição: é o que se confirma.
   const describedBy = hasSubtitle ? subtitleId : role === 'alertdialog' ? bodyId : undefined
 
-  const custom = typeof width === 'string' && !(width in WIDTHS)
+  const custom = typeof width === 'string' && !WIDTHS.includes(width)
   const classes = [
     'dialog',
     `dialog--${effective}`,
     effective === 'center' && `dialog--align-${align}`,
-    !custom && `dialog--width-${WIDTHS[width as keyof typeof WIDTHS]}`,
+    !custom && `dialog--width-${width}`,
     `dialog--height-${height}`,
     className,
   ]

@@ -104,7 +104,7 @@ function Validation({ variant, children }: { variant: 'danger' | 'success'; chil
   const { validationId } = useFieldGroup()
   return (
     <div id={validationId}>
-      <InlineMessage variant={variant}>{children}</InlineMessage>
+      <InlineMessage size="sm" variant={variant === 'danger' ? 'critical' : variant}>{children}</InlineMessage>
     </div>
   )
 }

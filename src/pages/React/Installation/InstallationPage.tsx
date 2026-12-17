@@ -1,6 +1,6 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { CodeBlock } from '../../../components/atoms/CodeBlock/CodeBlock.tsx'
-import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
@@ -15,10 +15,13 @@ export function InstallationPage() {
           Breu is made of tokens, which are plain CSS variables, and React components built on them. The tokens work in any
           app. The components need React. Follow the steps in order, and stop where your project has what it needs.
         </p>
-        <Callout variant="info" title="Not on npm yet">
-          Breu is not published as a package, so for now you copy the files from the Breu project into yours. When a
-          package exists, steps 1 to 3 will become a single install command.
-        </Callout>
+        <Banner>
+          <Banner.Title as="h3">Not on npm yet</Banner.Title>
+          <Banner.Description>
+            Breu is not published as a package, so for now you copy the files from the Breu project into yours. When a
+            package exists, steps 1 to 3 will become a single install command.
+          </Banner.Description>
+        </Banner>
         <DocsTable
           columns={['Step', 'You get', 'Needed']}
           rows={[

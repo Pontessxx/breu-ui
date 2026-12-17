@@ -23,7 +23,7 @@ function Demo({ initial = false, danger = false, ...props }: { initial?: boolean
           title={danger ? 'Delete job?' : 'Archive job?'}
           confirmButtonContent={danger ? 'Delete job' : 'Archive job'}
           confirmButtonType={danger ? 'danger' : 'primary'}
-          width="small"
+          width="sm"
           {...props}
           onClose={() => setOpen(false)}
         >

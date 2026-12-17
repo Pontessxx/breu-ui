@@ -5,20 +5,28 @@
   align-items: flex-start;
   gap: breu.space(2xs);
   margin: 0;
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-sm);
 
-  @each $name in (info, success, warning, danger) {
-    &--#{$name} {
-      color: breu.color($name);
+  @each $variant, $tone in (critical: danger, warning: warning, success: success, unavailable: text-secondary, info: info) {
+    &--#{$variant} {
+      color: breu.color($tone);
+    }
+  }
+
+  @each $size, $text, $icon in (sm, sm, sm), (md, md, md) {
+    &--#{$size} {
+      font-size: var(--font-size-#{$text});
+      line-height: var(--line-height-#{$text});
+
+      .inline-message__icon {
+        width: breu.icon($icon);
+        height: breu.icon($icon);
+        // Alinha o ícone com a primeira linha quando o texto quebra.
+        margin-block: calc((var(--line-height-#{$text}) - #{breu.icon($icon)}) / 2);
+      }
     }
   }
 
   &__icon {
     flex-shrink: 0;
-    width: breu.icon(sm);
-    height: breu.icon(sm);
-    // Alinha o ícone com a primeira linha quando o texto quebra.
-    margin-block: calc((var(--line-height-sm) - breu.icon(sm)) / 2);
   }
 }

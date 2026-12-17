@@ -41,7 +41,7 @@ function DialogDemo() {
           top={at.top}
           left={at.left}
           inPage
-          width="small"
+          width="sm"
           trapFocus
           initialFocusRef={confirm}
           returnFocusRef={trigger}
@@ -145,7 +145,7 @@ const close = () => setAt(null)`}
     top={at.top}
     left={at.left}
     inPage
-    width="small"
+    width="sm"
     trapFocus
     initialFocusRef={confirm}
     returnFocusRef={trigger}
@@ -240,9 +240,9 @@ const close = () => setAt(null)`}
               [c('role'), c("'dialog' | 'alertdialog' | 'menu' | 'listbox' | 'region'"), '–', 'The role. Usually dialog, or menu for a list of actions.'],
               [c('aria-label'), c('string'), '–', 'The name of the surface. Required, unless aria-labelledby gives one.'],
               [c('aria-labelledby'), c('string'), '–', 'The id of a visible title.'],
-              [c('width'), c("'auto' | 'small' | 'medium' | 'large' | 'xlarge'"), c('auto'), 'small 20rem, medium 30rem, large 40rem, xlarge 60rem. Auto fits the content.'],
-              [c('height'), c("'auto' | 'small' | 'medium' | 'large' | 'xlarge'"), c('auto'), 'small 16rem, medium 20rem, large 27rem, xlarge 37.5rem. Auto fits the content.'],
-              [c('maxHeight'), c("'small' | 'medium' | 'large' | 'xlarge'"), 'Window', 'The same scale. Past it, the content scrolls.'],
+              [c('width'), c("'auto' | 'sm' | 'md' | 'lg' | 'xl'"), c('auto'), 'sm 20rem, md 30rem, lg 40rem, xl 60rem. Auto fits the content.'],
+              [c('height'), c("'auto' | 'sm' | 'md' | 'lg' | 'xl'"), c('auto'), 'sm 16rem, md 20rem, lg 27rem, xl 37.5rem. Auto fits the content.'],
+              [c('maxHeight'), c("'sm' | 'md' | 'lg' | 'xl'"), 'Window', 'The same scale. Past it, the content scrolls.'],
               [c('visibility'), c("'visible' | 'hidden'"), c('visible'), 'Hidden is invisible and ignores clicks, but can be measured and can take focus. For measuring before showing.'],
               [c('top'), c('number'), c('0'), 'Distance from the top of the window, in pixels. With inPage, from the top of the page.'],
               [c('left'), c('number'), c('0'), 'Distance from the left of the window, in pixels. With inPage, from the left of the page.'],

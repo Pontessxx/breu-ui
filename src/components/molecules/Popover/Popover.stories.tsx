@@ -20,7 +20,7 @@ export const Onboarding: Story = {
     <div style={{ display: 'grid', justifyItems: 'start' }}>
       <Button variant="primary">New job</Button>
       <Popover relative open caret="top-left">
-        <Popover.Content width="small" role="dialog" aria-label="New jobs">
+        <Popover.Content width="sm" role="dialog" aria-label="New jobs">
           <p style={{ margin: '0 0 0.75rem' }}>Add a job you applied to and track every step.</p>
           <Button size="sm">Got it</Button>
         </Popover.Content>
@@ -36,7 +36,7 @@ export const Carets: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(17rem, 1fr))', gap: '2rem' }}>
       {CARETS.map((caret) => (
         <Popover key={caret} relative open caret={caret}>
-          <Popover.Content width="xsmall">{caret}</Popover.Content>
+          <Popover.Content width="xs">{caret}</Popover.Content>
         </Popover>
       ))}
     </div>

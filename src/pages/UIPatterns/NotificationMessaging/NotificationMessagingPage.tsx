@@ -1,9 +1,10 @@
+import { CircleCheck, CircleX, Info, TriangleAlert, Undo2 } from 'lucide-react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
-import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { InlineMessage } from '../../../components/molecules/InlineMessage/InlineMessage.tsx'
-import { StateLabel } from '../../../components/molecules/StateLabel/StateLabel.tsx'
+import { Label } from '../../../components/atoms/Label/Label.tsx'
 import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
 import { Toast } from '../../../components/molecules/Toast/Toast.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
@@ -49,10 +50,10 @@ export function NotificationMessagingPage() {
           title use the solid color.
         </p>
         <DocsExample layout="row">
-          <StateLabel state="info" />
-          <StateLabel state="success" />
-          <StateLabel state="warning" />
-          <StateLabel state="danger" />
+          <Label variant="info" leadingVisual={Info}>Info</Label>
+          <Label variant="success" leadingVisual={CircleCheck}>Success</Label>
+          <Label variant="warning" leadingVisual={TriangleAlert}>Warning</Label>
+          <Label variant="danger" leadingVisual={CircleX}>Danger</Label>
         </DocsExample>
         <DocsSubsection id="visual-treatment" title="Visual treatment">
           <p>
@@ -71,13 +72,23 @@ export function NotificationMessagingPage() {
                 readOnly
               />
               <div id="sample-email-error">
-                <InlineMessage variant="danger">Email address is required</InlineMessage>
+                <InlineMessage variant="critical" size="sm">Email address is required</InlineMessage>
               </div>
             </div>
             <div className="notification-page__sample">
               <span className="notification-page__caption">Text of 0.875rem or larger uses an icon of 1.25rem</span>
-              <Callout variant="info">Contributions to this project should follow its contributing guidelines.</Callout>
-              <Callout variant="warning">You may not create public projects by organization policy.</Callout>
+              <Banner hideTitle>
+                <Banner.Title as="h3">Note</Banner.Title>
+                <Banner.Description>
+                  Contributions to this project should follow its contributing guidelines.
+                </Banner.Description>
+              </Banner>
+              <Banner variant="warning" hideTitle>
+                <Banner.Title as="h3">Warning</Banner.Title>
+                <Banner.Description>
+                  You may not create public projects by organization policy.
+                </Banner.Description>
+              </Banner>
             </div>
           </DocsExample>
         </DocsSubsection>
@@ -86,16 +97,19 @@ export function NotificationMessagingPage() {
           rows={[
             ['Info', 'Info', c('--color-info'), 'Highlights something important for the current view, or offers an action.'],
             ['Warning', 'Triangle alert', c('--color-warning'), 'A potential issue, or the consequence of an action.'],
-            ['Danger', 'Circle X', c('--color-danger'), 'An error happened, or an action can lose access or data. Also destructive actions.'],
+            ['Critical', 'Circle X', c('--color-danger'), 'An error happened, or an action can lose access or data. Also destructive actions.'],
             ['Success', 'Circle check', c('--color-success'), 'An action was completed.'],
           ]}
         />
         <DocsSubsection id="info" title="Info">
           <p>Use it to help someone finish a task, or to add context. For example, notes about an account, or about a setting.</p>
           <DocsExample>
-            <Callout variant="info" title="Sign in with your company account">
-              Your team uses single sign-on. You will be sent to your provider.
-            </Callout>
+            <Banner>
+              <Banner.Title as="h3">Sign in with your company account</Banner.Title>
+              <Banner.Description>
+                Your team uses single sign-on. You will be sent to your provider.
+              </Banner.Description>
+            </Banner>
           </DocsExample>
         </DocsSubsection>
         <DocsSubsection id="warning" title="Warning">
@@ -104,20 +118,26 @@ export function NotificationMessagingPage() {
             cost or a change in access. It does not block the person.
           </p>
           <DocsExample>
-            <Callout variant="warning" title="Budget almost at the limit">
-              Food is at 82%. 9 days left in the month.
-            </Callout>
+            <Banner variant="warning">
+              <Banner.Title as="h3">Budget almost at the limit</Banner.Title>
+              <Banner.Description>
+                Food is at 82%. 9 days left in the month.
+              </Banner.Description>
+            </Banner>
           </DocsExample>
         </DocsSubsection>
-        <DocsSubsection id="danger" title="Danger">
+        <DocsSubsection id="critical" title="Critical">
           <p>
             Use it when an action failed, for the errors of a form, and to flag destructive actions, like delete or transfer.
             Say what went wrong and how to fix it.
           </p>
           <DocsExample>
-            <Callout variant="danger" title="Overdue bill">
-              The credit card bill was due yesterday. Pay it to avoid a fee.
-            </Callout>
+            <Banner variant="critical">
+              <Banner.Title as="h3">Overdue bill</Banner.Title>
+              <Banner.Description>
+                The credit card bill was due yesterday. Pay it to avoid a fee.
+              </Banner.Description>
+            </Banner>
           </DocsExample>
         </DocsSubsection>
         <DocsSubsection id="success" title="Success">
@@ -133,18 +153,21 @@ export function NotificationMessagingPage() {
             ]}
           />
           <DocsExample>
-            <Callout variant="success" title="Offer received">
-              Nubank sent an offer. You have until Friday to reply.
-            </Callout>
+            <Banner variant="success">
+              <Banner.Title as="h3">Offer received</Banner.Title>
+              <Banner.Description>
+                Nubank sent an offer. You have until Friday to reply.
+              </Banner.Description>
+            </Banner>
           </DocsExample>
         </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="components" title="Components">
-        <DocsSubsection id="alert" title="Alert">
+        <DocsSubsection id="banner" title="Banner">
           <p>
             A block with a title and a short text. It is the heaviest message, so it goes where the person will see it: at the
-            top of the page, or of the section it is about. Use the Callout component.
+            top of the page, or of the section it is about. Use the Banner component.
           </p>
         </DocsSubsection>
         <DocsSubsection id="inline-message" title="Inline message">
@@ -156,17 +179,20 @@ export function NotificationMessagingPage() {
             <InlineMessage variant="info">Only you can see this note.</InlineMessage>
             <InlineMessage variant="success">Application created.</InlineMessage>
             <InlineMessage variant="warning">This changes data that is already published.</InlineMessage>
-            <InlineMessage variant="danger">Enter a valid email, like name@example.com.</InlineMessage>
+            <InlineMessage variant="critical">Enter a valid email, like name@example.com.</InlineMessage>
           </DocsExample>
         </DocsSubsection>
         <DocsSubsection id="toast" title="Toast">
           <p>
-            A short confirmation of something that already happened, which goes away on its own. Add Undo when the action
+            A short confirmation of something that already happened, which goes away on its own unless it has an action. Add Undo when the action
             can be reversed. The toast shows for a moment, so never use it for an error, or for anything the person has to
             read. It has a dark background, to stand out from the page.
           </p>
           <DocsExample>
-            <Toast undo>Application archived</Toast>
+            <Toast variant="success">
+              <Toast.Title>Application archived</Toast.Title>
+              <Toast.Action leadingVisual={Undo2}>Undo</Toast.Action>
+            </Toast>
           </DocsExample>
         </DocsSubsection>
       </DocsSection>

@@ -4,6 +4,7 @@ import { useFormControlProps } from '../../../hooks/FormControlContext.ts'
 import { Token } from '../../atoms/Token/Token.tsx'
 import './TextInputWithTokens.scss'
 
+
 /** Um valor da lista. O `id` identifica o token ao removê-lo, e o `text` é o que aparece. */
 export type TextInputToken = { id: string | number; text: string }
 
@@ -110,9 +111,7 @@ export function TextInputWithTokens({
         <ul className="token-input__list" role="list" aria-label="Selected values">
           {shown.map((token) => (
             <li key={token.id} className="token-input__item" role="listitem">
-              <Token size={controlSize} onRemove={hideTokenRemoveButtons ? undefined : () => remove(token.id)}>
-                {token.text}
-              </Token>
+              <Token size={controlSize} text={token.text} onRemove={hideTokenRemoveButtons ? undefined : () => remove(token.id)} />
             </li>
           ))}
           {hidden > 0 && <li className="token-input__more" role="listitem">+{hidden}</li>}

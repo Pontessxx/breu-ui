@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
-import { findTrail } from '../../../routes/navigation.ts'
+import { findTrail, navigation } from '../../../routes/navigation.ts'
 import { Breadcrumbs } from '../../molecules/Breadcrumbs/Breadcrumbs.tsx'
 import { OnThisPage, type TocItem } from '../../organisms/OnThisPage/OnThisPage.tsx'
 import './DocsPage.scss'
@@ -19,7 +19,7 @@ export function DocsPage({ title, description, children }: DocsPageProps) {
   const trail = findTrail(pathname) ?? [title]
 
   useEffect(() => {
-    const headings = contentRef.current?.querySelectorAll<HTMLHeadingElement>('h2[id], h3[id]') ?? []
+    const headings = contentRef.current?.querySelectorAll<HTMLHeadingElement>('h2[id]:not(.banner__title), h3[id]:not(.banner__title)') ?? []
     setItems([...headings].map((h) => ({ id: h.id, label: h.textContent ?? '', level: h.tagName === 'H2' ? 2 : 3 })))
   }, [children])
 
@@ -28,8 +28,13 @@ export function DocsPage({ title, description, children }: DocsPageProps) {
       <article className="docs-page__article">
         <Breadcrumbs>
           <Breadcrumbs.Item to="/">Home</Breadcrumbs.Item>
+          {/* Uma seção com página própria, como Components, é link. Um grupo sem página fica só texto. */}
           {trail.map((label, index) => (
-            <Breadcrumbs.Item key={label} selected={index === trail.length - 1}>
+            <Breadcrumbs.Item
+              key={label}
+              to={index === trail.length - 1 ? undefined : navigation.find((section) => section.title === label)?.to}
+              selected={index === trail.length - 1}
+            >
               {label}
             </Breadcrumbs.Item>
           ))}

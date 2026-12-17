@@ -28,10 +28,19 @@ export function ComponentStatusPage() {
             [c('Link'), 'Take people to another page, site or file'],
             [c('Breadcrumbs'), 'Where the page is in the site, with a link to each level'],
             [c('NavList'), 'A vertical list of navigation links, with groups and nested items'],
-            [c('Token'), 'A removable pill that shows a chosen value'],
+            [c('Token'), 'A compact representation of an object'],
             [c('Spinner'), 'An indeterminate loading indicator'],
-            [c('Skeleton'), 'The shape of content that is loading'],
-            [c('ProgressBar'), 'A determinate loading indicator'],
+            [c('SkeletonAvatar'), 'A placeholder for a loading avatar'],
+            [c('SkeletonBox'), 'A placeholder for a loading image or block'],
+            [c('SkeletonText'), 'A placeholder for loading text'],
+            [c('Toast'), 'A quick confirmation, with an optional undo'],
+            [c('Avatar'), 'The picture of a person or an organization'],
+            [c('AvatarStack'), 'Several avatars in little space'],
+            [c('CounterLabel'), 'A count beside a navigation item or a button'],
+            [c('Label'), 'A category or a status'],
+            [c('LabelGroup'), 'Related labels, hiding what does not fit'],
+            [c('Blankslate'), 'An empty state: why there is nothing and what to do'],
+            [c('ProgressBar'), 'How complete something is, or the parts of a whole'],
             [c('Autocomplete'), 'Type to filter a list, or add a new value'],
             [c('ActionBar'), 'A row of icon buttons with dividers and an overflow menu'],
             [c('ActionMenu'), 'A button that opens a list of actions'],
@@ -57,9 +66,6 @@ export function ComponentStatusPage() {
             [c('Select'), 'One choice from a list, with the Breu dropdown'],
             [c('SegmentedControl'), 'One choice among a few, like a period or a view'],
             [c('FormControl'), 'The label, caption and validation around a field'],
-            [c('Callout'), 'An alert in four states: info, success, warning and danger'],
-            [c('InlineMessage'), 'A short message next to a field or an action'],
-            [c('Toast'), 'A quick confirmation, with an optional undo'],
             [c('UnderlineNav'), 'Links to related views, shown side by side'],
             [c('AnchoredOverlay'), 'A floating surface next to an element, that follows it'],
             [c('ConfirmationDialog'), 'Confirm or cancel an important or destructive action'],
@@ -67,6 +73,8 @@ export function ComponentStatusPage() {
             [c('Overlay'), 'The base of the floating surfaces. Private: prefer the others'],
             [c('Popover'), 'Calls attention to an element, with a caret that points at it'],
             [c('Tooltip'), 'Context for a control, on hover and on focus'],
+            [c('Banner'), 'A highlighted message about the page or a section'],
+            [c('InlineMessage'), 'A short message next to a field or an action'],
             [c('Pagination'), 'Move between pages of a list'],
             [c('Card'), 'A block that links to another page'],
           ]}
@@ -83,15 +91,13 @@ export function ComponentStatusPage() {
       <DocsSection id="not-built-yet" title="Not built yet">
         <p>
           These are in the HTML demo or in DESIGN.md, and have no React component. The first stage in DESIGN.md is button,
-          field, tag and table. The button and the field are done, so the next ones are the {c('Tag')} and the {c('Table')}.
+          field, tag and table. The button, the field and the tag (as {c('Label')}) are done, so the next one is the {c('Table')}.
         </p>
         <DocsTable
           columns={['Component', 'Use']}
           rows={[
-            [c('Tag'), 'A label for a status or a category'],
             [c('Table'), 'Rows and columns of data'],
             ['Stat card', 'A number with its context'],
-            ['Empty state', 'What to show when there is nothing yet'],
             ['Modal', 'A dialog that asks for a decision'],
             ['Charts', 'Line, bar and area charts. Only a sample line chart exists, for the docs'],
           ]}

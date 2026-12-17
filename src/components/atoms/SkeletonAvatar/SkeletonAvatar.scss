@@ -1,0 +1,13 @@
+@use 'breu';
+@use 'skeleton';
+
+.skeleton-avatar {
+  @include skeleton.pulse;
+
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  &--square {
+    border-radius: breu.radius(sm);
+  }
+}

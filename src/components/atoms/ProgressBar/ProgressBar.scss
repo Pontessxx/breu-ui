@@ -2,31 +2,72 @@
 
 .progress-bar {
   display: flex;
-  align-items: center;
-  gap: breu.space(sm);
+  gap: var(--line-width); // separa os trechos sem depender só da cor
   width: 100%;
+  overflow: hidden;
+  border-radius: breu.radius(md);
+  background: breu.color(bg-hover);
 
-  &__track {
-    flex: 1;
+  &--sm {
+    height: 0.25rem;
+  }
+
+  &--md {
     height: 0.5rem;
-    overflow: hidden;
-    border-radius: breu.radius(md);
-    background: breu.color(bg-hover);
   }
 
-  &__fill {
-    display: block;
+  &--lg {
+    height: 0.75rem;
+  }
+
+  &--inline {
+    display: inline-flex;
+    width: 10rem;
+    vertical-align: middle;
+  }
+
+  &__item {
     height: 100%;
-    border-radius: inherit;
-    background: breu.color(accent);
     transition: width var(--duration-base) var(--ease-standard);
+
+    @each $name in (accent, success, warning, danger, info) {
+      &--#{$name} {
+        background-color: breu.color($name);
+      }
+    }
   }
 
-  &__value {
-    min-width: 2.5rem;
-    color: breu.color(text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-    text-align: right;
+  // O Breu não usa gradiente: a parte preenchida pulsa em opacidade, como o esqueleto.
+  &--animated &__item {
+    animation: progress-bar-pulse 1.4s var(--ease-standard) infinite alternate;
+  }
+
+  @include breu.reduced-motion {
+    &__item {
+      transition: none;
+    }
+
+    &--animated &__item {
+      animation: none;
+    }
+  }
+
+  // Modo de alto contraste do sistema: as cores somem, a barra precisa continuar visível.
+  @media (forced-colors: active) {
+    border: var(--line-width) solid CanvasText;
+
+    &__item {
+      background-color: CanvasText;
+    }
+  }
+}
+
+@keyframes progress-bar-pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.45;
   }
 }

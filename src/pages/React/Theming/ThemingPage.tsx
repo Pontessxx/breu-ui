@@ -1,6 +1,6 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { CodeBlock } from '../../../components/atoms/CodeBlock/CodeBlock.tsx'
-import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { TokenTable } from '../../../components/organisms/TokenTable/TokenTable.tsx'
@@ -18,10 +18,13 @@ export function ThemingPage() {
           the attribute, the page is light.
         </p>
         <TokenTable rows={[{ name: '--color-bg' }, { name: '--color-text', sample: 'text' }, { name: '--color-accent', sample: 'text' }]} />
-        <Callout variant="warning" title="Only the semantic layer changes">
-          Palette tokens are the same in both modes. Use {c('--color-*')} in components, never a palette token or a hex
-          value, or the color will not follow the mode.
-        </Callout>
+        <Banner variant="warning">
+          <Banner.Title as="h3">Only the semantic layer changes</Banner.Title>
+          <Banner.Description>
+            Palette tokens are the same in both modes. Use {c('--color-*')} in components, never a palette token or a hex
+            value, or the color will not follow the mode.
+          </Banner.Description>
+        </Banner>
       </DocsSection>
 
       <DocsSection id="switching" title="Switching modes">

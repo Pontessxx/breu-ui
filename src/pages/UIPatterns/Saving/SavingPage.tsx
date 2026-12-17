@@ -1,7 +1,8 @@
+import { Undo2 } from 'lucide-react'
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
-import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { InlineMessage } from '../../../components/molecules/InlineMessage/InlineMessage.tsx'
@@ -33,10 +34,13 @@ export function SavingPage() {
         confidence. There are two ways to save: <b>explicit</b>, with a button, and <b>automatic</b>, as the person
         makes the change.
       </p>
-      <Callout variant="info" title="Based on Primer, not yet in the design system">
-        DESIGN.md does not describe saving yet. The rules on this page come from the Primer pattern and from what Breu
-        already decided for forms and buttons. They need to be confirmed.
-      </Callout>
+      <Banner>
+        <Banner.Title as="h3">Based on Primer, not yet in the design system</Banner.Title>
+        <Banner.Description>
+          DESIGN.md does not describe saving yet. The rules on this page come from the Primer pattern and from what Breu
+          already decided for forms and buttons. They need to be confirmed.
+        </Banner.Description>
+      </Banner>
 
       <DocsSection id="explicit-saving" title="Explicit saving">
         <p>
@@ -290,7 +294,9 @@ export function SavingPage() {
             <InlineMessage variant="success">Profile saved</InlineMessage>
           </ShowcaseItem>
           <ShowcaseItem title="Toast" caption="A quick confirmation.">
-            <Toast>Profile saved</Toast>
+            <Toast variant="success">
+              <Toast.Title>Profile saved</Toast.Title>
+            </Toast>
           </ShowcaseItem>
         </DocsExample>
       </DocsSection>
@@ -301,7 +307,10 @@ export function SavingPage() {
           offer to undo after saving.
         </p>
         <DocsExample layout="row">
-          <Toast undo>Project archived</Toast>
+          <Toast variant="success">
+            <Toast.Title>Project archived</Toast.Title>
+            <Toast.Action leadingVisual={Undo2}>Undo</Toast.Action>
+          </Toast>
         </DocsExample>
       </DocsSection>
 

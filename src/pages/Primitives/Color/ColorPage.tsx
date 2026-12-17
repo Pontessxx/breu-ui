@@ -1,5 +1,5 @@
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
-import { Callout } from '../../../components/molecules/Callout/Callout.tsx'
+import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { TokenTable, type TokenRow } from '../../../components/organisms/TokenTable/TokenTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import tokensCss from '../../../styles/tokens/tokens.css?raw'
@@ -43,7 +43,12 @@ const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1)
 export function ColorPage() {
   return (
     <DocsPage title="Color" description="An overview of all available color CSS variables">
-      <Callout>Every semantic color has one value per theme, shown side by side. Palette colors are the same in both.</Callout>
+      <Banner hideTitle>
+        <Banner.Title as="h3">Note</Banner.Title>
+        <Banner.Description>
+          Every semantic color has one value per theme, shown side by side. Palette colors are the same in both.
+        </Banner.Description>
+      </Banner>
 
       <DocsSection id="semantic" title="Semantic">
         <p>Components use only these. Each one has a value for the light theme and another for the dark theme.</p>
@@ -55,9 +60,12 @@ export function ColorPage() {
       </DocsSection>
 
       <DocsSection id="palette" title="Palette">
-        <Callout variant="warning">
-          Palette colors are raw values and do not change with the theme. Do not use them in components, use the semantic colors above.
-        </Callout>
+        <Banner variant="warning" hideTitle>
+          <Banner.Title as="h3">Warning</Banner.Title>
+          <Banner.Description>
+            Palette colors are raw values and do not change with the theme. Do not use them in components, use the semantic colors above.
+          </Banner.Description>
+        </Banner>
         {[...palette].map(([hue, rows]) => (
           <DocsSubsection key={hue} id={`palette-${hue}`} title={capitalize(hue)}>
             <TokenTable rows={rows} themes={false} />

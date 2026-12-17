@@ -61,7 +61,7 @@ export function Button({
       {...props}
     >
       {loading ? (
-        <Spinner size={size === 'lg' || size === 'xl' ? 'md' : 'sm'} label={spinnerLabel} />
+        <Spinner size="sm" srText={spinnerLabel} />
       ) : (
         Leading && <Leading className="button__icon" aria-hidden="true" />
       )}

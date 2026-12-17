@@ -52,7 +52,7 @@ export function DelegatePage() {
         <ul>
           <li>Say what failed, why, and what to do now.</li>
           <li>Treat a partial success as partial, not as a success.</li>
-          <li>Match the weight of the message to the severity: an {c('InlineMessage')} for one item, a {c('Callout')} for a whole area.</li>
+          <li>Match the weight of the message to the severity: an {c('InlineMessage')} for one item, a {c('Banner')} for a whole area.</li>
           <li>Ask for confirmation before anything destructive.</li>
         </ul>
         <DoDont
@@ -60,10 +60,10 @@ export function DelegatePage() {
           dont="Say only that something went wrong."
           doSample={
             <Sample>
-              <InlineMessage variant="danger">3 of 12 transactions were not categorized. Review them.</InlineMessage>
+              <InlineMessage variant="critical">3 of 12 transactions were not categorized. Review them.</InlineMessage>
             </Sample>
           }
-          dontSample={<InlineMessage variant="danger">Something went wrong.</InlineMessage>}
+          dontSample={<InlineMessage variant="critical">Something went wrong.</InlineMessage>}
         />
       </DocsSubsection>
 

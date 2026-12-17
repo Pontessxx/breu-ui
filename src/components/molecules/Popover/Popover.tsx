@@ -50,10 +50,10 @@ export function Popover({ children, open = false, caret = 'top', relative = fals
 
 type ContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'onKeyDown'> & {
   children: ReactNode
-  /** `xsmall` 16rem, `small` 20rem (padrão), `medium` 30rem, `large` 40rem, `xlarge` 60rem, ou `auto`. */
-  width?: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'auto'
-  /** `fit-content` (padrão) ou uma altura da escala: `small` 16rem, `medium` 20rem, `large` 27rem, `xlarge` 37.5rem. */
-  height?: 'small' | 'medium' | 'large' | 'xlarge' | 'fit-content' | 'auto'
+  /** `xs` 16rem, `sm` 20rem (padrão), `md` 30rem, `lg` 40rem, `xl` 60rem, ou `auto`. */
+  width?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'
+  /** `fit-content` (padrão) ou uma altura da escala: `sm` 16rem, `md` 20rem, `lg` 27rem, `xl` 37.5rem. */
+  height?: 'sm' | 'md' | 'lg' | 'xl' | 'fit-content' | 'auto'
   /** O padrão é `visible` com altura livre, e `auto` (rola) quando a altura é fixa. Rolar corta o triângulo. */
   overflow?: 'auto' | 'hidden' | 'scroll' | 'visible'
   /** Chamado num clique fora do conteúdo, enquanto o popover está aberto. */
@@ -69,7 +69,7 @@ type ContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'onKeyDown'> & {
 /** O corpo do popover. Também ouve Esc e cliques fora, e os entrega a quem usa. */
 function Content({
   children,
-  width = 'small',
+  width = 'sm',
   height = 'fit-content',
   overflow: overflowProp,
   onClickOutside,

@@ -43,10 +43,10 @@ function Demo({ initial = false, subtitle = false, footer = false, long = false,
 }
 
 export const Default: Story = { render: () => <Demo /> }
-export const Open: Story = { render: () => <Demo initial subtitle footer width="small" /> }
+export const Open: Story = { render: () => <Demo initial subtitle footer width="sm" /> }
 export const WithSubtitle: Story = { render: () => <Demo subtitle /> }
 export const WithFooter: Story = { render: () => <Demo footer /> }
-export const ScrollingBody: Story = { render: () => <Demo footer long height="small" /> }
+export const ScrollingBody: Story = { render: () => <Demo footer long height="sm" /> }
 export const SideSheet: Story = { render: () => <Demo footer position="right" /> }
 export const BottomSheetOnNarrow: Story = { render: () => <Demo footer position={{ narrow: 'bottom', regular: 'center' }} /> }
 export const Fullscreen: Story = { render: () => <Demo footer position="fullscreen" /> }

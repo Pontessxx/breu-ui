@@ -31,6 +31,80 @@
     font-size: var(--font-size-lg);
   }
 
+  // O elemento do token: span, link ou botão, sem a aparência própria do navegador.
+  &__body {
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(2xs);
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+
+    @include breu.focus-ring;
+  }
+
+  &__visual {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  // Lido por leitores de tela, sem aparecer.
+  &__hint {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &--interactive {
+    cursor: pointer;
+
+    &:hover {
+      background: breu.color(bg-hover);
+    }
+
+    .token__body {
+      cursor: pointer;
+    }
+  }
+
+  &--selected {
+    border-color: breu.color(accent);
+    background: breu.color(accent-subtle);
+  }
+
+  &--disabled {
+    color: breu.color(text-muted);
+    cursor: not-allowed;
+
+    .token__body {
+      cursor: not-allowed;
+    }
+  }
+
+  // A cor vem de quem usa. Misturada com a do texto, mantém o contraste no claro e no escuro.
+  &--label {
+    border-color: color-mix(in srgb, var(--token-fill) 45%, transparent);
+    background: color-mix(in srgb, var(--token-fill) 16%, transparent);
+    color: color-mix(in srgb, var(--token-fill) 40%, breu.color(text));
+
+    &.token--interactive:hover {
+      background: color-mix(in srgb, var(--token-fill) 28%, transparent);
+    }
+
+    &.token--selected {
+      border-color: var(--token-fill);
+    }
+  }
+
   &__text {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -38,6 +112,7 @@
   }
 
   &__remove {
+    position: relative;
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
@@ -60,6 +135,13 @@
     &:active {
       background: breu.color(danger-press);
       color: breu.color(on-danger);
+    }
+
+    // Área de clique de pelo menos 1.5rem, sem crescer o desenho.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.25rem;
     }
 
     @include breu.focus-ring;

@@ -133,9 +133,7 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, t
   return (
     <div className={`autocomplete__field autocomplete__field--${props.controlSize ?? 'md'}`} aria-invalid={props['aria-invalid']}>
       {tokens.map((token) => (
-        <Token key={token.id} size="sm" onRemove={onTokenRemove ? () => onTokenRemove(token.id) : undefined}>
-          {token.text}
-        </Token>
+        <Token key={token.id} size="sm" text={token.text} onRemove={onTokenRemove ? () => onTokenRemove(token.id) : undefined} />
       ))}
       {field}
     </div>
@@ -259,7 +257,7 @@ function Menu({
       })}
       {loading && (
         <div className="autocomplete__status" role="status">
-          <Spinner size="sm" label="Loading suggestions" />
+          <Spinner size="sm" srText="Loading suggestions" />
           Loading…
         </div>
       )}

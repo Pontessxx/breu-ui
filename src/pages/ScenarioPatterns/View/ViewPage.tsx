@@ -27,7 +27,7 @@ export function ViewPage() {
         <>Use a {c('NavList')} for side lists, {c('UnderlineNav')} for views of the same data that change the URL, and a {c('SegmentedControl')} for views that do not.</>,
         <>Open substantial detail in a side panel, and use a centered dialog only for short, read-only content.</>,
         <>Use progressive disclosure for content that opens and closes.</>,
-        <>Show a {c('Spinner')} or a {c('Skeleton')} in the content area only. Show errors in place, with a {c('Callout')}.</>,
+        <>Show a {c('Spinner')} or a {c('Skeleton')} in the content area only. Show errors in place, with a {c('Banner')}.</>,
         <>In a list with detail beside it, keep focus in the list.</>,
       ]}
     >

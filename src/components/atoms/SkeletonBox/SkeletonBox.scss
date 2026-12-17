@@ -1,0 +1,9 @@
+@use 'breu';
+@use 'skeleton';
+
+.skeleton-box {
+  @include skeleton.pulse;
+
+  max-width: 100%;
+  border-radius: breu.radius(md);
+}

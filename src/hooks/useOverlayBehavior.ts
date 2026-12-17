@@ -93,6 +93,8 @@ export function useOverlayBehavior(ref: RefObject<HTMLElement | null>, behavior:
       const target = event.target as Node
       if (!isTop(id) || !target.isConnected) return
       if (ref.current?.contains(target)) return
+      // Um clique num toast não conta como "fora".
+      if (target instanceof Element && target.closest('[data-toast-region]')) return
       if (ignored().some((item) => item.current?.contains(target))) return
       handleOutside()
     }
@@ -113,7 +115,7 @@ export function useOverlayBehavior(ref: RefObject<HTMLElement | null>, behavior:
     lockScroll()
     // O que já está na página, fora desta camada, fica inerte. Camadas abertas depois não são tocadas.
     const covered = [...document.body.children].filter(
-      (child): child is HTMLElement => child instanceof HTMLElement && !child.contains(element) && !child.hasAttribute('inert') && child.tagName !== 'SCRIPT',
+      (child): child is HTMLElement => child instanceof HTMLElement && !child.contains(element) && !child.hasAttribute('inert') && child.tagName !== 'SCRIPT' && !child.hasAttribute('data-toast-region'),
     )
     covered.forEach((child) => child.setAttribute('inert', ''))
     return () => {

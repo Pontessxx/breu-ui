@@ -1,0 +1,27 @@
+@use 'breu';
+
+.avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  overflow: hidden;
+  border-radius: breu.radius(full);
+  background: breu.color(accent-subtle);
+  color: breu.color(accent);
+  font-size: max(0.625rem, calc(var(--avatar-size) * 0.4));
+  font-weight: var(--font-weight-strong);
+  line-height: 1;
+  object-fit: cover;
+  vertical-align: middle;
+
+  &--square {
+    border-radius: breu.radius(md);
+  }
+
+  svg {
+    width: 60%;
+    height: 60%;
+  }
+}

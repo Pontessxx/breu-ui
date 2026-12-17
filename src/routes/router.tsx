@@ -67,6 +67,24 @@ import { TextInputAccessibilityPage } from '../pages/Components/TextInput/TextIn
 import { NavListOverviewPage } from '../pages/Components/NavList/NavListOverviewPage.tsx'
 import { NavListGuidelinesPage } from '../pages/Components/NavList/NavListGuidelinesPage.tsx'
 import { NavListAccessibilityPage } from '../pages/Components/NavList/NavListAccessibilityPage.tsx'
+import { AvatarOverviewPage } from '../pages/Components/Avatar/AvatarOverviewPage.tsx'
+import { AvatarGuidelinesPage } from '../pages/Components/Avatar/AvatarGuidelinesPage.tsx'
+import { AvatarAccessibilityPage } from '../pages/Components/Avatar/AvatarAccessibilityPage.tsx'
+import { AvatarStackOverviewPage } from '../pages/Components/AvatarStack/AvatarStackOverviewPage.tsx'
+import { AvatarStackGuidelinesPage } from '../pages/Components/AvatarStack/AvatarStackGuidelinesPage.tsx'
+import { AvatarStackAccessibilityPage } from '../pages/Components/AvatarStack/AvatarStackAccessibilityPage.tsx'
+import { CounterLabelOverviewPage } from '../pages/Components/CounterLabel/CounterLabelOverviewPage.tsx'
+import { CounterLabelGuidelinesPage } from '../pages/Components/CounterLabel/CounterLabelGuidelinesPage.tsx'
+import { CounterLabelAccessibilityPage } from '../pages/Components/CounterLabel/CounterLabelAccessibilityPage.tsx'
+import { LabelOverviewPage } from '../pages/Components/Label/LabelOverviewPage.tsx'
+import { LabelGuidelinesPage } from '../pages/Components/Label/LabelGuidelinesPage.tsx'
+import { LabelAccessibilityPage } from '../pages/Components/Label/LabelAccessibilityPage.tsx'
+import { LabelGroupOverviewPage } from '../pages/Components/LabelGroup/LabelGroupOverviewPage.tsx'
+import { LabelGroupGuidelinesPage } from '../pages/Components/LabelGroup/LabelGroupGuidelinesPage.tsx'
+import { LabelGroupAccessibilityPage } from '../pages/Components/LabelGroup/LabelGroupAccessibilityPage.tsx'
+import { BlankslateOverviewPage } from '../pages/Components/Blankslate/BlankslateOverviewPage.tsx'
+import { BlankslateGuidelinesPage } from '../pages/Components/Blankslate/BlankslateGuidelinesPage.tsx'
+import { BlankslateAccessibilityPage } from '../pages/Components/Blankslate/BlankslateAccessibilityPage.tsx'
 import { BreadcrumbsOverviewPage } from '../pages/Components/Breadcrumbs/BreadcrumbsOverviewPage.tsx'
 import { BreadcrumbsGuidelinesPage } from '../pages/Components/Breadcrumbs/BreadcrumbsGuidelinesPage.tsx'
 import { BreadcrumbsAccessibilityPage } from '../pages/Components/Breadcrumbs/BreadcrumbsAccessibilityPage.tsx'
@@ -91,6 +109,33 @@ import { OverlayAccessibilityPage } from '../pages/Components/Overlay/OverlayAcc
 import { PopoverOverviewPage } from '../pages/Components/Popover/PopoverOverviewPage.tsx'
 import { PopoverGuidelinesPage } from '../pages/Components/Popover/PopoverGuidelinesPage.tsx'
 import { PopoverAccessibilityPage } from '../pages/Components/Popover/PopoverAccessibilityPage.tsx'
+import { BannerOverviewPage } from '../pages/Components/Banner/BannerOverviewPage.tsx'
+import { BannerGuidelinesPage } from '../pages/Components/Banner/BannerGuidelinesPage.tsx'
+import { BannerAccessibilityPage } from '../pages/Components/Banner/BannerAccessibilityPage.tsx'
+import { InlineMessageOverviewPage } from '../pages/Components/InlineMessage/InlineMessageOverviewPage.tsx'
+import { InlineMessageGuidelinesPage } from '../pages/Components/InlineMessage/InlineMessageGuidelinesPage.tsx'
+import { InlineMessageAccessibilityPage } from '../pages/Components/InlineMessage/InlineMessageAccessibilityPage.tsx'
+import { ProgressBarOverviewPage } from '../pages/Components/ProgressBar/ProgressBarOverviewPage.tsx'
+import { ProgressBarGuidelinesPage } from '../pages/Components/ProgressBar/ProgressBarGuidelinesPage.tsx'
+import { ProgressBarAccessibilityPage } from '../pages/Components/ProgressBar/ProgressBarAccessibilityPage.tsx'
+import { SkeletonAvatarOverviewPage } from '../pages/Components/SkeletonAvatar/SkeletonAvatarOverviewPage.tsx'
+import { SkeletonAvatarGuidelinesPage } from '../pages/Components/SkeletonAvatar/SkeletonAvatarGuidelinesPage.tsx'
+import { SkeletonAvatarAccessibilityPage } from '../pages/Components/SkeletonAvatar/SkeletonAvatarAccessibilityPage.tsx'
+import { SkeletonBoxOverviewPage } from '../pages/Components/SkeletonBox/SkeletonBoxOverviewPage.tsx'
+import { SkeletonBoxGuidelinesPage } from '../pages/Components/SkeletonBox/SkeletonBoxGuidelinesPage.tsx'
+import { SkeletonBoxAccessibilityPage } from '../pages/Components/SkeletonBox/SkeletonBoxAccessibilityPage.tsx'
+import { SkeletonTextOverviewPage } from '../pages/Components/SkeletonText/SkeletonTextOverviewPage.tsx'
+import { SkeletonTextGuidelinesPage } from '../pages/Components/SkeletonText/SkeletonTextGuidelinesPage.tsx'
+import { SkeletonTextAccessibilityPage } from '../pages/Components/SkeletonText/SkeletonTextAccessibilityPage.tsx'
+import { SpinnerOverviewPage } from '../pages/Components/Spinner/SpinnerOverviewPage.tsx'
+import { SpinnerGuidelinesPage } from '../pages/Components/Spinner/SpinnerGuidelinesPage.tsx'
+import { SpinnerAccessibilityPage } from '../pages/Components/Spinner/SpinnerAccessibilityPage.tsx'
+import { TokenOverviewPage } from '../pages/Components/Token/TokenOverviewPage.tsx'
+import { TokenGuidelinesPage } from '../pages/Components/Token/TokenGuidelinesPage.tsx'
+import { TokenAccessibilityPage } from '../pages/Components/Token/TokenAccessibilityPage.tsx'
+import { ToastOverviewPage } from '../pages/Components/Toast/ToastOverviewPage.tsx'
+import { ToastGuidelinesPage } from '../pages/Components/Toast/ToastGuidelinesPage.tsx'
+import { ToastAccessibilityPage } from '../pages/Components/Toast/ToastAccessibilityPage.tsx'
 import { TooltipOverviewPage } from '../pages/Components/Tooltip/TooltipOverviewPage.tsx'
 import { TooltipGuidelinesPage } from '../pages/Components/Tooltip/TooltipGuidelinesPage.tsx'
 import { TooltipAccessibilityPage } from '../pages/Components/Tooltip/TooltipAccessibilityPage.tsx'
@@ -186,6 +231,24 @@ export const router = createBrowserRouter([
       { path: '/components/navlist', element: <NavListOverviewPage /> },
       { path: '/components/navlist/guidelines', element: <NavListGuidelinesPage /> },
       { path: '/components/navlist/accessibility', element: <NavListAccessibilityPage /> },
+      { path: '/components/avatar', element: <AvatarOverviewPage /> },
+      { path: '/components/avatar/guidelines', element: <AvatarGuidelinesPage /> },
+      { path: '/components/avatar/accessibility', element: <AvatarAccessibilityPage /> },
+      { path: '/components/avatarstack', element: <AvatarStackOverviewPage /> },
+      { path: '/components/avatarstack/guidelines', element: <AvatarStackGuidelinesPage /> },
+      { path: '/components/avatarstack/accessibility', element: <AvatarStackAccessibilityPage /> },
+      { path: '/components/counterlabel', element: <CounterLabelOverviewPage /> },
+      { path: '/components/counterlabel/guidelines', element: <CounterLabelGuidelinesPage /> },
+      { path: '/components/counterlabel/accessibility', element: <CounterLabelAccessibilityPage /> },
+      { path: '/components/label', element: <LabelOverviewPage /> },
+      { path: '/components/label/guidelines', element: <LabelGuidelinesPage /> },
+      { path: '/components/label/accessibility', element: <LabelAccessibilityPage /> },
+      { path: '/components/labelgroup', element: <LabelGroupOverviewPage /> },
+      { path: '/components/labelgroup/guidelines', element: <LabelGroupGuidelinesPage /> },
+      { path: '/components/labelgroup/accessibility', element: <LabelGroupAccessibilityPage /> },
+      { path: '/components/blankslate', element: <BlankslateOverviewPage /> },
+      { path: '/components/blankslate/guidelines', element: <BlankslateGuidelinesPage /> },
+      { path: '/components/blankslate/accessibility', element: <BlankslateAccessibilityPage /> },
       { path: '/components/breadcrumbs', element: <BreadcrumbsOverviewPage /> },
       { path: '/components/breadcrumbs/guidelines', element: <BreadcrumbsGuidelinesPage /> },
       { path: '/components/breadcrumbs/accessibility', element: <BreadcrumbsAccessibilityPage /> },
@@ -210,6 +273,33 @@ export const router = createBrowserRouter([
       { path: '/components/popover', element: <PopoverOverviewPage /> },
       { path: '/components/popover/guidelines', element: <PopoverGuidelinesPage /> },
       { path: '/components/popover/accessibility', element: <PopoverAccessibilityPage /> },
+      { path: '/components/banner', element: <BannerOverviewPage /> },
+      { path: '/components/banner/guidelines', element: <BannerGuidelinesPage /> },
+      { path: '/components/banner/accessibility', element: <BannerAccessibilityPage /> },
+      { path: '/components/inlinemessage', element: <InlineMessageOverviewPage /> },
+      { path: '/components/inlinemessage/guidelines', element: <InlineMessageGuidelinesPage /> },
+      { path: '/components/inlinemessage/accessibility', element: <InlineMessageAccessibilityPage /> },
+      { path: '/components/progressbar', element: <ProgressBarOverviewPage /> },
+      { path: '/components/progressbar/guidelines', element: <ProgressBarGuidelinesPage /> },
+      { path: '/components/progressbar/accessibility', element: <ProgressBarAccessibilityPage /> },
+      { path: '/components/skeletonavatar', element: <SkeletonAvatarOverviewPage /> },
+      { path: '/components/skeletonavatar/guidelines', element: <SkeletonAvatarGuidelinesPage /> },
+      { path: '/components/skeletonavatar/accessibility', element: <SkeletonAvatarAccessibilityPage /> },
+      { path: '/components/skeletonbox', element: <SkeletonBoxOverviewPage /> },
+      { path: '/components/skeletonbox/guidelines', element: <SkeletonBoxGuidelinesPage /> },
+      { path: '/components/skeletonbox/accessibility', element: <SkeletonBoxAccessibilityPage /> },
+      { path: '/components/skeletontext', element: <SkeletonTextOverviewPage /> },
+      { path: '/components/skeletontext/guidelines', element: <SkeletonTextGuidelinesPage /> },
+      { path: '/components/skeletontext/accessibility', element: <SkeletonTextAccessibilityPage /> },
+      { path: '/components/spinner', element: <SpinnerOverviewPage /> },
+      { path: '/components/spinner/guidelines', element: <SpinnerGuidelinesPage /> },
+      { path: '/components/spinner/accessibility', element: <SpinnerAccessibilityPage /> },
+      { path: '/components/token', element: <TokenOverviewPage /> },
+      { path: '/components/token/guidelines', element: <TokenGuidelinesPage /> },
+      { path: '/components/token/accessibility', element: <TokenAccessibilityPage /> },
+      { path: '/components/toast', element: <ToastOverviewPage /> },
+      { path: '/components/toast/guidelines', element: <ToastGuidelinesPage /> },
+      { path: '/components/toast/accessibility', element: <ToastAccessibilityPage /> },
       { path: '/components/tooltip', element: <TooltipOverviewPage /> },
       { path: '/components/tooltip/guidelines', element: <TooltipGuidelinesPage /> },
       { path: '/components/tooltip/accessibility', element: <TooltipAccessibilityPage /> },

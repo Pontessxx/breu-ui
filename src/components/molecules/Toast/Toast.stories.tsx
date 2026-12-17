@@ -1,10 +1,51 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Toast } from './Toast.tsx'
+import { Undo2 } from 'lucide-react'
+import { Button } from '../../atoms/Button/Button.tsx'
+import { Toast, type ToastVariant } from './Toast.tsx'
+import { ToastProvider } from './ToastProvider.tsx'
+import { useToast } from './useToast.ts'
 
-const meta = { title: 'Molecules/Toast', component: Toast } satisfies Meta<typeof Toast>
+const meta = {
+  title: 'Molecules/Toast',
+  component: Toast,
+  tags: ['autodocs'],
+  args: { children: <Toast.Title>Changes saved</Toast.Title> },
+  decorators: [(Story) => <ToastProvider><Story /></ToastProvider>],
+} satisfies Meta<typeof Toast>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = { args: { children: 'Application archived' } }
-export const WithUndo: Story = { args: { children: 'Application archived', undo: true } }
+const stack = { display: 'grid', gap: '0.5rem', width: '20rem' } as const
+const VARIANTS: ToastVariant[] = ['info', 'success', 'warning', 'critical', 'loading']
+
+function Trigger() {
+  const toast = useToast()
+  return (
+    <Button onClick={() => toast.show(<Toast variant="success"><Toast.Title>Changes saved</Toast.Title></Toast>)}>Show toast</Button>
+  )
+}
+
+export const Default: Story = {}
+export const WithUndo: Story = {
+  render: () => (
+    <div style={stack}>
+      <Toast variant="success">
+        <Toast.Title>Job archived</Toast.Title>
+        <Toast.Action leadingVisual={Undo2}>Undo</Toast.Action>
+      </Toast>
+    </div>
+  ),
+}
+export const Variants: Story = {
+  render: () => (
+    <div style={stack}>
+      {VARIANTS.map((variant) => (
+        <Toast key={variant} variant={variant}>
+          <Toast.Title>{variant}</Toast.Title>
+        </Toast>
+      ))}
+    </div>
+  ),
+}
+export const Stack: Story = { render: () => <Trigger /> }

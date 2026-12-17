@@ -34,13 +34,13 @@
     animation: none;
   }
 
-  @each $name, $value in (small: --overlay-width-sm, medium: --overlay-width-md, large: --overlay-width-lg, xlarge: --overlay-width-xl) {
+  @each $name, $value in (sm: --overlay-width-sm, md: --overlay-width-md, lg: --overlay-width-lg, xl: --overlay-width-xl) {
     &--width-#{$name} {
       width: var(#{$value});
     }
   }
 
-  @each $name, $value in (small: --overlay-height-sm, medium: --overlay-height-md, large: --overlay-height-lg, xlarge: --overlay-height-xl) {
+  @each $name, $value in (sm: --overlay-height-sm, md: --overlay-height-md, lg: --overlay-height-lg, xl: --overlay-height-xl) {
     &--height-#{$name} {
       height: var(#{$value});
     }

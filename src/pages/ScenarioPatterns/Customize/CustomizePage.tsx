@@ -29,7 +29,7 @@ export function CustomizePage() {
         <>Use the lightest control: a {c('ToggleSwitch')} or a {c('SegmentedControl')} for a small choice, a dialog for several options or to reorder things.</>,
         <>Match saving to the control: a switch and a segmented control save at once; checkboxes, radios and fields need a save button. See the Saving pattern.</>,
         <>Hide advanced options behind progressive disclosure.</>,
-        <>If the change is out of view, announce it in a live region. If the save fails, keep the choice and show a {c('Callout')} in the danger state.</>,
+        <>If the change is out of view, announce it in a live region. If the save fails, keep the choice and show a {c('Banner')} in the critical state.</>,
       ]}
     >
       <DocsSubsection id="worth-customizing" title="Decide what is worth customizing">

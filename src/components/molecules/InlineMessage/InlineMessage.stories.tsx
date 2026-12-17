@@ -1,12 +1,28 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { InlineMessage } from './InlineMessage.tsx'
 
-const meta = { title: 'Molecules/InlineMessage', component: InlineMessage } satisfies Meta<typeof InlineMessage>
+const meta = {
+  title: 'Molecules/InlineMessage',
+  component: InlineMessage,
+  args: { variant: 'success', children: 'Application created.' },
+} satisfies Meta<typeof InlineMessage>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Info: Story = { args: { children: 'Only you can see this note.' } }
-export const Success: Story = { args: { variant: 'success', children: 'Application created.' } }
+export const Success: Story = {}
+export const Critical: Story = { args: { variant: 'critical', children: 'Could not save. Check your connection and try again.' } }
 export const Warning: Story = { args: { variant: 'warning', children: 'This changes data that is already published.' } }
-export const Danger: Story = { args: { variant: 'danger', children: 'Enter a valid email, like name@example.com.' } }
+export const Unavailable: Story = { args: { variant: 'unavailable', children: 'Salary data could not be loaded.' } }
+export const Info: Story = { args: { variant: 'info', children: 'Only you can see this note.' } }
+export const Small: Story = { args: { size: 'sm' } }
+export const Variants: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: '0.75rem' }}>
+      <InlineMessage variant="critical">Could not save the job.</InlineMessage>
+      <InlineMessage variant="warning">This changes published data.</InlineMessage>
+      <InlineMessage variant="success">Application created.</InlineMessage>
+      <InlineMessage variant="unavailable">Salary data could not be loaded.</InlineMessage>
+    </div>
+  ),
+}

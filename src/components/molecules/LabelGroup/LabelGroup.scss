@@ -1,0 +1,64 @@
+@use 'breu';
+
+.label-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: breu.space(2xs);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &--auto {
+    flex-wrap: nowrap;
+  }
+
+  &__item {
+    display: flex;
+    flex-shrink: 0;
+
+    // Fora do fluxo e invisível, mas com largura, para o modo `auto` medir.
+    &--hidden {
+      position: absolute;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  &__toggle {
+    height: 1.5rem;
+    padding-inline: breu.space(xs);
+    border: 0;
+    border-radius: breu.radius(full);
+    background: none;
+    color: breu.color(text-secondary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+
+    &:hover {
+      background: breu.color(bg-hover);
+    }
+
+    @include breu.focus-ring;
+  }
+
+  &__all {
+    display: flex;
+    align-items: flex-start;
+    gap: breu.space(xs);
+    max-width: 20rem;
+    padding: breu.space(xs);
+  }
+
+  &__list {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: breu.space(2xs);
+    min-height: var(--control-sm);
+  }
+}

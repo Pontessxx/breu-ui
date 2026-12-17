@@ -31,7 +31,7 @@ export function CreatePage() {
         <>Wrap each field in a {c('FormControl')}. The submit button is primary, says the action, like “Create budget”, and stays enabled.</>,
         <>Show the loading state on the button while it saves. Follow the Saving and Loading patterns.</>,
         <>When the result is visible, do not add a success message. When it is not, confirm with a {c('Toast')} or an {c('InlineMessage')}.</>,
-        <>On failure, keep everything the person typed. Use a {c('Callout')} in the danger state for errors that are not tied to a field.</>,
+        <>On failure, keep everything the person typed. Use a {c('Banner')} in the critical state for errors that are not tied to a field.</>,
         <>Warn before closing a dialog that has changes.</>,
       ]}
     >

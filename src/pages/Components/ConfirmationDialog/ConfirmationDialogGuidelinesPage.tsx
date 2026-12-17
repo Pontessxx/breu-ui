@@ -23,7 +23,7 @@ function Copy({ title, confirm, cancel = 'Cancel', body }: { title: string; conf
   )
 }
 
-function SizeDemo({ width, title }: { width: 'small' | 'medium' | 'large'; title: string }) {
+function SizeDemo({ width, title }: { width: 'sm' | 'md' | 'lg'; title: string }) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -107,9 +107,9 @@ export function ConfirmationDialogGuidelinesPage() {
           <li><b>Large.</b> A detailed explanation.</li>
         </ul>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <SizeDemo width="small" title="Small" />
-          <SizeDemo width="medium" title="Medium" />
-          <SizeDemo width="large" title="Large" />
+          <SizeDemo width="sm" title="Small" />
+          <SizeDemo width="md" title="Medium" />
+          <SizeDemo width="lg" title="Large" />
         </div>
       </DocsSection>
 

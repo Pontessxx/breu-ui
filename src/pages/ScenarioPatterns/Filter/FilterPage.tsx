@@ -60,7 +60,7 @@ export function FilterPage() {
         <>Every filter has a visible label. A placeholder is not a label. Show the chosen value in the trigger.</>,
         <>Put filters on top of the content they filter, and keep the state in the URL.</>,
         <>Show loading in the results area, not over the whole page. See the Loading pattern.</>,
-        <>Announce the number of results with {c('role="status"')}. Show errors with a {c('Callout')} or an {c('InlineMessage')}, never only a toast.</>,
+        <>Announce the number of results with {c('role="status"')}. Show errors with a {c('Banner')} or an {c('InlineMessage')}, never only a toast.</>,
       ]}
     >
       <DocsExample layout="row">

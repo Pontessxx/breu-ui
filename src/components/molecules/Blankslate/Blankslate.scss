@@ -1,0 +1,142 @@
+@use 'breu';
+
+// Visual do estado vazio do DS. `md` é o de lá; `sm`, o compacto.
+.blankslate {
+  container-type: inline-size;
+  // Sem esta largura de partida, num pai que abraça o conteúdo o container encolheria até quase nada.
+  contain-intrinsic-inline-size: 32rem;
+  width: 100%;
+
+  &--border {
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(md);
+  }
+
+  &--narrow {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: breu.space(3xl) breu.space(xl);
+    text-align: center;
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  &__visual {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-block-end: 1.25rem;
+    border: var(--line-width) solid breu.color(border-control);
+    border-radius: breu.radius(md);
+    background: breu.color(bg-subtle);
+    color: breu.color(text-secondary);
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    // O ponto de destaque no canto.
+    &::after {
+      content: '';
+      position: absolute;
+      top: -0.1875rem;
+      right: -0.1875rem;
+      width: 0.5rem;
+      height: 0.5rem;
+      border: 0.125rem solid breu.color(bg);
+      border-radius: breu.radius(full);
+      background: breu.color(accent);
+    }
+  }
+
+  &__heading {
+    @include breu.type(h3);
+
+    margin: 0 0 breu.space(xs);
+    color: breu.color(text);
+  }
+
+  &__description {
+    max-width: 38ch;
+    margin: 0 0 breu.space(lg);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-md);
+  }
+
+  &__primary {
+    text-decoration: none;
+  }
+
+  &__secondary {
+    margin-block-start: breu.space(md);
+  }
+
+  &--sm {
+    .blankslate__content {
+      padding: breu.space(2xl) breu.space(lg);
+    }
+
+    .blankslate__visual {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-block-end: breu.space(md);
+
+      svg {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+
+    .blankslate__heading {
+      margin-block-end: breu.space(2xs);
+      font-size: var(--font-size-lg);
+    }
+  }
+
+  &--lg {
+    .blankslate__visual {
+      width: 4.5rem;
+      height: 4.5rem;
+
+      svg {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+
+    .blankslate__heading {
+      @include breu.type(h2);
+    }
+
+    .blankslate__description {
+      font-size: var(--font-size-lg);
+    }
+  }
+
+  &--spacious .blankslate__content {
+    padding-block: breu.space(4xl);
+  }
+
+  // Em pouco espaço, menos respiro, seja qual for a tela.
+  @container (max-width: 30rem) {
+    .blankslate__content {
+      padding: breu.space(xl) breu.space(md);
+    }
+  }
+}

@@ -50,7 +50,7 @@ export function IconButton({
       {...props}
     >
       {loading ? (
-        <Spinner size={size === 'lg' || size === 'xl' ? 'md' : 'sm'} label={ariaLabel} />
+        <Spinner size="sm" srText={ariaLabel} />
       ) : (
         <Icon className="button__icon" aria-hidden="true" />
       )}
