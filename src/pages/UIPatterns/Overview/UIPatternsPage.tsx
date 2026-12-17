@@ -52,7 +52,12 @@ export function UIPatternsPage() {
         <ul className="pattern-overview">
           {patterns.map((pattern) => (
             <li key={pattern.slug}>
-              <Card title={pattern.title} description={pattern.summary} to={`/patterns/${pattern.slug}`} />
+              <Card>
+                <Card.Body>
+                  <Card.Heading to={`/patterns/${pattern.slug}`}>{pattern.title}</Card.Heading>
+                  <Card.Description>{pattern.summary}</Card.Description>
+                </Card.Body>
+              </Card>
             </li>
           ))}
         </ul>

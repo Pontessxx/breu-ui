@@ -1,0 +1,289 @@
+@use 'breu';
+
+// A tabela do index.html do DS.
+.table-container {
+  width: 100%;
+  overflow: hidden;
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: breu.space(sm);
+    padding: breu.space(md);
+    border-bottom: var(--line-width) solid breu.color(border);
+
+    // A busca é compacta, como no DS: não toma a linha toda.
+    .text-input-box {
+      width: min(18rem, 100%);
+    }
+
+    &--batch {
+      background: breu.color(accent-subtle);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: breu.space(xs);
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: center;
+    padding: breu.space(sm) breu.space(md);
+    border-top: var(--line-width) solid breu.color(border);
+  }
+}
+
+.table__scroll {
+  overflow-x: auto;
+  scrollbar-color: breu.color(border-control) transparent;
+  scrollbar-width: thin;
+
+  @include breu.focus-ring;
+}
+
+.table {
+  --row-height: 2.5rem;
+
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-md);
+  text-align: start;
+
+  &--xs {
+    --row-height: 1.5rem;
+  }
+
+  &--sm {
+    --row-height: 2rem;
+  }
+
+  &--lg {
+    --row-height: 3rem;
+  }
+
+  &--xl {
+    --row-height: 4rem;
+  }
+
+  &__header {
+    height: var(--row-height);
+    padding: breu.space(2xs) breu.space(md);
+    border-bottom: var(--line-width) solid breu.color(border);
+    color: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__cell {
+    height: var(--row-height);
+    padding: 0 breu.space(md);
+    border-bottom: var(--line-width) solid breu.color(border);
+    font-weight: var(--font-weight-regular);
+    white-space: nowrap;
+
+    &--secondary {
+      color: breu.color(text-secondary);
+    }
+
+    &--muted {
+      color: breu.color(text-muted);
+    }
+  }
+
+  &__cell--start {
+    text-align: start;
+  }
+
+  &__cell--end {
+    @include breu.tnum;
+
+    text-align: end;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  &__row {
+    transition: background var(--duration-fast) var(--ease-standard);
+
+    tbody &:hover {
+      background: breu.color(bg-hover);
+    }
+
+    tbody &--selected {
+      background: breu.color(accent-subtle);
+    }
+
+    tbody &--static:hover {
+      background: none;
+    }
+  }
+
+  &__select {
+    width: var(--line-width);
+    padding-inline-end: 0;
+
+    .checkbox {
+      vertical-align: middle;
+    }
+  }
+
+  &__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(2xs);
+    min-height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: breu.radius(sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+
+    &:hover {
+      color: breu.color(text);
+    }
+
+    @include breu.focus-ring;
+  }
+
+  &__cell--end &__sort {
+    flex-direction: row-reverse;
+  }
+
+  // Sem ordem, a seta só aparece no ponteiro ou no foco.
+  &__sort-icon {
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  [aria-sort='none'] &__sort-icon {
+    opacity: 0;
+  }
+
+  [aria-sort='none'] &__sort:is(:hover, :focus-visible) &__sort-icon {
+    opacity: 1;
+  }
+
+  [aria-sort='ascending'],
+  [aria-sort='descending'] {
+    color: breu.color(text);
+  }
+
+  &__empty {
+    padding: 0;
+    white-space: normal;
+  }
+}
+
+// Em pouco espaço, cada linha vira um card. A tabela continua sendo uma tabela para quem a lê por leitor de tela:
+// as funções são repetidas no HTML, porque o navegador as perde quando a tabela deixa de ser `display: table`.
+.table__scroll--responsive {
+  container-type: inline-size;
+
+  @container (max-width: 40rem) {
+    overflow-x: visible;
+
+    .table,
+    .table tbody {
+      display: block;
+    }
+
+    // Os títulos ficam fora da vista: cada valor traz o seu.
+    .table thead {
+      position: absolute;
+      width: var(--line-width);
+      height: var(--line-width);
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .table__row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: breu.space(sm) breu.space(md);
+      padding: breu.space(md);
+      border-bottom: var(--line-width) solid breu.color(border);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .table tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+
+    .table__cell {
+      display: block;
+      height: auto;
+      padding: 0;
+      border: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+
+      &--end {
+        text-align: start;
+      }
+
+      // O título da coluna, pequeno, em cima do valor.
+      &[data-label]:not([data-label=''])::before {
+        content: attr(data-label);
+        display: block;
+        margin-block-end: breu.space(2xs);
+        color: breu.color(text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-xs);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+    }
+
+    // A célula que dá nome à linha abre o card, na largura toda, sem título.
+    th.table__cell {
+      grid-column: 1 / -1;
+      padding-inline-end: 2.5rem;
+      font-weight: var(--font-weight-strong);
+
+      &[data-label]:not([data-label=''])::before {
+        display: none;
+      }
+    }
+
+    // A caixa de seleção fica no canto, e a célula das ações, no fim.
+    .table__select {
+      position: absolute;
+      inset-block-start: breu.space(md);
+      inset-inline-end: breu.space(md);
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    .table__cell[data-label=''] {
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+
+    .table__empty {
+      display: block;
+    }
+  }
+}

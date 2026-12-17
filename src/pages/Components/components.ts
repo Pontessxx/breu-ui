@@ -94,8 +94,21 @@ export const componentGroups: ComponentGroup[] = [
     ],
   },
   {
+    title: 'Layout',
+    items: [
+      entry('AppShell', 'The frame of an app: header, navigation and content.', 'Experimental', true),
+      entry('Container', 'The width and side margins of a page.', 'Experimental', true),
+      entry('PageHeader', 'The top of a page: title, context and actions.', 'Experimental', true),
+      entry('Stack', 'Children in a column or a row, evenly spaced.', 'Experimental', true),
+    ],
+  },
+  {
     title: 'Data display',
-    items: [entry('Card', 'A block that links to another page.')],
+    items: [
+      entry('Card', 'A box that groups the content of one subject.', 'Experimental', true),
+      entry('StatCard', 'One number with its context.', 'Experimental', true),
+      entry('Table', 'Records in rows and columns, to compare, sort and act on.', 'Experimental', true),
+    ],
   },
 ]
 

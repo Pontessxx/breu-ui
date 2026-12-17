@@ -16,14 +16,15 @@
     transform var(--duration-base) var(--ease-standard);
 
   // Hover "aproxima": o fundo sobe um degrau, a borda escurece e o card sobe 0.125rem. Igual ao `.card-demo` do DS.
-  &:not(&--static):hover {
+  // Só o card que é um link reage ao ponteiro.
+  &:has(.card__link):not(&--disabled):hover {
     background: breu.color(bg-hover);
     border-color: breu.color(border-control);
     transform: translateY(-0.125rem);
   }
 
   @include breu.reduced-motion {
-    &:hover {
+    &:has(.card__link):hover {
       transform: none;
     }
   }
@@ -57,6 +58,20 @@
   :root[data-theme='dark'] &__image--dark,
   [data-theme='dark'] &__image--dark {
     display: block;
+  }
+
+  // O cabeçalho do card do DS.
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: breu.space(sm);
+    padding: breu.space(md) 1.25rem;
+    border-block-end: var(--line-width) solid breu.color(border);
+
+    .card__title {
+      font-size: var(--font-size-lg);
+    }
   }
 
   &__body {
@@ -104,21 +119,20 @@
     }
   }
 
+  // O pé acompanha o recuo do corpo.
+  &__footer {
+    padding: 0 breu.space(lg) breu.space(lg);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-md);
+  }
+
   // Sobre o card, o título vira teal: mostra para onde o clique vai.
   &:hover &__link {
     color: breu.color(accent-hover);
   }
 
-  // Card sem página: título e descrição ficam na cor de desabilitado, e o card não reage ao mouse, porque não leva a lugar nenhum.
-  &--static &__title,
-  &--static &__description {
+  &--disabled &__title,
+  &--disabled &__description {
     color: breu.color(text-disabled);
-  }
-
-  &__soon {
-    align-self: flex-start;
-    margin-top: breu.space(md);
-    color: breu.color(text-muted);
-    font-size: var(--font-size-md);
   }
 }

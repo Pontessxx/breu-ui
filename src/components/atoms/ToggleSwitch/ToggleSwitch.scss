@@ -47,6 +47,12 @@
     margin: 0;
     opacity: 0;
     cursor: pointer;
+
+    // No celular, o alvo de toque tem 2.75rem de altura; o desenho continua o mesmo.
+    @media (width < 48rem) {
+      inset-block-start: -0.625rem;
+      height: 2.75rem;
+    }
   }
 
   &__track {

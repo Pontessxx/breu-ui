@@ -136,6 +136,28 @@ import { TokenAccessibilityPage } from '../pages/Components/Token/TokenAccessibi
 import { ToastOverviewPage } from '../pages/Components/Toast/ToastOverviewPage.tsx'
 import { ToastGuidelinesPage } from '../pages/Components/Toast/ToastGuidelinesPage.tsx'
 import { ToastAccessibilityPage } from '../pages/Components/Toast/ToastAccessibilityPage.tsx'
+import { TableOverviewPage } from '../pages/Components/Table/TableOverviewPage.tsx'
+import { TableGuidelinesPage } from '../pages/Components/Table/TableGuidelinesPage.tsx'
+import { TableAccessibilityPage } from '../pages/Components/Table/TableAccessibilityPage.tsx'
+import { StatCardOverviewPage } from '../pages/Components/StatCard/StatCardOverviewPage.tsx'
+import { StatCardGuidelinesPage } from '../pages/Components/StatCard/StatCardGuidelinesPage.tsx'
+import { StatCardAccessibilityPage } from '../pages/Components/StatCard/StatCardAccessibilityPage.tsx'
+import { CardOverviewPage } from '../pages/Components/Card/CardOverviewPage.tsx'
+import { CardGuidelinesPage } from '../pages/Components/Card/CardGuidelinesPage.tsx'
+import { CardAccessibilityPage } from '../pages/Components/Card/CardAccessibilityPage.tsx'
+import { StackOverviewPage } from '../pages/Components/Stack/StackOverviewPage.tsx'
+import { StackGuidelinesPage } from '../pages/Components/Stack/StackGuidelinesPage.tsx'
+import { StackAccessibilityPage } from '../pages/Components/Stack/StackAccessibilityPage.tsx'
+import { ContainerOverviewPage } from '../pages/Components/Container/ContainerOverviewPage.tsx'
+import { ContainerGuidelinesPage } from '../pages/Components/Container/ContainerGuidelinesPage.tsx'
+import { ContainerAccessibilityPage } from '../pages/Components/Container/ContainerAccessibilityPage.tsx'
+import { PageHeaderOverviewPage } from '../pages/Components/PageHeader/PageHeaderOverviewPage.tsx'
+import { PageHeaderGuidelinesPage } from '../pages/Components/PageHeader/PageHeaderGuidelinesPage.tsx'
+import { PageHeaderAccessibilityPage } from '../pages/Components/PageHeader/PageHeaderAccessibilityPage.tsx'
+import { AppShellOverviewPage } from '../pages/Components/AppShell/AppShellOverviewPage.tsx'
+import { AppShellGuidelinesPage } from '../pages/Components/AppShell/AppShellGuidelinesPage.tsx'
+import { AppShellAccessibilityPage } from '../pages/Components/AppShell/AppShellAccessibilityPage.tsx'
+import { AppShellExample } from '../pages/Components/AppShell/AppShellExample.tsx'
 import { TooltipOverviewPage } from '../pages/Components/Tooltip/TooltipOverviewPage.tsx'
 import { TooltipGuidelinesPage } from '../pages/Components/Tooltip/TooltipGuidelinesPage.tsx'
 import { TooltipAccessibilityPage } from '../pages/Components/Tooltip/TooltipAccessibilityPage.tsx'
@@ -162,6 +184,8 @@ import { Placeholder } from '../pages/Placeholder/Placeholder.tsx'
 export const router = createBrowserRouter([
   // Só no desenvolvimento: a página usada para tirar as fotos dos componentes.
   ...(import.meta.env.DEV ? [{ path: '/__shots/:slug', element: <Shots /> }] : []),
+  // Um app de exemplo, fora da moldura da documentação: os exemplos do AppShell o mostram numa janela própria.
+  { path: '/examples/appshell/*', element: <AppShellExample /> },
   {
     element: <AppLayout />,
     children: [
@@ -300,6 +324,27 @@ export const router = createBrowserRouter([
       { path: '/components/toast', element: <ToastOverviewPage /> },
       { path: '/components/toast/guidelines', element: <ToastGuidelinesPage /> },
       { path: '/components/toast/accessibility', element: <ToastAccessibilityPage /> },
+      { path: '/components/statcard', element: <StatCardOverviewPage /> },
+      { path: '/components/statcard/guidelines', element: <StatCardGuidelinesPage /> },
+      { path: '/components/statcard/accessibility', element: <StatCardAccessibilityPage /> },
+      { path: '/components/card', element: <CardOverviewPage /> },
+      { path: '/components/card/guidelines', element: <CardGuidelinesPage /> },
+      { path: '/components/card/accessibility', element: <CardAccessibilityPage /> },
+      { path: '/components/stack', element: <StackOverviewPage /> },
+      { path: '/components/stack/guidelines', element: <StackGuidelinesPage /> },
+      { path: '/components/stack/accessibility', element: <StackAccessibilityPage /> },
+      { path: '/components/container', element: <ContainerOverviewPage /> },
+      { path: '/components/container/guidelines', element: <ContainerGuidelinesPage /> },
+      { path: '/components/container/accessibility', element: <ContainerAccessibilityPage /> },
+      { path: '/components/pageheader', element: <PageHeaderOverviewPage /> },
+      { path: '/components/pageheader/guidelines', element: <PageHeaderGuidelinesPage /> },
+      { path: '/components/pageheader/accessibility', element: <PageHeaderAccessibilityPage /> },
+      { path: '/components/appshell', element: <AppShellOverviewPage /> },
+      { path: '/components/appshell/guidelines', element: <AppShellGuidelinesPage /> },
+      { path: '/components/appshell/accessibility', element: <AppShellAccessibilityPage /> },
+      { path: '/components/table', element: <TableOverviewPage /> },
+      { path: '/components/table/guidelines', element: <TableGuidelinesPage /> },
+      { path: '/components/table/accessibility', element: <TableAccessibilityPage /> },
       { path: '/components/tooltip', element: <TooltipOverviewPage /> },
       { path: '/components/tooltip/guidelines', element: <TooltipGuidelinesPage /> },
       { path: '/components/tooltip/accessibility', element: <TooltipAccessibilityPage /> },

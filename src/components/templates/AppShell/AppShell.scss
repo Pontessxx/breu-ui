@@ -1,0 +1,206 @@
+@use 'breu';
+
+// Medidas do DS: header 56px no celular e 64px acima; trilho de 64px no tablet; barra lateral de 240px.
+.app-shell {
+  --shell-header: 3.5rem;
+  --shell-nav: 0rem;
+  --shell-bar: 4.5rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'header'
+    'main';
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: breu.color(bg);
+
+  @include breu.above(md) {
+    --shell-header: 4rem;
+    --shell-nav: 4rem;
+
+    grid-template-columns: var(--shell-nav) minmax(0, 1fr);
+    grid-template-areas:
+      'header header'
+      'nav main';
+  }
+
+  @include breu.above(lg) {
+    --shell-nav: 15rem;
+  }
+
+  &__skip {
+    position: absolute;
+    z-index: 50;
+    top: breu.space(xs);
+    left: breu.space(xs);
+    padding: breu.space(xs) breu.space(sm);
+    border-radius: breu.radius(md);
+    background: breu.color(primary);
+    color: breu.color(on-primary);
+
+    &:not(:focus) {
+      width: var(--line-width);
+      height: var(--line-width);
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  &__header {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    display: flex;
+    grid-area: header;
+    align-items: center;
+    gap: breu.space(sm);
+    height: var(--shell-header);
+    padding-inline: breu.space(md);
+    border-bottom: var(--line-width) solid breu.color(border);
+    background: breu.color(bg);
+  }
+
+  &__main {
+    grid-area: main;
+    min-width: 0;
+    padding-block: breu.space(lg);
+
+    // Só recebe foco pelo "Skip to content".
+    outline: none;
+  }
+
+  // Celular: barra presa embaixo.
+  &__nav--bar {
+    position: fixed;
+    z-index: 40;
+    inset: auto 0 0;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: stretch;
+    min-height: var(--shell-bar);
+    padding: breu.space(2xs) breu.space(2xs) calc(breu.space(2xs) + env(safe-area-inset-bottom));
+    border-top: var(--line-width) solid breu.color(border);
+    background: breu.color(bg);
+
+    ~ .app-shell__main {
+      padding-bottom: calc(var(--shell-bar) + breu.space(lg));
+    }
+
+    .app-shell__item {
+      flex-direction: column;
+      justify-content: center;
+      gap: breu.space(2xs);
+      min-height: 2.75rem;
+      font-size: var(--font-size-xs);
+    }
+
+    // O "More" ocupa o lugar dele como os outros, e o menu abre para cima.
+    .action-menu {
+      display: grid;
+      grid-template-rows: 1fr;
+      align-self: stretch;
+      min-width: 0;
+
+      .app-shell__item {
+        height: 100%;
+      }
+    }
+
+    .action-menu__overlay {
+      inset: auto 0 calc(100% + #{breu.space(2xs)}) auto;
+      text-align: start;
+    }
+
+    .app-shell__label {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .app-shell__action {
+      align-self: center;
+      justify-self: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: breu.radius(full);
+    }
+  }
+
+  // Tablet e desktop: presa ao lado, abaixo do cabeçalho.
+  &__nav--rail,
+  &__nav--side {
+    position: sticky;
+    top: var(--shell-header);
+    display: flex;
+    grid-area: nav;
+    flex-direction: column;
+    gap: breu.space(2xs);
+    align-self: start;
+    height: calc(100vh - var(--shell-header));
+    height: calc(100dvh - var(--shell-header));
+    overflow-y: auto;
+    padding: breu.space(md) breu.space(sm);
+    border-right: var(--line-width) solid breu.color(border);
+    background: breu.color(bg-subtle);
+  }
+
+  &__nav--rail {
+    align-items: center;
+    padding-inline: breu.space(xs);
+
+    .app-shell__item {
+      justify-content: center;
+      width: 2.5rem;
+      padding: 0;
+    }
+  }
+
+  &__nav--rail &__action,
+  &__nav--side &__action {
+    flex-shrink: 0;
+    margin-bottom: breu.space(sm);
+  }
+
+  &__item {
+    @include breu.focus-ring;
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: breu.space(xs);
+    min-height: var(--control-md);
+    min-width: 0;
+    padding-inline: breu.space(xs);
+    border: 0;
+    border-radius: breu.radius(md);
+    background: none;
+    color: breu.color(text-secondary);
+    font: inherit;
+    font-size: var(--font-size-md);
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background: breu.color(bg-hover);
+      color: breu.color(text);
+    }
+
+    &.active {
+      background: breu.color(accent-subtle);
+      color: breu.color(accent);
+      font-weight: var(--font-weight-strong);
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+}

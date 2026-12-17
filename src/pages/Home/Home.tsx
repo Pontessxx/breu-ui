@@ -18,7 +18,12 @@ export function Home() {
       <ul className="home__cards">
         {cards.map((card) => (
           <li key={card.title}>
-            <Card {...card} />
+            <Card>
+              <Card.Body>
+                <Card.Heading to={card.to}>{card.title}</Card.Heading>
+                <Card.Description>{card.description}</Card.Description>
+              </Card.Body>
+            </Card>
           </li>
         ))}
       </ul>

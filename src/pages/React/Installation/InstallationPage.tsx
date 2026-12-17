@@ -134,7 +134,14 @@ initTheme()`}</CodeBlock>
           <CodeBlock title="Page.tsx">{`import { Card } from './components/molecules/Card/Card.tsx'
 
 export function Page() {
-  return <Card title="Color" description="Every color token, in both modes." to="/primitives/color" />
+  return (
+    <Card>
+      <Card.Body>
+        <Card.Heading to="/primitives/color">Color</Card.Heading>
+        <Card.Description>Every color token, in both modes.</Card.Description>
+      </Card.Body>
+    </Card>
+  )
 }`}</CodeBlock>
           <p>Components that have links need a router above them, like {c('RouterProvider')} from react-router-dom.</p>
         </DocsSubsection>

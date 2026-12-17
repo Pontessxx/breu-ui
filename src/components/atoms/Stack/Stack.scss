@@ -1,0 +1,79 @@
+@use 'breu';
+
+.stack {
+  display: flex;
+  min-width: 0;
+
+  &--base-vertical {
+    flex-direction: column;
+  }
+
+  &--base-horizontal {
+    flex-direction: row;
+  }
+
+  // Do menor para o maior: a tela mais larga vence.
+  @each $name in (sm, md, lg, xl) {
+    @include breu.above($name) {
+      &.stack--#{$name}-vertical {
+        flex-direction: column;
+      }
+
+      &.stack--#{$name}-horizontal {
+        flex-direction: row;
+      }
+    }
+  }
+
+  &--gap-none {
+    gap: 0;
+  }
+
+  &--padding-none {
+    padding: 0;
+  }
+
+  @each $size in (2xs, xs, sm, md, lg, xl, 2xl, 3xl) {
+    &--gap-#{$size} {
+      gap: var(--space-#{$size});
+    }
+
+    &--padding-#{$size} {
+      padding: var(--space-#{$size});
+    }
+  }
+
+  @each $name, $value in (stretch: stretch, start: flex-start, center: center, end: flex-end, baseline: baseline) {
+    &--align-#{$name} {
+      align-items: $value;
+    }
+  }
+
+  @each $name, $value in (start: flex-start, center: center, end: flex-end, space-between: space-between, space-evenly: space-evenly) {
+    &--justify-#{$name} {
+      justify-content: $value;
+    }
+  }
+
+  &--wrap {
+    flex-wrap: wrap;
+  }
+}
+
+// Listas usadas como pilha não trazem o recuo do navegador.
+:where(ul, ol).stack {
+  margin: 0;
+  list-style: none;
+}
+
+.stack__item {
+  min-width: 0;
+
+  &--grow {
+    flex: 1;
+  }
+
+  &--fixed {
+    flex-shrink: 0;
+  }
+}

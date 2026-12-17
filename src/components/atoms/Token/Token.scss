@@ -33,6 +33,7 @@
 
   // O elemento do token: span, link ou botão, sem a aparência própria do navegador.
   &__body {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: breu.space(2xs);
@@ -142,12 +143,32 @@
       content: '';
       position: absolute;
       inset: -0.25rem;
+
+      // No celular, 2.75rem, centrado no ×.
+      @media (width < 48rem) {
+        inset: 50% auto auto 50%;
+        width: 2.75rem;
+        height: 2.75rem;
+        translate: -50% -50%;
+      }
     }
 
     @include breu.focus-ring;
   }
 
-  &__icon {
+  // Um token que é link ou botão: no celular, a área de toque tem 2.75rem de altura, sem crescer o desenho.
+  &--interactive &__body::after {
+    @media (width < 48rem) {
+      content: '';
+      position: absolute;
+      inset-block: 50% auto;
+      inset-inline: 0;
+      height: 2.75rem;
+      translate: 0 -50%;
+    }
+  }
+
+  &__icon {
     width: 0.75rem;
     height: 0.75rem;
   }

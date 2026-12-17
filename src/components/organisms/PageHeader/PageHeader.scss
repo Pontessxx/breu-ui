@@ -1,0 +1,142 @@
+@use 'breu';
+
+.page-header {
+  container-type: inline-size;
+  // Sem esta largura de partida, num pai que abraça o conteúdo o container encolheria até quase nada.
+  contain-intrinsic-inline-size: 40rem;
+  width: 100%;
+  text-align: start;
+
+  &--border {
+    padding-block-end: breu.space(md);
+    border-block-end: var(--line-width) solid breu.color(border);
+  }
+
+  // Cada parte tem o seu lugar, seja qual for a ordem em que vier.
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'parent parent'
+      'context context'
+      'title actions'
+      'description description'
+      'navigation navigation';
+    column-gap: breu.space(md);
+    align-items: end;
+
+    > * {
+      margin: 0;
+    }
+  }
+
+  &__parent {
+    @include breu.focus-ring;
+
+    display: inline-flex;
+    grid-area: parent;
+    justify-self: start;
+    align-items: center;
+    gap: breu.space(2xs);
+    min-height: 1.5rem;
+    margin-block-end: breu.space(xs);
+    border-radius: breu.radius(sm);
+    color: breu.color(text-muted);
+    font-size: var(--font-size-md);
+    text-decoration: none;
+
+    &:hover {
+      color: breu.color(accent);
+    }
+
+    svg {
+      width: breu.icon(sm);
+      height: breu.icon(sm);
+    }
+  }
+
+  &__context {
+    grid-area: context;
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  &__title-area {
+    display: flex;
+    grid-area: title;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: breu.space(sm);
+    min-width: 0;
+  }
+
+  &__title {
+    @include breu.type(h1);
+
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__title-area--md &__title {
+    @include breu.type(h2);
+  }
+
+  &__title-area--sm &__title {
+    @include breu.type(h3);
+  }
+
+  &__visual {
+    flex-shrink: 0;
+    width: breu.icon(md);
+    height: breu.icon(md);
+    color: breu.color(text-secondary);
+  }
+
+  &__description {
+    grid-area: description;
+    max-width: 65ch;
+    margin-block-start: breu.space(xs);
+    color: breu.color(text-secondary);
+    font-size: var(--font-size-md);
+  }
+
+  &__actions {
+    display: flex;
+    grid-area: actions;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: breu.space(xs);
+  }
+
+  &__navigation {
+    grid-area: navigation;
+    min-width: 0;
+    margin-block-start: breu.space(md);
+  }
+
+  // Em pouco espaço, as ações descem para a própria linha.
+  @container (max-width: 35rem) {
+    .page-header__grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'parent'
+        'context'
+        'title'
+        'description'
+        'actions'
+        'navigation';
+    }
+
+    .page-header__actions {
+      justify-content: flex-start;
+      margin-block-start: breu.space(md);
+
+      // Do DS: no celular o botão principal ocupa a largura toda.
+      .button--primary {
+        flex: 1 0 100%;
+        justify-content: center;
+      }
+    }
+  }
+}

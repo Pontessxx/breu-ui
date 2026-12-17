@@ -19,11 +19,12 @@ export function ScenarioPatternsPage() {
         <ul className="scenario-overview">
           {scenarios.map((scenario) => (
             <li key={scenario.slug}>
-              <Card
-                title={scenario.title}
-                description={scenario.summary}
-                to={`/scenario-patterns/${scenario.slug}`}
-              />
+              <Card>
+                <Card.Body>
+                  <Card.Heading to={`/scenario-patterns/${scenario.slug}`}>{scenario.title}</Card.Heading>
+                  <Card.Description>{scenario.summary}</Card.Description>
+                </Card.Body>
+              </Card>
             </li>
           ))}
         </ul>

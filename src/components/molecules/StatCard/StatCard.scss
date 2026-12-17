@@ -1,0 +1,89 @@
+@use 'breu';
+
+// Os "Stat cards" do index.html do DS.
+.stat-card {
+  container-type: inline-size;
+  // Sem esta largura de partida, num pai que abraça o conteúdo o container encolheria até quase nada.
+  contain-intrinsic-inline-size: 14rem;
+  width: 100%;
+  padding: 1.25rem;
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+  background: breu.color(bg-raised);
+  color: breu.color(text);
+  text-align: start;
+
+  > * {
+    margin: 0;
+  }
+
+  > .skeleton-text {
+    display: block;
+
+    & + .skeleton-text {
+      margin-block-start: breu.space(sm);
+    }
+  }
+
+  &__label,
+  &__delta {
+    display: flex;
+    align-items: center;
+    font-size: var(--font-size-sm);
+  }
+
+  &__label {
+    gap: breu.space(xs);
+    margin-block-end: breu.space(sm);
+    color: breu.color(text-muted);
+  }
+
+  &__value {
+    @include breu.tnum;
+
+    font-size: min(1.75rem, 11cqi);
+    font-weight: var(--font-weight-heavy);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  &__delta {
+    flex-wrap: wrap;
+    gap: breu.space(2xs);
+    margin-block-start: breu.space(xs);
+    color: breu.color(text-secondary);
+  }
+
+  &__number {
+    @include breu.tnum;
+
+    color: breu.color(text);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  &__trend--success {
+    color: breu.color(success);
+  }
+
+  &__trend--danger {
+    color: breu.color(danger);
+  }
+
+  &__trend--neutral {
+    color: breu.color(text-muted);
+  }
+}
+
+.stat-card-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: breu.space(md);
+  width: 100%;
+}

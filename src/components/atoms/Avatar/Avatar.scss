@@ -17,6 +17,9 @@
   vertical-align: middle;
 
   &--square {
+    // Empresas e times são neutros, como o quadrado de logo do DS; o teal fica para pessoas.
+    background: var(--color-bg-hover);
+    color: var(--color-text-secondary);
     border-radius: breu.radius(md);
   }
 

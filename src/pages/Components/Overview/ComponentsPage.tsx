@@ -29,16 +29,21 @@ export function ComponentsPage() {
       {componentGroups.map((group) => (
         <DocsSection key={group.title} id={group.title.toLowerCase().replace(/\s+/g, '-')} title={group.title}>
           <ul className="components-grid">
-            {group.items.map((item) => (
+            {group.items.map((item) => {
+              const photo = photoOf(item.slug)
+              return (
               <li key={item.name}>
-                <Card
-                  title={item.name}
-                  description={item.description}
-                  to={item.docs ? `/components/${item.slug}` : undefined}
-                  image={photoOf(item.slug)}
-                />
+                <Card disabled={!item.docs}>
+                  {photo && <Card.Image src={photo.light} darkSrc={photo.dark} />}
+                  <Card.Body>
+                    <Card.Heading to={item.docs ? `/components/${item.slug}` : undefined}>{item.name}</Card.Heading>
+                    <Card.Description>{item.description}</Card.Description>
+                  </Card.Body>
+                  {!item.docs && <Card.Footer>Documentation coming soon</Card.Footer>}
+                </Card>
               </li>
-            ))}
+              )
+            })}
           </ul>
         </DocsSection>
       ))}

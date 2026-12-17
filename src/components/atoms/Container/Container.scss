@@ -1,0 +1,16 @@
+@use 'breu';
+
+// Do DS: conteúdo até 1080px, com margem lateral menor no celular.
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: breu.space(md);
+
+  @include breu.above(md) {
+    padding-inline: breu.space(xl);
+  }
+
+  &--page {
+    max-width: var(--container-max);
+  }
+}
