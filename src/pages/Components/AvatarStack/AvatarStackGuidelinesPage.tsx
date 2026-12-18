@@ -32,18 +32,18 @@ export function AvatarStackGuidelinesPage() {
           doSample={
             <div style={row}>
               <AvatarStack aria-label="Interviewers">
-                <Avatar alt="Ana Souza" size={40} />
-                <Avatar alt="Bruno Lima" size={40} />
-                <Avatar alt="Carla Dias" size={40} />
-                <Avatar alt="Diego Alves" size={40} />
-                <Avatar alt="Elisa Rocha" size={40} />
+                <Avatar alt="Ana Souza" size="md" />
+                <Avatar alt="Bruno Lima" size="md" />
+                <Avatar alt="Carla Dias" size="md" />
+                <Avatar alt="Diego Alves" size="md" />
+                <Avatar alt="Elisa Rocha" size="md" />
               </AvatarStack>
             </div>
           }
           dontSample={
             <div style={row}>
               <AvatarStack aria-label="Interviewers">
-              <Avatar alt="Ana Souza" size={40} />
+              <Avatar alt="Ana Souza" size="md" />
               </AvatarStack>
             </div>
           }

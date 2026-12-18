@@ -26,6 +26,14 @@ body {
   transition: none !important;
 }
 
+// Entrada das listas que, no celular, sobem de baixo (veja _dropdown.scss).
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
 // Entrada das listas que abrem sob um campo (veja _dropdown.scss).
 @keyframes dropdown-in {
   from {

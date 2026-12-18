@@ -1,11 +1,34 @@
 import { Trash2, Undo2 } from 'lucide-react'
+import { useState } from 'react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { Toast } from '../../../components/molecules/Toast/Toast.tsx'
+import { useToast } from '../../../components/molecules/Toast/useToast.ts'
 import { ScenarioPage, Sample } from '../scenario.tsx'
 import { c } from '../scenarios.tsx'
+
+function UndoDemo() {
+  const toast = useToast()
+  const [deleted, setDeleted] = useState(false)
+  const remove = () => {
+    setDeleted(true)
+    toast.show(
+      <Toast variant="success">
+        <Toast.Title>Transaction deleted</Toast.Title>
+        <Toast.Action leadingVisual={Undo2} onClick={() => setDeleted(false)}>
+          Undo
+        </Toast.Action>
+      </Toast>,
+    )
+  }
+  return (
+    <Button variant="secondary" onClick={remove} disabled={deleted}>
+      {deleted ? 'Transaction deleted' : 'Delete transaction'}
+    </Button>
+  )
+}
 
 export function DeletePage() {
   return (
@@ -22,8 +45,13 @@ export function DeletePage() {
         'Delete a transaction.',
         'Close an account.',
         'Remove a category from a budget.',
-        'Remove a job from the tracker.',
+        'Remove a tag from a transaction.',
       ]}
+      patterns={{
+        'errors-and-degraded-states': 'Keep the dialog open and say what failed.',
+        'notification-messaging': 'Announce the result and offer undo with a toast.',
+        loading: 'Show progress when the delete is slow.',
+      }}
       guidelines={[
         <>Use a confirmation dialog for most deletes. It should take focus and use {c('role="alertdialog"')}.</>,
         <>Use a {c('Button')} in the {c('danger')} variant, with a clear label. In a menu, use the {c('Trash2')} icon.</>,
@@ -52,10 +80,7 @@ export function DeletePage() {
           When it makes sense, offer a reversible option, like “Archive”, next to the permanent “Delete”.
         </p>
         <Sample>
-          <Toast variant="success">
-            <Toast.Title>Transaction deleted</Toast.Title>
-            <Toast.Action leadingVisual={Undo2}>Undo</Toast.Action>
-          </Toast>
+          <UndoDemo />
         </Sample>
       </DocsSubsection>
 

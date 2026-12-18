@@ -1,7 +1,8 @@
 import { X } from 'lucide-react'
-import { Children, useLayoutEffect, useRef, useState, type ElementType, type HTMLAttributes, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ElementType, type HTMLAttributes, type ReactNode } from 'react'
 import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { AnchoredOverlay } from '../AnchoredOverlay/AnchoredOverlay.tsx'
+import { flattenChildren } from '../../../utils/children.ts'
 import './LabelGroup.scss'
 
 type LabelGroupProps = HTMLAttributes<HTMLElement> & {
@@ -17,7 +18,7 @@ type LabelGroupProps = HTMLAttributes<HTMLElement> & {
 
 /** Um conjunto de etiquetas relacionadas. O que não cabe fica atrás de um botão "+N". */
 export function LabelGroup({ children, visibleChildCount, overflowStyle = 'overlay', as: Element = 'ul', className = '', ...props }: LabelGroupProps) {
-  const items = Children.toArray(children)
+  const items = flattenChildren(children)
   const Item = Element === 'ul' || Element === 'ol' ? 'li' : 'span'
   const root = useRef<HTMLElement>(null)
   const [fits, setFits] = useState(items.length)

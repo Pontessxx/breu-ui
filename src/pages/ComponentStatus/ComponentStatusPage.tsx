@@ -41,10 +41,12 @@ export function ComponentStatusPage() {
             [c('LabelGroup'), 'Related labels, hiding what does not fit'],
             [c('PageHeader'), 'The top of a page: title, context and actions'],
             [c('AppShell'), 'The frame of an app: header, navigation and content'],
+            [c('SplitPageLayout'), 'A side pane next to the content of a page'],
             [c('Stack'), 'Children in a column or a row, evenly spaced'],
             [c('Container'), 'The width and side margins of a page'],
             [c('Card'), 'A box that groups the content of one subject'],
             [c('StatCard'), 'One number with its context'],
+            [c('DateRangePicker'), 'Chooses a period, with a calendar and shortcuts'],
             [c('Table'), 'Records in rows and columns'],
             [c('Blankslate'), 'An empty state: why there is nothing and what to do'],
             [c('ProgressBar'), 'How complete something is, or the parts of a whole'],
@@ -74,6 +76,7 @@ export function ComponentStatusPage() {
             [c('SegmentedControl'), 'One choice among a few, like a period or a view'],
             [c('FormControl'), 'The label, caption and validation around a field'],
             [c('UnderlineNav'), 'Links to related views, shown side by side'],
+            [c('UnderlinePanels'), 'Tabs that switch the content of the same page'],
             [c('AnchoredOverlay'), 'A floating surface next to an element, that follows it'],
             [c('ConfirmationDialog'), 'Confirm or cancel an important or destructive action'],
             [c('Dialog'), 'A surface that takes over the page for a task or a decision'],
@@ -96,14 +99,13 @@ export function ComponentStatusPage() {
 
       <DocsSection id="not-built-yet" title="Not built yet">
         <p>
-          These are in the HTML demo or in DESIGN.md, and have no React component. The first stage in DESIGN.md is button,
-          field, tag and table. All four are done: the tag is {c('Label')}.
+          These are in the HTML demo, and have no React component in Breu on purpose. The first stage in DESIGN.md is
+          button, field, tag and table. All four are done: the tag is {c('Label')}, and the modal is {c('Dialog')}.
         </p>
         <DocsTable
           columns={['Component', 'Use']}
           rows={[
-            ['Modal', 'A dialog that asks for a decision'],
-            ['Charts', 'Line, bar and area charts. Only a sample line chart exists, for the docs'],
+            ['Charts', 'Line, bar and area charts. Each product builds them with its own library and the Breu chart tokens'],
           ]}
         />
       </DocsSection>

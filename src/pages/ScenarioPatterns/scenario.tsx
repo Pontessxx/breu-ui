@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from '../../components/atoms/Link/Link.tsx'
 import { DocsSection } from '../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsPage } from '../../components/templates/DocsPage/DocsPage.tsx'
-import { scenarios } from './scenarios.tsx'
+import { patterns, scenarios } from './scenarios.tsx'
 import './ScenarioPatterns.scss'
 
 type ScenarioPageProps = {
@@ -14,6 +14,8 @@ type ScenarioPageProps = {
   where: string[]
   /** Outros cenários que costumam vir junto. */
   related?: (typeof scenarios)[number]['slug'][]
+  /** UI patterns que o cenário usa, com o motivo. */
+  patterns?: Partial<Record<keyof typeof patterns, string>>
   /** Itens de "Implementation guidelines". */
   guidelines: ReactNode[]
   /** As subseções de "User experience principles". */
@@ -21,7 +23,7 @@ type ScenarioPageProps = {
 }
 
 /** Estrutura comum das páginas de cenário. */
-export function ScenarioPage({ title, description, intro, where, related, guidelines, children }: ScenarioPageProps) {
+export function ScenarioPage({ title, description, intro, where, related, patterns: usedPatterns, guidelines, children }: ScenarioPageProps) {
   return (
     <DocsPage title={title} description={description}>
       {intro}
@@ -45,6 +47,18 @@ export function ScenarioPage({ title, description, intro, where, related, guidel
                 </li>
               )
             })}
+          </ul>
+        </DocsSection>
+      )}
+
+      {usedPatterns && (
+        <DocsSection id="related-ui-patterns" title="Related UI patterns">
+          <ul>
+            {(Object.entries(usedPatterns) as [keyof typeof patterns, string][]).map(([slug, why]) => (
+              <li key={slug}>
+                <Link inline to={`/patterns/${slug}`}>{patterns[slug]}</Link>: {why}
+              </li>
+            ))}
           </ul>
         </DocsSection>
       )}

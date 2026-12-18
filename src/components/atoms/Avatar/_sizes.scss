@@ -1,0 +1,16 @@
+// As cinco larguras do avatar. `$block` é a classe que recebe o `--avatar-size`: `avatar` ou `avatar-stack`.
+$avatar-sizes: (
+  xs: 1.25rem,
+  sm: 1.5rem,
+  md: 2rem,
+  lg: 3rem,
+  xl: 4rem,
+);
+
+@mixin sizes($block) {
+  @each $name, $value in $avatar-sizes {
+    .#{$block}--size-#{$name} {
+      --avatar-size: #{$value};
+    }
+  }
+}

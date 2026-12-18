@@ -151,7 +151,7 @@ function Overlay({ children }: { children: ReactNode }) {
 }
 
 type AddNewItem = {
-  /** O texto da linha, como `Add “my-branch”`. */
+  /** O texto da linha, como `Add “Pets”`. */
   text: string
   id?: string
   /** Roda ao escolher a linha. Crie o item e o inclua em `items`. */

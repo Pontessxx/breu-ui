@@ -37,6 +37,7 @@ export const componentGroups: ComponentGroup[] = [
       entry('Autocomplete', 'Filters a list as you type, and can add a new value.', 'Experimental', true),
       entry('Checkbox', 'Chooses several options from a short list.', 'Ready', true),
       entry('CheckboxGroup', 'Renders a set of checkboxes with one label.', 'Experimental', true),
+      entry('DateRangePicker', 'Chooses a period, with a calendar and shortcuts.', 'Experimental', true),
       entry('FormControl', 'Wraps a field with a label, a caption and a message.', 'Ready', true),
       entry('Radio', 'Chooses one option from a short list.', 'Ready', true),
       entry('RadioGroup', 'Renders a short list of options where only one is chosen.', 'Experimental', true),
@@ -55,6 +56,7 @@ export const componentGroups: ComponentGroup[] = [
       entry('NavList', 'A vertical list of navigation links, with groups and nested items.', 'Experimental', true),
       entry('Pagination', 'Moves between pages of a list.', 'Experimental', true),
       entry('UnderlineNav', 'Links to related views, shown side by side.', 'Experimental', true),
+      entry('UnderlinePanels', 'Tabs that switch the content of the same page.', 'Experimental', true),
     ],
   },
   {
@@ -99,6 +101,7 @@ export const componentGroups: ComponentGroup[] = [
       entry('AppShell', 'The frame of an app: header, navigation and content.', 'Experimental', true),
       entry('Container', 'The width and side margins of a page.', 'Experimental', true),
       entry('PageHeader', 'The top of a page: title, context and actions.', 'Experimental', true),
+      entry('SplitPageLayout', 'A side pane next to the content of a page.', 'Experimental', true),
       entry('Stack', 'Children in a column or a row, evenly spaced.', 'Experimental', true),
     ],
   },

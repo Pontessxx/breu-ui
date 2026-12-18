@@ -17,7 +17,7 @@
     margin: 0;
     padding-bottom: breu.space(sm);
     border-bottom: var(--line-width) solid breu.color(border);
-    scroll-margin-top: calc(4rem + breu.space(md));
+    scroll-margin-top: calc(var(--docs-header-height, 3.5rem) + breu.space(md));
 
     &--sub {
       @include breu.type(h3);

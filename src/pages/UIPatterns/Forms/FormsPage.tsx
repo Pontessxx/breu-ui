@@ -21,6 +21,7 @@ import { RadioGroup } from '../../../components/molecules/RadioGroup/RadioGroup.
 import { FormControl } from '../../../components/molecules/FormControl/FormControl.tsx'
 import { ShowcaseItem } from '../../../components/molecules/ShowcaseItem/ShowcaseItem.tsx'
 import { TextInputWithTokens, type TextInputToken } from '../../../components/molecules/TextInputWithTokens/TextInputWithTokens.tsx'
+import { DateRangePicker, type DateRange } from '../../../components/molecules/DateRangePicker/DateRangePicker.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import './FormsPage.scss'
@@ -36,7 +37,7 @@ function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
         <TextInput defaultValue="Mona Lisa" />
       </FormControl>
       <FormControl>
-        <FormControl.Label>GitHub handle</FormControl.Label>
+        <FormControl.Label>Username</FormControl.Label>
         <TextInput defaultValue="monalisa" />
       </FormControl>
       <RadioGroup name={`${name}-interface`}>
@@ -76,11 +77,11 @@ function SampleForm({ name, columns }: { name: string; columns: 1 | 2 }) {
   )
 }
 
-const BRANCHES: AutocompleteItem[] = ['autocomplete-tests', 'a11y-improvements', 'main', 'release'].map((name) => ({ id: name, text: name }))
+const CATEGORIES: AutocompleteItem[] = ['Housing', 'Food', 'Transport', 'Leisure'].map((name) => ({ id: name, text: name }))
 
-/** Um Autocomplete de branches para as amostras da página. Com `openEnded`, aceita um nome novo. */
-function BranchField({ openEnded = false, defaultValue }: { openEnded?: boolean; defaultValue: string }) {
-  const [items, setItems] = useState(BRANCHES)
+/** Um Autocomplete de categories para as amostras da página. Com `openEnded`, aceita um nome novo. */
+function CategoryField({ openEnded = false, defaultValue }: { openEnded?: boolean; defaultValue: string }) {
+  const [items, setItems] = useState(CATEGORIES)
   const [value, setValue] = useState(defaultValue)
   const query = value.trim()
   const canAdd = openEnded && query !== '' && !items.some((item) => item.text.toLowerCase() === query.toLowerCase())
@@ -89,7 +90,7 @@ function BranchField({ openEnded = false, defaultValue }: { openEnded?: boolean;
       <Autocomplete.Input value={value} onChange={(event) => setValue(event.target.value)} />
       <Autocomplete.Overlay>
         <Autocomplete.Menu
-          aria-label="Branches"
+          aria-label="Categories"
           items={items}
           selectedItemIds={[]}
           addNewItem={canAdd ? { id: query, text: `Add “${query}”`, handleAddItem: (item) => setItems([...items, { id: item.id, text: item.id }]) } : undefined}
@@ -131,6 +132,17 @@ function ProgressiveDemo() {
         </FormControl>
       )}
     </div>
+  )
+}
+
+/** Um período: começa vazio e o usuário escolhe pelos atalhos ou pelo calendário. */
+function PeriodField() {
+  const [period, setPeriod] = useState<DateRange>({ start: null, end: null })
+  return (
+    <DateRangePicker aria-label="Report period" value={period} onChange={setPeriod} placeholder="Choose the dates">
+      <DateRangePicker.Preset range="last7">Last 7 days</DateRangePicker.Preset>
+      <DateRangePicker.Preset range="thisMonth">This month</DateRangePicker.Preset>
+    </DateRangePicker>
   )
 }
 
@@ -301,7 +313,7 @@ export function FormsPage() {
             <ShowcaseItem title="Autocomplete (open-ended)">
               <FormControl>
                 <FormControl.Label>Name</FormControl.Label>
-                <BranchField openEnded defaultValue="my-new-branch" />
+                <CategoryField openEnded defaultValue="Pets" />
               </FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Textarea">
@@ -334,6 +346,19 @@ export function FormsPage() {
             the Autocomplete, which also suggests values.
           </p>
         </DocsSubsection>
+        <DocsSubsection id="period" title="A period of time">
+          <DocsExample layout="row">
+            <ShowcaseItem title="DateRangePicker">
+              <PeriodField />
+            </ShowcaseItem>
+          </DocsExample>
+          <p>
+            Use a date range picker when the person chooses a start and an end, like the period of a report. The shortcuts
+            cover the common ranges, so most people do not open the calendar. Give it a name with {c('aria-label')}, since it
+            has no label of its own, and set {c('maxDate')} when the future makes no sense. See the{' '}
+            <Link to="/components/daterangepicker">DateRangePicker</Link> component.
+          </p>
+        </DocsSubsection>
         <DocsSubsection id="selectable-options" title="A set of selectable options">
           <DocsExample layout="row">
             <ShowcaseItem title="Action menu">
@@ -348,8 +373,8 @@ export function FormsPage() {
             </ShowcaseItem>
             <ShowcaseItem title="Autocomplete">
               <FormControl>
-                <FormControl.Label>Branch</FormControl.Label>
-                <BranchField defaultValue="autocomplete-tests" />
+                <FormControl.Label>Category</FormControl.Label>
+                <CategoryField defaultValue="Housing" />
               </FormControl>
             </ShowcaseItem>
             <ShowcaseItem title="Select">
@@ -383,7 +408,7 @@ export function FormsPage() {
             </ShowcaseItem>
             <ShowcaseItem title="ToggleSwitch">
               <div style={{ display: 'grid', gap: '0.75rem' }}>
-                <ToggleSwitch defaultChecked>Interview reminders</ToggleSwitch>
+                <ToggleSwitch defaultChecked>Payment reminders</ToggleSwitch>
                 <ToggleSwitch>Weekly summary</ToggleSwitch>
               </div>
             </ShowcaseItem>
@@ -637,7 +662,7 @@ export function FormsPage() {
       <DocsSection id="submission" title="Submission">
         <p>
           A form sends and saves data the same way as the rest of the product: see the Saving pattern. The button says what it
-          does, with a verb: "Save job", not "OK".
+          does, with a verb: "Save budget", not "OK".
         </p>
       </DocsSection>
 
@@ -674,6 +699,7 @@ export function FormsPage() {
             [c('CheckboxGroup'), 'Several choices from a short list, with one label', 'Experimental'],
             [c('Radio'), 'One option of a group', 'Ready'],
             [c('RadioGroup'), 'One choice from a short list, with one label', 'Experimental'],
+            [c('DateRangePicker'), 'A start and an end date, with shortcuts', 'Experimental'],
             [c('ToggleSwitch'), 'On and off, with an immediate effect', 'Ready'],
             [c('SegmentedControl'), 'One view or period among a few', 'Ready'],
             [c('ActionMenu'), 'A button that opens a list of actions', 'Ready'],

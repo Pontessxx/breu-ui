@@ -4,7 +4,7 @@ import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
 import { UnderlineNav } from '../../../components/molecules/UnderlineNav/UnderlineNav.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
-import { Code, GitPullRequest } from 'lucide-react'
+import { ArrowLeftRight, LayoutDashboard } from 'lucide-react'
 
 const c = (text: string) => <InlineCode size="md">{text}</InlineCode>
 
@@ -52,14 +52,14 @@ export function UnderlineNavGuidelinesPage() {
           dont="Do not drop the label and leave only the icon."
           doSample={
             <UnderlineNav aria-label="Do: label and icon">
-              <UnderlineNav.Item href="#a" aria-current="page" leadingVisual={Code}>Code</UnderlineNav.Item>
-              <UnderlineNav.Item href="#b" leadingVisual={GitPullRequest}>Pull requests</UnderlineNav.Item>
+              <UnderlineNav.Item href="#a" aria-current="page" leadingVisual={LayoutDashboard}>Overview</UnderlineNav.Item>
+              <UnderlineNav.Item href="#b" leadingVisual={ArrowLeftRight}>Transactions</UnderlineNav.Item>
             </UnderlineNav>
           }
           dontSample={
             <UnderlineNav aria-label="Dont: only icons">
-              <UnderlineNav.Item href="#a" aria-current="page" leadingVisual={Code}>{'​'}</UnderlineNav.Item>
-              <UnderlineNav.Item href="#b" leadingVisual={GitPullRequest}>{'​'}</UnderlineNav.Item>
+              <UnderlineNav.Item href="#a" aria-current="page" leadingVisual={LayoutDashboard}>{'​'}</UnderlineNav.Item>
+              <UnderlineNav.Item href="#b" leadingVisual={ArrowLeftRight}>{'​'}</UnderlineNav.Item>
             </UnderlineNav>
           }
         />

@@ -21,8 +21,12 @@ export function ViewPage() {
         'View the details of a transaction.',
         'View a budget by month or by category.',
         'View the balance chart by 6 or 12 months.',
-        'View a job and its interviews.',
+        'View an account and its transactions.',
       ]}
+      patterns={{
+        'dates-numbers-currency': 'Format the dates and amounts of what is shown.',
+        'tables-and-lists': 'Show many items as a table or a list.',
+      }}
       guidelines={[
         <>Use a {c('NavList')} for side lists, {c('UnderlineNav')} for views of the same data that change the URL, and a {c('SegmentedControl')} for views that do not.</>,
         <>Open substantial detail in a side panel, and use a centered dialog only for short, read-only content.</>,

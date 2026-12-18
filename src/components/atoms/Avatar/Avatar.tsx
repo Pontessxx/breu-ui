@@ -1,5 +1,6 @@
 import { User } from 'lucide-react'
-import { useState, type CSSProperties, type ImgHTMLAttributes } from 'react'
+import { useState, type ImgHTMLAttributes } from 'react'
+import type { AvatarSize } from './sizes.ts'
 import './Avatar.scss'
 
 export type AvatarProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'width' | 'height'> & {
@@ -9,10 +10,12 @@ export type AvatarProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'width' | 'h
   alt?: string
   /** De quem são as iniciais, quando `alt` está vazio. */
   name?: string
-  /** A largura e a altura, na escala do Primer: 16 a 64, onde 16 é 1rem. */
-  size?: number
+  /** `xs` 1,25rem, `sm` 1,5rem, `md` 2rem, `lg` 3rem e `xl` 4rem. */
+  size?: AvatarSize
   /** Quadrado para o que não é uma pessoa: empresa, time, robô. */
   square?: boolean
+  /** Um anel da cor da página em volta, que separa o avatar do que está atrás. Dentro de um `AvatarStack`, vale `true` se você não disser nada. */
+  border?: boolean
 }
 
 const initials = (name: string) => {
@@ -21,19 +24,18 @@ const initials = (name: string) => {
 }
 
 /** A imagem de uma pessoa ou de uma organização. */
-export function Avatar({ src, alt = '', name, size = 28, square = false, className = '', style, ...props }: AvatarProps) {
+export function Avatar({ src, alt = '', name, size = 'md', square = false, border = false, className = '', ...props }: AvatarProps) {
   const [failed, setFailed] = useState<string>()
-  const classes = `avatar${square ? ' avatar--square' : ''} ${className}`.trim()
-  const sized = { '--avatar-size': `${size / 16}rem`, ...style } as CSSProperties
+  const classes = `avatar avatar--size-${size}${square ? ' avatar--square' : ''}${border ? ' avatar--border' : ''} ${className}`.trim()
 
   if (src && failed !== src) {
-    return <img {...props} src={src} alt={alt} className={classes} style={sized} onError={() => setFailed(src)} />
+    return <img {...props} src={src} alt={alt} className={classes} onError={() => setFailed(src)} />
   }
   const letters = initials(name || alt)
   return (
     <span
       className={classes}
-      style={sized}
+     
       title={props.title}
       {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })}
     >

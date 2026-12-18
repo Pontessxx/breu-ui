@@ -1,4 +1,4 @@
-import { Code, GitPullRequest, Play } from 'lucide-react'
+import { ArrowLeftRight, LayoutDashboard, PiggyBank } from 'lucide-react'
 import { Code as InlineCode } from '../../../components/atoms/Code/Code.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -9,7 +9,7 @@ import { ComponentPage } from '../../../components/templates/ComponentPage/Compo
 const c = (text: string) => <InlineCode size="md">{text}</InlineCode>
 
 const IMPORT = "import { UnderlineNav } from './components/molecules/UnderlineNav/UnderlineNav.tsx'"
-const ICONS = "import { Code, GitPullRequest, Play } from 'lucide-react'"
+const ICONS = "import { ArrowLeftRight, LayoutDashboard, PiggyBank } from 'lucide-react'"
 
 export function UnderlineNavOverviewPage() {
   return (
@@ -23,7 +23,7 @@ export function UnderlineNavOverviewPage() {
     >
       <p>
         UnderlineNav is a set of links that let people switch between two or more related views without leaving their
-        context. Each item has its own URL. For tabs that only change a panel on the same page, there is no component in Breu yet.
+        context. Each item has its own URL. For tabs that only change a panel on the same page, use {c('UnderlinePanels')}.
       </p>
 
       <DocsSection id="examples" title="React examples">
@@ -35,20 +35,20 @@ export function UnderlineNavOverviewPage() {
           <CodeExample
             imports={[IMPORT]}
             name="DefaultUnderlineNav"
-            code={`<UnderlineNav aria-label="Repository">
-  <UnderlineNav.Item href="#code" aria-current="page">Code</UnderlineNav.Item>
-  <UnderlineNav.Item href="#pulls">Pull requests</UnderlineNav.Item>
-  <UnderlineNav.Item href="#actions">Actions</UnderlineNav.Item>
-  <UnderlineNav.Item href="#projects">Projects</UnderlineNav.Item>
-  <UnderlineNav.Item href="#wiki">Wiki</UnderlineNav.Item>
+            code={`<UnderlineNav aria-label="Account">
+  <UnderlineNav.Item href="#overview" aria-current="page">Overview</UnderlineNav.Item>
+  <UnderlineNav.Item href="#transactions">Transactions</UnderlineNav.Item>
+  <UnderlineNav.Item href="#goals">Goals</UnderlineNav.Item>
+  <UnderlineNav.Item href="#budgets">Budgets</UnderlineNav.Item>
+  <UnderlineNav.Item href="#reports">Reports</UnderlineNav.Item>
 </UnderlineNav>`}
           >
-            <UnderlineNav aria-label="Repository">
-              <UnderlineNav.Item href="#code" aria-current="page">Code</UnderlineNav.Item>
-              <UnderlineNav.Item href="#pulls">Pull requests</UnderlineNav.Item>
-              <UnderlineNav.Item href="#actions">Actions</UnderlineNav.Item>
-              <UnderlineNav.Item href="#projects">Projects</UnderlineNav.Item>
-              <UnderlineNav.Item href="#wiki">Wiki</UnderlineNav.Item>
+            <UnderlineNav aria-label="Account">
+              <UnderlineNav.Item href="#overview" aria-current="page">Overview</UnderlineNav.Item>
+              <UnderlineNav.Item href="#transactions">Transactions</UnderlineNav.Item>
+              <UnderlineNav.Item href="#goals">Goals</UnderlineNav.Item>
+              <UnderlineNav.Item href="#budgets">Budgets</UnderlineNav.Item>
+              <UnderlineNav.Item href="#reports">Reports</UnderlineNav.Item>
             </UnderlineNav>
           </CodeExample>
         </DocsSubsection>
@@ -84,20 +84,20 @@ export function UnderlineNavOverviewPage() {
           <CodeExample
             imports={[IMPORT]}
             name="UnderlineNavWithCounters"
-            code={`<UnderlineNav aria-label="Repository with counters">
-  <UnderlineNav.Item href="#code" aria-current="page">Code</UnderlineNav.Item>
-  <UnderlineNav.Item href="#pulls">Pull requests</UnderlineNav.Item>
-  <UnderlineNav.Item href="#actions" counter={4}>Actions</UnderlineNav.Item>
-  <UnderlineNav.Item href="#projects" counter={2}>Projects</UnderlineNav.Item>
-  <UnderlineNav.Item href="#wiki">Wiki</UnderlineNav.Item>
+            code={`<UnderlineNav aria-label="Account with counters">
+  <UnderlineNav.Item href="#overview" aria-current="page">Overview</UnderlineNav.Item>
+  <UnderlineNav.Item href="#transactions">Transactions</UnderlineNav.Item>
+  <UnderlineNav.Item href="#goals" counter={4}>Goals</UnderlineNav.Item>
+  <UnderlineNav.Item href="#budgets" counter={2}>Budgets</UnderlineNav.Item>
+  <UnderlineNav.Item href="#reports">Reports</UnderlineNav.Item>
 </UnderlineNav>`}
           >
-            <UnderlineNav aria-label="Repository with counters">
-              <UnderlineNav.Item href="#code" aria-current="page">Code</UnderlineNav.Item>
-              <UnderlineNav.Item href="#pulls">Pull requests</UnderlineNav.Item>
-              <UnderlineNav.Item href="#actions" counter={4}>Actions</UnderlineNav.Item>
-              <UnderlineNav.Item href="#projects" counter={2}>Projects</UnderlineNav.Item>
-              <UnderlineNav.Item href="#wiki">Wiki</UnderlineNav.Item>
+            <UnderlineNav aria-label="Account with counters">
+              <UnderlineNav.Item href="#overview" aria-current="page">Overview</UnderlineNav.Item>
+              <UnderlineNav.Item href="#transactions">Transactions</UnderlineNav.Item>
+              <UnderlineNav.Item href="#goals" counter={4}>Goals</UnderlineNav.Item>
+              <UnderlineNav.Item href="#budgets" counter={2}>Budgets</UnderlineNav.Item>
+              <UnderlineNav.Item href="#reports">Reports</UnderlineNav.Item>
             </UnderlineNav>
           </CodeExample>
         </DocsSubsection>
@@ -111,16 +111,16 @@ export function UnderlineNavOverviewPage() {
           <CodeExample
             imports={[ICONS, IMPORT]}
             name="UnderlineNavWithIcons"
-            code={`<UnderlineNav aria-label="Repository with icons">
-  <UnderlineNav.Item href="#code" aria-current="page" leadingVisual={Code}>Code</UnderlineNav.Item>
-  <UnderlineNav.Item href="#pulls" leadingVisual={GitPullRequest}>Pull requests</UnderlineNav.Item>
-  <UnderlineNav.Item href="#actions" leadingVisual={Play}>Actions</UnderlineNav.Item>
+            code={`<UnderlineNav aria-label="Account with icons">
+  <UnderlineNav.Item href="#overview" aria-current="page" leadingVisual={LayoutDashboard}>Overview</UnderlineNav.Item>
+  <UnderlineNav.Item href="#transactions" leadingVisual={ArrowLeftRight}>Transactions</UnderlineNav.Item>
+  <UnderlineNav.Item href="#goals" leadingVisual={PiggyBank}>Goals</UnderlineNav.Item>
 </UnderlineNav>`}
           >
-            <UnderlineNav aria-label="Repository with icons">
-              <UnderlineNav.Item href="#code" aria-current="page" leadingVisual={Code}>Code</UnderlineNav.Item>
-              <UnderlineNav.Item href="#pulls" leadingVisual={GitPullRequest}>Pull requests</UnderlineNav.Item>
-              <UnderlineNav.Item href="#actions" leadingVisual={Play}>Actions</UnderlineNav.Item>
+            <UnderlineNav aria-label="Account with icons">
+              <UnderlineNav.Item href="#overview" aria-current="page" leadingVisual={LayoutDashboard}>Overview</UnderlineNav.Item>
+              <UnderlineNav.Item href="#transactions" leadingVisual={ArrowLeftRight}>Transactions</UnderlineNav.Item>
+              <UnderlineNav.Item href="#goals" leadingVisual={PiggyBank}>Goals</UnderlineNav.Item>
             </UnderlineNav>
           </CodeExample>
         </DocsSubsection>
@@ -134,23 +134,23 @@ export function UnderlineNavOverviewPage() {
           <CodeExample
             imports={[IMPORT]}
             name="OverflowingUnderlineNav"
-            code={`<UnderlineNav aria-label="Repository, many items">
-  <UnderlineNav.Item to="/components/underlinenav">Code</UnderlineNav.Item>
-  <UnderlineNav.Item to="/components/button">Pull requests</UnderlineNav.Item>
-  <UnderlineNav.Item to="/components/select" counter={4}>Actions</UnderlineNav.Item>
-  <UnderlineNav.Item to="/components/radio">Projects</UnderlineNav.Item>
-  <UnderlineNav.Item to="/components/checkbox">Wiki</UnderlineNav.Item>
-  <UnderlineNav.Item to="/components/textarea">Security</UnderlineNav.Item>
+            code={`<UnderlineNav aria-label="Account, many items">
+  <UnderlineNav.Item to="/components/underlinenav">Overview</UnderlineNav.Item>
+  <UnderlineNav.Item to="/components/button">Transactions</UnderlineNav.Item>
+  <UnderlineNav.Item to="/components/select" counter={4}>Goals</UnderlineNav.Item>
+  <UnderlineNav.Item to="/components/radio">Budgets</UnderlineNav.Item>
+  <UnderlineNav.Item to="/components/checkbox">Reports</UnderlineNav.Item>
+  <UnderlineNav.Item to="/components/textarea">Settings</UnderlineNav.Item>
 </UnderlineNav>`}
           >
             <div style={{ width: '100%', maxWidth: '20rem' }}>
-              <UnderlineNav aria-label="Repository, many items">
-                <UnderlineNav.Item to="/components/underlinenav">Code</UnderlineNav.Item>
-                <UnderlineNav.Item to="/components/button">Pull requests</UnderlineNav.Item>
-                <UnderlineNav.Item to="/components/select" counter={4}>Actions</UnderlineNav.Item>
-                <UnderlineNav.Item to="/components/radio">Projects</UnderlineNav.Item>
-                <UnderlineNav.Item to="/components/checkbox">Wiki</UnderlineNav.Item>
-                <UnderlineNav.Item to="/components/textarea">Security</UnderlineNav.Item>
+              <UnderlineNav aria-label="Account, many items">
+                <UnderlineNav.Item to="/components/underlinenav">Overview</UnderlineNav.Item>
+                <UnderlineNav.Item to="/components/button">Transactions</UnderlineNav.Item>
+                <UnderlineNav.Item to="/components/select" counter={4}>Goals</UnderlineNav.Item>
+                <UnderlineNav.Item to="/components/radio">Budgets</UnderlineNav.Item>
+                <UnderlineNav.Item to="/components/checkbox">Reports</UnderlineNav.Item>
+                <UnderlineNav.Item to="/components/textarea">Settings</UnderlineNav.Item>
               </UnderlineNav>
             </div>
           </CodeExample>

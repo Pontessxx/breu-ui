@@ -1,3 +1,4 @@
+@use 'sass:meta';
 @use 'breu';
 
 $caret: 0.75rem; // o lado do quadrado que, girado, vira o triângulo
@@ -27,7 +28,7 @@ $caret: 0.75rem; // o lado do quadrado que, girado, vira o triângulo
 
     @each $name, $value in (xs: 16rem, sm: --overlay-width-sm, md: --overlay-width-md, lg: --overlay-width-lg, xl: --overlay-width-xl) {
       &--width-#{$name} {
-        @if type-of($value) == string {
+        @if meta.type-of($value) == string {
           width: var(#{$value});
         } @else {
           width: $value;

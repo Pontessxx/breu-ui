@@ -21,9 +21,13 @@ export function CustomizePage() {
       where={[
         'Choose the light or the dark theme.',
         'Show the chart by 6 or by 12 months.',
-        'Turn interview reminders on or off.',
+        'Turn payment reminders on or off.',
         'Choose the default currency or account.',
       ]}
+      patterns={{
+        forms: 'Group several preferences in one form.',
+        saving: 'Apply a switch at once, and save a group with a button.',
+      }}
       guidelines={[
         <>Check whether the preference already exists somewhere else before adding a new one.</>,
         <>Use the lightest control: a {c('ToggleSwitch')} or a {c('SegmentedControl')} for a small choice, a dialog for several options or to reorder things.</>,
@@ -49,7 +53,7 @@ export function CustomizePage() {
           dont="Auto-save a group of checkboxes."
           doSample={
             <Sample column>
-              <ToggleSwitch defaultChecked>Interview reminders</ToggleSwitch>
+              <ToggleSwitch defaultChecked>Payment reminders</ToggleSwitch>
               <SegmentedControl aria-label="Chart period"><SegmentedControl.Button>6M</SegmentedControl.Button><SegmentedControl.Button>12M</SegmentedControl.Button></SegmentedControl>
             </Sample>
           }

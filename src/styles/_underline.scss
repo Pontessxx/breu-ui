@@ -1,0 +1,81 @@
+@use 'breu';
+
+// O visual das abas sublinhadas: o do `UnderlineNav` (páginas) e o do `UnderlinePanels` (painéis).
+
+// Um título de aba. O traço sob a atual cresce do centro. `$current` é o seletor que marca a atual.
+@mixin tab($current) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: breu.space(xs);
+  height: breu.control(md);
+  padding-inline: breu.space(sm);
+  border: 0;
+  background: none;
+  color: breu.color(text-muted);
+  font: inherit;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color breu.$duration-fast breu.$ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: breu.space(xs);
+    inset-block-end: calc(var(--line-width) * -1);
+    height: 0.125rem;
+    border-radius: breu.radius(sm);
+    background: breu.color(accent);
+    transform: scaleX(0);
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  &:hover {
+    color: breu.color(text);
+  }
+
+  @include breu.focus-ring;
+
+  &#{$current} {
+    color: breu.color(text);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  @include breu.reduced-motion {
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+@mixin icon {
+  flex-shrink: 0;
+  width: breu.icon(sm);
+  height: breu.icon(sm);
+}
+
+// O número ao lado do título. `$current` é o seletor que marca a aba atual, a partir da própria aba.
+@mixin counter {
+  display: inline-grid;
+  place-items: center;
+  // Círculo para 1 ou 2 dígitos. Com mais, estica sem perder a altura.
+  min-width: 1.25rem;
+  height: 1.25rem;
+  border-radius: breu.radius(full);
+  background: breu.color(bg-hover);
+  color: breu.color(text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+@mixin counter-current {
+  background: breu.color(primary);
+  color: breu.color(on-primary);
+}

@@ -22,9 +22,13 @@ export function CreatePage() {
       where={[
         'Add a transaction or an expense.',
         'Create a budget or a category.',
-        'Add a job to track.',
+        'Add a recurring bill.',
         'Create a saved report.',
       ]}
+      patterns={{
+        forms: 'Lay out the fields, validate and show errors.',
+        saving: 'Say that the new item was saved and where it went.',
+      }}
       guidelines={[
         <>Match the surface to the task: an inline row or a {c('TextInput')} for one value, a dialog for a few fields, a page for a large or multi-step form.</>,
         <>Use a {c('Button')} with the {c('Plus')} icon for a generic create, with a name that says what it creates, like “New budget”.</>,

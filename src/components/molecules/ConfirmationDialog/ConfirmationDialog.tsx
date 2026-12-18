@@ -5,13 +5,13 @@ import { Dialog, type DialogProps } from '../Dialog/Dialog.tsx'
 export type ConfirmationGesture = 'confirm' | 'cancel' | 'close-button' | 'escape' | 'backdrop'
 
 export type ConfirmationDialogProps = {
-  /** Uma pergunta curta e específica, em até umas cinco palavras: "Delete repository?", não "Are you sure?". */
+  /** Uma pergunta curta e específica, em até umas cinco palavras: "Delete account?", não "Are you sure?". */
   title: ReactNode
   /** O corpo: o que acontece, e o que é afetado. Dê contexto para decidir. */
   children: ReactNode
   /** Chamado quando o diálogo pede para fechar. O argumento diz como: só `confirm` é um sim. */
   onClose: (gesture: ConfirmationGesture) => void
-  /** O texto do botão de confirmar. Diz o que acontece, com um verbo: "Delete repository", não "Yes". O padrão é "OK". */
+  /** O texto do botão de confirmar. Diz o que acontece, com um verbo: "Delete account", não "Yes". O padrão é "OK". */
   confirmButtonContent?: ReactNode
   /** O texto do botão de cancelar. O padrão é "Cancel". */
   cancelButtonContent?: ReactNode

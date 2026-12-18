@@ -4,7 +4,8 @@
 .stat-card {
   container-type: inline-size;
   // Sem esta largura de partida, num pai que abraça o conteúdo o container encolheria até quase nada.
-  contain-intrinsic-inline-size: 14rem;
+  contain-intrinsic-inline-size: min(14rem, calc(100vw - 2rem));
+  max-width: 100%;
   width: 100%;
   padding: 1.25rem;
   border: var(--line-width) solid breu.color(border);

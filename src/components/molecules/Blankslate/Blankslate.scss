@@ -4,7 +4,9 @@
 .blankslate {
   container-type: inline-size;
   // Sem esta largura de partida, num pai que abraça o conteúdo o container encolheria até quase nada.
-  contain-intrinsic-inline-size: 32rem;
+  // Mede só o conteúdo: padding e borda somam por fora, então a folga é maior que a margem da página.
+  contain-intrinsic-inline-size: min(32rem, calc(100vw - 8rem));
+  max-width: 100%;
   width: 100%;
 
   &--border {

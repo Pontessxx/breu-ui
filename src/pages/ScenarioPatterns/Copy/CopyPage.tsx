@@ -24,6 +24,10 @@ export function CopyPage() {
         'Copy a code block in the documentation.',
         'Copy the text of an error to send to support.',
       ]}
+      patterns={{
+        'notification-messaging': 'Confirm the copy in place or with a toast.',
+        'errors-and-degraded-states': 'Say what to do when the clipboard is blocked.',
+      }}
       guidelines={[
         <>Use the {c('CopyButton')} first. It writes to the clipboard and swaps the icon when it worked.</>,
         <>Put it right next to the content, as an icon button. For a long value, show it in a read-only field and select it all on focus.</>,

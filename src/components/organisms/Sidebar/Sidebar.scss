@@ -3,9 +3,9 @@
 .sidebar {
   display: none;
   position: sticky;
-  top: 4rem; // altura do Header
+  top: var(--docs-header-height, 3.5rem);
   width: 16rem;
-  height: calc(100svh - 4rem);
+  height: calc(100svh - var(--docs-header-height, 3.5rem));
   flex-shrink: 0;
   padding: breu.space(lg) breu.space(md);
   overflow-y: auto;

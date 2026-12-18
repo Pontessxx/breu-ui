@@ -1,10 +1,11 @@
 import { ChevronRight, Ellipsis } from 'lucide-react'
-import { Children, isValidElement, useLayoutEffect, useRef, useState } from 'react'
+import { isValidElement, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 import { Link, useNavigate, type To } from 'react-router-dom'
 import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { ActionList } from '../ActionList/ActionList.tsx'
-import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+import { flattenChildren } from '../../../utils/children.ts'
 import './Breadcrumbs.scss'
 
 type ItemProps = {
@@ -61,7 +62,7 @@ type ItemElement = ReactElement<ItemProps>
 
 /** O caminho até a página atual, com um link para cada nível acima dela. */
 export function Breadcrumbs({ overflow = 'wrap', 'aria-label': label = 'Breadcrumbs', children }: BreadcrumbsProps) {
-  const items = Children.toArray(children).filter(isValidElement) as ItemElement[]
+  const items = flattenChildren(children).filter(isValidElement) as ItemElement[]
   const nav = useRef<HTMLElement>(null)
   const list = useRef<HTMLOListElement>(null)
   const [collapsed, setCollapsed] = useState(false)

@@ -18,6 +18,12 @@ import { UIPatternsPage } from '../pages/UIPatterns/Overview/UIPatternsPage.tsx'
 import { FormsPage } from '../pages/UIPatterns/Forms/FormsPage.tsx'
 import { SavingPage } from '../pages/UIPatterns/Saving/SavingPage.tsx'
 import { LoadingPage } from '../pages/UIPatterns/Loading/LoadingPage.tsx'
+import { EmptyStatesPage } from '../pages/UIPatterns/EmptyStates/EmptyStatesPage.tsx'
+import { TablesAndListsPage } from '../pages/UIPatterns/TablesAndLists/TablesAndListsPage.tsx'
+import { ResponsiveLayoutPage } from '../pages/UIPatterns/ResponsiveLayout/ResponsiveLayoutPage.tsx'
+import { DatesNumbersCurrencyPage } from '../pages/UIPatterns/DatesNumbersCurrency/DatesNumbersCurrencyPage.tsx'
+import { ErrorsAndDegradedStatesPage } from '../pages/UIPatterns/ErrorsAndDegradedStates/ErrorsAndDegradedStatesPage.tsx'
+import { ProgressiveDisclosurePage } from '../pages/UIPatterns/ProgressiveDisclosure/ProgressiveDisclosurePage.tsx'
 import { ComponentStatusPage } from '../pages/ComponentStatus/ComponentStatusPage.tsx'
 import { ScenarioPatternsPage } from '../pages/ScenarioPatterns/Overview/ScenarioPatternsPage.tsx'
 import { CopyPage } from '../pages/ScenarioPatterns/Copy/CopyPage.tsx'
@@ -151,6 +157,9 @@ import { StackAccessibilityPage } from '../pages/Components/Stack/StackAccessibi
 import { ContainerOverviewPage } from '../pages/Components/Container/ContainerOverviewPage.tsx'
 import { ContainerGuidelinesPage } from '../pages/Components/Container/ContainerGuidelinesPage.tsx'
 import { ContainerAccessibilityPage } from '../pages/Components/Container/ContainerAccessibilityPage.tsx'
+import { SplitPageLayoutOverviewPage } from '../pages/Components/SplitPageLayout/SplitPageLayoutOverviewPage.tsx'
+import { SplitPageLayoutGuidelinesPage } from '../pages/Components/SplitPageLayout/SplitPageLayoutGuidelinesPage.tsx'
+import { SplitPageLayoutAccessibilityPage } from '../pages/Components/SplitPageLayout/SplitPageLayoutAccessibilityPage.tsx'
 import { PageHeaderOverviewPage } from '../pages/Components/PageHeader/PageHeaderOverviewPage.tsx'
 import { PageHeaderGuidelinesPage } from '../pages/Components/PageHeader/PageHeaderGuidelinesPage.tsx'
 import { PageHeaderAccessibilityPage } from '../pages/Components/PageHeader/PageHeaderAccessibilityPage.tsx'
@@ -158,6 +167,12 @@ import { AppShellOverviewPage } from '../pages/Components/AppShell/AppShellOverv
 import { AppShellGuidelinesPage } from '../pages/Components/AppShell/AppShellGuidelinesPage.tsx'
 import { AppShellAccessibilityPage } from '../pages/Components/AppShell/AppShellAccessibilityPage.tsx'
 import { AppShellExample } from '../pages/Components/AppShell/AppShellExample.tsx'
+import { DateRangePickerOverviewPage } from '../pages/Components/DateRangePicker/DateRangePickerOverviewPage.tsx'
+import { DateRangePickerGuidelinesPage } from '../pages/Components/DateRangePicker/DateRangePickerGuidelinesPage.tsx'
+import { DateRangePickerAccessibilityPage } from '../pages/Components/DateRangePicker/DateRangePickerAccessibilityPage.tsx'
+import { UnderlinePanelsOverviewPage } from '../pages/Components/UnderlinePanels/UnderlinePanelsOverviewPage.tsx'
+import { UnderlinePanelsGuidelinesPage } from '../pages/Components/UnderlinePanels/UnderlinePanelsGuidelinesPage.tsx'
+import { UnderlinePanelsAccessibilityPage } from '../pages/Components/UnderlinePanels/UnderlinePanelsAccessibilityPage.tsx'
 import { TooltipOverviewPage } from '../pages/Components/Tooltip/TooltipOverviewPage.tsx'
 import { TooltipGuidelinesPage } from '../pages/Components/Tooltip/TooltipGuidelinesPage.tsx'
 import { TooltipAccessibilityPage } from '../pages/Components/Tooltip/TooltipAccessibilityPage.tsx'
@@ -202,6 +217,12 @@ export const router = createBrowserRouter([
       { path: '/patterns/navigation', element: <NavigationPage /> },
       { path: '/patterns/notification-messaging', element: <NotificationMessagingPage /> },
       { path: '/patterns/loading', element: <LoadingPage /> },
+      { path: '/patterns/empty-states', element: <EmptyStatesPage /> },
+      { path: '/patterns/tables-and-lists', element: <TablesAndListsPage /> },
+      { path: '/patterns/responsive-layout', element: <ResponsiveLayoutPage /> },
+      { path: '/patterns/dates-numbers-currency', element: <DatesNumbersCurrencyPage /> },
+      { path: '/patterns/errors-and-degraded-states', element: <ErrorsAndDegradedStatesPage /> },
+      { path: '/patterns/progressive-disclosure', element: <ProgressiveDisclosurePage /> },
       { path: '/patterns/saving', element: <SavingPage /> },
       { path: '/patterns/forms', element: <FormsPage /> },
       { path: '/primitives/color', element: <ColorPage /> },
@@ -336,12 +357,21 @@ export const router = createBrowserRouter([
       { path: '/components/container', element: <ContainerOverviewPage /> },
       { path: '/components/container/guidelines', element: <ContainerGuidelinesPage /> },
       { path: '/components/container/accessibility', element: <ContainerAccessibilityPage /> },
+      { path: '/components/splitpagelayout', element: <SplitPageLayoutOverviewPage /> },
+      { path: '/components/splitpagelayout/guidelines', element: <SplitPageLayoutGuidelinesPage /> },
+      { path: '/components/splitpagelayout/accessibility', element: <SplitPageLayoutAccessibilityPage /> },
       { path: '/components/pageheader', element: <PageHeaderOverviewPage /> },
       { path: '/components/pageheader/guidelines', element: <PageHeaderGuidelinesPage /> },
       { path: '/components/pageheader/accessibility', element: <PageHeaderAccessibilityPage /> },
       { path: '/components/appshell', element: <AppShellOverviewPage /> },
       { path: '/components/appshell/guidelines', element: <AppShellGuidelinesPage /> },
       { path: '/components/appshell/accessibility', element: <AppShellAccessibilityPage /> },
+      { path: '/components/daterangepicker', element: <DateRangePickerOverviewPage /> },
+      { path: '/components/daterangepicker/guidelines', element: <DateRangePickerGuidelinesPage /> },
+      { path: '/components/daterangepicker/accessibility', element: <DateRangePickerAccessibilityPage /> },
+      { path: '/components/underlinepanels', element: <UnderlinePanelsOverviewPage /> },
+      { path: '/components/underlinepanels/guidelines', element: <UnderlinePanelsGuidelinesPage /> },
+      { path: '/components/underlinepanels/accessibility', element: <UnderlinePanelsAccessibilityPage /> },
       { path: '/components/table', element: <TableOverviewPage /> },
       { path: '/components/table/guidelines', element: <TableGuidelinesPage /> },
       { path: '/components/table/accessibility', element: <TableAccessibilityPage /> },

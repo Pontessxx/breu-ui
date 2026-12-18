@@ -1,4 +1,6 @@
 import { Undo2 } from 'lucide-react'
+import { useState } from 'react'
+import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
@@ -10,6 +12,7 @@ import { SegmentedControl } from '../../../components/molecules/SegmentedControl
 import { ToggleSwitch } from '../../../components/atoms/ToggleSwitch/ToggleSwitch.tsx'
 import { ShowcaseItem } from '../../../components/molecules/ShowcaseItem/ShowcaseItem.tsx'
 import { Toast } from '../../../components/molecules/Toast/Toast.tsx'
+import { useToast } from '../../../components/molecules/Toast/useToast.ts'
 import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import './SavingPage.scss'
@@ -18,11 +21,56 @@ const c = (text: string) => <Code size="md">{text}</Code>
 
 type ButtonProps = { children: string; kind: 'primary' | 'secondary' | 'disabled' }
 
+/** Um botão de verdade, só que fora da ordem de foco: é uma amostra do que se faz e do que não se faz. */
 function SampleButton({ children, kind }: ButtonProps) {
   return (
-    <button type="button" tabIndex={-1} className={`saving-page__button saving-page__button--${kind}`}>
+    <Button variant={kind === 'primary' ? 'primary' : 'secondary'} disabled={kind === 'disabled'} tabIndex={-1}>
       {children}
-    </button>
+    </Button>
+  )
+}
+
+/** Salvar de verdade: o botão carrega, termina e um toast confirma. */
+function SaveDemo() {
+  const toast = useToast()
+  const [saving, setSaving] = useState(false)
+  const save = () => {
+    setSaving(true)
+    setTimeout(() => {
+      setSaving(false)
+      toast.show(
+        <Toast variant="success">
+          <Toast.Title>Profile saved</Toast.Title>
+        </Toast>,
+      )
+    }, 1200)
+  }
+  return (
+    <Button variant="primary" loading={saving} loadingAnnouncement="Saving profile" onClick={save}>
+      {saving ? 'Saving…' : 'Save profile'}
+    </Button>
+  )
+}
+
+/** Uma mudança arriscada: depois de salva, o toast oferece desfazer. */
+function ArchiveDemo() {
+  const toast = useToast()
+  const [archived, setArchived] = useState(false)
+  const archive = () => {
+    setArchived(true)
+    toast.show(
+      <Toast variant="success">
+        <Toast.Title>Budget archived</Toast.Title>
+        <Toast.Action leadingVisual={Undo2} onClick={() => setArchived(false)}>
+          Undo
+        </Toast.Action>
+      </Toast>,
+    )
+  }
+  return (
+    <Button onClick={archive} disabled={archived}>
+      {archived ? 'Budget archived' : 'Archive budget'}
+    </Button>
   )
 }
 
@@ -268,7 +316,7 @@ export function SavingPage() {
           </p>
           <DocsExample layout="row">
             <div className="saving-page__row">
-              <ToggleSwitch defaultChecked>Interview reminders</ToggleSwitch>
+              <ToggleSwitch defaultChecked>Payment reminders</ToggleSwitch>
             </div>
             <div className="saving-page__row">
               <span>Notifications</span>
@@ -299,6 +347,10 @@ export function SavingPage() {
             </Toast>
           </ShowcaseItem>
         </DocsExample>
+        <p>Try it: the button loads, and the toast confirms.</p>
+        <DocsExample>
+          <SaveDemo />
+        </DocsExample>
       </DocsSection>
 
       <DocsSection id="error-forgiveness" title="Error forgiveness">
@@ -306,11 +358,8 @@ export function SavingPage() {
           Ask for confirmation before sending a form with destructive effects, like deleting a project. For risky changes,
           offer to undo after saving.
         </p>
-        <DocsExample layout="row">
-          <Toast variant="success">
-            <Toast.Title>Project archived</Toast.Title>
-            <Toast.Action leadingVisual={Undo2}>Undo</Toast.Action>
-          </Toast>
+        <DocsExample>
+          <ArchiveDemo />
         </DocsExample>
       </DocsSection>
 

@@ -4,7 +4,9 @@
   container-type: inline-size;
   // O container ignora o tamanho do conteúdo: sem esta largura de partida, num pai que abraça o conteúdo ele
   // encolheria até quase nada.
-  contain-intrinsic-inline-size: 32rem;
+  // Mede só o conteúdo: padding e borda somam por fora, então a folga é maior que a margem da página.
+  contain-intrinsic-inline-size: min(32rem, calc(100vw - 8rem));
+  max-width: 100%;
   display: flex;
   align-items: flex-start;
   gap: breu.space(sm);

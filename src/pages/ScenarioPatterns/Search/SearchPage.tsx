@@ -48,10 +48,14 @@ export function SearchPage() {
       where={[
         'Search transactions by name.',
         'Search a category when adding an expense.',
-        'Search jobs by company.',
+        'Search accounts by name.',
         'Search the documentation.',
       ]}
       related={['filter']}
+      patterns={{
+        'tables-and-lists': 'Show the results as rows.',
+        'empty-states': 'Handle a search with no results.',
+      }}
       guidelines={[
         <>Use the {c('SearchField')} for a simple search. It always has the search icon and a label for screen readers.</>,
         <>Use the {c('Autocomplete')} to pick from a known list.</>,

@@ -1,6 +1,10 @@
 @use 'breu';
+@use 'underline';
 
+// A largura do espaço em volta, para o que não cabe ir para o menu "…" (num pai que abraça o conteúdo, ele nunca estouraria).
 .underline-nav {
+  width: 100%;
+  min-width: 0;
   border-block-end: var(--line-width) solid breu.color(border);
 
   &__list {
@@ -19,75 +23,18 @@
   }
 
   &__link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: breu.space(xs);
-    height: breu.control(md);
-    padding-inline: breu.space(sm);
-    color: breu.color(text-muted);
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-medium);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color breu.$duration-fast breu.$ease;
-
-    // O traço sob a página atual cresce do centro.
-    &::after {
-      content: '';
-      position: absolute;
-      inset-inline: breu.space(xs);
-      inset-block-end: calc(var(--line-width) * -1);
-      height: 0.125rem;
-      border-radius: breu.radius(sm);
-      background: breu.color(accent);
-      transform: scaleX(0);
-      transition: transform var(--duration-base) var(--ease-standard);
-    }
-
-    &:hover {
-      color: breu.color(text);
-    }
-
-    @include breu.focus-ring;
-
-    &[aria-current] {
-      color: breu.color(text);
-
-      &::after {
-        transform: scaleX(1);
-      }
-    }
-
-    @include breu.reduced-motion {
-      &::after {
-        transition: none;
-      }
-    }
+    @include underline.tab('[aria-current]');
   }
 
   &__icon {
-    flex-shrink: 0;
-    width: breu.icon(sm);
-    height: breu.icon(sm);
+    @include underline.icon;
   }
 
   &__counter {
-    display: inline-grid;
-    place-items: center;
-    // Círculo para 1 ou 2 dígitos. Com mais, estica sem perder a altura.
-    min-width: 1.25rem;
-    height: 1.25rem;
-    border-radius: breu.radius(full);
-    background: breu.color(bg-hover);
-    color: breu.color(text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
-    line-height: 1;
+    @include underline.counter;
   }
 
   &__link[aria-current] &__counter {
-    background: breu.color(primary);
-    color: breu.color(on-primary);
+    @include underline.counter-current;
   }
 }

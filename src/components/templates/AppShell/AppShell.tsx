@@ -1,12 +1,14 @@
-import { MoreHorizontal, Plus } from 'lucide-react'
-import { Children, createContext, isValidElement, useContext, useId, type HTMLAttributes, type MouseEvent, type ReactElement, type ReactNode } from 'react'
+import { MoreHorizontal, Plus, Search } from 'lucide-react'
+import { createContext, isValidElement, useContext, useEffect, useId, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactElement, type ReactNode } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useMediaQuery } from '../../../hooks/useMediaQuery.ts'
 import { Button, type Visual } from '../../atoms/Button/Button.tsx'
 import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { ActionList } from '../../molecules/ActionList/ActionList.tsx'
 import { ActionMenu } from '../../molecules/ActionMenu/ActionMenu.tsx'
+import { Dialog } from '../../molecules/Dialog/Dialog.tsx'
 import { Tooltip } from '../../molecules/Tooltip/Tooltip.tsx'
+import { flattenChildren } from '../../../utils/children.ts'
 import './AppShell.scss'
 
 /** A forma da navegação: barra embaixo (celular), trilho de ícones (tablet) ou barra lateral. */
@@ -48,6 +50,42 @@ export function AppShell({ children, className = '', ...props }: AppShellProps) 
 
 function Header({ className = '', ...props }: HTMLAttributes<HTMLElement>) {
   return <header {...props} className={`app-shell__header ${className}`.trim()} />
+}
+
+/**
+ * A busca do cabeçalho. Nas telas largas, o campo fica no cabeçalho. No celular, vira um ícone que abre o campo em tela
+ * cheia, como no DS. Passe o campo (um `SearchField`) como filho: o estado dele é de quem usa.
+ */
+function HeaderSearch({ label = 'Search', children }: { label?: string; children: ReactNode }) {
+  const wide = useMediaQuery('(min-width: 48rem)')
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const body = useRef<HTMLDivElement>(null)
+
+  // Ao abrir, o cursor já está no campo.
+  useEffect(() => {
+    if (!open) return
+    // Depois de o diálogo pôr o foco no primeiro botão dele.
+    const frame = requestAnimationFrame(() => body.current?.querySelector('input')?.focus())
+    return () => cancelAnimationFrame(frame)
+  }, [open])
+
+  if (wide) return <div className="app-shell__search">{children}</div>
+  return (
+    <>
+      <IconButton ref={trigger} icon={Search} variant="ghost" aria-label={label} onClick={() => setOpen(true)} className="app-shell__search-trigger" />
+      {open && (
+        <Dialog position="fullscreen" aria-label={label} returnFocusRef={trigger} onClose={() => setOpen(false)}>
+          <Dialog.Header>
+            <Dialog.Title>{label}</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>
+            <div ref={body}>{children}</div>
+          </Dialog.Body>
+        </Dialog>
+      )}
+    </>
+  )
 }
 
 function Main({ className = '', ...props }: HTMLAttributes<HTMLElement>) {
@@ -145,7 +183,7 @@ function Nav({ children, className = '', 'aria-label': label = 'Main', ...props 
   // Pela marca, e não pela função: a atualização a quente do Vite troca a função.
   const part = (child: ReactNode) =>
     isValidElement(child) && typeof child.type === 'function' && 'navPart' in child.type ? child.type.navPart : undefined
-  const all = Children.toArray(children)
+  const all = flattenChildren(children)
   const items = all.filter((child) => part(child) === 'item') as ReactElement<NavItemProps>[]
   const action = all.find((child) => part(child) === 'action')
 
@@ -172,6 +210,7 @@ function Nav({ children, className = '', 'aria-label': label = 'Main', ...props 
 }
 
 AppShell.Header = Header
+AppShell.Search = HeaderSearch
 AppShell.Nav = Nav
 AppShell.NavItem = NavItem
 AppShell.NavAction = NavAction

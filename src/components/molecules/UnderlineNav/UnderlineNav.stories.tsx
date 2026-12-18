@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Code, GitPullRequest, Play } from 'lucide-react'
+import { ArrowLeftRight, LayoutDashboard, PiggyBank } from 'lucide-react'
 import { UnderlineNav } from './UnderlineNav.tsx'
 
 const meta = {
   title: 'Molecules/UnderlineNav',
   component: UnderlineNav,
   // A rota da story decide qual item é o atual.
-  parameters: { route: '/repo' },
-  args: { 'aria-label': 'Repository', children: null },
+  parameters: { route: '/account' },
+  args: { 'aria-label': 'Account', children: null },
 } satisfies Meta<typeof UnderlineNav>
 
 export default meta
@@ -16,11 +16,11 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   render: (args) => (
     <UnderlineNav {...args}>
-      <UnderlineNav.Item to="/repo">Code</UnderlineNav.Item>
-      <UnderlineNav.Item to="/repo/pulls">Pull requests</UnderlineNav.Item>
-      <UnderlineNav.Item to="/repo/actions">Actions</UnderlineNav.Item>
-      <UnderlineNav.Item to="/repo/projects">Projects</UnderlineNav.Item>
-      <UnderlineNav.Item to="/repo/wiki">Wiki</UnderlineNav.Item>
+      <UnderlineNav.Item to="/account">Overview</UnderlineNav.Item>
+      <UnderlineNav.Item to="/account/transactions">Transactions</UnderlineNav.Item>
+      <UnderlineNav.Item to="/account/goals">Goals</UnderlineNav.Item>
+      <UnderlineNav.Item to="/account/budgets">Budgets</UnderlineNav.Item>
+      <UnderlineNav.Item to="/account/reports">Reports</UnderlineNav.Item>
     </UnderlineNav>
   ),
 }
@@ -28,9 +28,9 @@ export const Default: Story = {
 export const WithCounters: Story = {
   render: (args) => (
     <UnderlineNav {...args}>
-      <UnderlineNav.Item href="#code" aria-current="page">Code</UnderlineNav.Item>
-      <UnderlineNav.Item href="#issues" counter={12}>Issues</UnderlineNav.Item>
-      <UnderlineNav.Item href="#pulls" counter={4}>Pull requests</UnderlineNav.Item>
+      <UnderlineNav.Item href="#overview" aria-current="page">Overview</UnderlineNav.Item>
+      <UnderlineNav.Item href="#bills" counter={12}>Bills</UnderlineNav.Item>
+      <UnderlineNav.Item href="#transactions" counter={4}>Transactions</UnderlineNav.Item>
     </UnderlineNav>
   ),
 }
@@ -38,9 +38,9 @@ export const WithCounters: Story = {
 export const WithLeadingVisuals: Story = {
   render: (args) => (
     <UnderlineNav {...args}>
-      <UnderlineNav.Item to="/repo" leadingVisual={Code}>Code</UnderlineNav.Item>
-      <UnderlineNav.Item to="/repo/pulls" leadingVisual={GitPullRequest}>Pull requests</UnderlineNav.Item>
-      <UnderlineNav.Item to="/repo/actions" leadingVisual={Play}>Actions</UnderlineNav.Item>
+      <UnderlineNav.Item to="/account" leadingVisual={LayoutDashboard}>Overview</UnderlineNav.Item>
+      <UnderlineNav.Item to="/account/transactions" leadingVisual={ArrowLeftRight}>Transactions</UnderlineNav.Item>
+      <UnderlineNav.Item to="/account/goals" leadingVisual={PiggyBank}>Goals</UnderlineNav.Item>
     </UnderlineNav>
   ),
 }
@@ -48,9 +48,9 @@ export const WithLeadingVisuals: Story = {
 export const WithLinks: Story = {
   render: (args) => (
     <UnderlineNav {...args}>
-      <UnderlineNav.Item href="#code" aria-current="page">Code</UnderlineNav.Item>
-      <UnderlineNav.Item href="#pulls">Pull requests</UnderlineNav.Item>
-      <UnderlineNav.Item href="#actions">Actions</UnderlineNav.Item>
+      <UnderlineNav.Item href="#overview" aria-current="page">Overview</UnderlineNav.Item>
+      <UnderlineNav.Item href="#transactions">Transactions</UnderlineNav.Item>
+      <UnderlineNav.Item href="#goals">Goals</UnderlineNav.Item>
     </UnderlineNav>
   ),
 }
@@ -60,12 +60,12 @@ export const Overflow: Story = {
   render: (args) => (
     <div style={{ width: '20rem' }}>
       <UnderlineNav {...args}>
-        <UnderlineNav.Item to="/repo">Code</UnderlineNav.Item>
-        <UnderlineNav.Item to="/repo/pulls">Pull requests</UnderlineNav.Item>
-        <UnderlineNav.Item to="/repo/actions" counter={4}>Actions</UnderlineNav.Item>
-        <UnderlineNav.Item to="/repo/projects">Projects</UnderlineNav.Item>
-        <UnderlineNav.Item to="/repo/wiki">Wiki</UnderlineNav.Item>
-        <UnderlineNav.Item to="/repo/security">Security</UnderlineNav.Item>
+        <UnderlineNav.Item to="/account">Overview</UnderlineNav.Item>
+        <UnderlineNav.Item to="/account/transactions">Transactions</UnderlineNav.Item>
+        <UnderlineNav.Item to="/account/goals" counter={4}>Goals</UnderlineNav.Item>
+        <UnderlineNav.Item to="/account/budgets">Budgets</UnderlineNav.Item>
+        <UnderlineNav.Item to="/account/reports">Reports</UnderlineNav.Item>
+        <UnderlineNav.Item to="/account/settings">Settings</UnderlineNav.Item>
       </UnderlineNav>
     </div>
   ),

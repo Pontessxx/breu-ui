@@ -16,6 +16,8 @@
     @include breu.type(h1);
 
     margin: breu.space(lg) 0 0;
+    // Um nome composto longo, como TextInputWithTokens, quebra em vez de empurrar a página.
+    overflow-wrap: anywhere;
   }
 
   &__description {
@@ -27,6 +29,8 @@
 
   &__content {
     display: grid;
+    // Sem isto, o maior filho alarga a coluna e empurra a página para o lado.
+    grid-template-columns: minmax(0, 1fr);
     gap: breu.space(md);
     margin-top: breu.space(lg);
 
@@ -50,7 +54,7 @@
     @include breu.above(lg) {
       display: block;
       position: sticky;
-      top: calc(4rem + breu.space(xl));
+      top: calc(var(--docs-header-height, 3.5rem) + breu.space(xl));
       align-self: start;
     }
   }

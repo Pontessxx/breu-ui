@@ -47,7 +47,7 @@ export function BannerGuidelinesPage() {
         <DocsTable
           columns={['Variant', 'Use it for', 'Example']}
           rows={[
-            [c('critical'), 'Errors to solve, and destructive actions.', 'A form with errors, before deleting a repository.'],
+            [c('critical'), 'Errors to solve, and destructive actions.', 'A form with errors, before deleting an account.'],
             [c('warning'), 'Potential problems.', 'No connection, items hidden by a filter.'],
             [c('success'), 'Something worked, and the screen does not show it.', 'A job moved to another board.'],
             [c('info'), 'Context that is not critical.', 'A new feature, something in progress.'],

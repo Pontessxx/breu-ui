@@ -51,10 +51,15 @@ export function FilterPage() {
       where={[
         'Filter transactions by income or expenses.',
         'Filter by category, account or period.',
-        'Filter jobs by stage.',
+        'Filter transactions by status.',
         'Filter a dashboard by month.',
       ]}
       related={['search']}
+      patterns={{
+        'tables-and-lists': 'Filter the rows of a table or a list.',
+        'empty-states': 'Say what to change when no item matches.',
+        'dates-numbers-currency': 'Format periods and amounts in the filters.',
+      }}
       guidelines={[
         <>Use a {c('SegmentedControl')} for two to four options, an {c('ActionMenu')} for a short list, and an {c('Autocomplete')} for a long list that needs typing.</>,
         <>Every filter has a visible label. A placeholder is not a label. Show the chosen value in the trigger.</>,

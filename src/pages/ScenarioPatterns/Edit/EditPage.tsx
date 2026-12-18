@@ -17,8 +17,12 @@ export function EditPage() {
         'Rename a category or an account.',
         'Change the amount or the date of a transaction.',
         'Update profile details.',
-        'Edit the notes of a job.',
+        'Edit the notes of a transaction.',
       ]}
+      patterns={{
+        forms: 'Lay out the fields, validate and show errors.',
+        saving: 'Choose between saving by button or as the person types.',
+      }}
       guidelines={[
         <>Wrap each field in a {c('FormControl')}. Use a dialog when the edit needs full attention, and a page for many sections.</>,
         <>Use a {c('Button')} with the {c('Pencil')} icon to start an edit, with a name that says what it edits.</>,

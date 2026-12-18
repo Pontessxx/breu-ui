@@ -1,0 +1,117 @@
+@use 'breu';
+
+// Duas colunas. A largura do painel vem de `--split-pane-width`; abaixo de 36rem, as colunas se empilham.
+.split-layout {
+  container-type: inline-size;
+  // Mede só o conteúdo: sem esta largura de partida, num pai que abraça o conteúdo o container encolheria até quase nada.
+  contain-intrinsic-inline-size: min(48rem, calc(100vw - 8rem));
+  width: 100%;
+  max-width: 100%;
+
+  &__frame {
+    display: flex;
+    align-items: stretch;
+  }
+
+  &__pane {
+    position: relative;
+    flex: none;
+    width: var(--split-pane-width, 20rem);
+    // Se o espaço encolher depois de arrastar, o conteúdo ainda mantém 16rem.
+    max-width: calc(100% - 16rem);
+    border-inline-end: var(--line-width) solid breu.color(border);
+
+    // Depois do conteúdo, o painel fica à direita: a linha passa para o outro lado.
+    &:last-child {
+      border-inline-start: var(--line-width) solid breu.color(border);
+      border-inline-end: 0;
+    }
+
+    &--sticky &-inner {
+      position: sticky;
+      top: var(--split-offset, 0);
+      max-height: calc(100vh - var(--split-offset, 0rem));
+      max-height: calc(100dvh - var(--split-offset, 0rem));
+      overflow-y: auto;
+    }
+
+    &--flush &-inner {
+      padding: 0;
+    }
+  }
+
+  &__pane-inner {
+    padding: breu.space(md);
+  }
+
+  &__content {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: breu.space(md);
+
+    &--flush {
+      padding: 0;
+    }
+  }
+
+  // A área de arrasto cobre a linha e um pouco de cada lado; a linha que aparece é mais fina.
+  &__handle {
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-end: calc(breu.space(xs) / -2);
+    width: breu.space(xs);
+    cursor: col-resize;
+    touch-action: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc((breu.space(xs) - breu.space(2xs)) / 2);
+      background: transparent;
+      transition: background breu.$duration-fast breu.$ease;
+    }
+
+    &:hover::after,
+    &--dragging::after {
+      background: breu.color(accent);
+    }
+
+    @include breu.focus-ring;
+  }
+
+  &__pane:last-child &__handle {
+    inset-inline-start: calc(breu.space(xs) / -2);
+    inset-inline-end: auto;
+  }
+
+  @container (max-width: 36rem) {
+    &__frame {
+      flex-direction: column;
+    }
+
+    &__pane {
+      width: auto;
+      max-width: none;
+      border-inline: 0;
+      border-block-end: var(--line-width) solid breu.color(border);
+
+      &:last-child {
+        border-inline: 0;
+        border-block-end: 0;
+        border-block-start: var(--line-width) solid breu.color(border);
+      }
+    }
+
+    &__pane--sticky &__pane-inner {
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+
+    &__handle {
+      display: none;
+    }
+  }
+}

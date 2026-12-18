@@ -1,4 +1,5 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { SampleChart } from '../../../components/molecules/SampleChart/SampleChart.tsx'
 import { ContrastTable } from '../../../components/organisms/ContrastTable/ContrastTable.tsx'
@@ -14,6 +15,13 @@ export function DataVisualizationPage() {
       <p>
         Data visualizations turn complex data into something people can understand at a glance. They are common in
         dashboards and in pages of insights.
+      </p>
+      <p>
+        Breu has no chart component. Each product builds its charts with its own library and the chart tokens described
+        here, so they look the same everywhere. For a single figure with its context, use a{' '}
+        <Link to="/components/statcard">StatCard</Link>. For the values behind a chart, use a{' '}
+        <Link to="/patterns/tables-and-lists">table</Link>. When there is no data, show an{' '}
+        <Link to="/patterns/empty-states">empty state</Link>.
       </p>
 
       <DocsSection id="chart-anatomy" title="Chart anatomy">

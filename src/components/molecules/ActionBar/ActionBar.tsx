@@ -1,6 +1,5 @@
 import { EllipsisVertical } from 'lucide-react'
 import {
-  Children,
   createContext,
   isValidElement,
   useCallback,
@@ -17,6 +16,7 @@ import { Button, type ButtonProps, type Visual } from '../../atoms/Button/Button
 import { IconButton, type IconButtonProps } from '../../atoms/IconButton/IconButton.tsx'
 import { ActionList } from '../ActionList/ActionList.tsx'
 import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+import { flattenChildren } from '../../../utils/children.ts'
 import './ActionBar.scss'
 
 type Size = 'sm' | 'md' | 'lg'
@@ -109,7 +109,7 @@ type ActionBarProps = {
  * É uma barra de ferramentas (`role="toolbar"`): uma parada de Tab, setas para andar entre os botões.
  */
 export function ActionBar({ 'aria-label': ariaLabel, children, size = 'md' }: ActionBarProps) {
-  const entries = Children.toArray(children).filter((child): child is Entry => isValidElement(child))
+  const entries = flattenChildren(children).filter((child): child is Entry => isValidElement(child))
   const root = useRef<HTMLDivElement>(null)
   const more = useRef<HTMLSpanElement>(null)
   const widths = useRef<number[]>([])

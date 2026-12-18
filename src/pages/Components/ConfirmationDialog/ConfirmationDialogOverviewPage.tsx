@@ -204,7 +204,7 @@ const [state, setState] = useState('Editing')`}
           <DocsTable
             columns={['Name', 'Type', 'Default', 'Description']}
             rows={[
-              [c('title'), c('ReactNode'), 'Required', 'A short, specific question: “Delete repository?”.'],
+              [c('title'), c('ReactNode'), 'Required', 'A short, specific question: “Delete account?”.'],
               [c('children'), c('ReactNode'), 'Required', 'The text of the dialog: what happens, and what is affected.'],
               [c('onClose'), c("(gesture: 'confirm' | 'cancel' | 'close-button' | 'escape' | 'backdrop') => void"), 'Required', 'Called when the dialog asks to close. Only confirm is a yes.'],
               [c('confirmButtonContent'), c('ReactNode'), c('OK'), 'The text of the confirm button.'],

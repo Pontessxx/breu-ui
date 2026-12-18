@@ -11,6 +11,8 @@
 
   &__list {
     display: grid;
+    // Sem isto, um título longo alarga a coluna do índice e empurra a página.
+    grid-template-columns: minmax(0, 1fr);
     gap: breu.space(2xs);
     margin: 0;
     padding: 0;

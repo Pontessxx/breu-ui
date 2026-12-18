@@ -8,6 +8,7 @@
   display: grid;
   place-items: center;
   padding: breu.space(md);
+  padding-bottom: max(#{breu.space(md)}, env(safe-area-inset-bottom));
   background: var(--color-scrim);
   // Desfoca a página atrás: o foco fica no diálogo.
   -webkit-backdrop-filter: blur(0.25rem);
@@ -110,6 +111,7 @@
     border-bottom: 0;
     border-end-start-radius: 0;
     border-end-end-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
     animation-name: dialog-slide-up;
   }
 
@@ -119,6 +121,7 @@
     max-width: none;
     border: 0;
     border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   &__header {

@@ -60,20 +60,4 @@
     border-radius: breu.radius(md);
     color: breu.color(text-muted);
   }
-
-  // Botão só para a amostra: o botão de verdade ainda será um componente do Breu.
-  &__button {
-    display: inline-flex;
-    align-items: center;
-    gap: breu.space(xs);
-    height: breu.control(md);
-    padding-inline: breu.space(md);
-    border: 0;
-    border-radius: breu.radius(md);
-    background: breu.color(primary);
-    color: breu.color(on-primary);
-    font: inherit;
-    font-size: var(--font-size-md);
-    cursor: progress;
-  }
 }

@@ -1,4 +1,4 @@
-import { GitBranch } from 'lucide-react'
+import { Tag } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
@@ -95,8 +95,8 @@ export function TokenOverviewPage() {
 
         <DocsSubsection id="visual" title="With a leading visual">
           <p>A decorative icon. It does not show in the small size.</p>
-          <CodeExample imports={["import { GitBranch } from 'lucide-react'", IMPORT]} name="TokenWithVisual" code={`<Token leadingVisual={GitBranch} text="main" />`}>
-            <Token leadingVisual={GitBranch} text="main" />
+          <CodeExample imports={["import { Tag } from 'lucide-react'", IMPORT]} name="TokenWithVisual" code={`<Token leadingVisual={Tag} text="Housing" />`}>
+            <Token leadingVisual={Tag} text="Housing" />
           </CodeExample>
         </DocsSubsection>
 
@@ -105,11 +105,11 @@ export function TokenOverviewPage() {
             A token in the color of a label. {c('fillColor')} is any CSS color, usually one the person chose. The text mixes
             it with the text color, so that it stays readable in both themes.
           </p>
-          <CodeExample imports={[LABEL]} name="IssueLabels" code={`<IssueLabelToken text="good first issue" fillColor="var(--color-info)" />
+          <CodeExample imports={[LABEL]} name="LabelTokens" code={`<IssueLabelToken text="Urgent" fillColor="var(--color-info)" />
 <IssueLabelToken text="bug" fillColor="var(--color-danger)" />
 <IssueLabelToken text="docs" />`}>
             <div style={row}>
-              <IssueLabelToken text="good first issue" fillColor="var(--color-info)" />
+              <IssueLabelToken text="Urgent" fillColor="var(--color-info)" />
               <IssueLabelToken text="bug" fillColor="var(--color-danger)" />
               <IssueLabelToken text="docs" />
             </div>

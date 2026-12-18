@@ -30,24 +30,37 @@ export function AvatarOverviewPage() {
           </CodeExample>
         </DocsSubsection>
         <DocsSubsection id="size" title="Size">
-          <p>The Primer scale: 16 to 64.</p>
-          <CodeExample imports={["import { Avatar } from './components/atoms/Avatar/Avatar.tsx'"]} name="AvatarSize" code={`<Avatar alt="Ana Souza" size={24} />
-<Avatar alt="Ana Souza" size={32} />
-<Avatar alt="Ana Souza" size={48} />
-<Avatar alt="Ana Souza" size={64} />`}>
+          <p>Five sizes: {c('xs')} 1.25rem, {c('sm')} 1.5rem, {c('md')} 2rem, {c('lg')} 3rem and {c('xl')} 4rem.</p>
+          <CodeExample imports={["import { Avatar } from './components/atoms/Avatar/Avatar.tsx'"]} name="AvatarSize" code={`<Avatar alt="Ana Souza" size="xs" />
+<Avatar alt="Ana Souza" size="sm" />
+<Avatar alt="Ana Souza" size="md" />
+<Avatar alt="Ana Souza" size="lg" />
+<Avatar alt="Ana Souza" size="xl" />`}>
             <div style={row}>
-              <Avatar alt="Ana Souza" size={24} />
-              <Avatar alt="Ana Souza" size={32} />
-              <Avatar alt="Ana Souza" size={48} />
-              <Avatar alt="Ana Souza" size={64} />
+              <Avatar alt="Ana Souza" size="xs" />
+              <Avatar alt="Ana Souza" size="sm" />
+              <Avatar alt="Ana Souza" size="md" />
+              <Avatar alt="Ana Souza" size="lg" />
+              <Avatar alt="Ana Souza" size="xl" />
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+        <DocsSubsection id="border" title="Border">
+          <p>
+            {c('border')} adds a ring in the color of the page around the avatar. It tells the avatar apart from what is
+            behind it, like another avatar or a picture. Inside an {c('AvatarStack')} it is on by default.
+          </p>
+          <CodeExample imports={["import { Avatar } from './components/atoms/Avatar/Avatar.tsx'"]} name="AvatarBorder" code={`<Avatar alt="Ana Souza" border />`}>
+            <div style={row}>
+              <Avatar alt="Ana Souza" border />
             </div>
           </CodeExample>
         </DocsSubsection>
         <DocsSubsection id="square" title="Square">
           <p>For what is not a person: a company, a team or a bot.</p>
-          <CodeExample imports={["import { Avatar } from './components/atoms/Avatar/Avatar.tsx'"]} name="AvatarSquare" code={`<Avatar alt="Nubank" size={48} square />`}>
+          <CodeExample imports={["import { Avatar } from './components/atoms/Avatar/Avatar.tsx'"]} name="AvatarSquare" code={`<Avatar alt="Nubank" size="lg" square />`}>
             <div style={row}>
-              <Avatar alt="Nubank" size={48} square />
+              <Avatar alt="Nubank" size="lg" square />
             </div>
           </CodeExample>
         </DocsSubsection>
@@ -60,7 +73,8 @@ export function AvatarOverviewPage() {
             [c("src"), c("string"), "\u2013", "The picture."],
             [c("alt"), c("string"), c("''"), "The name, when it is not written beside."],
             [c("name"), c("string"), "\u2013", "For the initials, when alt is empty."],
-            [c("size"), c("number"), c("28"), "16 is 1rem."],
+            [c("size"), c("'xs' | 'sm' | 'md' | 'lg' | 'xl'"), c("md"), "The width and the height."],
+            [c("border"), c("boolean"), c("false"), "A ring in the color of the page. In an AvatarStack, true unless you say otherwise."],
             [c("square"), c("boolean"), c("false"), "Square shape."],
           ]}
         />

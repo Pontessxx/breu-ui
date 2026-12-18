@@ -1,4 +1,7 @@
+import { useState } from 'react'
+import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { ProgressBar } from '../../../components/atoms/ProgressBar/ProgressBar.tsx'
 import { SkeletonAvatar } from '../../../components/atoms/SkeletonAvatar/SkeletonAvatar.tsx'
 import { SkeletonText } from '../../../components/atoms/SkeletonText/SkeletonText.tsx'
@@ -9,11 +12,35 @@ import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsS
 import { InlineMessage } from '../../../components/molecules/InlineMessage/InlineMessage.tsx'
 import { ShowcaseItem } from '../../../components/molecules/ShowcaseItem/ShowcaseItem.tsx'
 import { Toast } from '../../../components/molecules/Toast/Toast.tsx'
+import { useToast } from '../../../components/molecules/Toast/useToast.ts'
+import { Table } from '../../../components/organisms/Table/Table.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import './LoadingPage.scss'
 
 const c = (text: string) => <Code size="md">{text}</Code>
+
+/** O ciclo todo, de verdade: o botão carrega, a ação termina e um toast confirma. */
+function LifecycleDemo() {
+  const toast = useToast()
+  const [saving, setSaving] = useState(false)
+  const save = () => {
+    setSaving(true)
+    setTimeout(() => {
+      setSaving(false)
+      toast.show(
+        <Toast variant="success">
+          <Toast.Title>Changes saved</Toast.Title>
+        </Toast>,
+      )
+    }, 1600)
+  }
+  return (
+    <Button variant="primary" loading={saving} loadingAnnouncement="Saving changes" onClick={save}>
+      {saving ? 'Saving…' : 'Save changes'}
+    </Button>
+  )
+}
 
 function SkeletonCard() {
   return (
@@ -116,15 +143,14 @@ export function LoadingPage() {
         <p>A process has four stages, and each one needs its own feedback.</p>
         <div className="loading-page__stages">
           <ShowcaseItem title="1. Initiated" caption="The moment before loading, like a click or a submit. The button already says what is happening.">
-            <button type="button" className="loading-page__button">
-              <Spinner size="sm" srText="Saving" />
+            <Button variant="primary" loading loadingAnnouncement="Saving changes">
               Saving…
-            </button>
+            </Button>
           </ShowcaseItem>
           <ShowcaseItem title="2. In progress" caption="The wait. Use the indicator that fits the time.">
             <ProgressBar progress={40} aria-label="Saving changes" />
           </ShowcaseItem>
-          <ShowcaseItem title="3. Completed" caption="If the page does not change, confirm it with a cue, like a toast.">
+          <ShowcaseItem title="3. Completed" caption="If the page does not change, confirm it with a cue, like a toast. If nothing came back, show an empty state.">
             <Toast variant="success">
               <Toast.Title>Changes saved</Toast.Title>
             </Toast>
@@ -133,6 +159,16 @@ export function LoadingPage() {
             <InlineMessage variant="critical">Could not save. Check your connection and try again.</InlineMessage>
           </ShowcaseItem>
         </div>
+      </DocsSection>
+
+      <DocsSection id="try-it" title="Try the lifecycle">
+        <p>
+          The button changes its label and shows a spinner while it works, and stays focusable. When the work ends, a toast
+          confirms it. Nothing else on the page moves.
+        </p>
+        <DocsExample>
+          <LifecycleDemo />
+        </DocsExample>
       </DocsSection>
 
       <DocsSection id="incremental-loading" title="Incremental loading">
@@ -192,6 +228,30 @@ export function LoadingPage() {
             </ShowcaseItem>
           </DocsExample>
         </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="tables-and-lists" title="Tables and lists">
+        <p>
+          Keep the column headers and replace the rows with {c('Table.Loading')}, so the layout does not jump when the data
+          arrives. Set {c('aria-busy')} on the table. See <Link to="/patterns/tables-and-lists">Tables and lists</Link> for the
+          other states, and <Link to="/patterns/empty-states">Empty states</Link> for when the answer is nothing.
+        </p>
+        <DocsExample>
+          <Table.Container>
+            <Table aria-label="Loading transactions" aria-busy="true" size="sm">
+              <Table.Head>
+                <Table.Row>
+                  <Table.Header>Description</Table.Header>
+                  <Table.Header>Category</Table.Header>
+                  <Table.Header align="end">Amount</Table.Header>
+                </Table.Row>
+              </Table.Head>
+              <Table.Body>
+                <Table.Loading columns={3} rows={3} />
+              </Table.Body>
+            </Table>
+          </Table.Container>
+        </DocsExample>
       </DocsSection>
 
       <DocsSection id="accessibility" title="Accessibility">

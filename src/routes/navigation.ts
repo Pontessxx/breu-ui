@@ -61,11 +61,17 @@ export const navigation: NavSection[] = [
     to: '/patterns',
     items: [
       { label: 'Data Visualization', to: '/patterns/data-visualization' },
+      { label: 'Dates, numbers and currency', to: '/patterns/dates-numbers-currency' },
+      { label: 'Empty states', to: '/patterns/empty-states' },
+      { label: 'Errors and degraded states', to: '/patterns/errors-and-degraded-states' },
       { label: 'Forms', to: '/patterns/forms' },
       { label: 'Loading', to: '/patterns/loading' },
       { label: 'Navigation', to: '/patterns/navigation' },
       { label: 'Notification messaging', to: '/patterns/notification-messaging' },
+      { label: 'Progressive disclosure', to: '/patterns/progressive-disclosure' },
+      { label: 'Responsive layout', to: '/patterns/responsive-layout' },
       { label: 'Saving', to: '/patterns/saving' },
+      { label: 'Tables and lists', to: '/patterns/tables-and-lists' },
     ],
   },
   {

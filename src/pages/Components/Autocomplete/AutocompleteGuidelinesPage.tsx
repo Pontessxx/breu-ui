@@ -15,7 +15,7 @@ export function AutocompleteGuidelinesPage() {
       storybookId="molecules-autocomplete"
     >
       <p>
-        Use an Autocomplete when the list is too long to scan and people know part of what they want, like a branch or a
+        Use an Autocomplete when the list is too long to scan and people know part of what they want, like a category or a
         merchant name. For a short list, use a Select or an ActionMenu.
       </p>
 
@@ -62,7 +62,7 @@ export function AutocompleteGuidelinesPage() {
         <DocsSubsection id="new-values" title="New values">
           <p>
             When people may enter something that is not in the list, add an {c('addNewItem')} row. Write it as an action with
-            the typed value, like “Add “my-branch””, and show it only when nothing matches.
+            the typed value, like “Add “Pets””, and show it only when nothing matches.
           </p>
         </DocsSubsection>
         <DocsSubsection id="empty-and-loading" title="Empty and loading states">

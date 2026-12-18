@@ -1,5 +1,4 @@
 import {
-  Children,
   createContext,
   isValidElement,
   useContext,
@@ -10,6 +9,7 @@ import {
 } from 'react'
 import { useSlidingThumb } from '../../../hooks/useSlidingThumb.ts'
 import type { Visual } from '../../atoms/Button/Button.tsx'
+import { flattenChildren } from '../../../utils/children.ts'
 import './SegmentedControl.scss'
 
 type SegmentContextValue = { selected: boolean; select: () => void }
@@ -100,7 +100,7 @@ type Segment = ReactElement<SelectionProps>
  * É uma lista de botões, não um `radiogroup`: as setas não mudam a escolha, e a escolhida leva `aria-current`.
  */
 export function SegmentedControl({ 'aria-label': ariaLabel, onChange, fullWidth = false, children }: SegmentedControlProps) {
-  const segments = Children.toArray(children).filter((child): child is Segment => isValidElement(child))
+  const segments = flattenChildren(children).filter((child): child is Segment => isValidElement(child))
   const controlled = segments.some((segment) => segment.props.selected !== undefined)
   const firstDefault = segments.findIndex((segment) => segment.props.defaultSelected)
   const [own, setOwn] = useState(Math.max(firstDefault, 0))

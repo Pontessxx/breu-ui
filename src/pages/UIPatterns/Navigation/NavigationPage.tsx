@@ -1,6 +1,7 @@
 import { Copy, Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Breadcrumbs } from '../../../components/molecules/Breadcrumbs/Breadcrumbs.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -10,6 +11,7 @@ import { NavList } from '../../../components/molecules/NavList/NavList.tsx'
 import { Pagination } from '../../../components/molecules/Pagination/Pagination.tsx'
 import { SegmentedControl } from '../../../components/molecules/SegmentedControl/SegmentedControl.tsx'
 import { UnderlineNav } from '../../../components/molecules/UnderlineNav/UnderlineNav.tsx'
+import { UnderlinePanels } from '../../../components/molecules/UnderlinePanels/UnderlinePanels.tsx'
 import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
@@ -104,12 +106,26 @@ export function NavigationPage() {
             Switch between related views in a consistent context. A set of tabs must not mix two behaviors: either every
             tab changes the URL, or every tab only changes the panel.
           </p>
+          <p>
+            <Link to="/components/underlinenav">UnderlineNav</Link> is for tabs that are links. Each one has its own URL.
+          </p>
           <DocsExample>
-            <UnderlineNav aria-label="Applications">
-              <UnderlineNav.Item href="#applied" aria-current="page" counter={12}>Applied</UnderlineNav.Item>
-              <UnderlineNav.Item href="#interview" counter={4}>Interview</UnderlineNav.Item>
-              <UnderlineNav.Item href="#offer">Offer</UnderlineNav.Item>
+            <UnderlineNav aria-label="Account">
+              <UnderlineNav.Item href="#overview" aria-current="page">Overview</UnderlineNav.Item>
+              <UnderlineNav.Item href="#transactions" counter={12}>Transactions</UnderlineNav.Item>
+              <UnderlineNav.Item href="#goals">Goals</UnderlineNav.Item>
             </UnderlineNav>
+          </DocsExample>
+          <p>
+            <Link to="/components/underlinepanels">UnderlinePanels</Link> is for tabs that only change the panel below them.
+          </p>
+          <DocsExample>
+            <UnderlinePanels aria-label="Period">
+              <UnderlinePanels.Tab>Month</UnderlinePanels.Tab>
+              <UnderlinePanels.Tab>Quarter</UnderlinePanels.Tab>
+              <UnderlinePanels.Panel>Spending for this month.</UnderlinePanels.Panel>
+              <UnderlinePanels.Panel>Spending for this quarter.</UnderlinePanels.Panel>
+            </UnderlinePanels>
           </DocsExample>
         </DocsSubsection>
 
@@ -182,7 +198,7 @@ export function NavigationPage() {
           columns={['If picking it…', 'Use']}
           rows={[
             ['Changes the URL, and loads another page', 'UnderlineNav, where every tab is a link'],
-            ['Only changes the panel on the same page', 'Tabs with panels (not in Breu yet)'],
+            ['Only changes the panel on the same page', 'UnderlinePanels'],
             ['Is a filter, a sort, or a format, not a place', 'Segmented control'],
             ['Has no room, with many tabs', 'A menu for the ones that do not fit'],
           ]}
@@ -194,7 +210,8 @@ export function NavigationPage() {
         <DocsSubsection id="same-context" title="Layouts for navigating in the same context">
           <p>
             <b>Parent and detail.</b> A sidebar that stays on the page lists the parents. The content area shows the detail
-            of the one selected. The settings of a product work this way.
+            of the one selected. The settings of a product work this way. Use{' '}
+            <Link to="/components/splitpagelayout">SplitPageLayout</Link> for the two columns.
           </p>
           <WireframeRow>
             <Wireframe title="Regular" size="regular" regions={[{ kind: 'nav', label: 'Nav' }, { kind: 'content', label: 'Detail' }]} />
@@ -225,9 +242,13 @@ export function NavigationPage() {
           rows={[
             ['Base and sm', 'A bottom bar with up to 5 items, with the main action in the center'],
             ['md', 'A rail of 4rem with icons only, and a tooltip'],
-            ['lg and xl', 'A sidebar of 16rem, or a horizontal header'],
+            ['lg and xl', 'A sidebar of 15rem (240px)'],
           ]}
         />
+        <p>
+          <Link to="/components/appshell">AppShell</Link> does this switch for you. See also the{' '}
+          <Link to="/foundations/layout">Layout</Link> foundation.
+        </p>
         <p>
           On a wide screen, the sidebar is always visible. On a narrow one, what it does depends on how it relates to the
           content.

@@ -64,6 +64,17 @@
     background: breu.color(bg);
   }
 
+  &__search {
+    flex: 1;
+    max-width: 20rem;
+    margin-inline-start: auto;
+  }
+
+  // Com a busca, o resto do cabeçalho vai para o fim.
+  &__search ~ * {
+    margin-inline-start: 0;
+  }
+
   &__main {
     grid-area: main;
     min-width: 0;
@@ -88,7 +99,7 @@
     background: breu.color(bg);
 
     ~ .app-shell__main {
-      padding-bottom: calc(var(--shell-bar) + breu.space(lg));
+      padding-bottom: calc(var(--shell-bar) + env(safe-area-inset-bottom) + #{breu.space(lg)});
     }
 
     .app-shell__item {
@@ -109,11 +120,6 @@
       .app-shell__item {
         height: 100%;
       }
-    }
-
-    .action-menu__overlay {
-      inset: auto 0 calc(100% + #{breu.space(2xs)}) auto;
-      text-align: start;
     }
 
     .app-shell__label {

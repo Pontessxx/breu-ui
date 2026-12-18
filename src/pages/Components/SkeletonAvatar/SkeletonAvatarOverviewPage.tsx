@@ -61,7 +61,7 @@ export function SkeletonAvatarOverviewPage() {
       </DocsSection>
 
       <DocsSection id="differences" title="Differences from Primer">
-        <p>{c('size')} is a CSS length in rem, not a number of pixels, and does not take a responsive value. Breu has no Avatar component yet.</p>
+        <p>{c('size')} is a CSS length in rem, not a number of pixels, and does not take a responsive value. To stand in for an {c('Avatar')}, pass its size in rem: {c('md')} is {c('2rem')}, {c('lg')} is {c('3rem')}.</p>
       </DocsSection>
     </ComponentPage>
   )

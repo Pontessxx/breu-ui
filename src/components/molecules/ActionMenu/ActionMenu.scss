@@ -67,5 +67,13 @@
       inset-inline-start: auto;
       inset-inline-end: 0;
     }
+
+    // No celular, a lista é um painel de ponta a ponta (veja `dropdown.list`). O submenu continua como está.
+    @media (width < 48rem) {
+      &:not(&--sub) {
+        inset-inline: breu.space(xs);
+        min-width: 0;
+      }
+    }
   }
 }

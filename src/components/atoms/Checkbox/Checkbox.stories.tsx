@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { GitBranch } from 'lucide-react'
+import { Tag } from 'lucide-react'
 import { useState } from 'react'
 import { CheckboxGroup } from '../../molecules/CheckboxGroup/CheckboxGroup.tsx'
 import { Checkbox } from './Checkbox.tsx'
@@ -14,7 +14,7 @@ export const Checked: Story = { args: { defaultChecked: true } }
 export const Disabled: Story = { args: { disabled: true } }
 export const DisabledChecked: Story = { args: { disabled: true, defaultChecked: true } }
 export const WithCaption: Story = { args: { caption: 'Repeats every month until you cancel.' } }
-export const WithLeadingVisual: Story = { args: { children: 'Branch', leadingVisual: GitBranch } }
+export const WithLeadingVisual: Story = { args: { children: 'Category', leadingVisual: Tag } }
 export const Indeterminate: Story = { args: { indeterminate: true, children: 'Select all' } }
 
 function SelectAll() {

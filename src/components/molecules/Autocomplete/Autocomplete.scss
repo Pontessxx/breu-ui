@@ -60,7 +60,7 @@
   }
 
   &__overlay {
-    @include dropdown.list;
+    @include dropdown.list(false);
   }
 
   &__menu {

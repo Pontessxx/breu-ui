@@ -6,12 +6,69 @@
   z-index: 40;
   display: flex;
   align-items: center;
-  height: 4rem;
+  height: var(--docs-header-height, 3.5rem);
   // À esquerda, a mesma margem da sidebar: o logo alinha com o título e a busca.
   // À direita, a mesma margem do conteúdo da página.
   padding-inline: breu.space(md) breu.space(xl);
   border-bottom: var(--line-width) solid breu.color(border);
   background: breu.color(bg-subtle);
+
+  // As abas ocupam a altura toda do header: o traço da atual cai sobre a borda de baixo dele,
+  // então a navegação não leva uma borda própria.
+  &__nav {
+    flex: 1;
+    align-self: stretch;
+    min-width: 0;
+    margin-inline: breu.space(xl) breu.space(sm);
+
+    // As abas ficam à direita, perto do botão de tema. A margem automática do primeiro item some quando falta lugar,
+    // e aí o que não cabe vai para o menu "…" como sempre.
+    .underline-nav__list > li:first-child {
+      margin-inline-start: auto;
+    }
+
+    // Uma folga no fim: com a última aba encostada na borda, o arredondamento da medida a mandaria para o menu "…".
+    .underline-nav__list {
+      padding-inline-end: 0.125rem;
+    }
+
+    .underline-nav {
+      height: 100%;
+      border-block-end: 0;
+    }
+
+    .underline-nav__list {
+      align-items: stretch;
+      height: 100%;
+    }
+
+    .underline-nav__link {
+      height: 100%;
+    }
+  }
+
+  // No celular, o menu "…" das abas abre aqui em cima, sob o header, e não de baixo como os outros menus:
+  // é onde está o botão que o abriu. A página atrás fica desfocada, como atrás de um diálogo.
+  @media (width < 48rem) {
+    .header__nav .action-menu__overlay:not(.action-menu__overlay--sub) {
+      position: fixed;
+      inset: calc(var(--docs-header-height, 3.5rem) + #{breu.space(xs)}) breu.space(xs) auto;
+      max-height: 70vh;
+      transform-origin: top center;
+      animation-name: dropdown-in;
+    }
+
+    // O fundo é do próprio header (e não do menu), assim um toque fora dele fecha o menu.
+    &:has(.header__nav .action-menu--open)::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1; // sob o conteúdo do header, sobre a página
+      background: var(--color-scrim);
+      -webkit-backdrop-filter: blur(0.25rem);
+      backdrop-filter: blur(0.25rem);
+    }
+  }
 
   &__actions {
     display: flex;
@@ -34,3 +91,4 @@
     @include breu.focus-ring;
   }
 }
+

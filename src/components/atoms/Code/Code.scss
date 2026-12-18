@@ -1,6 +1,8 @@
 @use 'breu';
 
 .code {
+  // Um nome longo, sem espaços, quebra em vez de empurrar a página para o lado.
+  overflow-wrap: anywhere;
   // Pouco espaço em cima e embaixo: o chip não pode ser mais alto que a linha, senão encosta no da linha vizinha.
   padding: calc(#{breu.space(2xs)} / 2) breu.space(xs);
   border: var(--line-width) solid breu.color(border);
@@ -9,6 +11,11 @@
   color: breu.color(text);
   font-family: var(--font-mono);
   white-space: nowrap;
+
+  // No celular, um trecho longo quebra nos espaços, em vez de estourar a tela.
+  @media (width < 48rem) {
+    white-space: normal;
+  }
 
   &--sm {
     font-size: var(--font-size-sm);

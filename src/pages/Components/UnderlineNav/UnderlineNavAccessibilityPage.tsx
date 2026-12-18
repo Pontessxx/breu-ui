@@ -34,7 +34,7 @@ export function UnderlineNavAccessibilityPage() {
 
       <DocsSection id="implementation-requirements" title="Implementation requirements">
         <ul>
-          <li><b>Give the navigation a name</b> that describes it, like “Repository”. It has to be unique on the page.</li>
+          <li><b>Give the navigation a name</b> that describes it, like “Account”. It has to be unique on the page.</li>
           <li><b>Give each link a clear label.</b> The label of a link has to include the text that people see.</li>
           <li><b>Use only decorative icons.</b> They cannot have a description, so they cannot carry the meaning.</li>
           <li>

@@ -1,4 +1,4 @@
-import { GitBranch } from 'lucide-react'
+import { Tag } from 'lucide-react'
 import { useState } from 'react'
 import { Checkbox } from '../../../components/atoms/Checkbox/Checkbox.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
@@ -89,11 +89,11 @@ export function CheckboxOverviewPage() {
             without it.
           </p>
           <CodeExample
-            imports={["import { GitBranch } from 'lucide-react'", CHECKBOX]}
+            imports={["import { Tag } from 'lucide-react'", CHECKBOX]}
             name="CheckboxWithIcon"
-            code={`<Checkbox leadingVisual={GitBranch}>Branch</Checkbox>`}
+            code={`<Checkbox leadingVisual={Tag}>Category</Checkbox>`}
           >
-            <Checkbox leadingVisual={GitBranch}>Branch</Checkbox>
+            <Checkbox leadingVisual={Tag}>Category</Checkbox>
           </CodeExample>
         </DocsSubsection>
 

@@ -1,4 +1,7 @@
 @use 'breu';
+@use '../../atoms/Avatar/sizes';
+
+@include sizes.sizes('avatar-stack');
 
 .avatar-stack {
   --overlap: -0.3;
@@ -17,10 +20,8 @@
   &__item {
     position: relative;
     display: flex;
-    // Um anel da cor da página separa um do outro, sem sombra.
-    border: 0.125rem solid breu.color(bg);
+    // O anel que separa um do outro é do `Avatar` (`border`).
     border-radius: breu.radius(full);
-    background: breu.color(bg);
     transition:
       margin var(--duration-fast) var(--ease-standard),
       opacity var(--duration-fast) var(--ease-standard);
@@ -35,7 +36,7 @@
 
     // Fechada, mostra até quatro.
     &:nth-child(n + 5) {
-      margin-inline-start: calc(var(--avatar-size) * -1 - 0.25rem);
+      margin-inline-start: calc(var(--avatar-size) * -1);
       opacity: 0;
     }
   }
@@ -45,7 +46,7 @@
   }
 
   &--right &__item:nth-child(n + 5) {
-    margin-inline: 0 calc(var(--avatar-size) * -1 - 0.25rem);
+    margin-inline: 0 calc(var(--avatar-size) * -1);
   }
 
   &--cascade &__item:nth-child(n + 3) {

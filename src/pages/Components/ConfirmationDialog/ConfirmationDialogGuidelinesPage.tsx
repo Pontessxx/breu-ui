@@ -29,8 +29,8 @@ function SizeDemo({ width, title }: { width: 'sm' | 'md' | 'lg'; title: string }
     <>
       <Button onClick={() => setOpen(true)}>{title}</Button>
       {open && (
-        <ConfirmationDialog title="Delete repository?" confirmButtonContent="Delete repository" confirmButtonType="danger" width={width} onClose={() => setOpen(false)}>
-          This deletes my-repo and all of its issues.
+        <ConfirmationDialog title="Delete account?" confirmButtonContent="Delete account" confirmButtonType="danger" width={width} onClose={() => setOpen(false)}>
+          This deletes your account and all of its data.
         </ConfirmationDialog>
       )}
     </>
@@ -56,7 +56,7 @@ export function ConfirmationDialogGuidelinesPage() {
         <DocsTable
           columns={['Use it for', 'Examples']}
           rows={[
-            ['Destructive actions', 'Deleting a file, a repository, an account or permanent data.'],
+            ['Destructive actions', 'Deleting a file, an account or permanent data.'],
             ['Irreversible actions', 'Publishing, sending notifications, finishing a transaction.'],
             ['High impact', 'Actions that affect many people or the whole system.'],
             ['Possible loss of data', 'Discarding changes that were not saved, clearing a form.'],
@@ -78,9 +78,9 @@ export function ConfirmationDialogGuidelinesPage() {
             question mark when it fits.
           </p>
           <DoDont
-            do="“Delete repository?”, “Publish post?”, “Discard changes?”"
+            do="“Delete account?”, “Publish post?”, “Discard changes?”"
             dont="“Are you sure?”, “Confirm action”, “Delete?”"
-            doSample={<Copy title="Delete repository?" confirm="Delete repository" body="This deletes my-repo and all of its issues." />}
+            doSample={<Copy title="Delete account?" confirm="Delete account" body="This deletes your account and all of its data." />}
             dontSample={<Copy title="Are you sure?" confirm="Yes" cancel="No" body="This action cannot be undone." />}
           />
         </DocsSubsection>
@@ -94,7 +94,7 @@ export function ConfirmationDialogGuidelinesPage() {
 
         <DocsSubsection id="buttons" title="Button labels">
           <p>
-            An imperative verb that says what happens, in one to three words: “Delete repository”. If it deletes, it is the danger button, never the primary one. Not “Yes” and “No”: they
+            An imperative verb that says what happens, in one to three words: “Delete account”. If it deletes, it is the danger button, never the primary one. Not “Yes” and “No”: they
             make people read the question again to know what they are answering.
           </p>
         </DocsSubsection>

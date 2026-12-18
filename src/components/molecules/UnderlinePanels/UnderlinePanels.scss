@@ -1,0 +1,46 @@
+@use 'breu';
+@use 'underline';
+
+// As abas do DS: uma linha fina embaixo, o traço teal sob a atual e rolagem para o lado, sem barra.
+.underline-panels {
+  &__list {
+    display: flex;
+    gap: breu.space(2xs);
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-block-end: var(--line-width) solid breu.color(border);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__tab {
+    @include underline.tab('[aria-selected="true"]');
+
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    @include underline.icon;
+  }
+
+  &__counter {
+    @include underline.counter;
+  }
+
+  &__tab[aria-selected='true'] &__counter {
+    @include underline.counter-current;
+  }
+
+  &__panel {
+    padding-block-start: breu.space(lg);
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include breu.focus-ring;
+  }
+}

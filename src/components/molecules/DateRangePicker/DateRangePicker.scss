@@ -1,0 +1,210 @@
+@use 'breu';
+
+// O date range picker do DS.
+.date-range {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+
+  &__trigger {
+    min-width: 17.5rem;
+    max-width: 100%;
+    justify-content: flex-start;
+
+    .button__label {
+      flex: 1;
+      text-align: start;
+    }
+
+    .button__icon:last-child {
+      margin-inline-start: auto;
+      color: breu.color(text-muted);
+    }
+
+    @media (width < 37.5rem) {
+      min-width: 0;
+    }
+  }
+
+  &__value {
+    @include breu.tnum;
+  }
+
+  &__presets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 9.375rem;
+    padding: breu.space(xs);
+    border-inline-end: var(--line-width) solid breu.color(border);
+
+    // Sem espaço, só o calendário.
+    @media (width < 37.5rem) {
+      display: none;
+    }
+  }
+
+  &__preset {
+    @include breu.focus-ring;
+
+    height: var(--control-md);
+    padding-inline: breu.space(xs);
+    border: 0;
+    border-radius: breu.radius(md);
+    background: none;
+    color: breu.color(text-secondary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: breu.color(bg-hover);
+      color: breu.color(text);
+    }
+
+    &--on {
+      background: breu.color(bg-hover);
+      color: breu.color(text);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  // Sete colunas do tamanho de um controle: a largura não depende do espaço em volta.
+  &__calendar {
+    width: calc(7 * var(--control-md) + 2 * #{breu.space(sm)});
+    padding: breu.space(sm);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: breu.space(xs);
+  }
+
+  &__title {
+    font-weight: var(--font-weight-medium);
+    text-transform: capitalize;
+  }
+
+  &__grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    td,
+    th {
+      padding: 0;
+    }
+  }
+
+  &__weekday {
+    height: var(--control-sm);
+    color: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    text-transform: uppercase;
+  }
+
+  &__day {
+    @include breu.tnum;
+    @include breu.focus-ring;
+
+    position: relative;
+    width: 100%;
+    min-width: var(--control-md);
+    height: var(--control-md);
+    border: 0;
+    border-radius: breu.radius(md);
+    background: none;
+    color: breu.color(text);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: breu.color(bg-hover);
+    }
+
+    &:disabled {
+      color: breu.color(text-disabled);
+      cursor: not-allowed;
+    }
+
+    &--out {
+      color: breu.color(text-disabled);
+    }
+
+    // Um ponto marca hoje.
+    &--today::after {
+      content: '';
+      position: absolute;
+      bottom: 0.3125rem;
+      left: 50%;
+      width: 0.25rem;
+      height: 0.25rem;
+      margin-left: -0.125rem;
+      border-radius: breu.radius(full);
+      background: breu.color(accent);
+    }
+
+    &--inside {
+      border-radius: 0;
+      background: breu.color(bg-hover);
+    }
+
+    &--edge,
+    &--edge:hover:not(:disabled) {
+      background: breu.color(primary);
+      color: breu.color(on-primary);
+    }
+
+    &--edge.date-range__day--today::after {
+      background: breu.color(on-primary);
+    }
+  }
+
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: breu.space(xs);
+    padding: breu.space(sm);
+    border-block-start: var(--line-width) solid breu.color(border);
+  }
+
+  &__info {
+    @include breu.tnum;
+
+    color: breu.color(text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  &__actions {
+    display: flex;
+    gap: breu.space(xs);
+    margin-inline-start: auto;
+  }
+
+  // Na folha de baixo, o calendário ocupa a largura toda.
+  @media (width < 48rem) {
+    width: 100%;
+
+    &__body {
+      flex: 1;
+    }
+
+    &__calendar {
+      width: auto;
+    }
+  }
+}

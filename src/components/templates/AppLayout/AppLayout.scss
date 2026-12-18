@@ -1,6 +1,9 @@
 @use 'breu';
 
 .app-layout {
+  // A altura do Header da documentação. A barra lateral, o índice e a rolagem das âncoras descontam essa medida.
+  --docs-header-height: 3.5rem;
+
   display: flex;
   flex-direction: column;
   min-height: 100svh;

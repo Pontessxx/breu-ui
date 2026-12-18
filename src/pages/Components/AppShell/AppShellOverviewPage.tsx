@@ -64,6 +64,7 @@ export function AppShellOverviewPage() {
           columns={['Name', 'Props', 'Description']}
           rows={[
             [c('AppShell.Header'), '–', 'Sticky, 56px on a phone and 64px above.'],
+            [c('AppShell.Search'), c('label'), 'The search of the header. A field on wide screens; an icon that opens it full screen on a phone.'],
             [c('AppShell.Nav'), c('aria-label'), 'Sidebar, rail or bottom bar.'],
             [c('AppShell.NavItem'), c('to, icon, end'), 'A destination. end marks only the exact address.'],
             [c('AppShell.NavAction'), c('icon, onClick'), 'The main action of the app. At most one.'],

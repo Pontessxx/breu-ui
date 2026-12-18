@@ -1,4 +1,5 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { ViewportDiagram } from '../../../components/molecules/ViewportDiagram/ViewportDiagram.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
@@ -38,7 +39,13 @@ export function LayoutPage() {
         </p>
         <SizeTable rows={['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'].map((step) => ({ name: `--space-${step}`, preview: 'space' as const }))} />
         <DocsSubsection id="stack" title="Stack">
-          <p>For items stacked in a column, pick one of three densities. Each points to a spacing step.</p>
+          <p>
+            For items stacked in a column, pick one of three densities. Each points to a spacing step. The{' '}
+            <Link to="/components/stack">Stack</Link> component takes any step of the scale, and{' '}
+            <Link to="/components/container">Container</Link> sets the width and the side margins of a page. For a page with a
+            second column, like the sections of a settings page, use{' '}
+            <Link to="/components/splitpagelayout">SplitPageLayout</Link>.
+          </p>
           <SizeTable
             rows={['condensed', 'normal', 'spacious'].map((step) => ({ name: `--stack-gap-${step}`, preview: 'stack' as const }))}
           />
@@ -100,7 +107,8 @@ export function LayoutPage() {
         <DocsSubsection id="header" title="Header">
           <p>
             The topmost bar. It holds the logo and the global actions, like the theme switch. It stays at the top while
-            the page scrolls, and it is 4rem tall.
+            the page scrolls, and it is 4rem tall (3.5rem on a phone). On a phone the search becomes an icon that opens
+            full screen. See <Link to="/components/appshell">AppShell</Link>.
           </p>
         </DocsSubsection>
         <DocsSubsection id="side-navigation" title="Side navigation">
@@ -110,10 +118,14 @@ export function LayoutPage() {
             rows={[
               ['Base and sm', 'A bottom bar with up to 5 items, with the main action in the center'],
               ['md', 'A rail of 4rem with icons only, and a tooltip'],
-              ['lg and xl', 'A sidebar of 16rem, or a horizontal header'],
+              ['lg and xl', 'A sidebar of 15rem (240px)'],
             ]}
           />
-          <p>Use breadcrumbs for hierarchy, and pagination for long lists.</p>
+          <p>
+            <Link to="/components/appshell">AppShell</Link> does this switch for you, and{' '}
+            <Link to="/components/pageheader">PageHeader</Link> is the top of each page. Use breadcrumbs for hierarchy, and
+            pagination for long lists.
+          </p>
         </DocsSubsection>
       </DocsSection>
 

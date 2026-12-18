@@ -9,11 +9,17 @@ const c = (text: string) => <Code size="md">{text}</Code>
 
 const patterns = [
   { slug: 'data-visualization', title: 'Data visualization', summary: 'Charts and graphs that show complex data clearly, as in dashboards.' },
+  { slug: 'dates-numbers-currency', title: 'Dates, numbers and currency', summary: 'Show amounts and dates so they are read right and never misunderstood.' },
+  { slug: 'empty-states', title: 'Empty states', summary: 'Tell people why a space is empty and what to do next.' },
+  { slug: 'errors-and-degraded-states', title: 'Errors and degraded states', summary: 'Say what failed, what is safe and what to do, and keep working when you can.' },
   { slug: 'forms', title: 'Forms', summary: 'Ask for information with the least effort and the least mental load.' },
   { slug: 'loading', title: 'Loading', summary: 'Keep people informed while they wait for content or an action.' },
   { slug: 'navigation', title: 'Navigation', summary: 'Help people know where they are and where they can go next.' },
   { slug: 'notification-messaging', title: 'Notification messaging', summary: 'Give feedback, context and news with the right message component.' },
+  { slug: 'progressive-disclosure', title: 'Progressive disclosure', summary: 'Show what matters first and keep the rest one step away.' },
+  { slug: 'responsive-layout', title: 'Responsive layout', summary: 'Change a page from a phone to a wide screen without losing anything.' },
   { slug: 'saving', title: 'Saving', summary: 'Store and update content so the change is clear, fast and trustworthy.' },
+  { slug: 'tables-and-lists', title: 'Tables and lists', summary: 'Show rows of data so people can compare, find and act on them.' },
 ]
 
 export function UIPatternsPage() {

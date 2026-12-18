@@ -1,3 +1,4 @@
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Card } from '../../../components/molecules/Card/Card.tsx'
 import { DocsSection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
@@ -8,8 +9,9 @@ export function ScenarioPatternsPage() {
     <DocsPage title="Scenario patterns" description="Common actions and events in a product built with Breu, organized by theme">
       <p>
         A scenario pattern describes a common action, like deleting, filtering or editing. A UI pattern solves a layout or
-        interaction problem. One scenario can use several UI patterns: deleting uses saving, notification messaging and
-        loading.
+        interaction problem. One scenario can use several UI patterns: deleting uses{' '}
+        <Link inline to="/patterns/saving">saving</Link>, <Link inline to="/patterns/notification-messaging">notification messaging</Link>{' '}
+        and <Link inline to="/patterns/loading">loading</Link>. Each scenario lists the ones it relies on.
       </p>
       <p>
         Each scenario has the same parts: where it happens, how to build it with Breu components, and the principles that

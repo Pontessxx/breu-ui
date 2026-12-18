@@ -10,6 +10,13 @@
   padding: breu.space(xs) breu.space(md);
   pointer-events: none;
 
+  // Acima da barra do iPhone.
+  &--bottom-start,
+  &--bottom-center,
+  &--bottom-end {
+    padding-bottom: calc(#{breu.space(xs)} + env(safe-area-inset-bottom));
+  }
+
   &--bottom-start,
   &--bottom-center,
   &--bottom-end {

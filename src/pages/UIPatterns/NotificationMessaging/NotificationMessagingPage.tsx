@@ -1,5 +1,7 @@
 import { CircleCheck, CircleX, Info, TriangleAlert, Undo2 } from 'lucide-react'
+import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -7,11 +9,44 @@ import { InlineMessage } from '../../../components/molecules/InlineMessage/Inlin
 import { Label } from '../../../components/atoms/Label/Label.tsx'
 import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
 import { Toast } from '../../../components/molecules/Toast/Toast.tsx'
+import { useToast } from '../../../components/molecules/Toast/useToast.ts'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
 import './NotificationMessagingPage.scss'
 
 const c = (text: string) => <Code size="md">{text}</Code>
+
+/** Os dois toasts do padrão, de verdade: uma confirmação e uma com desfazer. */
+function ToastDemo() {
+  const toast = useToast()
+  return (
+    <>
+      <Button
+        onClick={() =>
+          toast.show(
+            <Toast variant="success">
+              <Toast.Title>Transaction saved</Toast.Title>
+            </Toast>,
+          )
+        }
+      >
+        Show a confirmation
+      </Button>
+      <Button
+        onClick={() =>
+          toast.show(
+            <Toast variant="success">
+              <Toast.Title>Transaction archived</Toast.Title>
+              <Toast.Action leadingVisual={Undo2}>Undo</Toast.Action>
+            </Toast>,
+          )
+        }
+      >
+        Show with undo
+      </Button>
+    </>
+  )
+}
 
 export function NotificationMessagingPage() {
   return (
@@ -154,9 +189,9 @@ export function NotificationMessagingPage() {
           />
           <DocsExample>
             <Banner variant="success">
-              <Banner.Title as="h3">Offer received</Banner.Title>
+              <Banner.Title as="h3">3 transactions imported</Banner.Title>
               <Banner.Description>
-                Nubank sent an offer. You have until Friday to reply.
+                They are in your list now, under today’s date.
               </Banner.Description>
             </Banner>
           </DocsExample>
@@ -170,6 +205,10 @@ export function NotificationMessagingPage() {
             top of the page, or of the section it is about. Use the Banner component.
           </p>
         </DocsSubsection>
+        <p>
+          When a whole area has nothing to show, it is not a message: use a Blankslate. See{' '}
+          <Link to="/patterns/empty-states">Empty states</Link>.
+        </p>
         <DocsSubsection id="inline-message" title="Inline message">
           <p>
             One short line, next to the action or the field it is about. It is the lightest message, and the closest to the
@@ -177,7 +216,7 @@ export function NotificationMessagingPage() {
           </p>
           <DocsExample>
             <InlineMessage variant="info">Only you can see this note.</InlineMessage>
-            <InlineMessage variant="success">Application created.</InlineMessage>
+            <InlineMessage variant="success">Account created.</InlineMessage>
             <InlineMessage variant="warning">This changes data that is already published.</InlineMessage>
             <InlineMessage variant="critical">Enter a valid email, like name@example.com.</InlineMessage>
           </DocsExample>
@@ -190,9 +229,16 @@ export function NotificationMessagingPage() {
           </p>
           <DocsExample>
             <Toast variant="success">
-              <Toast.Title>Application archived</Toast.Title>
+              <Toast.Title>Transaction archived</Toast.Title>
               <Toast.Action leadingVisual={Undo2}>Undo</Toast.Action>
             </Toast>
+          </DocsExample>
+          <p>
+            Try them: toasts stack in the corner, pause when the pointer is over them, and the keyboard reaches them with F8.
+            See the <Link to="/components/toast">Toast</Link> component for the rest.
+          </p>
+          <DocsExample layout="row">
+            <ToastDemo />
           </DocsExample>
         </DocsSubsection>
       </DocsSection>
@@ -313,7 +359,7 @@ export function NotificationMessagingPage() {
                   children: [
                     { kind: 'field', label: 'Title' },
                     { kind: 'bar', label: 'Create' },
-                    { kind: 'message', label: 'Application created' },
+                    { kind: 'message', label: 'Account created' },
                   ],
                 },
               ]}
@@ -326,7 +372,7 @@ export function NotificationMessagingPage() {
                 {
                   kind: 'content',
                   children: [
-                    { kind: 'alert', label: 'Application created' },
+                    { kind: 'alert', label: 'Account created' },
                     { kind: 'field', label: 'Title' },
                     { kind: 'bar', label: 'Create' },
                   ],
@@ -387,7 +433,7 @@ export function NotificationMessagingPage() {
           <ul>
             <li>Short, direct sentences. A title has no period at the end.</li>
             <li>An error says how to fix it: "Enter a valid email", not "Invalid input".</li>
-            <li>A button says what it does, with a verb: "Save job", not "OK".</li>
+            <li>A button says what it does, with a verb: "Save budget", not "OK".</li>
           </ul>
         </DocsSubsection>
       </DocsSection>

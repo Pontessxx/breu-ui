@@ -1,0 +1,24 @@
+@use 'breu';
+
+.dnc-page {
+  &__amounts {
+    @include breu.tnum;
+
+    display: grid;
+    gap: breu.space(2xs);
+    min-width: 8rem;
+    margin: 0;
+    padding: 0;
+    color: breu.color(text);
+    font-size: var(--font-size-md);
+    list-style: none;
+
+    &--end {
+      text-align: end;
+    }
+
+    &--proportional {
+      font-variant-numeric: proportional-nums;
+    }
+  }
+}

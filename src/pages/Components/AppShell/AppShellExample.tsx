@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { ArrowLeftRight, Bell, LayoutDashboard, PiggyBank, Plus, Settings, User, Wallet } from 'lucide-react'
 import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { Container } from '../../../components/atoms/Container/Container.tsx'
 import { Stack } from '../../../components/atoms/Stack/Stack.tsx'
+import { SearchField } from '../../../components/molecules/SearchField/SearchField.tsx'
 import { StatCard } from '../../../components/molecules/StatCard/StatCard.tsx'
 import { PageHeader } from '../../../components/organisms/PageHeader/PageHeader.tsx'
 import { AppShell } from '../../../components/templates/AppShell/AppShell.tsx'
@@ -10,12 +12,16 @@ import { AppShell } from '../../../components/templates/AppShell/AppShell.tsx'
 /** Um app inteiro, só com componentes do Breu. Também é a página que os exemplos da documentação mostram. */
 export function AppShellExample() {
   const base = '/examples/appshell'
+  const [query, setQuery] = useState('')
   return (
     <AppShell>
       <AppShell.Header>
         <Wallet aria-hidden="true" />
         <strong>Finances</strong>
-        <span style={{ marginLeft: 'auto' }}>
+        <AppShell.Search label="Search transactions">
+          <SearchField label="Search transactions" placeholder="Search transactions" value={query} onChange={setQuery} />
+        </AppShell.Search>
+        <span style={{ marginInlineStart: 'auto' }}>
           <IconButton icon={Bell} variant="ghost" aria-label="Notifications" />
         </span>
       </AppShell.Header>

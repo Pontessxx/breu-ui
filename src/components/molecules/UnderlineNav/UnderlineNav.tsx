@@ -1,10 +1,11 @@
 import { Ellipsis, type LucideIcon } from 'lucide-react'
-import { Children, isValidElement, useLayoutEffect, useRef, useState } from 'react'
+import { isValidElement, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 import { matchPath, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { ActionList } from '../ActionList/ActionList.tsx'
-import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+import { flattenChildren } from '../../../utils/children.ts'
 import './UnderlineNav.scss'
 
 type ItemProps = {
@@ -58,7 +59,7 @@ type ItemElement = ReactElement<ItemProps>
 
 /** Vistas relacionadas, em linha, com um traço sob a atual. Os itens que não cabem vão para um menu "…". */
 export function UnderlineNav({ 'aria-label': label, children }: UnderlineNavProps) {
-  const items = Children.toArray(children).filter(isValidElement) as ItemElement[]
+  const items = flattenChildren(children).filter(isValidElement) as ItemElement[]
   const list = useRef<HTMLUListElement>(null)
   const [hidden, setHidden] = useState(0)
   const [check, setCheck] = useState(0)

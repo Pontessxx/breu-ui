@@ -1,4 +1,7 @@
 @use 'breu';
+@use 'sizes';
+
+@include sizes.sizes('avatar');
 
 .avatar {
   display: inline-grid;
@@ -15,6 +18,11 @@
   line-height: 1;
   object-fit: cover;
   vertical-align: middle;
+
+  // Um anel por fora, da cor da página (ou de `--avatar-ring`), sem mudar o tamanho nem a posição.
+  &--border {
+    outline: 0.125rem solid var(--avatar-ring, #{breu.color(bg)});
+  }
 
   &--square {
     // Empresas e times são neutros, como o quadrado de logo do DS; o teal fica para pessoas.

@@ -14,3 +14,15 @@ export const scenarios = [
   { slug: 'search', title: 'Search', summary: 'Find things that match some criteria.' },
   { slug: 'view', title: 'View', summary: 'Show or examine content in a format or perspective.' },
 ] as const
+
+/** UI patterns que os cenários citam, pelo fim da rota em /patterns/. */
+export const patterns = {
+  'dates-numbers-currency': 'Dates, numbers and currency',
+  'empty-states': 'Empty states',
+  'errors-and-degraded-states': 'Errors and degraded states',
+  forms: 'Forms',
+  loading: 'Loading',
+  'notification-messaging': 'Notification messaging',
+  saving: 'Saving',
+  'tables-and-lists': 'Tables and lists',
+} as const

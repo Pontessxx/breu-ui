@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { GitBranch } from 'lucide-react'
+import { Tag } from 'lucide-react'
 import { useState } from 'react'
 import { Autocomplete, type AutocompleteItem } from './Autocomplete.tsx'
 
-const branches: AutocompleteItem[] = ['autocomplete-tests', 'a11y-improvements', 'main', 'release'].map((name) => ({ id: name, text: name }))
+const categories: AutocompleteItem[] = ['Housing', 'Food', 'Transport', 'Leisure'].map((name) => ({ id: name, text: name }))
 
 const meta = {
   title: 'Molecules/Autocomplete',
@@ -19,11 +19,11 @@ function SingleExample() {
   const [selected, setSelected] = useState<string[]>([])
   return (
     <Autocomplete>
-      <Autocomplete.Input aria-label="Branch" placeholder="Find a branch" />
+      <Autocomplete.Input aria-label="Category" placeholder="Find a category" />
       <Autocomplete.Overlay>
         <Autocomplete.Menu
-          aria-label="Branches"
-          items={branches}
+          aria-label="Categories"
+          items={categories}
           selectedItemIds={selected}
           onSelectedChange={(item) => setSelected([(item as AutocompleteItem).id])}
         />
@@ -38,12 +38,12 @@ function MultipleExample() {
   const [selected, setSelected] = useState<string[]>(['main'])
   return (
     <Autocomplete>
-      <Autocomplete.Input aria-label="Branches" placeholder="Find branches" />
+      <Autocomplete.Input aria-label="Categories" placeholder="Find categories" />
       <Autocomplete.Overlay>
         <Autocomplete.Menu
-          aria-label="Branches"
+          aria-label="Categories"
           selectionVariant="multiple"
-          items={branches}
+          items={categories}
           selectedItemIds={selected}
           onSelectedChange={(items) => setSelected((items as AutocompleteItem[]).map((item) => item.id))}
         />
@@ -59,16 +59,16 @@ function TokensExample() {
   return (
     <Autocomplete>
       <Autocomplete.Input
-        aria-label="Branches"
-        placeholder="Find branches"
-        tokens={branches.filter((item) => selected.includes(item.id))}
+        aria-label="Categories"
+        placeholder="Find categories"
+        tokens={categories.filter((item) => selected.includes(item.id))}
         onTokenRemove={(id) => setSelected((ids) => ids.filter((value) => value !== id))}
       />
       <Autocomplete.Overlay>
         <Autocomplete.Menu
-          aria-label="Branches"
+          aria-label="Categories"
           selectionVariant="multiple"
-          items={branches}
+          items={categories}
           selectedItemIds={selected}
           onSelectedChange={(items) => setSelected((items as AutocompleteItem[]).map((item) => item.id))}
         />
@@ -80,16 +80,16 @@ function TokensExample() {
 export const MultiSelectWithTokens: Story = { render: () => <TokensExample /> }
 
 function AddNewExample() {
-  const [items, setItems] = useState(branches)
-  const [value, setValue] = useState('my-new-branch')
+  const [items, setItems] = useState(categories)
+  const [value, setValue] = useState('Pets')
   const query = value.trim()
   const canAdd = query !== '' && !items.some((item) => item.text.toLowerCase() === query.toLowerCase())
   return (
     <Autocomplete>
-      <Autocomplete.Input aria-label="Branch" value={value} onChange={(event) => setValue(event.target.value)} />
+      <Autocomplete.Input aria-label="Category" value={value} onChange={(event) => setValue(event.target.value)} />
       <Autocomplete.Overlay>
         <Autocomplete.Menu
-          aria-label="Branches"
+          aria-label="Categories"
           items={items}
           selectedItemIds={[]}
           addNewItem={canAdd ? { id: query, text: `Add “${query}”`, handleAddItem: (item) => setItems([...items, { id: item.id, text: item.id }]) } : undefined}
@@ -105,9 +105,9 @@ export const AddNewItem: Story = { render: () => <AddNewExample /> }
 export const Loading: Story = {
   render: () => (
     <Autocomplete>
-      <Autocomplete.Input aria-label="Branch" defaultValue="rel" />
+      <Autocomplete.Input aria-label="Category" defaultValue="rel" />
       <Autocomplete.Overlay>
-        <Autocomplete.Menu aria-label="Branches" items={[]} selectedItemIds={[]} loading />
+        <Autocomplete.Menu aria-label="Categories" items={[]} selectedItemIds={[]} loading />
       </Autocomplete.Overlay>
     </Autocomplete>
   ),
@@ -116,11 +116,11 @@ export const Loading: Story = {
 export const WithLeadingVisuals: Story = {
   render: () => (
     <Autocomplete>
-      <Autocomplete.Input aria-label="Branch" placeholder="Find a branch" />
+      <Autocomplete.Input aria-label="Category" placeholder="Find a category" />
       <Autocomplete.Overlay>
         <Autocomplete.Menu
-          aria-label="Branches"
-          items={branches.map((item) => ({ ...item, leadingVisual: GitBranch }))}
+          aria-label="Categories"
+          items={categories.map((item) => ({ ...item, leadingVisual: Tag }))}
           selectedItemIds={['main']}
         />
       </Autocomplete.Overlay>

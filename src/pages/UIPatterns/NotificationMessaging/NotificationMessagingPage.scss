@@ -6,7 +6,8 @@
     flex: 1 1 18rem;
     flex-direction: column;
     gap: breu.space(sm);
-    max-width: 26rem;
+    min-width: 0;
+    max-width: min(26rem, 100%);
   }
 
   &__caption {

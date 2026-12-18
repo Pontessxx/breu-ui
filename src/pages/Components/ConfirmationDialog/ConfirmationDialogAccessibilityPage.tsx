@@ -43,7 +43,7 @@ export function ConfirmationDialogAccessibilityPage() {
 
       <DocsSection id="implementation-requirements" title="Implementation requirements">
         <ul>
-          <li><b>A clear title that names the action.</b> “Delete repository?”, not “Are you sure?”.</li>
+          <li><b>A clear title that names the action.</b> “Delete account?”, not “Are you sure?”.</li>
           <li><b>Labels for the buttons that say the action.</b> Avoid OK, Yes and No when you can.</li>
           <li><b>Use {c('danger')}</b> for what destroys or cannot be undone.</li>
           <li><b>Put the context in the text.</b> “Delete 5 selected items?” and a text that says the files will be deleted for good.</li>

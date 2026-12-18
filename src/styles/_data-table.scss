@@ -48,3 +48,67 @@
     border-bottom: 0;
   }
 }
+
+// Em pouco espaço, cada linha vira um card: a primeira célula dá o nome e abre o card, e as outras trazem o título da
+// coluna (`data-label`) em cima do valor. Evita a barra de rolagem na horizontal. A moldura vira um container.
+@mixin stack($breakpoint: 40rem) {
+  container-type: inline-size;
+
+  @container (max-width: #{$breakpoint}) {
+    table,
+    tbody {
+      display: block;
+    }
+
+    // Os títulos ficam fora da vista: cada valor traz o seu.
+    thead {
+      position: absolute;
+      width: var(--line-width);
+      height: var(--line-width);
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: breu.space(sm) breu.space(md);
+      padding: breu.space(md);
+      border-bottom: var(--line-width) solid breu.color(border);
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    td {
+      display: block;
+      height: auto;
+      padding: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+
+      // Num card, o nome de um token pode quebrar: a linha tem menos de 40rem.
+      &:has(code),
+      code {
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+
+      &:first-child {
+        grid-column: 1 / -1;
+      }
+
+      &[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-block-end: breu.space(2xs);
+        color: breu.color(text-muted);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-xs);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+    }
+  }
+}
