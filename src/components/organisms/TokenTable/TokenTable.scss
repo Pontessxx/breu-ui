@@ -3,6 +3,7 @@
 
 .token-table {
   @include data-table.frame;
+  @include data-table.stack;
 
   tbody tr:hover td:not([data-theme]) {
     background: breu.color(bg-hover);
@@ -57,5 +58,19 @@
     font-size: var(--font-size-md);
     vertical-align: middle;
     white-space: nowrap; // um valor nunca quebra de linha
+  }
+}
+
+// Em card, a célula de cada tema continua pintada com o fundo do tema, agora como uma caixa.
+@container (max-width: 40rem) {
+  .token-table td.token-table__cell--themed {
+    padding: breu.space(sm);
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(md);
+  }
+
+  // Um valor longo, como rgba(0, 0, 0, 0.7), quebra nos espaços em vez de passar da caixa.
+  .token-table__value {
+    white-space: normal;
   }
 }

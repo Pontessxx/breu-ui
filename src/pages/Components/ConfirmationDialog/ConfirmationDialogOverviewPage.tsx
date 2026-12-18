@@ -3,6 +3,7 @@ import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
 import { ConfirmationDialog, type ConfirmationDialogProps } from '../../../components/molecules/ConfirmationDialog/ConfirmationDialog.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { useConfirm } from '../../../components/molecules/ConfirmationDialog/useConfirm.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
@@ -173,7 +174,7 @@ export function ConfirmationDialogOverviewPage() {
           <p>
             The {c('useConfirm')} hook asks and waits: it returns a function that opens the dialog, and answers with{' '}
             {c('true')} if the person confirmed, and {c('false')} if not. You do not keep an {c('open')} state, and the
-            code reads in order. Focus goes back to what had it when you asked.
+            code reads in order. Focus goes back to what had it when you asked. See <Link inline to="/hooks/useConfirm">useConfirm</Link>.
           </p>
           <CodeExample
             imports={[REACT, HOOK, BUTTON]}

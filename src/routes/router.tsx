@@ -35,6 +35,16 @@ import { EditPage } from '../pages/ScenarioPatterns/Edit/EditPage.tsx'
 import { FilterPage } from '../pages/ScenarioPatterns/Filter/FilterPage.tsx'
 import { SearchPage } from '../pages/ScenarioPatterns/Search/SearchPage.tsx'
 import { ViewPage } from '../pages/ScenarioPatterns/View/ViewPage.tsx'
+import { HooksPage } from '../pages/Hooks/Overview/HooksPage.tsx'
+import { UseClickOutsidePage } from '../pages/Hooks/UseClickOutside/UseClickOutsidePage.tsx'
+import { UseConfirmPage } from '../pages/Hooks/UseConfirm/UseConfirmPage.tsx'
+import { UseFocusTrapPage } from '../pages/Hooks/UseFocusTrap/UseFocusTrapPage.tsx'
+import { UseMediaQueryPage } from '../pages/Hooks/UseMediaQuery/UseMediaQueryPage.tsx'
+import { UseOnEscapePressPage } from '../pages/Hooks/UseOnEscapePress/UseOnEscapePressPage.tsx'
+import { UseResizeObserverPage } from '../pages/Hooks/UseResizeObserver/UseResizeObserverPage.tsx'
+import { UseSafeTimeoutPage } from '../pages/Hooks/UseSafeTimeout/UseSafeTimeoutPage.tsx'
+import { UseThemePage } from '../pages/Hooks/UseTheme/UseThemePage.tsx'
+import { UseToastPage } from '../pages/Hooks/UseToast/UseToastPage.tsx'
 import { ComponentsPage } from '../pages/Components/Overview/ComponentsPage.tsx'
 import { ActionBarOverviewPage } from '../pages/Components/ActionBar/ActionBarOverviewPage.tsx'
 import { ActionBarGuidelinesPage } from '../pages/Components/ActionBar/ActionBarGuidelinesPage.tsx'
@@ -229,6 +239,16 @@ export const router = createBrowserRouter([
       { path: '/primitives/size', element: <SizePage /> },
       { path: '/primitives/typography', element: <TypographyPage /> },
       { path: '/primitives/token-names', element: <TokenNamesPage /> },
+      { path: '/hooks', element: <HooksPage /> },
+      { path: '/hooks/useClickOutside', element: <UseClickOutsidePage /> },
+      { path: '/hooks/useConfirm', element: <UseConfirmPage /> },
+      { path: '/hooks/useFocusTrap', element: <UseFocusTrapPage /> },
+      { path: '/hooks/useMediaQuery', element: <UseMediaQueryPage /> },
+      { path: '/hooks/useOnEscapePress', element: <UseOnEscapePressPage /> },
+      { path: '/hooks/useResizeObserver', element: <UseResizeObserverPage /> },
+      { path: '/hooks/useSafeTimeout', element: <UseSafeTimeoutPage /> },
+      { path: '/hooks/useTheme', element: <UseThemePage /> },
+      { path: '/hooks/useToast', element: <UseToastPage /> },
       { path: '/scenario-patterns', element: <ScenarioPatternsPage /> },
       { path: '/scenario-patterns/copy', element: <CopyPage /> },
       { path: '/scenario-patterns/create', element: <CreatePage /> },

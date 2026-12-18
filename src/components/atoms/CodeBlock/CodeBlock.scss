@@ -25,7 +25,9 @@
   &__pre {
     margin: 0;
     padding: breu.space(md);
-    overflow-x: auto;
+    // Linha longa quebra em vez de abrir uma barra de rolagem na horizontal. A indentação é mantida.
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     color: breu.color(text);
     font-family: var(--font-mono);
     font-size: var(--font-size-md);

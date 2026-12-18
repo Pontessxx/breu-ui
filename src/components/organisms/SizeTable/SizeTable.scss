@@ -3,6 +3,7 @@
 
 .size-table {
   @include data-table.frame;
+  @include data-table.stack;
 
   tbody tr {
     transition: background breu.$duration-fast breu.$ease;

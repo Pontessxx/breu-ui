@@ -71,35 +71,35 @@ export function SizeTable({ rows, source = true }: SizeTableProps) {
 
   return (
     <div className="size-table">
-      <table>
-        <thead>
-          <tr>
-            {hasProperty && <th scope="col">Property</th>}
-            {hasPreview && <th scope="col">Sample</th>}
-            <th scope="col">CSS variable</th>
-            <th scope="col">Output value</th>
-            {source && <th scope="col">Source value</th>}
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            {hasProperty && <th scope="col" role="columnheader">Property</th>}
+            {hasPreview && <th scope="col" role="columnheader">Sample</th>}
+            <th scope="col" role="columnheader">CSS variable</th>
+            <th scope="col" role="columnheader">Output value</th>
+            {source && <th scope="col" role="columnheader">Source value</th>}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map(({ name, preview, property, sample }) => {
             const { output, source: declared } = values[name]
             return (
-              <tr key={name}>
-                {hasProperty && <td>{property}</td>}
+              <tr key={name} role="row">
+                {hasProperty && <td role="cell" data-label="Property">{property}</td>}
                 {hasPreview && (
-                  <td className="size-table__sample">
+                  <td className="size-table__sample" role="cell" data-label="Sample">
                     <Preview name={name} kind={preview} text={sample} />
                   </td>
                 )}
-                <td>
+                <td role="cell" data-label="CSS variable">
                   <span className="size-table__name">
                     <Code size="md">{name}</Code>
                     <CopyButton value={name} />
                   </span>
                 </td>
-                <td className="size-table__value">{output}</td>
-                {source && <td className="size-table__value">{declared}</td>}
+                <td className="size-table__value" role="cell" data-label="Output value">{output}</td>
+                {source && <td className="size-table__value" role="cell" data-label="Source value">{declared}</td>}
               </tr>
             )
           })}

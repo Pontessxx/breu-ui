@@ -65,7 +65,6 @@
     width: 100%;
     // Altura mínima, não fixa: se o texto quebrar, o item cresce junto.
     min-height: breu.control(md);
-    white-space: nowrap;
     padding: breu.space(2xs) breu.space(xs);
     border: 0;
     border-radius: breu.radius(md);

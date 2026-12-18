@@ -24,21 +24,21 @@ export function ContrastTable({ tokens, against, required }: ContrastTableProps)
 
   return (
     <div className="contrast-table">
-      <table className="contrast-table__table">
-        <thead>
-          <tr>
-            <th scope="col">CSS variable</th>
+      <table className="contrast-table__table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">CSS variable</th>
             {themes.map((theme) => (
-              <th key={theme.id} scope="col">
+              <th key={theme.id} scope="col" role="columnheader">
                 {theme.label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {tokens.map((token) => (
-            <tr key={token}>
-              <td>
+            <tr key={token} role="row">
+              <td role="cell">
                 <Code size="md">{token}</Code>
               </td>
               {themes.map((theme) => {
@@ -46,7 +46,7 @@ export function ContrastTable({ tokens, against, required }: ContrastTableProps)
                 const passes = ratio !== null && ratio >= required
                 const Icon = passes ? Check : TriangleAlert
                 return (
-                  <td key={theme.id} data-theme={theme.id} className="contrast-table__cell">
+                  <td key={theme.id} data-theme={theme.id} data-label={theme.label} role="cell" className="contrast-table__cell">
                     <span className="contrast-table__swatch" style={{ background: `var(${token})` }} aria-hidden="true" />
                     <span className="contrast-table__ratio">{ratio === null ? '–' : `${ratio.toFixed(2)}:1`}</span>
                     <span className={`contrast-table__status contrast-table__status--${passes ? 'pass' : 'fail'}`}>

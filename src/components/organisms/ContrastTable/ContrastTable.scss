@@ -3,6 +3,7 @@
 
 .contrast-table {
   @include data-table.frame;
+  @include data-table.stack;
 
   // Cada célula pinta o fundo do tema dela: o contraste é medido contra ele.
   &__cell {
@@ -45,5 +46,15 @@
   &__icon {
     width: breu.icon(sm);
     height: breu.icon(sm);
+  }
+}
+
+// Em card, a célula de cada tema continua pintada com o fundo do tema, agora como uma caixa.
+@container (max-width: 40rem) {
+  .contrast-table td.contrast-table__cell {
+    padding: breu.space(sm);
+    border: var(--line-width) solid breu.color(border);
+    border-radius: breu.radius(md);
+    white-space: normal;
   }
 }

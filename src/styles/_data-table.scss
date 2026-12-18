@@ -37,11 +37,11 @@
     overflow-wrap: anywhere;
   }
 
-  // Nome de token nunca quebra: a célula que tem um fica numa linha só.
-  td:has(code),
+  // Código em célula quebra nos espaços e nos hifens, como o resto do texto, mas nunca no meio de uma palavra:
+  // `onOutside` fica inteiro. Assim a tabela se ajusta à largura e não rola.
   code {
     overflow-wrap: normal;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   tbody tr:last-child td {
@@ -88,18 +88,11 @@
       border: 0;
       overflow-wrap: anywhere;
 
-      // Num card, o nome de um token pode quebrar: a linha tem menos de 40rem.
-      &:has(code),
-      code {
-        overflow-wrap: anywhere;
-        white-space: normal;
-      }
-
       &:first-child {
         grid-column: 1 / -1;
       }
 
-      &[data-label]::before {
+      &:not(:first-child)[data-label]::before {
         content: attr(data-label);
         display: block;
         margin-block-end: breu.space(2xs);

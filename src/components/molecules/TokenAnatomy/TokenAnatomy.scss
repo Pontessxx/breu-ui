@@ -2,8 +2,9 @@
 
 .token-anatomy {
   display: flex;
+  flex-wrap: wrap; // em pouca largura, as partes do nome descem para a linha de baixo, sem barra de rolagem
   align-items: flex-start;
-  overflow-x: auto;
+  row-gap: breu.space(md);
   padding: breu.space(lg);
   border: var(--line-width) solid breu.color(border);
   border-radius: breu.radius(md);

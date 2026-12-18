@@ -36,17 +36,17 @@ export function TokenTable({ rows, themes = true }: TokenTableProps) {
 
   return (
     <div className="token-table">
-      <table className="token-table__table">
-        <thead>
-          <tr>
-            <th scope="col">CSS variable</th>
-            {themes ? themeNames.map((theme) => <th key={theme.id} scope="col">{theme.label}</th>) : <th scope="col">Value</th>}
+      <table className="token-table__table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">CSS variable</th>
+            {themes ? themeNames.map((theme) => <th key={theme.id} scope="col" role="columnheader">{theme.label}</th>) : <th scope="col" role="columnheader">Value</th>}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map(({ name, sample = 'swatch' }) => (
-            <tr key={name}>
-              <td>
+            <tr key={name} role="row">
+              <td role="cell">
                 <span className="token-table__name">
                   <Code size="md">{name}</Code>
                   <CopyButton value={name} />
@@ -55,13 +55,13 @@ export function TokenTable({ rows, themes = true }: TokenTableProps) {
               {themes ? (
                 // Cada célula usa o data-theme dela: fundo e amostra aparecem como no tema.
                 themeNames.map((theme) => (
-                  <td key={theme.id} data-theme={theme.id} className="token-table__cell token-table__cell--themed">
+                  <td key={theme.id} data-theme={theme.id} data-label={theme.label} role="cell" className="token-table__cell token-table__cell--themed">
                     <Sample name={name} kind={sample} />
                     <span className="token-table__value">{values[theme.id][name]}</span>
                   </td>
                 ))
               ) : (
-                <td className="token-table__cell">
+                <td className="token-table__cell" data-label="Value" role="cell">
                   <Sample name={name} kind={sample} />
                   <span className="token-table__value">{values.light[name]}</span>
                 </td>

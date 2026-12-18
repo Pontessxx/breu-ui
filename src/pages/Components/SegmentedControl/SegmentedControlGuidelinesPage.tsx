@@ -50,6 +50,7 @@ export function SegmentedControlGuidelinesPage() {
             which segment is chosen.
           </p>
           <DoDont
+            wide
             do="An icon on every segment."
             dont="An icon on only some of them."
             doSample={

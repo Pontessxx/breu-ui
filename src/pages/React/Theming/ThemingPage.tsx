@@ -1,5 +1,6 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { CodeBlock } from '../../../components/atoms/CodeBlock/CodeBlock.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
@@ -55,10 +56,12 @@ function toggle() {
           <p>
             Some things, like a chart drawn on a canvas, cannot use a CSS variable. Read the mode, and listen for changes.
           </p>
-          <CodeBlock title="useTheme.ts">{`import { useSyncExternalStore } from 'react'
-import { getTheme, subscribeTheme } from './theme/theme.ts'
+          <CodeBlock title="ModeLabel.tsx">{`import { useTheme } from './theme/useTheme.ts'
 
-export const useTheme = () => useSyncExternalStore(subscribeTheme, getTheme)`}</CodeBlock>
+const theme = useTheme() // 'light' or 'dark'`}</CodeBlock>
+          <p>
+            See <Link inline to="/hooks/useTheme">useTheme</Link>.
+          </p>
         </DocsSubsection>
       </DocsSection>
 

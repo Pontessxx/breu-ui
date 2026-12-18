@@ -1,6 +1,7 @@
 import { Undo2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
+import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
@@ -220,7 +221,7 @@ export function ToastOverviewPage() {
         <DocsSubsection id="setup" title="Setup">
           <p>
             Put one {c('ToastProvider')} near the root. Then {c('useToast')} gives you {c('show')}, {c('update')} and{' '}
-            {c('dismiss')}.
+            {c('dismiss')}. See <Link inline to="/hooks/useToast">useToast</Link>.
           </p>
           <CodeExample imports={[PROVIDER, HOOK, IMPORT]} name="SaveButton" code={`const toast = useToast()
 

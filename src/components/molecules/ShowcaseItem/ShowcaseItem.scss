@@ -9,6 +9,10 @@
   min-width: 0;
   margin: 0;
 
+  &--wide {
+    flex-basis: 20rem;
+  }
+
   &__tag {
     padding: 0 breu.space(xs);
     border-radius: breu.radius(sm);

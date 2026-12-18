@@ -10,12 +10,14 @@ type ShowcaseItemProps = {
   caption?: string
   /** O exemplo. Sem ele, a etiqueta e a legenda bastam. */
   children?: ReactNode
+  /** Para exemplos largos, como um controle com três segmentos com ícone: pede mais largura antes de dividir a linha. */
+  wide?: boolean
 }
 
 /** Um exemplo com uma etiqueta em cima, para vitrines de componentes. */
-export function ShowcaseItem({ title, tone, caption, children }: ShowcaseItemProps) {
+export function ShowcaseItem({ title, tone, caption, children, wide = false }: ShowcaseItemProps) {
   return (
-    <figure className="showcase-item">
+    <figure className={`showcase-item${wide ? ' showcase-item--wide' : ''}`}>
       <figcaption className={`showcase-item__tag${tone ? ` showcase-item__tag--${tone}` : ''}`}>{title}</figcaption>
       {children && <div className="showcase-item__body">{children}</div>}
       {caption && <p className="showcase-item__caption">{caption}</p>}

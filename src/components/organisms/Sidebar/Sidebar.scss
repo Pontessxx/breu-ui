@@ -8,6 +8,7 @@
   height: calc(100svh - var(--docs-header-height, 3.5rem));
   flex-shrink: 0;
   padding: breu.space(lg) breu.space(md);
+  overflow-x: hidden; // um título longo quebra de linha, em vez de abrir uma barra na horizontal
   overflow-y: auto;
   border-right: var(--line-width) solid breu.color(border);
   background: breu.color(bg);

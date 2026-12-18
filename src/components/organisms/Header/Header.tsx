@@ -16,6 +16,7 @@ export function Header() {
           <UnderlineNav.Item to="/components" end={false}>Components</UnderlineNav.Item>
           <UnderlineNav.Item to="/patterns" end={false}>UI Patterns</UnderlineNav.Item>
           <UnderlineNav.Item to="/scenario-patterns" end={false}>Scenario Patterns</UnderlineNav.Item>
+          <UnderlineNav.Item to="/hooks" end={false}>Hooks</UnderlineNav.Item>
         </UnderlineNav>
       </div>
       <div className="header__actions">

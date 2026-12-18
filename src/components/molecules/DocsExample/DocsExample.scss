@@ -21,4 +21,11 @@
   &--narrow {
     max-width: 15rem;
   }
+
+  // Muitos exemplos empilham seus itens num `display: grid` escrito em linha, sem colunas. A coluna implícita cresce
+  // com o conteúdo e passa da largura do exemplo, o que abre uma barra de rolagem na horizontal na página.
+  // Com `minmax(0, 1fr)`, ela nunca passa. Quem define `grid-template-columns` em linha continua valendo.
+  > div[style*='display: grid'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

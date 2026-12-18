@@ -89,6 +89,21 @@ export const navigation: NavSection[] = [
       { label: 'View', to: '/scenario-patterns/view' },
     ],
   },
+  {
+    title: 'Hooks',
+    to: '/hooks',
+    items: [
+      { label: 'useClickOutside', to: '/hooks/useClickOutside' },
+      { label: 'useConfirm', to: '/hooks/useConfirm' },
+      { label: 'useFocusTrap', to: '/hooks/useFocusTrap' },
+      { label: 'useMediaQuery', to: '/hooks/useMediaQuery' },
+      { label: 'useOnEscapePress', to: '/hooks/useOnEscapePress' },
+      { label: 'useResizeObserver', to: '/hooks/useResizeObserver' },
+      { label: 'useSafeTimeout', to: '/hooks/useSafeTimeout' },
+      { label: 'useTheme', to: '/hooks/useTheme' },
+      { label: 'useToast', to: '/hooks/useToast' },
+    ],
+  },
 ]
 
 /** Nomes que levam até a página: seção ou grupo, e o item. */
