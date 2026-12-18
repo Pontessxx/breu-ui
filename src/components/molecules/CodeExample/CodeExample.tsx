@@ -1,5 +1,6 @@
-import { Check, ChevronsUpDown, Copy } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { Check, ChevronsUpDown, Copy, TriangleAlert } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { useCopyToClipboard } from '../../../hooks/useCopyToClipboard.ts'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { DocsExample } from '../DocsExample/DocsExample.tsx'
 import { highlightLine } from './highlight.tsx'
@@ -43,13 +44,7 @@ export function CodeExample({ code, imports, name, setup, children, layout = 'ro
   const snippet = code.replace(/^\n|\n$/g, '').split('\n')
   const setupLines = setup ? setup.replace(/^\n|\n$/g, '').split('\n') : []
   const [expanded, setExpanded] = useState(false)
-  const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 1500)
-    return () => clearTimeout(timer)
-  }, [copied])
+  const { copy, copied, error } = useCopyToClipboard()
 
   // `imports` e `name` são obrigatórios no tipo; o `?? []` só evita quebrar a página se faltarem num uso antigo.
   const shown = expanded
@@ -63,14 +58,14 @@ export function CodeExample({ code, imports, name, setup, children, layout = 'ro
         <div className="code-example__toolbar">
           <Button
             size="sm"
-            leadingVisual={copied ? Check : Copy}
-            onClick={() => navigator.clipboard.writeText(shown.join('\n')).then(() => setCopied(true))}
+            leadingVisual={error ? TriangleAlert : copied ? Check : Copy}
+            onClick={() => void copy(shown.join('\n'))}
           >
-            {copied ? 'Copied' : 'Copy'}
+            {error ? 'Could not copy' : copied ? 'Copied' : 'Copy'}
           </Button>
           {/* O aviso fica sempre na página; só o texto muda. */}
           <span className="code-example__live" role="status">
-            {copied ? 'Code copied' : ''}
+            {error ? 'Could not copy the code' : copied ? 'Code copied' : ''}
           </span>
         </div>
         <pre className="code-example__pre" tabIndex={0}>

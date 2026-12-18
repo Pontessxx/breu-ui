@@ -1,5 +1,5 @@
-import { Check, Copy } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { Check, Copy, TriangleAlert } from 'lucide-react'
+import { useCopyToClipboard } from '../../../hooks/useCopyToClipboard.ts'
 import './CopyButton.scss'
 
 type CopyButtonProps = {
@@ -8,22 +8,16 @@ type CopyButtonProps = {
 }
 
 export function CopyButton({ value }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false)
+  const { copy, copied, error } = useCopyToClipboard()
 
-  useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 1500)
-    return () => clearTimeout(timer)
-  }, [copied])
-
-  const Icon = copied ? Check : Copy
+  const Icon = error ? TriangleAlert : copied ? Check : Copy
 
   return (
     <button
       type="button"
       className="copy-button"
-      aria-label={copied ? 'Copied' : `Copy ${value}`}
-      onClick={() => navigator.clipboard.writeText(value).then(() => setCopied(true))}
+      aria-label={error ? 'Could not copy' : copied ? 'Copied' : `Copy ${value}`}
+      onClick={() => void copy(value)}
     >
       <Icon className="copy-button__icon" aria-hidden="true" />
     </button>

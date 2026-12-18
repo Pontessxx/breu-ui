@@ -13,8 +13,37 @@
     }
   }
 
+  // Quatro colunas com o respiro de uma tabela de tokens gastam quase um terço da moldura só em margem lateral.
+  th,
+  td {
+    padding-inline: breu.space(md);
+  }
+
   td {
     font-size: var(--font-size-md);
     line-height: var(--line-height-md);
+  }
+
+  // O código de uma célula fica inteiro numa linha: `RefObject<HTMLElement | null>` não quebra nos espaços. Quem cede é a
+  // coluna da descrição. Se mesmo assim a tabela não cabe, o `DocsTable` marca com `data-wrap` os trechos que podem
+  // quebrar, do mais comprido para o menor, só até caber. No card, em pouco espaço, todo código pode quebrar.
+  td code {
+    white-space: nowrap;
+  }
+
+  td code[data-wrap] {
+    white-space: normal;
+  }
+
+  // Último recurso, para a página não rolar: uma palavra do texto, como `FormControl.Validation.`, pode ser partida. O
+  // código não: a moldura já o põe em `overflow-wrap: normal`.
+  &[data-wrap='break'] td {
+    overflow-wrap: anywhere;
+  }
+
+  @container (max-width: 40rem) {
+    td code {
+      white-space: normal;
+    }
   }
 }

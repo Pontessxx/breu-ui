@@ -1,0 +1,96 @@
+@use 'breu';
+
+.notification-badge {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+
+  // Só o ponto tem tamanho. Do `xs` ao `xl`, ele acompanha o de quem o leva.
+  $dots: (xs: 0.5rem, sm: 0.625rem, md: 0.75rem, lg: 0.875rem, xl: 1rem);
+
+  &__badge {
+    position: absolute;
+    z-index: 1;
+    display: inline-flex;
+    border-radius: breu.radius(full);
+    // O anel da cor da página separa o aviso do que está atrás, como no Avatar.
+    outline: 0.125rem solid var(--badge-ring, #{breu.color(bg)});
+
+    // Um pouco para fora do canto, com propriedades lógicas: vale também na leitura da direita para a esquerda.
+    &--top-end {
+      inset-block-start: calc(var(--badge-shift) * -1);
+      inset-inline-end: calc(var(--badge-shift) * -1);
+    }
+
+    &--bottom-end {
+      inset-block-end: calc(var(--badge-shift) * -1);
+      inset-inline-end: calc(var(--badge-shift) * -1);
+    }
+
+    &--count {
+      --badge-shift: 0.5rem;
+    }
+
+    &--dot {
+      --badge-shift: 0.125rem;
+    }
+
+    @each $name, $size in $dots {
+      &--size-#{$name} {
+        --badge-dot: #{$size};
+      }
+    }
+
+    &--animate {
+      animation: notification-badge-in var(--duration-base) var(--ease-enter);
+
+      @include breu.reduced-motion {
+        animation: none;
+      }
+    }
+  }
+
+  &__dot {
+    display: block;
+    width: var(--badge-dot);
+    height: var(--badge-dot);
+    border-radius: breu.radius(full);
+    background: breu.color(primary);
+  }
+
+  &__value {
+    display: inline-block;
+
+    &--pop {
+      animation: notification-badge-pop var(--duration-base) var(--ease-enter);
+
+      @include breu.reduced-motion {
+        animation: none;
+      }
+    }
+  }
+
+  // Lido só por leitores de tela. A região existe sempre: um texto que muda dentro dela é anunciado.
+  &__live {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    margin: calc(var(--line-width) * -1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@keyframes notification-badge-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes notification-badge-pop {
+  40% {
+    scale: 1.3;
+  }
+}

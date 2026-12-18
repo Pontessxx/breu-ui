@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react'
+import { hooks } from '../pages/Hooks/hooks.ts'
 import { documentedComponents } from '../pages/Components/components.ts'
 
 /**
@@ -92,17 +93,7 @@ export const navigation: NavSection[] = [
   {
     title: 'Hooks',
     to: '/hooks',
-    items: [
-      { label: 'useClickOutside', to: '/hooks/useClickOutside' },
-      { label: 'useConfirm', to: '/hooks/useConfirm' },
-      { label: 'useFocusTrap', to: '/hooks/useFocusTrap' },
-      { label: 'useMediaQuery', to: '/hooks/useMediaQuery' },
-      { label: 'useOnEscapePress', to: '/hooks/useOnEscapePress' },
-      { label: 'useResizeObserver', to: '/hooks/useResizeObserver' },
-      { label: 'useSafeTimeout', to: '/hooks/useSafeTimeout' },
-      { label: 'useTheme', to: '/hooks/useTheme' },
-      { label: 'useToast', to: '/hooks/useToast' },
-    ],
+    items: hooks.map(({ name }) => ({ label: name, to: `/hooks/${name}` })),
   },
 ]
 

@@ -39,6 +39,7 @@ export function ComponentStatusPage() {
             [c('CounterLabel'), 'A count beside a navigation item or a button'],
             [c('Label'), 'A category or a status'],
             [c('LabelGroup'), 'Related labels, hiding what does not fit'],
+            [c('NotificationBadge'), 'A count or a dot on the corner of something, to say there is news'],
             [c('PageHeader'), 'The top of a page: title, context and actions'],
             [c('AppShell'), 'The frame of an app: header, navigation and content'],
             [c('SplitPageLayout'), 'A side pane next to the content of a page'],

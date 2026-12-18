@@ -77,6 +77,7 @@ export const componentGroups: ComponentGroup[] = [
       entry('AvatarStack', 'Several avatars in little space.', 'Experimental', true),
       entry('CounterLabel', 'A count beside a navigation item or a button.', 'Experimental', true),
       entry('Label', 'A category or a status.', 'Experimental', true),
+      entry('NotificationBadge', 'A count or a dot on the corner of something, to say there is news.', 'Experimental', true),
       entry('LabelGroup', 'Related labels, hiding what does not fit.', 'Experimental', true),
       entry('Token', 'A compact representation of an object, like a label or a chosen value.', 'Experimental', true),
     ],

@@ -57,6 +57,7 @@ const setups: Record<string, Setup> = {
   counterlabel: { story: 'InContext' },
   label: { story: 'Variants' },
   labelgroup: { story: 'Truncated' },
+  notificationbadge: { story: 'Cover' },
   pageheader: { story: 'Default' },
   splitpagelayout: { story: 'Cover' },
   stack: { story: 'Default' },

@@ -38,6 +38,19 @@ import { ViewPage } from '../pages/ScenarioPatterns/View/ViewPage.tsx'
 import { HooksPage } from '../pages/Hooks/Overview/HooksPage.tsx'
 import { UseClickOutsidePage } from '../pages/Hooks/UseClickOutside/UseClickOutsidePage.tsx'
 import { UseConfirmPage } from '../pages/Hooks/UseConfirm/UseConfirmPage.tsx'
+import { UseDisclosurePage } from '../pages/Hooks/UseDisclosure/UseDisclosurePage.tsx'
+import { UseCopyToClipboardPage } from '../pages/Hooks/UseCopyToClipboard/UseCopyToClipboardPage.tsx'
+import { UseDebouncedValuePage } from '../pages/Hooks/UseDebouncedValue/UseDebouncedValuePage.tsx'
+import { UseKeyboardShortcutPage } from '../pages/Hooks/UseKeyboardShortcut/UseKeyboardShortcutPage.tsx'
+import { UseLocalStoragePage } from '../pages/Hooks/UseLocalStorage/UseLocalStoragePage.tsx'
+import { UseFocusZonePage } from '../pages/Hooks/UseFocusZone/UseFocusZonePage.tsx'
+import { UseInViewPage } from '../pages/Hooks/UseInView/UseInViewPage.tsx'
+import { UseIntervalPage } from '../pages/Hooks/UseInterval/UseIntervalPage.tsx'
+import { UseOnlineStatusPage } from '../pages/Hooks/UseOnlineStatus/UseOnlineStatusPage.tsx'
+import { UsePaginationPage } from '../pages/Hooks/UsePagination/UsePaginationPage.tsx'
+import { UsePreviousPage } from '../pages/Hooks/UsePrevious/UsePreviousPage.tsx'
+import { UseReducedMotionPage } from '../pages/Hooks/UseReducedMotion/UseReducedMotionPage.tsx'
+import { UseSelectionPage } from '../pages/Hooks/UseSelection/UseSelectionPage.tsx'
 import { UseFocusTrapPage } from '../pages/Hooks/UseFocusTrap/UseFocusTrapPage.tsx'
 import { UseMediaQueryPage } from '../pages/Hooks/UseMediaQuery/UseMediaQueryPage.tsx'
 import { UseOnEscapePressPage } from '../pages/Hooks/UseOnEscapePress/UseOnEscapePressPage.tsx'
@@ -92,6 +105,9 @@ import { AvatarStackAccessibilityPage } from '../pages/Components/AvatarStack/Av
 import { CounterLabelOverviewPage } from '../pages/Components/CounterLabel/CounterLabelOverviewPage.tsx'
 import { CounterLabelGuidelinesPage } from '../pages/Components/CounterLabel/CounterLabelGuidelinesPage.tsx'
 import { CounterLabelAccessibilityPage } from '../pages/Components/CounterLabel/CounterLabelAccessibilityPage.tsx'
+import { NotificationBadgeOverviewPage } from '../pages/Components/NotificationBadge/NotificationBadgeOverviewPage.tsx'
+import { NotificationBadgeGuidelinesPage } from '../pages/Components/NotificationBadge/NotificationBadgeGuidelinesPage.tsx'
+import { NotificationBadgeAccessibilityPage } from '../pages/Components/NotificationBadge/NotificationBadgeAccessibilityPage.tsx'
 import { LabelOverviewPage } from '../pages/Components/Label/LabelOverviewPage.tsx'
 import { LabelGuidelinesPage } from '../pages/Components/Label/LabelGuidelinesPage.tsx'
 import { LabelAccessibilityPage } from '../pages/Components/Label/LabelAccessibilityPage.tsx'
@@ -242,6 +258,19 @@ export const router = createBrowserRouter([
       { path: '/hooks', element: <HooksPage /> },
       { path: '/hooks/useClickOutside', element: <UseClickOutsidePage /> },
       { path: '/hooks/useConfirm', element: <UseConfirmPage /> },
+      { path: '/hooks/useCopyToClipboard', element: <UseCopyToClipboardPage /> },
+      { path: '/hooks/useDebouncedValue', element: <UseDebouncedValuePage /> },
+      { path: '/hooks/useDisclosure', element: <UseDisclosurePage /> },
+      { path: '/hooks/useKeyboardShortcut', element: <UseKeyboardShortcutPage /> },
+      { path: '/hooks/useLocalStorage', element: <UseLocalStoragePage /> },
+      { path: '/hooks/useFocusZone', element: <UseFocusZonePage /> },
+      { path: '/hooks/useInView', element: <UseInViewPage /> },
+      { path: '/hooks/useInterval', element: <UseIntervalPage /> },
+      { path: '/hooks/useOnlineStatus', element: <UseOnlineStatusPage /> },
+      { path: '/hooks/usePagination', element: <UsePaginationPage /> },
+      { path: '/hooks/usePrevious', element: <UsePreviousPage /> },
+      { path: '/hooks/useReducedMotion', element: <UseReducedMotionPage /> },
+      { path: '/hooks/useSelection', element: <UseSelectionPage /> },
       { path: '/hooks/useFocusTrap', element: <UseFocusTrapPage /> },
       { path: '/hooks/useMediaQuery', element: <UseMediaQueryPage /> },
       { path: '/hooks/useOnEscapePress', element: <UseOnEscapePressPage /> },
@@ -305,6 +334,9 @@ export const router = createBrowserRouter([
       { path: '/components/counterlabel', element: <CounterLabelOverviewPage /> },
       { path: '/components/counterlabel/guidelines', element: <CounterLabelGuidelinesPage /> },
       { path: '/components/counterlabel/accessibility', element: <CounterLabelAccessibilityPage /> },
+      { path: '/components/notificationbadge', element: <NotificationBadgeOverviewPage /> },
+      { path: '/components/notificationbadge/guidelines', element: <NotificationBadgeGuidelinesPage /> },
+      { path: '/components/notificationbadge/accessibility', element: <NotificationBadgeAccessibilityPage /> },
       { path: '/components/label', element: <LabelOverviewPage /> },
       { path: '/components/label/guidelines', element: <LabelGuidelinesPage /> },
       { path: '/components/label/accessibility', element: <LabelAccessibilityPage /> },

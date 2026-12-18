@@ -33,8 +33,9 @@
     padding: breu.space(sm) breu.space(lg);
     border-bottom: var(--line-width) solid breu.color(border);
 
-    // Valores longos quebram dentro da célula, em vez de abrir uma barra de rolagem.
-    overflow-wrap: anywhere;
+    // Valores longos quebram dentro da célula, em vez de abrir uma barra de rolagem. `break-word` só quebra uma palavra
+    // que não cabe sozinha: com `anywhere`, uma coluna curta, como "Count", seria espremida e partida no meio.
+    overflow-wrap: break-word;
   }
 
   // Código em célula quebra nos espaços e nos hifens, como o resto do texto, mas nunca no meio de uma palavra:
@@ -86,7 +87,7 @@
       height: auto;
       padding: 0;
       border: 0;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
 
       &:first-child {
         grid-column: 1 / -1;
