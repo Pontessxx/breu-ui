@@ -1,0 +1,17 @@
+@use 'breu';
+
+.welcome-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: breu.space(md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-block-end: breu.space(sm);
+    color: breu.color(accent);
+  }
+}

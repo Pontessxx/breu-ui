@@ -27,12 +27,12 @@ import './ActionMenu.scss'
 type MenuContextValue = {
   open: boolean
   setOpen: (open: boolean) => void
-  /** Qual item recebe o foco quando o menu abre. */
+  /** Which item receives focus when the menu opens. */
   initial: 'first' | 'last'
   openMenu: (initial: 'first' | 'last') => void
-  /** Fecha este menu e os que o contêm. */
+  /** Closes this menu and the ones that contain it. */
   closeAll: (returnFocus: boolean) => void
-  /** É um submenu: abre ao lado do item que o contém. */
+  /** It is a submenu: it opens next to the item that contains it. */
   isSub: boolean
   triggerRef: RefObject<HTMLElement | null>
   registerTrigger: (element: HTMLElement | null) => void
@@ -40,7 +40,7 @@ type MenuContextValue = {
   listId: string
 }
 
-/** Entrega o elemento a uma ref, seja função ou objeto. */
+/** Hands the element to a ref, be it a function or an object. */
 const assignRef = <T,>(ref: Ref<T> | undefined, value: T | null) => {
   if (typeof ref === 'function') ref(value)
   else if (ref) (ref as { current: T | null }).current = value
@@ -55,18 +55,19 @@ const useMenu = () => {
 }
 
 type ActionMenuProps = {
-  /** `ActionMenu.Button` (ou `ActionMenu.Anchor`) e `ActionMenu.Overlay`. */
+  /** `ActionMenu.Button` (or `ActionMenu.Anchor`) and `ActionMenu.Overlay`. */
   children: ReactNode
-  /** Controla o menu de fora. Use junto com `onOpenChange`. */
+  /** Controls the menu from outside. Use it together with `onOpenChange`. */
   open?: boolean
+  /** Called when the menu asks to open or close, with the new state. */
   onOpenChange?: (open: boolean) => void
 }
 
 /**
- * Um botão que abre uma lista de ações. Segue o padrão "botão de menu":
- * ao abrir, o foco vai para o primeiro item; Esc fecha e devolve o foco ao botão.
- * Compõe-se com `ActionMenu.Button` e `ActionMenu.Overlay`, e os itens são os do `ActionList`.
- * Dentro de um menu, outro `ActionMenu` vira um submenu.
+ * A button that opens a list of actions. Follows the "menu button" pattern:
+ * on open, focus goes to the first item; Esc closes it and returns focus to the button.
+ * Composed with `ActionMenu.Button` and `ActionMenu.Overlay`, and the items are the ones from `ActionList`.
+ * Inside a menu, another `ActionMenu` becomes a submenu.
  */
 export function ActionMenu({ children, open: openProp, onOpenChange }: ActionMenuProps) {
   const uid = useId()
@@ -122,7 +123,7 @@ export function ActionMenu({ children, open: openProp, onOpenChange }: ActionMen
 
 type AnchorProps = { children: ReactElement<Record<string, unknown>> }
 
-/** Liga um único elemento (um botão, ou um `ActionList.Item` para um submenu) ao menu: nome, estado aberto e teclado. */
+/** Connects a single element (a button, or an `ActionList.Item` for a submenu) to the menu: name, open state and keyboard. */
 function Anchor({ children }: AnchorProps) {
   const { open, setOpen, openMenu, registerTrigger, triggerId, listId, isSub } = useMenu()
   const child = Children.only(children)
@@ -162,7 +163,7 @@ function Anchor({ children }: AnchorProps) {
   })
 }
 
-/** O botão que abre o menu, com a seta. Aceita as props de um `Button`. */
+/** The button that opens the menu, with the arrow. Accepts the props of a `Button`. */
 function MenuButton({ children, className = '', ...props }: ButtonProps) {
   return (
     <Anchor>
@@ -174,17 +175,17 @@ function MenuButton({ children, className = '', ...props }: ButtonProps) {
 }
 
 type OverlayProps = {
-  /** Itens soltos, ou um `ActionList` (por exemplo, com `selectionVariant`). */
+  /** Loose items, or an `ActionList` (for example, with `selectionVariant`). */
   children: ReactNode
-  /** De que lado do botão a lista se alinha. */
+  /** Which side of the button the list aligns to. */
   align?: 'start' | 'end'
-  /** Dá nome à lista, quando o botão não basta. */
+  /** Names the list, when the button is not enough. */
   'aria-label'?: string
 }
 
 const ITEMS = '[role^="menuitem"]:not([hidden])'
 
-/** A lista que aparece sob o botão, ou ao lado do item, num submenu. */
+/** The list that appears under the button, or next to the item in a submenu. */
 function Overlay({ children, align = 'start', 'aria-label': ariaLabel }: OverlayProps) {
   const { open, setOpen, initial, triggerRef, triggerId, listId, closeAll, isSub } = useMenu()
   const list = useRef<HTMLDivElement>(null)

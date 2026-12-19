@@ -4,21 +4,21 @@ import { InlineMessage } from '../InlineMessage/InlineMessage.tsx'
 import './FormControl.scss'
 
 type FormControlProps = {
-  /** Escolha o id só quando algo precisa apontar para o campo, como um link de erro. */
+  /** Set the id only when something has to point to the field, such as an error link. */
   id?: string
-  /** Largura máxima, como medida CSS. O padrão é 20rem. */
+  /** Maximum width, as a CSS length. Defaults to 20rem. */
   width?: string
-  /** Marca o campo como obrigatório, na tela e no código. */
+  /** Marks the field as required, on screen and in the markup. */
   required?: boolean
-  /** Desliga o campo. */
+  /** Disables the field. */
   disabled?: boolean
-  /** `FormControl.Label`, o campo, e se houver, `FormControl.Caption` e `FormControl.Validation`. */
+  /** `FormControl.Label`, the field, and optionally `FormControl.Caption` and `FormControl.Validation`. */
   children: ReactNode
 }
 
 /**
- * Liga um rótulo, um campo, uma legenda e uma validação, sem que quem usa passe ids.
- * O campo (TextInput, Textarea, Select, Autocomplete.Input) lê tudo do contexto.
+ * Connects a label, a field, a caption and a validation, with no ids to pass by hand.
+ * The field (TextInput, Textarea, Select, Autocomplete.Input) reads everything from the context.
  */
 export function FormControl({ id: idProp, width, required = false, disabled = false, children }: FormControlProps) {
   const generated = useId()
@@ -50,11 +50,11 @@ function useControl() {
 
 type LabelProps = {
   children: ReactNode
-  /** Esconde o rótulo só à vista. Ele continua lido por leitores de tela. Use quando outro texto já nomeia o campo. */
+  /** Hides the label visually only. Screen readers still read it. Use it when another text already names the field. */
   visuallyHidden?: boolean
 }
 
-/** O rótulo do campo. Fica sempre acima dele. */
+/** The field's label. Always above it. */
 function Label({ children, visuallyHidden = false }: LabelProps) {
   const { id, required } = useControl()
   return (
@@ -70,7 +70,7 @@ function Label({ children, visuallyHidden = false }: LabelProps) {
   )
 }
 
-/** Texto de apoio: contexto, ou como o dado será usado. Não repita o rótulo. */
+/** Supporting text: context, or how the data will be used. Do not repeat the label. */
 function Caption({ children }: { children: ReactNode }) {
   const { captionId } = useControl()
   return (
@@ -81,12 +81,12 @@ function Caption({ children }: { children: ReactNode }) {
 }
 
 type ValidationProps = {
-  /** `danger` para um erro, `success` para uma confirmação. */
+  /** `danger` for an error, `success` for a confirmation. */
   variant: 'danger' | 'success'
   children: string
 }
 
-/** O resultado da validação do campo. Só um erro marca o campo com aria-invalid. */
+/** The result of the field's validation. Only an error marks the field with aria-invalid. */
 function Validation({ variant, children }: ValidationProps) {
   const { validationId } = useControl()
   return (

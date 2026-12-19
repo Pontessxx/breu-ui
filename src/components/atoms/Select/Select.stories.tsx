@@ -1,10 +1,20 @@
 import { Car, Heart, House, Music, ShoppingCart } from 'lucide-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Select } from './Select.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Atoms/Select',
   component: Select,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'placeholder'),
+    noControl('children'),
+    inCategory('Appearance', 'controlSize', 'block'),
+    inCategory('Behavior', 'id', 'name', 'onChange'),
+    inCategory('Accessibility', 'aria-label', 'aria-describedby', 'aria-invalid'),
+    inCategory('State', 'value', 'defaultValue', 'validationStatus', 'disabled', 'required'),
+  ),
   args: { 'aria-label': 'Option', children: null },
   decorators: [(Story) => <div style={{ minHeight: '16rem' }}><Story /></div>],
 } satisfies Meta<typeof Select>
@@ -59,7 +69,7 @@ export const WithDisabledOption: Story = {
   },
 }
 
-/** Com título na lista, ícones e cores: como o seletor de categoria do app de exemplo. */
+/** With a title in the list, icons and colors: like the category picker of the example app. */
 export const WithIcons: Story = {
   args: {
     'aria-label': 'Category',

@@ -5,6 +5,9 @@ import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsS
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
 import { LayoutBox } from '../LayoutBox.tsx'
+import { exampleParts } from '../exampleSource.ts'
+import { AccountList } from './AccountList.tsx'
+import accountSource from './AccountList.tsx?raw'
 
 const c = (text: string) => <Code size="md">{text}</Code>
 const IMPORT = "import { Stack } from './components/atoms/Stack/Stack.tsx'"
@@ -40,7 +43,7 @@ export function StackOverviewPage() {
           </CodeExample>
         </DocsSubsection>
         <DocsSubsection id="horizontal" title="Horizontal">
-          <p></p>
+          <p>The items side by side.</p>
           <CodeExample imports={[IMPORT]} name="HorizontalStack" code={`<Stack direction="horizontal" gap="xs">
   <div>1</div>
   <div>2</div>
@@ -52,6 +55,16 @@ export function StackOverviewPage() {
                 <LayoutBox>2</LayoutBox>
                 <LayoutBox>3</LayoutBox>
               </Stack>
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+        <DocsSubsection id="data" title="Filling it with data">
+          <p>
+            The outer Stack is the {c('ul')}, and {c('map')} makes one {c('li')} for each item, which is a row.
+          </p>
+          <CodeExample {...exampleParts(accountSource)}>
+            <div style={full}>
+              <AccountList />
             </div>
           </CodeExample>
         </DocsSubsection>
@@ -89,6 +102,24 @@ export function StackOverviewPage() {
             </div>
           </CodeExample>
         </DocsSubsection>
+        <DocsSubsection id="alignment" title="Alignment">
+          <p>{c('justify')} places the items along the stack, and {c('align')} places them across it.</p>
+          <CodeExample imports={[IMPORT]} name="AlignedStack" code={`<Stack direction="horizontal" justify="space-between" align="center">
+  <Stack.Item>start</Stack.Item>
+  <Stack.Item>end</Stack.Item>
+</Stack>`}>
+            <div style={full}>
+              <Stack direction="horizontal" justify="space-between" align="center">
+                <Stack.Item>
+                  <LayoutBox tall>start</LayoutBox>
+                </Stack.Item>
+                <Stack.Item>
+                  <LayoutBox>end</LayoutBox>
+                </Stack.Item>
+              </Stack>
+            </div>
+          </CodeExample>
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="props" title="Props">
@@ -101,6 +132,7 @@ export function StackOverviewPage() {
             [c("align"), c("'stretch' | 'start' | 'center' | 'end' | 'baseline'"), c("stretch"), "Cross axis."],
             [c("justify"), c("'start' | 'center' | 'end' | 'space-between' | 'space-evenly'"), c("start"), "Main axis."],
             [c("wrap"), c("boolean"), c("false"), "Goes to the next line."],
+            [c("as"), c("element"), c("div"), "Stack and Stack.Item. Like ul and li."],
             [c("grow / shrink"), c("boolean"), c("false / true"), "Stack.Item."],
           ]}
         />

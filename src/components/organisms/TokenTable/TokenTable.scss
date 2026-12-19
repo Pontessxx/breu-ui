@@ -35,6 +35,7 @@
   }
 
   &__text {
+    white-space: nowrap;
     display: inline-block;
     width: breu.control(lg);
     margin-right: breu.space(md);
@@ -49,6 +50,11 @@
     display: inline-flex;
     align-items: center;
     gap: breu.space(xs);
+
+    // O nome do token nunca quebra.
+    code {
+      white-space: nowrap;
+    }
   }
 
   &__value {

@@ -38,7 +38,7 @@ export function FormControlOverviewPage() {
           {c('FormControl')} is what is around the box.
         </p>
         <DocsTable
-          columns={['', 'FormControl', 'TextInput']}
+          columns={['Aspect', 'FormControl', 'TextInput']}
           rows={[
             ['What it is', 'The label, caption and message around a field', 'The input box'],
             ['Draws', 'Label, asterisk, caption, validation message', 'Border, value, placeholder, icons, button'],

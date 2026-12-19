@@ -23,7 +23,7 @@ export function ResponsiveLayoutPage() {
       <DocsSection id="ranges" title="Ranges">
         <p>
           Design for two layouts and add a third only when it pays off. The ranges and the breakpoint tokens are on the{' '}
-          <Link to="/foundations/layout">Layout</Link> foundation.
+          <Link inline to="/foundations/layout">Layout</Link> foundation.
         </p>
         <DocsTable
           columns={['Range', 'Width', 'Columns', 'Use for']}
@@ -140,7 +140,7 @@ export function ResponsiveLayoutPage() {
       <DocsSection id="components-used" title="Components used">
         <ul>
           <li><Link to="/components/appshell">AppShell</Link>, <Link to="/components/container">Container</Link> and <Link to="/components/stack">Stack</Link>, for the frame.</li>
-          <li><Link to="/components/splitpagelayout">SplitPageLayout</Link>, for a second column.</li>
+          <li><Link inline to="/components/splitpagelayout">SplitPageLayout</Link>, for a second column.</li>
           <li><Link to="/components/table">Table</Link> and <Link to="/patterns/tables-and-lists">Tables and lists</Link>, for data.</li>
         </ul>
       </DocsSection>

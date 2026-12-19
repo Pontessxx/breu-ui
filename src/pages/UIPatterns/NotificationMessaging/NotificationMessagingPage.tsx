@@ -207,7 +207,7 @@ export function NotificationMessagingPage() {
         </DocsSubsection>
         <p>
           When a whole area has nothing to show, it is not a message: use a Blankslate. See{' '}
-          <Link to="/patterns/empty-states">Empty states</Link>.
+          <Link inline to="/patterns/empty-states">Empty states</Link>.
         </p>
         <DocsSubsection id="inline-message" title="Inline message">
           <p>
@@ -235,7 +235,7 @@ export function NotificationMessagingPage() {
           </DocsExample>
           <p>
             Try them: toasts stack in the corner, pause when the pointer is over them, and the keyboard reaches them with F8.
-            See the <Link to="/components/toast">Toast</Link> component for the rest.
+            See the <Link inline to="/components/toast">Toast</Link> component for the rest.
           </p>
           <DocsExample layout="row">
             <ToastDemo />

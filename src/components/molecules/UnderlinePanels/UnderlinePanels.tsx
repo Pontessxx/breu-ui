@@ -4,23 +4,26 @@ import { flattenChildren } from '../../../utils/children.ts'
 import './UnderlinePanels.scss'
 
 type TabProps = {
-  /** O título da aba. Curto. */
+  /** The tab's title. Short. */
   children: string
-  /** Um número ao lado do título, como os itens da lista. */
+  /** A number next to the title, such as the items in the list. */
   counter?: number | string
-  /** Um ícone antes do título. É decorativo. */
+  /** An icon before the title. Decorative. */
   leadingVisual?: Visual
 }
 
-type PanelProps = { children: ReactNode }
+type PanelProps = {
+  /** What shows while the tab is open. */
+  children: ReactNode
+}
 
-/** Uma aba. A i-ésima `Tab` abre o i-ésimo `Panel`. Só dentro de `UnderlinePanels`. */
+/** A tab. The nth `Tab` opens the nth `Panel`. Only inside `UnderlinePanels`. */
 function Tab(_props: TabProps) {
   return null
 }
 Tab.panelsPart = 'tab'
 
-/** O conteúdo de uma aba. */
+/** The content of a tab. */
 function Panel({ children }: PanelProps) {
   return <>{children}</>
 }
@@ -28,15 +31,15 @@ Panel.panelsPart = 'panel'
 
 
 type UnderlinePanelsProps = {
-  /** O nome do conjunto de abas, para leitores de tela. */
+  /** The name of the set of tabs, for screen readers. */
   'aria-label': string
-  /** As `UnderlinePanels.Tab` e os `UnderlinePanels.Panel`, nesta ordem: primeiro todas as abas, depois os painéis. */
+  /** The `UnderlinePanels.Tab` and `UnderlinePanels.Panel` elements, in this order: all the tabs first, then the panels. */
   children: ReactNode
-  /** Qual aba está aberta, quando quem usa guarda o estado. */
+  /** Which tab is open, when the consumer keeps the state. */
   selectedIndex?: number
-  /** Qual aba abre primeiro, quando o componente guarda o estado. O padrão é a primeira. */
+  /** Which tab opens first, when the component keeps the state. Defaults to the first one. */
   defaultSelectedIndex?: number
-  /** Chamado ao trocar de aba, pelo clique ou pelo teclado. */
+  /** Called when the tab changes, by click or by keyboard. */
   onSelect?: (index: number) => void
 }
 
@@ -44,9 +47,9 @@ const part = (node: ReactNode) =>
   isValidElement(node) && typeof node.type === 'function' && 'panelsPart' in node.type ? (node.type.panelsPart as string) : undefined
 
 /**
- * Abas que trocam o conteúdo da mesma página, como Todas, Enviadas e Arquivadas. Para vistas que são páginas com
- * endereço próprio, use `UnderlineNav`. A aba abre ao receber o foco pelas setas, e os painéis ficam na página,
- * escondidos, para guardar o que foi digitado neles.
+ * Tabs that swap the content of the same page, such as All, Sent and Archived. For views that are pages with
+ * their own address, use `UnderlineNav`. A tab opens when the arrow keys give it focus, and the panels stay in the page,
+ * hidden, to keep what was typed in them.
  */
 export function UnderlinePanels({ 'aria-label': label, children, selectedIndex, defaultSelectedIndex = 0, onSelect }: UnderlinePanelsProps) {
   const uid = useId()

@@ -1,7 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TokenAnatomy } from './TokenAnatomy.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Molecules/TokenAnatomy', component: TokenAnatomy, tags: ['autodocs'] } satisfies Meta<typeof TokenAnatomy>
+const meta = {
+  title: 'Molecules/TokenAnatomy',
+  component: TokenAnatomy,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'parts'),
+    noControl('parts'),
+  ),
+} satisfies Meta<typeof TokenAnatomy>
 
 export default meta
 type Story = StoryObj<typeof meta>

@@ -41,10 +41,10 @@ export function LayoutPage() {
         <DocsSubsection id="stack" title="Stack">
           <p>
             For items stacked in a column, pick one of three densities. Each points to a spacing step. The{' '}
-            <Link to="/components/stack">Stack</Link> component takes any step of the scale, and{' '}
-            <Link to="/components/container">Container</Link> sets the width and the side margins of a page. For a page with a
+            <Link inline to="/components/stack">Stack</Link> component takes any step of the scale, and{' '}
+            <Link inline to="/components/container">Container</Link> sets the width and the side margins of a page. For a page with a
             second column, like the sections of a settings page, use{' '}
-            <Link to="/components/splitpagelayout">SplitPageLayout</Link>.
+            <Link inline to="/components/splitpagelayout">SplitPageLayout</Link>.
           </p>
           <SizeTable
             rows={['condensed', 'normal', 'spacious'].map((step) => ({ name: `--stack-gap-${step}`, preview: 'stack' as const }))}
@@ -108,7 +108,7 @@ export function LayoutPage() {
           <p>
             The topmost bar. It holds the logo and the global actions, like the theme switch. It stays at the top while
             the page scrolls, and it is 4rem tall (3.5rem on a phone). On a phone the search becomes an icon that opens
-            full screen. See <Link to="/components/appshell">AppShell</Link>.
+            full screen. See <Link inline to="/components/appshell">AppShell</Link>.
           </p>
         </DocsSubsection>
         <DocsSubsection id="side-navigation" title="Side navigation">
@@ -122,8 +122,8 @@ export function LayoutPage() {
             ]}
           />
           <p>
-            <Link to="/components/appshell">AppShell</Link> does this switch for you, and{' '}
-            <Link to="/components/pageheader">PageHeader</Link> is the top of each page. Use breadcrumbs for hierarchy, and
+            <Link inline to="/components/appshell">AppShell</Link> does this switch for you, and{' '}
+            <Link inline to="/components/pageheader">PageHeader</Link> is the top of each page. Use breadcrumbs for hierarchy, and
             pagination for long lists.
           </p>
         </DocsSubsection>

@@ -1,31 +1,32 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 import './ProgressBar.scss'
 
-/** Cores da barra: só tokens semânticos do Breu. */
+/** Bar colors: semantic Breu tokens only. */
 export type ProgressBarColor = 'accent' | 'success' | 'warning' | 'danger' | 'info'
 
 const clamp = (value: number) => Math.min(100, Math.max(0, value || 0))
 
 type ItemProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
-  /** O tamanho do trecho, de 0 a 100. */
+  /** The size of the segment, from 0 to 100. */
   progress?: number
+  /** The color of the filled part. */
   bg?: ProgressBarColor
 }
 
 type ProgressBarProps = ItemProps & {
-  /** Altura. `md` é 0.5rem. */
+  /** Height. `md` is 0.5rem. */
   barSize?: 'sm' | 'md' | 'lg'
-  /** A parte preenchida pulsa, para mostrar que ainda anda. */
+  /** The filled part pulses, to show that it is still moving. */
   animated?: boolean
-  /** Curta, ao lado de um texto, numa linha. */
+  /** Short, next to a text, on one line. */
   inline?: boolean
-  /** `ProgressBar.Item`, para várias partes de um todo. Passe também `aria-valuenow`. */
+  /** `ProgressBar.Item`, for several parts of a whole. Pass `aria-valuenow` as well. */
   children?: ReactNode
 }
 
 /**
- * Mostra quanto de algo está completo. Precisa de um nome (`aria-label` ou `aria-labelledby`) que diga o que
- * anda e quanto, como "4 of 12 tasks completed". Não recebe foco.
+ * Shows how much of something is complete. It needs a name (`aria-label` or `aria-labelledby`) that says what
+ * is progressing and how far, such as "4 of 12 tasks completed". It does not receive focus.
  */
 export function ProgressBar({ progress = 0, bg = 'accent', barSize = 'md', animated = false, inline = false, children, className = '', ...props }: ProgressBarProps) {
   const classes = ['progress-bar', `progress-bar--${barSize}`, animated && 'progress-bar--animated', inline && 'progress-bar--inline', className]
@@ -39,7 +40,7 @@ export function ProgressBar({ progress = 0, bg = 'accent', barSize = 'md', anima
   )
 }
 
-/** Um trecho da barra. É só visual: o nome e o valor ficam na `ProgressBar`. */
+/** A segment of the bar. Visual only: the name and the value belong to `ProgressBar`. */
 function Item({ progress = 0, bg = 'accent', className = '', style, ...props }: ItemProps) {
   return <span {...props} className={`progress-bar__item progress-bar__item--${bg} ${className}`.trim()} style={{ ...style, width: `${clamp(progress)}%` }} />
 }

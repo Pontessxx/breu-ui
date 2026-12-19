@@ -1,10 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CircleCheck, Search, X } from 'lucide-react'
 import { TextInput } from './TextInput.tsx'
+import { argTypes, disabledArgType, iconProps, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Atoms/TextInput',
   component: TextInput,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'placeholder', 'leadingVisual', 'trailingVisual', 'trailingAction'),
+    inCategory('Accessibility', 'aria-label'),
+    iconProps('leadingVisual', 'trailingVisual'),
+    noControl('trailingAction'),
+    inCategory('Appearance', 'controlSize', 'monospace'),
+    inCategory('State', 'loading', 'loaderPosition', 'loaderText', 'validationStatus'),
+    disabledArgType,
+  ),
   args: { placeholder: 'Email address', 'aria-label': 'Email address' },
   decorators: [(Story) => <div style={{ maxWidth: '20rem' }}><Story /></div>],
 } satisfies Meta<typeof TextInput>

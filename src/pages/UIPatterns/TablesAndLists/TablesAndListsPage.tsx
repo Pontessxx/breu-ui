@@ -303,7 +303,7 @@ export function TablesAndListsPage() {
           <li>A sortable column title is a button. The table shows the state with an icon and tells assistive technology with {c('aria-sort')}.</li>
           <li>Sort by one column at a time. The first activation sorts ascending, the second descending, the third clears it.</li>
           <li>Put the search above the table. Keep the sort while the search changes.</li>
-          <li>When the search matches nothing, explain it inside the table. See <Link to="/patterns/empty-states">Empty states</Link>.</li>
+          <li>When the search matches nothing, explain it inside the table. See <Link inline to="/patterns/empty-states">Empty states</Link>.</li>
         </ul>
         <DocsExample>
           <SortDemo />
@@ -332,7 +332,7 @@ export function TablesAndListsPage() {
         <ul>
           <li>The header checkbox selects every row of the page. It is mixed (indeterminate) when only some are selected.</li>
           <li>While rows are selected, the bar above the table shows how many, and the actions that apply to them.</li>
-          <li>An action that destroys data needs a confirmation, or an undo. See <Link to="/scenario-patterns/delete">Delete</Link>.</li>
+          <li>An action that destroys data needs a confirmation, or an undo. See <Link inline to="/scenario-patterns/delete">Delete</Link>.</li>
           <li>Selection is not the same as opening a row. A row that opens a page needs a link in its first cell.</li>
         </ul>
         <DocsExample>
@@ -366,7 +366,7 @@ export function TablesAndListsPage() {
         <DocsSubsection id="empty" title="Empty">
           <p>
             Put a Blankslate in {c('Table.Empty')} that says why there is nothing and what to do. The kinds and the writing
-            rules are in <Link to="/patterns/empty-states">Empty states</Link>.
+            rules are in <Link inline to="/patterns/empty-states">Empty states</Link>.
           </p>
         </DocsSubsection>
         <DocsSubsection id="error" title="Error">
@@ -425,11 +425,11 @@ export function TablesAndListsPage() {
 
       <DocsSection id="components-used" title="Components used">
         <ul>
-          <li><Link to="/components/table">Table</Link>, with its toolbar, batch actions, footer and states.</li>
-          <li><Link to="/components/pagination">Pagination</Link>, for the footer.</li>
-          <li><Link to="/components/blankslate">Blankslate</Link>, for the empty state.</li>
-          <li><Link to="/components/banner">Banner</Link>, for a failed load.</li>
-          <li><Link to="/components/card">Card</Link>, for cards. A list is an {c('ActionList')}.</li>
+          <li><Link inline to="/components/table">Table</Link>, with its toolbar, batch actions, footer and states.</li>
+          <li><Link inline to="/components/pagination">Pagination</Link>, for the footer.</li>
+          <li><Link inline to="/components/blankslate">Blankslate</Link>, for the empty state.</li>
+          <li><Link inline to="/components/banner">Banner</Link>, for a failed load.</li>
+          <li><Link inline to="/components/card">Card</Link>, for cards. A list is an {c('ActionList')}.</li>
         </ul>
       </DocsSection>
     </DocsPage>

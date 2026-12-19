@@ -6,17 +6,17 @@ import { flattenChildren } from '../../../utils/children.ts'
 import './LabelGroup.scss'
 
 type LabelGroupProps = HTMLAttributes<HTMLElement> & {
-  /** `Label` ou `Token`. */
+  /** `Label` or `Token`. */
   children: ReactNode
-  /** Quantos aparecem: um número, `'auto'` (os que cabem) ou, sem nada, todos. */
+  /** How many are shown: a number, `'auto'` (as many as fit) or, with nothing, all of them. */
   visibleChildCount?: number | 'auto'
-  /** Onde aparecem os escondidos: numa superfície por cima, ou na própria lista. */
+  /** Where the hidden ones appear: in a surface on top, or in the list itself. */
   overflowStyle?: 'overlay' | 'inline'
-  /** `ul` por padrão. Com outro elemento, os itens deixam de ser `li`. */
+  /** `ul` by default. With another element, the items are no longer `li`. */
   as?: ElementType
 }
 
-/** Um conjunto de etiquetas relacionadas. O que não cabe fica atrás de um botão "+N". */
+/** A set of related labels. What does not fit goes behind a "+N" button. */
 export function LabelGroup({ children, visibleChildCount, overflowStyle = 'overlay', as: Element = 'ul', className = '', ...props }: LabelGroupProps) {
   const items = flattenChildren(children)
   const Item = Element === 'ul' || Element === 'ol' ? 'li' : 'span'

@@ -8,7 +8,7 @@ export type AutocompleteContextValue = {
   setOpen: (open: boolean) => void
   /** O índice da sugestão destacada. */
   active: number
-  setActive: (index: number | ((index: number) => number)) => void
+  setActive: (index: number) => void
   /** Quantas sugestões o menu mostra, e se há algo para mostrar (sugestões, carregando ou aviso de vazio). */
   panel: { count: number; visible: boolean }
   setPanel: (panel: { count: number; visible: boolean }) => void

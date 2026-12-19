@@ -2,9 +2,11 @@ import type { ReactNode } from 'react'
 import './DocsSection.scss'
 
 type DocsSectionProps = {
-  /** Vira o id do título e o destino do "On this page". */
+  /** Becomes the id of the title and the target of "On this page". */
   id: string
+  /** The title of the section. */
   title: string
+  /** The content of the section. */
   children: ReactNode
 }
 

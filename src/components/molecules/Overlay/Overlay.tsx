@@ -8,39 +8,43 @@ export type OverlayHeight = 'auto' | 'sm' | 'md' | 'lg' | 'xl'
 
 export type OverlayProps = OverlayBehavior & {
   ref?: Ref<HTMLDivElement>
+  /** The content of the surface. */
   children: ReactNode
-  /** `dialog` na maioria das vezes. `menu` quando é uma lista de ações como num menu de desktop. */
+  /** `dialog` most of the time. `menu` when it is a list of actions, as in a desktop menu. */
   role?: 'dialog' | 'alertdialog' | 'menu' | 'listbox' | 'region'
-  /** O nome da superfície, lido por leitores de tela. Descreve a finalidade, e pode repetir um título. */
+  /** The name of the surface, read by screen readers. It describes the purpose, and may repeat a title. */
   'aria-label'?: string
-  /** O id do título visível, no lugar de `aria-label`. */
+  /** The id of the visible title, instead of `aria-label`. */
   'aria-labelledby'?: string
+  /** The id of the text that describes the surface. */
   'aria-describedby'?: string
-  /** Largura da escala de overlay do Breu: sm 20rem, md 30rem, lg 40rem, xl 60rem. `auto` ajusta ao conteúdo. */
+  /** Width from the Breu overlay scale: sm 20rem, md 30rem, lg 40rem, xl 60rem. `auto` fits the content. */
   width?: OverlayWidth
-  /** Altura da escala: sm 16rem, md 20rem, lg 27rem, xl 37.5rem. `auto` ajusta ao conteúdo. */
+  /** Height from the scale: sm 16rem, md 20rem, lg 27rem, xl 37.5rem. `auto` fits the content. */
   height?: OverlayHeight
-  /** Altura máxima, na mesma escala. Passando dela, o conteúdo rola. O padrão é a altura da janela. */
+  /** Maximum height, on the same scale. Beyond it, the content scrolls. Defaults to the height of the window. */
   maxHeight?: Exclude<OverlayHeight, 'auto'>
   /**
-   * `hidden` a deixa invisível e sem cliques, mas medível e capaz de receber o foco: serve para medir antes de mostrar.
-   * Não usa `visibility: hidden`, que impediria o foco de entrar.
+   * `hidden` makes it invisible and unclickable, but measurable and able to receive focus: useful to measure before showing.
+   * It does not use `visibility: hidden`, which would keep focus from entering.
    */
   visibility?: 'visible' | 'hidden'
-  /** `top` e `left` são do documento: o overlay rola com a página, por baixo do cabeçalho preso. */
+  /** `top` and `left` are relative to the document: the overlay scrolls with the page, under the sticky header. */
   inPage?: boolean
-  /** Posição, em pixels da janela. Valores medidos em tempo de execução, como os de `AnchoredOverlay`. */
+  /** Position, in window pixels. Values measured at runtime, such as the ones from `AnchoredOverlay`. */
   top?: number
+  /** Distance from the left edge, in pixels. See `top`. */
   left?: number
+  /** Extra class for the surface. */
   className?: string
 }
 
 /**
- * A superfície que flutua: a base de menus, popovers e diálogos. Cuida do que toda superfície dessas precisa: Esc,
- * clique fora, foco que entra e volta, e (com `trapFocus`) foco preso. Não é para usar sozinha: prefira o
- * `AnchoredOverlay` ou o `Dialog`.
+ * The floating surface: the base of menus, popovers and dialogs. It takes care of what every one of them needs: Esc,
+ * clicks outside, focus that enters and returns, and (with `trapFocus`) trapped focus. Not meant to be used alone: prefer
+ * `AnchoredOverlay` or `Dialog`.
  *
- * Existir é estar aberta: renderize-a quando quiser mostrá-la, e deixe de renderizá-la para fechar.
+ * Rendered means open: render it when you want to show it, and stop rendering it to close.
  */
 export function Overlay({
   ref,

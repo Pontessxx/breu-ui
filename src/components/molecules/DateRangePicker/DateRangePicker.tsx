@@ -14,13 +14,13 @@ export type { DateRange, PresetName } from './dates.ts'
 type PresetRange = PresetName | ((today: Date) => [Date, Date])
 
 type PresetProps = {
-  /** Um nome pronto, ou uma função que recebe o dia de hoje e devolve o começo e o fim. */
+  /** A ready-made name, or a function that receives today's date and returns the start and the end. */
   range: PresetRange
-  /** O nome do atalho, como "This month". */
+  /** The name of the shortcut, such as "This month". */
   children: string
 }
 
-/** Um atalho de período. Só dentro de `DateRangePicker`. */
+/** A period shortcut. Only inside `DateRangePicker`. */
 function Preset(_props: PresetProps) {
   return null
 }
@@ -31,30 +31,33 @@ const resolve = (range: PresetRange, today: Date) => (typeof range === 'function
 type DateRangePickerProps = {
   /** `DateRangePicker.Preset`, quantos quiser. */
   children?: ReactNode
-  /** O período escolhido. Quem usa guarda esse estado. */
+  /** The chosen period. The consumer keeps this state. */
   value: DateRange
-  /** Chamado ao tocar em Apply. Cancelar e fechar não chamam. */
+  /** Called when Apply is pressed. Canceling and closing do not call it. */
   onChange: (range: DateRange) => void
-  /** O nome do seletor, para leitores de tela. */
+  /** The name of the picker, for screen readers. */
   'aria-label': string
-  /** O texto do botão quando não há período. */
+  /** The button's text when there is no period. */
   placeholder?: string
-  /** O idioma dos meses e dos dias. */
+  /** The language of the months and days. */
   locale?: string
-  /** O primeiro dia da semana: 0 domingo (padrão) ou 1 segunda. */
+  /** The first day of the week: 0 Sunday (default) or 1 Monday. */
   weekStartsOn?: 0 | 1
-  /** Dias fora desse limite não podem ser escolhidos. */
+  /** Days outside this limit cannot be chosen. */
   minDate?: Date
+  /** The last day that can be chosen. */
   maxDate?: Date
+  /** Height of the button, from the control scale. */
   size?: 'sm' | 'md' | 'lg' | 'xl'
+  /** Turns the picker off. */
   disabled?: boolean
-  /** Já abre. Para a documentação. */
+  /** Starts open. For the documentation. */
   defaultOpen?: boolean
 }
 
 /**
- * Escolhe um período. Abre um calendário com atalhos ao lado: sob o botão nas telas largas, e como uma folha que sobe
- * de baixo no celular, onde os atalhos somem. A escolha só vale ao tocar em Apply.
+ * Picks a period. Opens a calendar with shortcuts alongside: under the button on wide screens, and as a sheet that slides up
+ * from the bottom on phones, where the shortcuts are hidden. The choice only applies when Apply is pressed.
  */
 export function DateRangePicker({
   children,
@@ -95,7 +98,8 @@ export function DateRangePicker({
               anchor.ref(node)
             }}
             aria-expanded={open}
-            aria-label={`${label}${text ? `: ${text}` : ''}`}
+            // O nome inclui o texto visível: quem usa comando de voz fala o que vê.
+            aria-label={`${label}: ${text || placeholder}`}
             variant="secondary"
             size={size}
             disabled={disabled}
@@ -130,7 +134,7 @@ type PanelProps = {
   onApply: (range: DateRange) => void
 }
 
-/** O que há dentro: atalhos, calendário e rodapé. Guarda um rascunho, que só vale ao aplicar. */
+/** What goes inside: shortcuts, calendar and footer. Keeps a draft, which only counts once applied. */
 function Panel({ value, presets, locale, weekStartsOn, min, max, onCancel, onApply }: PanelProps) {
   // Hoje vale pelo tempo em que o painel fica aberto.
   const [today] = useState(() => startOfDay(new Date()))

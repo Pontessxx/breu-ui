@@ -23,7 +23,7 @@ type Size = 'sm' | 'md' | 'lg'
 
 type BarContextValue = {
   size: Size
-  /** O item que tem a parada de Tab: o último com foco, ou o primeiro visível. */
+  /** The item that holds the Tab stop: the last one focused, or the first one visible. */
   stop: string
   setFocusId: (id: string) => void
 }
@@ -31,7 +31,7 @@ type BarContextValue = {
 const BarContext = createContext<BarContextValue>({ size: 'md', stop: '', setFocusId: () => {} })
 const EntryContext = createContext('')
 
-/** O que cada item precisa para ser focado como parte da barra de ferramentas. */
+/** What each item needs to be focused as part of the toolbar. */
 function useStop() {
   const { size, stop, setFocusId } = useContext(BarContext)
   const id = useContext(EntryContext)
@@ -47,7 +47,7 @@ function useStop() {
 
 type BarIconButtonProps = Omit<IconButtonProps, 'variant' | 'size' | 'loading'>
 
-/** Um botão só com ícone. Desativado, fica focável com `aria-disabled`. */
+/** An icon-only button. When disabled, it stays focusable with `aria-disabled`. */
 function BarIconButton({ disabled, onClick, ...props }: BarIconButtonProps) {
   const { size, stopProps } = useStop()
   return (
@@ -69,7 +69,7 @@ type BarButtonProps = Omit<ButtonProps, 'variant' | 'size' | 'block' | 'loading'
   variant?: 'secondary' | 'ghost' | 'danger'
 }
 
-/** Um botão com texto. Desativado, fica focável com `aria-disabled`. */
+/** A button with text. When disabled, it stays focusable with `aria-disabled`. */
 function BarButton({ disabled, onClick, variant = 'secondary', ...props }: BarButtonProps) {
   const { size, stopProps } = useStop()
   return (
@@ -87,7 +87,7 @@ function BarButton({ disabled, onClick, variant = 'secondary', ...props }: BarBu
   )
 }
 
-/** Uma linha entre dois grupos de botões. Nunca no começo nem no fim da barra. */
+/** A line between two groups of buttons. Never at the start or the end of the bar. */
 function Divider() {
   return <span className="action-bar__divider" role="separator" aria-orientation="vertical" />
 }
@@ -97,16 +97,17 @@ type Entry = ReactElement<Record<string, unknown>>
 const isType = (entry: Entry, type: unknown) => entry.type === type
 
 type ActionBarProps = {
-  /** Dá nome à barra de ferramentas. Obrigatório. */
+  /** Names the toolbar. Required. */
   'aria-label': string
-  /** `ActionBar.IconButton`, `ActionBar.Button` e `ActionBar.Divider`. */
+  /** `ActionBar.IconButton`, `ActionBar.Button` and `ActionBar.Divider`. */
   children: ReactNode
+  /** Height of the buttons, from the control scale. */
   size?: Size
 }
 
 /**
- * Uma fileira de botões de ação, com divisores opcionais. Os que não cabem vão para um menu "…".
- * É uma barra de ferramentas (`role="toolbar"`): uma parada de Tab, setas para andar entre os botões.
+ * A row of action buttons, with optional dividers. The ones that do not fit move to a "…" menu.
+ * It is a toolbar (`role="toolbar"`): one Tab stop, arrow keys to move between the buttons.
  */
 export function ActionBar({ 'aria-label': ariaLabel, children, size = 'md' }: ActionBarProps) {
   const entries = flattenChildren(children).filter((child): child is Entry => isValidElement(child))
@@ -227,7 +228,7 @@ export function ActionBar({ 'aria-label': ariaLabel, children, size = 'md' }: Ac
   )
 }
 
-/** O botão "…", que também é uma parada da barra de ferramentas. */
+/** The "…" button, which is also a stop in the toolbar. */
 function MoreButton({ label }: { label: string }) {
   const { size, stopProps } = useStop()
   return (

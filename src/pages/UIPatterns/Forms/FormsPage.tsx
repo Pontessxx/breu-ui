@@ -356,7 +356,7 @@ export function FormsPage() {
             Use a date range picker when the person chooses a start and an end, like the period of a report. The shortcuts
             cover the common ranges, so most people do not open the calendar. Give it a name with {c('aria-label')}, since it
             has no label of its own, and set {c('maxDate')} when the future makes no sense. See the{' '}
-            <Link to="/components/daterangepicker">DateRangePicker</Link> component.
+            <Link inline to="/components/daterangepicker">DateRangePicker</Link> component.
           </p>
         </DocsSubsection>
         <DocsSubsection id="selectable-options" title="A set of selectable options">

@@ -1,7 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CounterLabel } from './CounterLabel.tsx'
+import { argTypes, inCategory } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Atoms/CounterLabel', component: CounterLabel, tags: ['autodocs'], args: { children: 12 } } satisfies Meta<typeof CounterLabel>
+const meta = {
+  title: 'Atoms/CounterLabel',
+  component: CounterLabel,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'variant'),
+  ),
+  args: { children: 12 },
+} satisfies Meta<typeof CounterLabel>
 
 export default meta
 type Story = StoryObj<typeof meta>

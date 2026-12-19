@@ -4,17 +4,17 @@ import './SkeletonBox.scss'
 const DELAYS = { short: 300, long: 1000 }
 
 type SkeletonBoxProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
-  /** Qualquer largura CSS, como `12rem` ou `60%`. */
+  /** Any CSS width, such as `12rem` or `60%`. */
   width?: string
-  /** Qualquer altura CSS. */
+  /** Any CSS height. */
   height?: string
-  /** Espera antes de aparecer, para não piscar numa carga rápida: `short` 300ms, `long` 1000ms, ou milissegundos. */
+  /** Waits before appearing, so it does not flash on a quick load: `short` 300ms, `long` 1000ms, or milliseconds. */
   delay?: 'short' | 'long' | number
 }
 
 /**
- * O lugar de um conteúdo que não é texto nem avatar, como uma imagem. Sem texto próprio: a região em volta leva
- * `aria-busy` e um único aviso, não um por peça.
+ * The placeholder of content that is neither text nor an avatar, such as an image. It has no text of its own: the region around it carries
+ * `aria-busy` and a single announcement, not one per piece.
  */
 export function SkeletonBox({ width, height = '1rem', delay, className = '', style, ...props }: SkeletonBoxProps) {
   const wait = typeof delay === 'string' ? DELAYS[delay] : (delay ?? 0)

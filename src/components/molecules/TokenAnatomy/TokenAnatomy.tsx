@@ -1,11 +1,11 @@
 import './TokenAnatomy.scss'
 
 type TokenAnatomyProps = {
-  /** Cada pedaço do nome e o que ele significa. Ex.: { text: 'color', label: 'Category' } */
+  /** Each piece of the name and what it means. E.g. { text: 'color', label: 'Category' } */
   parts: { text: string; label: string }[]
 }
 
-/** Um nome de token cortado em pedaços, cada um com seu rótulo embaixo. */
+/** A token name cut into pieces, each with its label below. */
 export function TokenAnatomy({ parts }: TokenAnatomyProps) {
   return (
     <div className="token-anatomy" role="group" aria-label={`--${parts.map((part) => part.text).join('-')}`}>

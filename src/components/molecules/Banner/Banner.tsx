@@ -17,27 +17,27 @@ const VARIANTS = {
 
 type BannerProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   ref?: Ref<HTMLElement>
-  /** `Banner.Title` (obrigatório), `Banner.Description` e as ações. */
+  /** `Banner.Title` (required), `Banner.Description` and the actions. */
   children: ReactNode
-  /** O tipo da mensagem. Define a cor, o ícone e o nome da região. */
+  /** The kind of message. It sets the color, the icon and the name of the region. */
   variant?: BannerVariant
-  /** Esconde o título na tela. Ele continua na hierarquia de títulos, para o leitor de tela. */
+  /** Hides the title on screen. It stays in the heading hierarchy, for screen readers. */
   hideTitle?: boolean
-  /** Outro ícone. Só vale em `info` e `upsell`: nas outras, o ícone diz o tipo. */
+  /** Another icon. Only applies to `info` and `upsell`: in the others, the icon tells the kind. */
   leadingVisual?: ReactNode
-  /** Mostra o botão de fechar. Quem usa esconde o banner e leva o foco a um lugar útil. */
+  /** Shows the close button. The consumer hides the banner and moves focus somewhere useful. */
   onDismiss?: () => void
   /** `compact` tem menos respiro. */
   layout?: 'default' | 'compact'
-  /** `inline`: ações ao lado do texto. `stacked`: embaixo. `default`: ao lado se houver uma linha só de texto. */
+  /** `inline`: actions next to the text. `stacked`: below. `default`: next to it if there is a single line of text. */
   actionsLayout?: 'default' | 'inline' | 'stacked'
-  /** Sem bordas laterais nem cantos, para lugares apertados: diálogo, tabela, card. */
+  /** No side borders or rounded corners, for tight places: a dialog, a table, a card. */
   flush?: boolean
 }
 
 /**
- * Uma mensagem em destaque sobre a página ou uma seção. É uma região (`section`) com o nome do tipo, e o título é
- * um cabeçalho. Para receber o foco (depois de um envio com erro, por exemplo), passe `ref` e chame `focus()`.
+ * A prominent message about the page or a section. It is a region (`section`) named after the kind, and the title is
+ * a heading. To give it focus (after a failed submission, for example), pass a `ref` and call `focus()`.
  */
 export function Banner({
   children,
@@ -88,12 +88,12 @@ function Description({ children, className = '', ...props }: HTMLAttributes<HTML
   )
 }
 
-/** A ação recomendada. Uma só por banner. */
+/** The recommended action. Only one per banner. */
 function PrimaryAction({ className = '', ...props }: Omit<ButtonProps, 'variant' | 'size'>) {
   return <Button {...props} variant="secondary" size="sm" className={`banner__action ${className}`.trim()} />
 }
 
-/** A ação de apoio, como saber mais. */
+/** The supporting action, such as learning more. */
 function SecondaryAction({ className = '', ...props }: Omit<ButtonProps, 'variant' | 'size'>) {
   return <Button {...props} variant="ghost" size="sm" className={`banner__action ${className}`.trim()} />
 }

@@ -33,7 +33,7 @@ export function UIPatternsPage() {
 
       <DocsSection id="how-they-differ" title="How patterns differ from other parts">
         <DocsTable
-          columns={['', 'What it answers', 'Example']}
+          columns={['Part', 'What it answers', 'Example']}
           rows={[
             [c('Component'), 'What is this piece, and how do I use it?', 'TextInput, with its props and states'],
             [c('UI pattern'), 'How do I solve this problem with several components?', 'Forms: labels, order, sizes and validation'],

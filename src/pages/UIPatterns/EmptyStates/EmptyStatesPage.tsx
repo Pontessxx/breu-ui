@@ -159,7 +159,7 @@ export function EmptyStatesPage() {
         <DocsSubsection id="in-a-table" title="Inside a table">
           <p>
             The column headers stay, so people know what will show there. See{' '}
-            <Link to="/patterns/tables-and-lists">Tables and lists</Link> for the other table states.
+            <Link inline to="/patterns/tables-and-lists">Tables and lists</Link> for the other table states.
           </p>
           <DocsExample>
             <Table.Container>
@@ -203,8 +203,8 @@ export function EmptyStatesPage() {
         <ul>
           <li>
             If the content failed to load, use the error kind with a retry. If only part of the page failed, a{' '}
-            <Link to="/components/banner">Banner</Link> above the content is lighter. See{' '}
-            <Link to="/patterns/notification-messaging">Notification messaging</Link>.
+            <Link inline to="/components/banner">Banner</Link> above the content is lighter. See{' '}
+            <Link inline to="/patterns/notification-messaging">Notification messaging</Link>.
           </li>
           <li>Do not blame the person. Say what happened and what they can do.</li>
           <li>For no permission, name who can help. Do not just say “Access denied”.</li>
@@ -235,10 +235,10 @@ export function EmptyStatesPage() {
 
       <DocsSection id="components-used" title="Components used">
         <ul>
-          <li><Link to="/components/blankslate">Blankslate</Link>, for the state itself.</li>
-          <li><Link to="/components/table">Table</Link>, which holds an empty state in its body.</li>
-          <li><Link to="/components/card">Card</Link>, when the empty area is a panel.</li>
-          <li><Link to="/components/banner">Banner</Link>, when only part of the page failed.</li>
+          <li><Link inline to="/components/blankslate">Blankslate</Link>, for the state itself.</li>
+          <li><Link inline to="/components/table">Table</Link>, which holds an empty state in its body.</li>
+          <li><Link inline to="/components/card">Card</Link>, when the empty area is a panel.</li>
+          <li><Link inline to="/components/banner">Banner</Link>, when only part of the page failed.</li>
         </ul>
       </DocsSection>
     </DocsPage>

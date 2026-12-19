@@ -9,9 +9,18 @@ import { StatCard } from '../../../components/molecules/StatCard/StatCard.tsx'
 import { PageHeader } from '../../../components/organisms/PageHeader/PageHeader.tsx'
 import { AppShell } from '../../../components/templates/AppShell/AppShell.tsx'
 
-/** Um app inteiro, só com componentes do Breu. Também é a página que os exemplos da documentação mostram. */
+const base = '/examples/appshell'
+
+const destinations = [
+  { to: base, label: 'Overview', icon: LayoutDashboard },
+  { to: `${base}/transactions`, label: 'Activity', icon: ArrowLeftRight },
+  { to: `${base}/goals`, label: 'Goals', icon: PiggyBank },
+  { to: `${base}/profile`, label: 'Profile', icon: User },
+  { to: `${base}/settings`, label: 'Settings', icon: Settings },
+]
+
+/** A whole app, made only with Breu components. */
 export function AppShellExample() {
-  const base = '/examples/appshell'
   const [query, setQuery] = useState('')
   return (
     <AppShell>
@@ -27,21 +36,11 @@ export function AppShellExample() {
       </AppShell.Header>
       <AppShell.Nav>
         <AppShell.NavAction>New entry</AppShell.NavAction>
-        <AppShell.NavItem to={base} icon={LayoutDashboard} end>
-          Overview
-        </AppShell.NavItem>
-        <AppShell.NavItem to={`${base}/transactions`} icon={ArrowLeftRight}>
-          Activity
-        </AppShell.NavItem>
-        <AppShell.NavItem to={`${base}/goals`} icon={PiggyBank}>
-          Goals
-        </AppShell.NavItem>
-        <AppShell.NavItem to={`${base}/profile`} icon={User}>
-          Profile
-        </AppShell.NavItem>
-        <AppShell.NavItem to={`${base}/settings`} icon={Settings}>
-          Settings
-        </AppShell.NavItem>
+        {destinations.map((item) => (
+          <AppShell.NavItem key={item.to} to={item.to} icon={item.icon} end={item.to === base}>
+            {item.label}
+          </AppShell.NavItem>
+        ))}
       </AppShell.Nav>
       <AppShell.Main>
         <Container>

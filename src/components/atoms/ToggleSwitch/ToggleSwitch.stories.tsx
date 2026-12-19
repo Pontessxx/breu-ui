@@ -1,10 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ToggleSwitch } from './ToggleSwitch.tsx'
+import { argTypes, inCategory, textProps } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Atoms/ToggleSwitch',
   component: ToggleSwitch,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'caption', 'labelOn', 'labelOff'),
+    inCategory('Appearance', 'size', 'statusLabel'),
+    textProps('children', 'caption'),
+  ),
   args: { children: 'Interview reminders' },
 } satisfies Meta<typeof ToggleSwitch>
 

@@ -3,7 +3,7 @@ import { ViewportDiagram } from './ViewportDiagram.tsx'
 
 const meta = {
   title: 'Molecules/ViewportDiagram',
-  component: ViewportDiagram,
+  component: ViewportDiagram, tags: ['autodocs'],
 } satisfies Meta<typeof ViewportDiagram>
 
 export default meta

@@ -134,6 +134,11 @@
     cursor: not-allowed;
   }
 
+  // O inativo ainda recebe foco e explica por que não funciona: o texto precisa de 4.5:1.
+  &--inactive:not(:disabled) {
+    color: breu.color(text-muted);
+  }
+
   // Largura do contêiner.
   &--block {
     display: flex;

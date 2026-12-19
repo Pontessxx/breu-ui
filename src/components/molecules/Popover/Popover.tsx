@@ -18,22 +18,24 @@ export type PopoverCaret =
 const PopoverContext = createContext<{ open: boolean } | null>(null)
 
 type PopoverProps = {
-  /** O `Popover.Content`. */
+  /** The `Popover.Content`. */
   children: ReactNode
-  /** Se aparece. Quem usa guarda esse estado. */
+  /** Whether it is shown. The consumer keeps this state. */
   open?: boolean
-  /** Onde fica o triângulo que aponta para o elemento. O padrão é `top`: o popover fica abaixo do elemento. */
+  /** Where the triangle that points to the element goes. Defaults to `top`: the popover sits below the element. */
   caret?: PopoverCaret
-  /** Fica no fluxo da página, em vez de absoluto. Sem isso, quem usa o posiciona, por exemplo com `style`. */
+  /** Stays in the page flow instead of being absolute. Without it, the consumer positions it, for example with `style`. */
   relative?: boolean
+  /** Extra class for the popover. */
   className?: string
+  /** Inline styles, usually to position it. */
   style?: HTMLAttributes<HTMLDivElement>['style']
 }
 
 /**
- * Um aviso que chama a atenção para um elemento da tela, com um triângulo apontando para ele. É só a superfície:
- * não abre sozinho, não prende o foco, não tem papel e não fecha com Esc. Quem usa cuida disso (veja Accessibility).
- * Use pouco, e nunca para algo crítico, como um erro.
+ * A notice that draws attention to an element on the screen, with a triangle pointing to it. It is only the surface:
+ * it does not open by itself, trap focus, have a role or close with Esc. The consumer takes care of that (see Accessibility).
+ * Use it sparingly, and never for something critical, such as an error.
  */
 export function Popover({ children, open = false, caret = 'top', relative = false, className = '', style }: PopoverProps) {
   return (
@@ -50,23 +52,23 @@ export function Popover({ children, open = false, caret = 'top', relative = fals
 
 type ContentProps = Omit<HTMLAttributes<HTMLDivElement>, 'onKeyDown'> & {
   children: ReactNode
-  /** `xs` 16rem, `sm` 20rem (padrão), `md` 30rem, `lg` 40rem, `xl` 60rem, ou `auto`. */
+  /** `xs` 16rem, `sm` 20rem (default), `md` 30rem, `lg` 40rem, `xl` 60rem, or `auto`. */
   width?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'auto'
-  /** `fit-content` (padrão) ou uma altura da escala: `sm` 16rem, `md` 20rem, `lg` 27rem, `xl` 37.5rem. */
+  /** `fit-content` (default) or a height from the scale: `sm` 16rem, `md` 20rem, `lg` 27rem, `xl` 37.5rem. */
   height?: 'sm' | 'md' | 'lg' | 'xl' | 'fit-content' | 'auto'
-  /** O padrão é `visible` com altura livre, e `auto` (rola) quando a altura é fixa. Rolar corta o triângulo. */
+  /** Defaults to `visible` when the height is free, and `auto` (scrolls) when the height is fixed. Scrolling clips the triangle. */
   overflow?: 'auto' | 'hidden' | 'scroll' | 'visible'
-  /** Chamado num clique fora do conteúdo, enquanto o popover está aberto. */
+  /** Called on a click outside the content, while the popover is open. */
   onClickOutside?: (event: PointerEvent) => void
-  /** Chamado ao apertar Esc, enquanto o popover está aberto. */
+  /** Called when Esc is pressed, while the popover is open. */
   onEscape?: (event: KeyboardEvent) => void
-  /** Elementos em que um clique não conta como fora, em geral o botão que abre. */
+  /** Elements where a click does not count as outside, usually the button that opens it. */
   ignoreClickRefs?: RefObject<HTMLElement | null>[]
-  /** Um papel, se o conteúdo pede um: `dialog` para um formulário, `status` para anunciar, `complementary` para algo à parte. */
+  /** A role, if the content calls for one: `dialog` for a form, `status` to announce, `complementary` for something on the side. */
   role?: 'dialog' | 'status' | 'complementary'
 }
 
-/** O corpo do popover. Também ouve Esc e cliques fora, e os entrega a quem usa. */
+/** The body of the popover. It also listens for Esc and clicks outside, and hands them to the consumer. */
 function Content({
   children,
   width = 'sm',

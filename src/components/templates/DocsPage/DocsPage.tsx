@@ -6,9 +6,11 @@ import { OnThisPage, type TocItem } from '../../organisms/OnThisPage/OnThisPage.
 import './DocsPage.scss'
 
 type DocsPageProps = {
+  /** The title of the page, its `h1`. */
   title: string
+  /** One sentence under the title. */
   description?: string
-  /** Use <DocsSection> e <DocsSubsection>: o índice é montado a partir deles. */
+  /** Use `DocsSection` and `DocsSubsection`: the index is built from them. */
   children: ReactNode
 }
 

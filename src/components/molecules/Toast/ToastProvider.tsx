@@ -5,20 +5,20 @@ import './Toast.scss'
 
 export type ToastPosition = 'top-start' | 'top-center' | 'top-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'
 
-/** O tempo da animação de saída: é a `--duration-fast` do Breu. */
+/** The duration of the exit animation: it is Breu's `--duration-fast`. */
 const EXIT = 200
 
 type Entry = { id: string; element: ReactElement; version: number; leaving: boolean }
 
 type ToastProviderProps = {
   children: ReactNode
-  /** O canto da pilha. */
+  /** The corner of the stack. */
   position?: ToastPosition
-  /** Quantos aparecem na pilha. Os mais antigos esperam atrás, com o tempo parado. */
+  /** How many are shown in the stack. The older ones wait behind, with their time paused. */
   limit?: number
-  /** Deixa a pilha sempre aberta. Sem isto, ela abre com o ponteiro ou o foco. */
+  /** Keeps the stack always expanded. Without it, it expands on hover or focus. */
   expand?: boolean
-  /** Mostra a linha do tempo em todos os toasts. */
+  /** Shows the time line on every toast. */
   showProgressBar?: boolean
 }
 
@@ -34,7 +34,7 @@ type SlotProps = {
   onHeight: (id: string, height: number) => void
 }
 
-/** Um lugar na pilha. Mede o toast, para a pilha aberta saber onde pôr os outros. */
+/** A place in the stack. Measures the toast, so the expanded stack knows where to put the others. */
 function Slot({ id, children, style, leaving, behind, waiting, onHeight }: SlotProps) {
   const ref = useRef<HTMLLIElement>(null)
   useLayoutEffect(() => {
@@ -57,7 +57,7 @@ function Slot({ id, children, style, leaving, behind, waiting, onHeight }: SlotP
   )
 }
 
-/** Guarda a pilha de toasts e a desenha no `body`. Um por aplicação, perto da raiz. */
+/** Keeps the stack of toasts and draws it in the `body`. One per application, near the root. */
 export function ToastProvider({ children, position = 'bottom-end', limit = 3, expand = false, showProgressBar = false }: ToastProviderProps) {
   const [entries, setEntries] = useState<Entry[]>([])
   const [hovered, setHovered] = useState(false)

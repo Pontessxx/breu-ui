@@ -1,0 +1,14 @@
+@use 'breu';
+
+// Os títulos das páginas Docs: o reset do site tira a margem deles, e eles colavam no bloco de cima.
+// Só os da própria página: os títulos dentro de um exemplo ficam como o componente os fez.
+.sbdocs-content {
+  > h2:not(:first-child) {
+    margin-block: breu.space(2xl) breu.space(md);
+  }
+
+  > h3:not(:first-child),
+  .sb-anchor > h3:not(:first-child) {
+    margin-block: breu.space(xl) breu.space(sm);
+  }
+}

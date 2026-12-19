@@ -17,23 +17,23 @@ type SegmentContextValue = { selected: boolean; select: () => void }
 const SegmentContext = createContext<SegmentContextValue>({ selected: false, select: () => {} })
 
 type SelectionProps = {
-  /** Marcado. Use junto com `onChange` do `SegmentedControl` para controlar de fora. */
+  /** Checked. Use it together with `onChange` on `SegmentedControl` to control it from outside. */
   selected?: boolean
-  /** Marcado na primeira vez, quando o controle guarda a própria escolha. */
+  /** Checked on first render, when the control keeps its own choice. */
   defaultSelected?: boolean
 }
 
 type SegmentButtonProps = SelectionProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type' | 'aria-pressed'> & {
-    /** O texto do segmento: um substantivo ou uma frase curta. */
+    /** The segment's text: a noun or a short phrase. */
     children: string
-    /** Ícone antes do texto. Todos os segmentos têm ícone, ou nenhum. */
+    /** Icon before the text. Either every segment has an icon, or none does. */
     leadingVisual?: Visual
-    /** Um número ao lado do texto, como a contagem de itens. */
+    /** A number next to the text, such as an item count. */
     count?: number | string
   }
 
-/** Um segmento com texto, e opcionalmente um ícone antes dele. */
+/** A segment with text, and optionally an icon before it. */
 function SegmentButton({ children, leadingVisual: Icon, count, selected: _selected, defaultSelected: _default, className = '', ...props }: SegmentButtonProps) {
   const { selected, select } = useContext(SegmentContext)
   return (
@@ -57,11 +57,11 @@ function SegmentButton({ children, leadingVisual: Icon, count, selected: _select
 type SegmentIconButtonProps = SelectionProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type' | 'aria-label' | 'aria-pressed'> & {
     icon: Visual
-    /** O nome do segmento. Obrigatório: sem texto visível, é o que leitores de tela leem. Vira também a dica. */
+    /** The name of the segment. Required: with no visible text, it is what screen readers read. It also becomes the hint. */
     'aria-label': string
   }
 
-/** Um segmento só com ícone. */
+/** An icon-only segment. */
 function SegmentIconButton({ icon: Icon, 'aria-label': ariaLabel, selected: _selected, defaultSelected: _default, className = '', title, ...props }: SegmentIconButtonProps) {
   const { selected, select } = useContext(SegmentContext)
   return (
@@ -83,21 +83,21 @@ function SegmentIconButton({ icon: Icon, 'aria-label': ariaLabel, selected: _sel
 }
 
 type SegmentedControlProps = {
-  /** Nome do grupo, lido por leitores de tela. Obrigatório. */
+  /** Name of the group, read by screen readers. Required. */
   'aria-label': string
-  /** Roda ao escolher um segmento, com o índice dele. */
+  /** Runs when a segment is chosen, with its index. */
   onChange?: (selectedIndex: number) => void
-  /** Ocupa a largura do contêiner, com segmentos do mesmo tamanho. */
+  /** Takes the width of the container, with segments of equal size. */
   fullWidth?: boolean
-  /** `SegmentedControl.Button` e `SegmentedControl.IconButton`. */
+  /** `SegmentedControl.Button` and `SegmentedControl.IconButton`. */
   children: ReactNode
 }
 
 type Segment = ReactElement<SelectionProps>
 
 /**
- * Escolha de uma opção entre poucas, aplicada na hora: período, formato de visualização. O destaque desliza até a opção.
- * É uma lista de botões, não um `radiogroup`: as setas não mudam a escolha, e a escolhida leva `aria-current`.
+ * One choice among a few, applied right away: a period, a view format. The highlight slides to the option.
+ * It is a list of buttons, not a `radiogroup`: the arrow keys do not change the choice, and the chosen one carries `aria-current`.
  */
 export function SegmentedControl({ 'aria-label': ariaLabel, onChange, fullWidth = false, children }: SegmentedControlProps) {
   const segments = flattenChildren(children).filter((child): child is Segment => isValidElement(child))

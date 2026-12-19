@@ -73,6 +73,16 @@
     --row-height: 4rem;
   }
 
+  // Lido só por leitores de tela.
+  &__hidden {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   &__header {
     height: var(--row-height);
     padding: breu.space(2xs) breu.space(md);

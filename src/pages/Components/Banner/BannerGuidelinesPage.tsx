@@ -30,13 +30,13 @@ export function BannerGuidelinesPage() {
           dont="Do not use a banner for what the screen already shows."
           doSample={
             <Banner variant="critical" layout="compact">
-              <Banner.Title as="h4">The job could not be saved</Banner.Title>
+              <Banner.Title as="h3">The job could not be saved</Banner.Title>
               <Banner.Description>Check your connection and try again.</Banner.Description>
             </Banner>
           }
           dontSample={
             <Banner variant="success" layout="compact">
-              <Banner.Title as="h4">The page loaded</Banner.Title>
+              <Banner.Title as="h3">The page loaded</Banner.Title>
               <Banner.Description>You can see your jobs.</Banner.Description>
             </Banner>
           }

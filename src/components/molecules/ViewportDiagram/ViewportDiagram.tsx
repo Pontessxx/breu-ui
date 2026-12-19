@@ -28,7 +28,7 @@ function Window({ name, regions }: (typeof windows)[number]) {
   )
 }
 
-/** Desenho das três faixas de largura: quantas colunas cabem em cada uma. */
+/** A drawing of the three width ranges: how many columns fit in each. */
 export function ViewportDiagram() {
   const [narrow, ...desktop] = windows
 

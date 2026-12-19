@@ -9,19 +9,19 @@ import { flattenChildren } from '../../../utils/children.ts'
 import './Breadcrumbs.scss'
 
 type ItemProps = {
-  /** O texto do item. Use o mesmo texto do título da página. No menu de estouro, só texto cabe. */
+  /** The item's text. Use the same text as the page title. In the overflow menu, only text fits. */
   children: string
-  /** Para o roteador da aplicação. */
+  /** For the application's router. */
   to?: To
-  /** Para um link comum. */
+  /** For a regular link. */
   href?: string
-  /** A página atual. Marca o link com `aria-current="page"`. Faça isso no último item. */
+  /** The current page. Marks the link with `aria-current="page"`. Do this on the last item. */
   selected?: boolean
 }
 
 /**
- * Um nível do caminho. Com `to` ou `href` vira um link. Sem nenhum dos dois, vira texto, como o nome de uma seção
- * que não tem página própria.
+ * One level of the path. With `to` or `href` it becomes a link. With neither, it becomes text, such as the name of a section
+ * that has no page of its own.
  */
 function Item({ children, to, href, selected = false }: ItemProps) {
   const current = selected ? ('page' as const) : undefined
@@ -48,19 +48,19 @@ function Item({ children, to, href, selected = false }: ItemProps) {
 
 type BreadcrumbsProps = {
   /**
-   * O que fazer quando os itens não cabem. `wrap`: quebram de linha. `menu`: os do meio vão para um menu "…", e o primeiro
-   * e o último ficam à vista. `menu-with-root`: o primeiro também vai para o menu, e só o último fica à vista.
+   * What to do when the items do not fit. `wrap`: they wrap to a new line. `menu`: the middle ones move to a "…" menu, and the first
+   * and last stay visible. `menu-with-root`: the first one moves to the menu too, and only the last stays visible.
    */
   overflow?: 'wrap' | 'menu' | 'menu-with-root'
-  /** O nome do landmark de navegação. O padrão é "Breadcrumbs". */
+  /** The name of the navigation landmark. Defaults to "Breadcrumbs". */
   'aria-label'?: string
-  /** Os `Breadcrumbs.Item`, do mais alto da hierarquia até a página atual. */
+  /** The `Breadcrumbs.Item` elements, from the top of the hierarchy to the current page. */
   children: ReactNode
 }
 
 type ItemElement = ReactElement<ItemProps>
 
-/** O caminho até a página atual, com um link para cada nível acima dela. */
+/** The path to the current page, with a link for each level above it. */
 export function Breadcrumbs({ overflow = 'wrap', 'aria-label': label = 'Breadcrumbs', children }: BreadcrumbsProps) {
   const items = flattenChildren(children).filter(isValidElement) as ItemElement[]
   const nav = useRef<HTMLElement>(null)

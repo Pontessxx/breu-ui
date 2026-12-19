@@ -1,0 +1,54 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { SizeTable } from '../components/organisms/SizeTable/SizeTable.tsx'
+
+<Meta title="Foundations/Shape" />
+
+# Shape
+
+Small corners, thin lines and no shadows.
+
+## Radius
+
+<Unstyled>
+  <SizeTable source={false} rows={['sm', 'md', 'full'].map((step) => ({ name: `--radius-${step}`, preview: 'radius' }))} />
+</Unstyled>
+
+- **sm**: the smallest pieces, such as a checkbox.
+- **md**: cards, fields, tables, menus, modals and toasts.
+- **full**: the pill, for buttons and tags.
+
+## Lines
+
+One line width for every border and divider. Lines take the place of shadows: menus and modals stand out with a border and a darker background behind them.
+
+<Unstyled>
+  <SizeTable source={false} rows={[{ name: '--line-width' }]} />
+</Unstyled>
+
+- `--color-border` only separates, as in cards and dividers.
+- `--color-border-control` is stronger. It marks the edge of something people use, such as a field.
+
+## Focus ring
+
+Keyboard focus is always visible, in the accent color, with a small gap from the element.
+
+<Unstyled>
+  <SizeTable
+    source={false}
+    rows={[
+      { name: '--outline-focus-width', preview: 'outline' },
+      { name: '--outline-focus-offset', preview: 'outline' },
+    ]}
+  />
+</Unstyled>
+
+## In code
+
+```scss
+.card {
+  border: var(--line-width) solid breu.color(border);
+  border-radius: breu.radius(md);
+
+  @include breu.focus-ring;
+}
+```

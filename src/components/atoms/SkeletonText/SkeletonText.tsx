@@ -2,15 +2,15 @@ import type { HTMLAttributes } from 'react'
 import './SkeletonText.scss'
 
 type SkeletonTextProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
-  /** O tamanho do texto que vai chegar, pelos nomes do Primer. Cada um usa um tamanho de fonte do Breu. */
+  /** The size of the text that is on its way. Each one uses a Breu font size. */
   size?: 'display' | 'titleLarge' | 'titleMedium' | 'titleSmall' | 'bodyLarge' | 'bodyMedium' | 'bodySmall' | 'subtitle'
-  /** Quantas linhas. Com mais de uma, a última é mais curta. */
+  /** How many lines. With more than one, the last is shorter. */
   lines?: number
-  /** Largura máxima, como `45ch` ou `12rem`. */
+  /** Maximum width, such as `45ch` or `12rem`. */
   maxWidth?: string
 }
 
-/** O lugar de um texto. */
+/** The placeholder of a text. */
 export function SkeletonText({ size = 'bodyMedium', lines = 1, maxWidth, className = '', style, ...props }: SkeletonTextProps) {
   return (
     <span {...props} className={`skeleton-text skeleton-text--${size} ${className}`.trim()} style={{ ...style, maxWidth }} aria-hidden="true">

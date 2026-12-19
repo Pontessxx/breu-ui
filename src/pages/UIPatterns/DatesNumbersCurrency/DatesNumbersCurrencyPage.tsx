@@ -120,7 +120,7 @@ export function DatesNumbersCurrencyPage() {
           <li>Leave out the year when it is the current one, and show it when it is not.</li>
           <li>Store dates in UTC and show them in the time zone of the reader. Say the zone when it matters, like a meeting.</li>
           <li>A date with no time is a day, not a moment. Do not convert it across zones.</li>
-          <li>To choose a period, use the <Link to="/components/daterangepicker">DateRangePicker</Link>. See the Forms pattern.</li>
+          <li>To choose a period, use the <Link inline to="/components/daterangepicker">DateRangePicker</Link>. See the Forms pattern.</li>
         </ul>
       </DocsSection>
 
@@ -135,9 +135,9 @@ export function DatesNumbersCurrencyPage() {
 
       <DocsSection id="components-used" title="Components used">
         <ul>
-          <li><Link to="/components/table">Table</Link>, for aligned columns of amounts. See <Link to="/patterns/tables-and-lists">Tables and lists</Link>.</li>
-          <li><Link to="/components/statcard">StatCard</Link>, for a single figure with its context.</li>
-          <li><Link to="/components/daterangepicker">DateRangePicker</Link>, to choose a period.</li>
+          <li><Link inline to="/components/table">Table</Link>, for aligned columns of amounts. See <Link inline to="/patterns/tables-and-lists">Tables and lists</Link>.</li>
+          <li><Link inline to="/components/statcard">StatCard</Link>, for a single figure with its context.</li>
+          <li><Link inline to="/components/daterangepicker">DateRangePicker</Link>, to choose a period.</li>
         </ul>
       </DocsSection>
     </DocsPage>

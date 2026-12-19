@@ -3,7 +3,7 @@
 
 .size-table {
   @include data-table.frame;
-  @include data-table.stack;
+  @include data-table.stack(48rem);
 
   tbody tr {
     transition: background breu.$duration-fast breu.$ease;
@@ -17,6 +17,22 @@
     display: inline-flex;
     align-items: center;
     gap: breu.space(xs);
+  }
+
+  // O nome do token fica inteiro numa linha. No card, ele ocupa a linha toda e só quebra se não couber sozinho.
+  &__variable code {
+    white-space: nowrap;
+  }
+
+  @container (max-width: 48rem) {
+    &__variable {
+      grid-column: 1 / -1;
+
+      code {
+        font-size: var(--font-size-sm);
+        white-space: normal;
+      }
+    }
   }
 
   &__value {

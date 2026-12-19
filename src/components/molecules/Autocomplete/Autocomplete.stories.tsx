@@ -2,12 +2,18 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tag } from 'lucide-react'
 import { useState } from 'react'
 import { Autocomplete, type AutocompleteItem } from './Autocomplete.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const categories: AutocompleteItem[] = ['Housing', 'Food', 'Transport', 'Leisure'].map((name) => ({ id: name, text: name }))
 
 const meta = {
   title: 'Molecules/Autocomplete',
   component: Autocomplete,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    noControl('children'),
+  ),
   args: { children: null },
   decorators: [(Story) => <div style={{ maxWidth: '20rem', minHeight: '14rem' }}><Story /></div>],
 } satisfies Meta<typeof Autocomplete>

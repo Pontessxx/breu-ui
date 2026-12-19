@@ -4,26 +4,44 @@ import { MemoryRouter } from 'react-router-dom'
 import { ThemedDocsContainer } from './ThemedDocsContainer.tsx'
 import '../src/styles/tokens/tokens.css'
 import '../src/styles/main.scss'
+import './docs.scss'
+
+/** As larguras de tela do Breu: um celular e os breakpoints de `tokens.css` (--breakpoint-*). */
+const viewports = {
+  phone: { name: 'Phone', styles: { width: '24.375rem', height: '52.75rem' }, type: 'mobile' },
+  sm: { name: 'sm: large phone', styles: { width: '40rem', height: '56rem' }, type: 'mobile' },
+  md: { name: 'md: tablet', styles: { width: '48rem', height: '64rem' }, type: 'tablet' },
+  lg: { name: 'lg: laptop', styles: { width: '64rem', height: '48rem' }, type: 'desktop' },
+  xl: { name: 'xl: wide screen', styles: { width: '90rem', height: '56.25rem' }, type: 'desktop' },
+} as const
 
 const preview: Preview = {
   decorators: [
     withThemeByDataAttribute<ReactRenderer>({
-      themes: { claro: 'light', escuro: 'dark' },
-      defaultTheme: 'escuro',
+      themes: { light: 'light', dark: 'dark' },
+      defaultTheme: 'dark',
       attributeName: 'data-theme',
     }),
     // Links e NavLinks precisam de um router. Use `parameters.route` para escolher a rota atual.
-    (Story, context) => (
-      <MemoryRouter initialEntries={[context.parameters.route ?? '/']}>
+    // Quem precisa de um router de dados (ScrollRestoration, useMatches) traz o próprio, com `parameters.ownRouter`.
+    (Story, context) =>
+      context.parameters.ownRouter ? (
         <Story />
-      </MemoryRouter>
-    ),
+      ) : (
+        <MemoryRouter initialEntries={[context.parameters.route ?? '/']}>
+          <Story />
+        </MemoryRouter>
+      ),
   ],
+  // O `ref` aparece como "Set object" em todo componente e não se edita num painel: some da tabela de props.
+  argTypes: { ref: { table: { disable: true } } },
+  // Os testes rodam no tema escuro. Com `npm run test:light`, no claro.
+  ...(import.meta.env.MODE === 'light' && { initialGlobals: { theme: 'light' } }),
   parameters: {
+    // Um problema de acessibilidade derruba o `npm test`.
+    a11y: { test: 'error' },
+    viewport: { options: viewports },
     docs: { container: ThemedDocsContainer },
-    options: {
-      storySort: { order: ['Foundations', 'Atoms', 'Molecules', 'Organisms', 'Templates', 'Pages'] },
-    },
   },
 }
 

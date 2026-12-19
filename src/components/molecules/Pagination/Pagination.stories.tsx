@@ -1,10 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Pagination } from './Pagination.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/Pagination',
   component: Pagination,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Appearance', 'showPages'),
+    inCategory('State', 'currentPage', 'pageCount'),
+    inCategory('Behavior', 'onPageChange', 'marginPageCount', 'surroundingPageCount', 'hrefBuilder'),
+    inCategory('Accessibility', 'aria-label'),
+    noControl('onPageChange', 'hrefBuilder'),
+  ),
   args: { pageCount: 10, currentPage: 2 },
   // Controlada: a página atual é do estado, como no uso real.
   render: (args) => <Controlled {...args} />,

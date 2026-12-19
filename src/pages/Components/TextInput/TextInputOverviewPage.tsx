@@ -29,7 +29,7 @@ export function TextInputOverviewPage() {
           and the validation message, and links them to the field.
         </p>
         <DocsTable
-          columns={['', 'TextInput', 'FormControl']}
+          columns={['Aspect', 'TextInput', 'FormControl']}
           rows={[
             ['What it is', 'The input box', 'The label, caption and message around a field'],
             ['Draws', 'Border, value, placeholder, icons, button', 'Label, asterisk, caption, validation message'],

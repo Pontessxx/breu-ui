@@ -5,13 +5,13 @@ import { SkeletonText } from '../../atoms/SkeletonText/SkeletonText.tsx'
 import './StatCard.scss'
 
 type StatCardProps = HTMLAttributes<HTMLDivElement> & {
-  /** `StatCard.Label`, `StatCard.Value` e `StatCard.Delta`. */
+  /** `StatCard.Label`, `StatCard.Value` and `StatCard.Delta`. */
   children: ReactNode
-  /** Mostra o lugar do conteúdo enquanto os dados chegam. */
+  /** Shows a placeholder for the content while the data arrives. */
   loading?: boolean
 }
 
-/** Um número com o seu contexto. */
+/** A number with its context. */
 export function StatCard({ children, loading = false, className = '', ...props }: StatCardProps) {
   return (
     <div {...props} aria-busy={loading || undefined} className={`stat-card ${className}`.trim()}>
@@ -28,12 +28,12 @@ export function StatCard({ children, loading = false, className = '', ...props }
   )
 }
 
-/** Vários cards lado a lado. Passam para duas ou uma coluna quando falta largura. */
+/** Several cards side by side. They drop to two or one column when there is not enough width. */
 function Group({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div {...props} className={`stat-card-group ${className}`.trim()} />
 }
 
-/** O que o número é. O ícone é decorativo. */
+/** What the number is. The icon is decorative. */
 function Label({ icon: Icon, children }: { icon?: Visual; children: ReactNode }) {
   return (
     <p className="stat-card__label">
@@ -54,15 +54,15 @@ const TRENDS = {
 } as const
 
 type DeltaProps = {
-  /** A direção: desenha a seta. */
+  /** The direction: draws the arrow. */
   trend?: keyof typeof TRENDS
-  /** Se isso é bom ou ruim: dá a cor. Sem `tone`, subir é bom e cair é ruim; numa despesa, é o contrário. */
+  /** Whether that is good or bad: sets the color. Without `tone`, going up is good and going down is bad; for an expense, it is the opposite. */
   tone?: 'success' | 'danger' | 'neutral'
-  /** Outro ícone, quando não é uma variação. */
+  /** Another icon, when it is not a change. */
   icon?: Visual
-  /** O número da variação, como "+12.4%". */
+  /** The amount of the change, such as "+12.4%". */
   value?: string
-  /** O contexto, como "vs. November". */
+  /** The context, such as "vs. November". */
   children?: ReactNode
 }
 

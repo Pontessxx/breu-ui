@@ -62,7 +62,7 @@ export function PopoverGuidelinesPage() {
       <DocsSection id="choosing" title="Popover, Tooltip or Dialog">
         <p>The Primer docs do not compare them. This is Breu’s way to choose.</p>
         <DocsTable
-          columns={['', 'Tooltip', 'Popover', 'Dialog']}
+          columns={['Aspect', 'Tooltip', 'Popover', 'Dialog']}
           rows={[
             ['What it is', 'A short name or note for a control', 'An explanation or a choice about an element', 'A task that needs all the attention'],
             ['It opens', 'On hover and focus, by itself', 'When you decide, with a button or when the page loads', 'When you decide, with a button'],

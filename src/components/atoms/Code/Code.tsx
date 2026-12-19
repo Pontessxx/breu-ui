@@ -2,7 +2,9 @@ import type { ReactNode } from 'react'
 import './Code.scss'
 
 type CodeProps = {
+  /** The code, on one line. */
   children: ReactNode
+  /** Text size. `sm` is for dense places, such as a table. */
   size?: 'sm' | 'md'
 }
 

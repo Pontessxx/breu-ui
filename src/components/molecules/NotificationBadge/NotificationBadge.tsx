@@ -4,25 +4,25 @@ import type { NotificationBadgeSize } from './sizes.ts'
 import './NotificationBadge.scss'
 
 export type NotificationBadgeProps = {
-  /** O que leva o aviso: um `IconButton`, um `Avatar`, um botão. O badge fica no canto dele. */
+  /** What carries the notice: an `IconButton`, an `Avatar`, a button. The badge sits on its corner. */
   children: ReactNode
-  /** Quantos avisos há. Com 0, o badge some. */
+  /** How many notices there are. With 0, the badge disappears. */
   count?: number
-  /** Um ponto no lugar do número. Aparece quando `count` é maior que 0, ou quando `count` não é passado. */
+  /** A dot instead of the number. Shown when `count` is greater than 0, or when `count` is not passed. */
   dot?: boolean
-  /** A partir daqui o número vira `99+`. */
+  /** Past this number, it becomes `99+`. */
   max?: number
-  /** O que se conta, para leitores de tela: "unread notifications". Sem o número, é a frase inteira: "New activity". */
+  /** What is being counted, for screen readers: "unread notifications". Without the number, it is the whole sentence: "New activity". */
   label: string
-  /** O tamanho do ponto, que acompanha o de quem o leva. O número tem um tamanho só, o do `CounterLabel`. */
+  /** The size of the dot, which follows the size of what carries it. The number has a single size, the one from `CounterLabel`. */
   size?: NotificationBadgeSize
-  /** O canto. `bottom-end` serve para o estado de um avatar. */
+  /** The corner. `bottom-end` suits an avatar's status. */
   placement?: 'top-end' | 'bottom-end'
-  /** O badge entra com um pulo, e o número dá um pulo ao mudar. Respeita `prefers-reduced-motion`. */
+  /** The badge pops in, and the number pops when it changes. Respects `prefers-reduced-motion`. */
   animate?: boolean
 }
 
-/** Um aviso no canto de algo: um número de itens novos, ou um ponto. O número usa o `CounterLabel`. */
+/** A notice on the corner of something: a number of new items, or a dot. The number uses `CounterLabel`. */
 export function NotificationBadge({
   children,
   count,

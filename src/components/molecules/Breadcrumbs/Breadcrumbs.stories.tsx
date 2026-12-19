@@ -1,9 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Breadcrumbs } from './Breadcrumbs.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/Breadcrumbs',
   component: Breadcrumbs,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'overflow'),
+    inCategory('Accessibility', 'aria-label'),
+    noControl('children'),
+  ),
   args: { children: null },
 } satisfies Meta<typeof Breadcrumbs>
 
@@ -28,7 +36,7 @@ export const SingleLevel: Story = {
   ),
 }
 
-/** Um item sem `to` nem `href` vira texto, como o nome de uma seção que não tem página. */
+/** An item with neither `to` nor `href` becomes text, such as the name of a section that has no page. */
 export const WithSection: Story = {
   render: (args) => (
     <Breadcrumbs {...args}>

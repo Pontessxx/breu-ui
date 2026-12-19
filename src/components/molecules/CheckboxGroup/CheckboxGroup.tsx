@@ -2,20 +2,21 @@ import type { ChangeEvent, ReactNode } from 'react'
 import { FieldGroup } from '../FieldGroup/FieldGroup.tsx'
 
 type CheckboxGroupProps = {
+  /** The id of the group. Generated when not passed. */
   id?: string
-  /** A escolha é obrigatória. Marca o título, na tela e para leitores de tela. */
+  /** The choice is required. Marks the title, on screen and for screen readers. */
   required?: boolean
-  /** Desliga todas as opções. */
+  /** Disables every option. */
   disabled?: boolean
-  /** Para nomear o grupo com um texto que já está na página, em vez de um `CheckboxGroup.Label`. */
+  /** To name the group with a text that is already on the page, instead of a `CheckboxGroup.Label`. */
   'aria-labelledby'?: string
-  /** Roda a cada mudança, com os `value` dos checkboxes marcados. Cada checkbox ainda pode ter o seu `onChange`. */
+  /** Runs on every change, with the `value` of the checked checkboxes. Each checkbox can still have its own `onChange`. */
   onChange?: (selected: string[], event: ChangeEvent<HTMLInputElement>) => void
-  /** `CheckboxGroup.Label`, `CheckboxGroup.Caption`, `CheckboxGroup.Validation` e os `Checkbox`. */
+  /** `CheckboxGroup.Label`, `CheckboxGroup.Caption`, `CheckboxGroup.Validation` and the `Checkbox` elements. */
   children: ReactNode
 }
 
-/** Um conjunto de checkboxes, com título, legenda e uma validação só. Cada checkbox continua independente dos outros. */
+/** A set of checkboxes, with a title, a caption and a single validation. Each checkbox stays independent of the others. */
 export function CheckboxGroup({ onChange, ...props }: CheckboxGroupProps) {
   return (
     <FieldGroup

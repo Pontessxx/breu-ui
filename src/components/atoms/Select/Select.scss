@@ -95,8 +95,13 @@
     height: 0;
   }
 
+  // Placeholder é texto: precisa de 4.5:1. Desabilitado, ele segue a cor do campo.
   &__placeholder {
-    color: breu.color(text-disabled);
+    color: breu.color(text-muted);
+
+    :disabled > * > & {
+      color: inherit;
+    }
   }
 
   &__chevron {

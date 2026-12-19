@@ -1,9 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Palette } from 'lucide-react'
 import { RadioGroup } from '../../molecules/RadioGroup/RadioGroup.tsx'
+import { argTypes, disabledArgType, iconProps, inCategory } from '../../../stories/argTypes.ts'
 import { Radio } from './Radio.tsx'
 
-const meta = { title: 'Atoms/Radio', component: Radio, args: { children: 'Design', name: 'discipline' } } satisfies Meta<typeof Radio>
+const meta = {
+  title: 'Atoms/Radio',
+  component: Radio,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'caption', 'leadingVisual'),
+    iconProps('leadingVisual'),
+    inCategory('Behavior', 'name'),
+    disabledArgType,
+  ),
+  args: { children: 'Design', name: 'discipline' },
+} satisfies Meta<typeof Radio>
 
 export default meta
 type Story = StoryObj<typeof meta>

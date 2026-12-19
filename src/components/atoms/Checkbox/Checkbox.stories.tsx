@@ -2,9 +2,21 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tag } from 'lucide-react'
 import { useState } from 'react'
 import { CheckboxGroup } from '../../molecules/CheckboxGroup/CheckboxGroup.tsx'
+import { argTypes, disabledArgType, iconProps, inCategory } from '../../../stories/argTypes.ts'
 import { Checkbox } from './Checkbox.tsx'
 
-const meta = { title: 'Atoms/Checkbox', component: Checkbox, args: { children: 'Recurring' } } satisfies Meta<typeof Checkbox>
+const meta = {
+  title: 'Atoms/Checkbox',
+  component: Checkbox,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'caption', 'leadingVisual'),
+    iconProps('leadingVisual'),
+    inCategory('State', 'indeterminate', 'validationStatus'),
+    disabledArgType,
+  ),
+  args: { children: 'Recurring' },
+} satisfies Meta<typeof Checkbox>
 
 export default meta
 type Story = StoryObj<typeof meta>

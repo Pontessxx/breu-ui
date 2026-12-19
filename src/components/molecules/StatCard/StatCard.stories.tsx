@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Wallet } from 'lucide-react'
 import { StatCard } from './StatCard.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const content = (
   <>
@@ -16,6 +17,11 @@ const meta = {
   title: 'Molecules/StatCard',
   component: StatCard,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('State', 'loading'),
+    noControl('children'),
+  ),
   args: { children: content },
   decorators: [(Story) => <div style={{ width: '16rem' }}><Story /></div>],
 } satisfies Meta<typeof StatCard>

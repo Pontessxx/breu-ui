@@ -3,15 +3,28 @@ import { Select } from '../../atoms/Select/Select.tsx'
 import { TextInput } from '../../atoms/TextInput/TextInput.tsx'
 import { Textarea } from '../../atoms/Textarea/Textarea.tsx'
 import { FormControl } from './FormControl.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Molecules/FormControl', component: FormControl, args: { children: null } } satisfies Meta<typeof FormControl>
+const meta = {
+  title: 'Molecules/FormControl',
+  component: FormControl,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'width'),
+    inCategory('State', 'required', 'disabled'),
+    inCategory('Behavior', 'id'),
+    noControl('children'),
+  ),
+  args: { children: null },
+} satisfies Meta<typeof FormControl>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => (
-    <FormControl>
+  render: (args) => (
+    <FormControl {...args}>
       <FormControl.Label>Project name</FormControl.Label>
       <TextInput />
     </FormControl>

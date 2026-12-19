@@ -83,7 +83,7 @@ export function SavingPage() {
         makes the change.
       </p>
       <Banner>
-        <Banner.Title as="h3">Based on Primer, not yet in the design system</Banner.Title>
+        <Banner.Title as="h2">Based on Primer, not yet in the design system</Banner.Title>
         <Banner.Description>
           DESIGN.md does not describe saving yet. The rules on this page come from the Primer pattern and from what Breu
           already decided for forms and buttons. They need to be confirmed.

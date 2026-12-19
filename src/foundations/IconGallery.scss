@@ -1,9 +1,19 @@
 @use 'breu';
 
-.icons-page {
-  &__gallery {
+.icon-gallery {
+  display: grid;
+  gap: breu.space(lg);
+
+  &__title {
+    @include breu.type(label);
+
+    margin: 0 0 breu.space(sm);
+    color: breu.color(text-muted);
+  }
+
+  &__list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
     gap: breu.space(sm);
     margin: 0;
     padding: 0;
@@ -14,11 +24,17 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: breu.space(sm);
+    gap: breu.space(xs);
     padding: breu.space(md);
     border: var(--line-width) solid breu.color(border);
     border-radius: breu.radius(md);
     background: breu.color(bg-subtle);
     color: breu.color(text);
+  }
+
+  &__use {
+    @include breu.type(body-sm);
+
+    color: breu.color(text-muted);
   }
 }

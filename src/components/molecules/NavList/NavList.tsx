@@ -6,16 +6,17 @@ import { NavListContext } from './NavListContext.ts'
 import './NavList.scss'
 
 type NavListProps = {
-  /** Nomeia a navegação. Se não houver um `NavList.Heading`, é obrigatório (ou `aria-labelledby`). */
+  /** Names the navigation. Without a `NavList.Heading`, it is required (or `aria-labelledby`). */
   'aria-label'?: string
+  /** The id of the visible text that names the navigation. */
   'aria-labelledby'?: string
-  /** `NavList.Heading`, `NavList.Group`, `NavList.Item` e `NavList.Divider`. */
+  /** `NavList.Heading`, `NavList.Group`, `NavList.Item` and `NavList.Divider`. */
   children: ReactNode
 }
 
 /**
- * Uma lista vertical de links de navegação, como o menu lateral de um site. Sempre tem um nome: o `NavList.Heading`
- * (a forma mais simples), um `aria-label` ou um `aria-labelledby`.
+ * A vertical list of navigation links, such as a site's side menu. It always has a name: the `NavList.Heading`
+ * (the simplest way), an `aria-label` or an `aria-labelledby`.
  */
 export function NavList({ 'aria-label': label, 'aria-labelledby': labelledBy, children }: NavListProps) {
   const headingId = useId()
@@ -37,13 +38,13 @@ export function NavList({ 'aria-label': label, 'aria-labelledby': labelledBy, ch
 
 type HeadingProps = {
   children: ReactNode
-  /** O nível do título. O padrão é h2, e nunca h1. */
+  /** The heading level. Defaults to h2, and is never h1. */
   as?: 'h2' | 'h3'
-  /** Esconde o título só à vista. Ele continua nomeando a navegação para leitores de tela. */
+  /** Hides the title visually only. It still names the navigation for screen readers. */
   visuallyHidden?: boolean
 }
 
-/** O título que nomeia a navegação. Os títulos dos grupos ficam um nível abaixo dele. */
+/** The title that names the navigation. Group titles sit one level below it. */
 function Heading({ children, as: Tag = 'h2', visuallyHidden = false }: HeadingProps) {
   const ctx = useContext(NavListContext)
   return (
@@ -54,13 +55,13 @@ function Heading({ children, as: Tag = 'h2', visuallyHidden = false }: HeadingPr
 }
 
 type GroupProps = {
-  /** O título do grupo. Para um título com mais coisas dentro, como um link, use um `NavList.GroupHeading`. */
+  /** The group's title. For a title with more inside it, such as a link, use a `NavList.GroupHeading`. */
   title?: string
   className?: string
   children: ReactNode
 }
 
-/** Um conjunto de itens relacionados, com um título que nomeia a lista dele. */
+/** A set of related items, with a title that names its list. */
 function Group({ title, className = '', children }: GroupProps) {
   const id = useId()
   const parts = Children.toArray(children)
@@ -82,12 +83,12 @@ const GroupIdContext = createContext<string | undefined>(undefined)
 
 type GroupHeadingProps = {
   children: ReactNode
-  /** Muda o nível do título, que por padrão fica um abaixo do `NavList.Heading`. */
+  /** Changes the heading level, which defaults to one below `NavList.Heading`. */
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   className?: string
 }
 
-/** O título de um `NavList.Group`. */
+/** The title of a `NavList.Group`. */
 function GroupHeading({ children, as, className = '' }: GroupHeadingProps) {
   const ctx = useContext(NavListContext)
   const id = useContext(GroupIdContext)
@@ -99,12 +100,13 @@ function GroupHeading({ children, as, className = '' }: GroupHeadingProps) {
   )
 }
 
-/** Uma linha entre dois conjuntos de itens. Use para agrupar à vista, não para separar item a item. */
+/** A line between two sets of items. Use it to group visually, not to separate item by item. */
 function Divider() {
-  return <li className="nav-list__divider" role="separator" />
+  // Uma lista só pode ter itens: a linha é decorativa e fica fora da leitura.
+  return <li className="nav-list__divider" aria-hidden="true" />
 }
 
-/** Um ícone antes do texto. Decorativo: o texto do item precisa fazer sentido sem ele. */
+/** An icon before the text. Decorative: the item's text has to make sense without it. */
 function LeadingVisual({ children }: { children: ReactNode }) {
   return (
     <span className="nav-list__visual" aria-hidden="true">
@@ -113,7 +115,7 @@ function LeadingVisual({ children }: { children: ReactNode }) {
   )
 }
 
-/** Algo depois do texto, como o ícone de um link externo. Decorativo. */
+/** Something after the text, such as the icon of an external link. Decorative. */
 function TrailingVisual({ children }: { children: ReactNode }) {
   return (
     <span className="nav-list__visual nav-list__visual--trailing" aria-hidden="true">
@@ -122,31 +124,31 @@ function TrailingVisual({ children }: { children: ReactNode }) {
   )
 }
 
-/** Os itens que abrem e fecham sob um `NavList.Item`. Só o item de cima alterna: ele deixa de ser um link. */
+/** The items that open and close under a `NavList.Item`. The item above only toggles them: it is no longer a link. */
 function SubNav({ children }: { children: ReactNode }) {
   return <>{children}</>
 }
 
 type ItemProps = {
-  /** Para o roteador da aplicação. O item fica marcado como a página atual quando a rota é a dele. */
+  /** For the application's router. The item is marked as the current page when the route is its own. */
   to?: To
-  /** Para um link comum. Marque a página atual com `aria-current`. */
+  /** For a regular link. Mark the current page with `aria-current`. */
   href?: string
   'aria-current'?: 'page' | 'step' | 'location' | 'date' | 'time' | boolean
-  /** Só fica atual na rota exata. É o padrão: cada item é uma página, e uma página não contém a outra. */
+  /** Only current on the exact route. This is the default: each item is a page, and one page does not contain another. */
   end?: boolean
-  /** Com um `NavList.SubNav`, se começa aberto. Abre sozinho quando a rota atual é de um dos itens de dentro. */
+  /** With a `NavList.SubNav`, whether it starts open. It opens by itself when the current route belongs to one of the items inside. */
   defaultOpen?: boolean
-  /** Controla o estado aberto de fora, como numa busca que precisa mostrar tudo. */
+  /** Controls the open state from outside, as in a search that has to show everything. */
   open?: boolean
   onOpenChange?: (open: boolean) => void
-  /** O texto, mais `NavList.LeadingVisual`, `NavList.TrailingVisual` e, se houver, um `NavList.SubNav`. */
+  /** The text, plus `NavList.LeadingVisual`, `NavList.TrailingVisual` and, optionally, a `NavList.SubNav`. */
   children: ReactNode
 }
 
 const isType = (node: ReactNode, type: unknown) => isValidElement(node) && node.type === type
 
-/** Um link da lista. Com um `NavList.SubNav` dentro, vira um botão que abre os links de baixo. */
+/** A link in the list. With a `NavList.SubNav` inside, it becomes a button that opens the links below. */
 function Item({ to, href, 'aria-current': ariaCurrent, end = true, defaultOpen, open: openProp, onOpenChange, children }: ItemProps) {
   const { pathname } = useLocation()
   const listId = useId()

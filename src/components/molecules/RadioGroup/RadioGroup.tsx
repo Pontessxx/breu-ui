@@ -3,22 +3,23 @@ import { RadioGroupContext } from '../../../hooks/FieldGroupContext.ts'
 import { FieldGroup } from '../FieldGroup/FieldGroup.tsx'
 
 type RadioGroupProps = {
+  /** The id of the group. Generated when not passed. */
   id?: string
-  /** O nome em comum dos radios. Cada `Radio` o recebe do grupo, então não repita. */
+  /** The shared name of the radios. Each `Radio` gets it from the group, so do not repeat it. */
   name: string
-  /** A escolha é obrigatória. Marca o título e os radios, na tela e no código. */
+  /** The choice is required. Marks the title and the radios, on screen and in the markup. */
   required?: boolean
-  /** Desliga todas as opções. */
+  /** Disables every option. */
   disabled?: boolean
-  /** Para nomear o grupo com um texto que já está na página, em vez de um `RadioGroup.Label`. */
+  /** To name the group with a text that is already on the page, instead of a `RadioGroup.Label`. */
   'aria-labelledby'?: string
-  /** Roda quando a escolha muda, com o `value` do radio marcado. Cada radio ainda pode ter o seu `onChange`. */
+  /** Runs when the choice changes, with the `value` of the checked radio. Each radio can still have its own `onChange`. */
   onChange?: (selected: string, event: ChangeEvent<HTMLInputElement>) => void
-  /** `RadioGroup.Label`, `RadioGroup.Caption`, `RadioGroup.Validation` e os `Radio`. */
+  /** `RadioGroup.Label`, `RadioGroup.Caption`, `RadioGroup.Validation` and the `Radio` elements. */
   children: ReactNode
 }
 
-/** Uma escolha entre poucas opções, com título, legenda e uma validação só. O nome e o `required` vão a todos os radios. */
+/** One choice among a few options, with a title, a caption and a single validation. The name and `required` go to every radio. */
 export function RadioGroup({ name, required = false, onChange, ...props }: RadioGroupProps) {
   return (
     <RadioGroupContext.Provider value={{ name, required }}>

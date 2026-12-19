@@ -4,13 +4,13 @@ import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { addDays, addMonths, isSameDay, startOfDay, startOfMonth } from './dates.ts'
 
 type Props = {
-  /** O primeiro dia do mês mostrado. */
+  /** The first day of the month shown. */
   view: Date
   onViewChange: (view: Date) => void
   start: Date | null
   end: Date | null
   onPick: (date: Date) => void
-  /** O dia que recebe o foco do teclado. */
+  /** The day that receives keyboard focus. */
   focused: Date
   onFocusedChange: (date: Date) => void
   today: Date
@@ -20,7 +20,7 @@ type Props = {
   max?: Date
 }
 
-/** O calendário de um mês, em grade de 6 semanas. Teclado como no padrão ARIA do seletor de datas. */
+/** One month's calendar, as a 6-week grid. Keyboard as in the ARIA date picker pattern. */
 export function DateRangeCalendar({ view, onViewChange, start, end, onPick, focused, onFocusedChange, today, weekStartsOn, locale, min, max }: Props) {
   const grid = useRef<HTMLTableElement>(null)
   const moveFocus = useRef(false)

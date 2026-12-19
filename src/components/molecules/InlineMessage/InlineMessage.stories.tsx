@@ -1,9 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { InlineMessage } from './InlineMessage.tsx'
+import { argTypes, iconProps, inCategory, textProps } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/InlineMessage',
   component: InlineMessage,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'leadingVisual'),
+    inCategory('Appearance', 'variant', 'size'),
+    iconProps('leadingVisual'),
+    textProps('children'),
+  ),
   args: { variant: 'success', children: 'Application created.' },
 } satisfies Meta<typeof InlineMessage>
 

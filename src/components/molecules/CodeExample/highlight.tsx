@@ -5,7 +5,7 @@ const jsx = /(<\/?[A-Za-z][\w.]*)|("[^"]*"|'[^']*')|(\b[A-Za-z][\w-]*)(?==)|(\/?
 // Linhas de import, export e return: palavras-chave, textos entre aspas e etiquetas.
 const code = /(\b(?:import|from|export|default|function|return)\b)|("[^"]*"|'[^']*')|(<\/?[A-Za-z][\w.]*)|(\b[A-Za-z][\w-]*)(?==)|(\/?>)/g
 
-/** Colore uma linha com spans. Não entende JavaScript inteiro: serve para os exemplos das páginas. */
+/** Colors a line with spans. It does not understand all of JavaScript: it is enough for the examples on the pages. */
 export function highlightLine(line: string): ReactNode[] {
   const isCode = /^\s*(import|export|return)\b/.test(line)
   const out: ReactNode[] = []

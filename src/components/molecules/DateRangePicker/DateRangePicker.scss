@@ -139,8 +139,9 @@
       cursor: not-allowed;
     }
 
-    &--out {
-      color: breu.color(text-disabled);
+    // Os dias de outro mês são clicáveis: o texto precisa de 4.5:1.
+    &--out:not(:disabled) {
+      color: breu.color(text-muted);
     }
 
     // Um ponto marca hoje.
@@ -162,6 +163,7 @@
     }
 
     &--edge,
+    &--edge:not(:disabled),
     &--edge:hover:not(:disabled) {
       background: breu.color(primary);
       color: breu.color(on-primary);

@@ -5,32 +5,32 @@ import { Token } from '../../atoms/Token/Token.tsx'
 import './TextInputWithTokens.scss'
 
 
-/** Um valor da lista. O `id` identifica o token ao removê-lo, e o `text` é o que aparece. */
+/** A value in the list. The `id` identifies the token when removing it, and `text` is what is shown. */
 export type TextInputToken = { id: string | number; text: string }
 
 type TextInputWithTokensProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'children'> & {
-  /** Os valores já escolhidos. Cada um vira um token dentro do campo. */
+  /** The values already chosen. Each one becomes a token inside the field. */
   tokens: TextInputToken[]
-  /** Chamado com o `id` do token, ao clicar no × dele ou ao apertar Backspace no campo vazio (remove o último). */
+  /** Called with the token's `id`, when its × is clicked or Backspace is pressed in the empty field (removes the last one). */
   onTokenRemove: (id: string | number) => void
-  /** Tira o × dos tokens. A lista passa a ser só para ler, e o Backspace não remove nada. */
+  /** Removes the × from the tokens. The list becomes read-only, and Backspace removes nothing. */
   hideTokenRemoveButtons?: boolean
-  /** Altura e texto, da escala de controles. O padrão é md. */
+  /** Height and text, from the control scale. Defaults to md. */
   controlSize?: 'sm' | 'md' | 'lg' | 'xl'
-  /** Mantém os tokens numa linha só, com rolagem horizontal. Por padrão, eles quebram de linha. */
+  /** Keeps the tokens on a single line, with horizontal scrolling. By default, they wrap. */
   preventTokenWrapping?: boolean
-  /** A altura máxima, em rem, como `6rem`. O que passar disso rola na vertical. */
+  /** The maximum height, in rem, such as `6rem`. Anything beyond it scrolls vertically. */
   maxHeight?: string
-  /** Quantos tokens aparecem com o campo sem foco. O resto vira "+N", e todos voltam ao focar. */
+  /** How many tokens are shown while the field is not focused. The rest becomes "+N", and all of them return on focus. */
   visibleTokenCount?: number
-  /** Só informa aria-invalid e a cor da borda. Para a mensagem, use `FormControl.Validation`. */
+  /** Only sets aria-invalid and the border color. For the message, use `FormControl.Validation`. */
   validationStatus?: 'error' | 'success'
   ref?: Ref<HTMLInputElement>
 }
 
 /**
- * Um campo para um valor que é uma lista: os itens já escolhidos ficam como tokens dentro do campo,
- * e o que se digita vem depois deles. Os tokens são filhos, e cada um tem o seu `onRemove`.
+ * A field for a value that is a list: the items already chosen stay as tokens inside the field,
+ * and what is typed comes after them. The tokens are children, and each one has its own `onRemove`.
  */
 export function TextInputWithTokens({
   tokens,

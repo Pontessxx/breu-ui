@@ -2,7 +2,7 @@ import pantherDark from '../../../assets/pantera-escura.webp'
 import pantherLight from '../../../assets/pantera-clara.webp'
 import './Hero.scss'
 
-/** Pôster da marca: o nome ocupa a largura toda, sobre a pantera. */
+/** The brand poster: the name takes the whole width, over the panther. */
 export function Hero() {
   return (
     <section className="hero">

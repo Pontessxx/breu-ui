@@ -5,28 +5,31 @@ import { Dialog, type DialogProps } from '../Dialog/Dialog.tsx'
 export type ConfirmationGesture = 'confirm' | 'cancel' | 'close-button' | 'escape' | 'backdrop'
 
 export type ConfirmationDialogProps = {
-  /** Uma pergunta curta e específica, em até umas cinco palavras: "Delete account?", não "Are you sure?". */
+  /** A short, specific question, in about five words or fewer: "Delete account?", not "Are you sure?". */
   title: ReactNode
-  /** O corpo: o que acontece, e o que é afetado. Dê contexto para decidir. */
+  /** The body: what happens, and what is affected. Give the context needed to decide. */
   children: ReactNode
-  /** Chamado quando o diálogo pede para fechar. O argumento diz como: só `confirm` é um sim. */
+  /** Called when the dialog asks to close. The argument says how: only `confirm` is a yes. */
   onClose: (gesture: ConfirmationGesture) => void
-  /** O texto do botão de confirmar. Diz o que acontece, com um verbo: "Delete account", não "Yes". O padrão é "OK". */
+  /** The text of the confirm button. It says what happens, with a verb: "Delete account", not "Yes". Defaults to "OK". */
   confirmButtonContent?: ReactNode
-  /** O texto do botão de cancelar. O padrão é "Cancel". */
+  /** The text of the cancel button. Defaults to "Cancel". */
   cancelButtonContent?: ReactNode
-  /** O estilo do botão de confirmar. `danger` para o que apaga ou não se desfaz. O padrão é `primary`. */
+  /** The style of the confirm button. `danger` for what deletes or cannot be undone. Defaults to `primary`. */
   confirmButtonType?: 'primary' | 'danger' | 'normal'
-  /** Quem recebe o foco ao abrir. O padrão é o botão de confirmar, ou o de cancelar quando o tipo é `danger`. Raramente mude. */
+  /** Who receives focus on open. Defaults to the confirm button, or the cancel one when the type is `danger`. Rarely change it. */
   overrideButtonFocus?: 'confirm' | 'cancel'
+  /** Width of the dialog, the same options as `Dialog`. */
   width?: DialogProps['width']
+  /** Height of the dialog, the same options as `Dialog`. */
   height?: DialogProps['height']
+  /** Extra class for the dialog. */
   className?: string
 }
 
 /**
- * Pede a confirmação de uma ação importante ou que não se desfaz. É um `Dialog` com o papel `alertdialog`, um título,
- * um texto e dois botões. Num `danger`, o foco abre no botão de cancelar: apertar Enter sem pensar não apaga nada.
+ * Asks for confirmation of an important action or one that cannot be undone. It is a `Dialog` with the `alertdialog` role, a title,
+ * a text and two buttons. With `danger`, focus opens on the cancel button: pressing Enter without thinking deletes nothing.
  */
 export function ConfirmationDialog({
   title,

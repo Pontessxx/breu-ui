@@ -8,18 +8,19 @@ const icons = { critical: CircleX, warning: TriangleAlert, success: CircleCheck,
 export type InlineMessageVariant = keyof typeof icons
 
 type InlineMessageProps = HTMLAttributes<HTMLDivElement> & {
-  /** `critical`: erro. `warning`: risco. `success`: deu certo. `unavailable`: algo não carregou. `info`: uma nota. */
+  /** `critical`: an error. `warning`: a risk. `success`: it worked. `unavailable`: something did not load. `info`: a note. */
   variant: InlineMessageVariant
-  /** `medium` é o padrão. `small` para lugares densos, como a validação de um campo. */
+  /** `medium` is the default. `small` is for dense places, such as a field's validation. */
   size?: 'sm' | 'md'
-  /** Outro ícone no lugar do da variante. É decorativo. */
+  /** Another icon in place of the variant's. Decorative. */
   leadingVisual?: Visual
+  /** The message. Short: one sentence. */
   children: ReactNode
 }
 
 /**
- * O resultado de uma ação, junto de onde ela aconteceu. Um erro é `role="alert"` e é anunciado na hora; o resto é
- * `role="status"`. Passe `role` se outra parte da tela já anuncia a mensagem.
+ * The result of an action, next to where it happened. An error is `role="alert"` and is announced right away; the rest is
+ * `role="status"`. Pass `role` if another part of the screen already announces the message.
  */
 export function InlineMessage({ variant, size = 'md', leadingVisual, children, className = '', ...props }: InlineMessageProps) {
   const Icon = leadingVisual ?? icons[variant]

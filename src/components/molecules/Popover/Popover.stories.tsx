@@ -1,15 +1,28 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { Popover, type PopoverCaret } from './Popover.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Molecules/Popover', component: Popover, args: { children: null } } satisfies Meta<typeof Popover>
+const meta = {
+  title: 'Molecules/Popover',
+  component: Popover,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'caret', 'relative', 'className', 'style'),
+    inCategory('State', 'open'),
+    noControl('children', 'style'),
+  ),
+  args: { children: null },
+} satisfies Meta<typeof Popover>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => (
-    <Popover relative open>
+  args: { relative: true, open: true },
+  render: (args) => (
+    <Popover {...args}>
       <Popover.Content>Popover content</Popover.Content>
     </Popover>
   ),

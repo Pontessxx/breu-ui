@@ -1,11 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ArrowRight, Plus, Trash2 } from 'lucide-react'
+import { argTypes, disabledArgType, iconProps, inCategory } from '../../../stories/argTypes.ts'
 import { Button } from './Button.tsx'
 
 const meta = {
   title: 'Atoms/Button',
   component: Button,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'leadingVisual', 'trailingVisual'),
+    iconProps('leadingVisual', 'trailingVisual'),
+    inCategory('Appearance', 'variant', 'size', 'block'),
+    inCategory('State', 'loading', 'loadingAnnouncement', 'inactive'),
+    disabledArgType,
+  ),
   args: { children: 'Save job', variant: 'primary', size: 'md' },
 } satisfies Meta<typeof Button>
 

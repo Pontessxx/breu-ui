@@ -4,11 +4,20 @@ import { Button } from '../../atoms/Button/Button.tsx'
 import { Toast, type ToastVariant } from './Toast.tsx'
 import { ToastProvider } from './ToastProvider.tsx'
 import { useToast } from './useToast.ts'
+import { argTypes, iconProps, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/Toast',
   component: Toast,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'leadingVisual'),
+    inCategory('Appearance', 'variant', 'showProgressBar'),
+    inCategory('State', 'progress'),
+    inCategory('Behavior', 'duration'),
+    iconProps('leadingVisual'),
+    noControl('children'),
+  ),
   args: { children: <Toast.Title>Changes saved</Toast.Title> },
   decorators: [(Story) => <ToastProvider><Story /></ToastProvider>],
 } satisfies Meta<typeof Toast>

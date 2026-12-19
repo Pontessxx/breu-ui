@@ -3,15 +3,17 @@ import { useResizeObserver } from '../../../hooks/useResizeObserver.ts'
 import './DocsTable.scss'
 
 type DocsTableProps = {
+  /** The column titles. */
   columns: string[]
+  /** The cells of each row, in the order of the columns. */
   rows: ReactNode[][]
 }
 
 /**
- * O código de uma célula fica inteiro numa linha. Só quando a tabela não cabe na moldura, e ia rolar, deixa-se quebrar
- * o código de uma coluna de cada vez, da que tem o trecho mais comprido para a menor, e só se isso de fato estreita a
- * tabela. Se ainda não couber, uma palavra do texto comum (nunca o código) pode ser partida (`data-wrap="break"`).
- * Os atributos são postos na mão, fora do React, porque dependem de uma medida que só existe depois de desenhar.
+ * The code in a cell stays whole on one line. Only when the table does not fit its frame, and would scroll, is the code
+ * allowed to wrap, one column at a time, from the one with the longest snippet to the shortest, and only if that really narrows
+ * the table. If it still does not fit, a word of regular text (never code) may be broken (`data-wrap="break"`).
+ * The attributes are set by hand, outside React, because they depend on a measurement that only exists after drawing.
  */
 function fit(frame: HTMLElement) {
   delete frame.dataset.wrap
@@ -35,9 +37,9 @@ function fit(frame: HTMLElement) {
 }
 
 /**
- * Tabela de texto para as páginas de documentação. Mesmo estilo das tabelas de tokens.
- * Em pouco espaço, cada linha vira um card, sem barra de rolagem na horizontal. As funções ficam repetidas no HTML,
- * porque o navegador as perde quando a tabela deixa de ser `display: table`.
+ * A text table for the documentation pages. Same style as the token tables.
+ * In little space, each row becomes a card, with no horizontal scrollbar. The roles are repeated in the HTML,
+ * because the browser loses them when the table is no longer `display: table`.
  */
 export function DocsTable({ columns, rows }: DocsTableProps) {
   const frame = useRef<HTMLDivElement>(null)

@@ -1,10 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Checkbox } from '../../atoms/Checkbox/Checkbox.tsx'
 import { CheckboxGroup } from './CheckboxGroup.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/CheckboxGroup',
   component: CheckboxGroup,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('State', 'required', 'disabled'),
+    inCategory('Behavior', 'id', 'onChange'),
+    inCategory('Accessibility', 'aria-labelledby'),
+    noControl('onChange', 'children'),
+  ),
   args: { children: null },
   decorators: [(Story) => <div style={{ width: '100%', maxWidth: '20rem' }}><Story /></div>],
 } satisfies Meta<typeof CheckboxGroup>

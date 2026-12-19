@@ -2,11 +2,11 @@ import type { HTMLAttributes } from 'react'
 import './CounterLabel.scss'
 
 type CounterLabelProps = HTMLAttributes<HTMLSpanElement> & {
-  /** `primary` se destaca, como no item selecionado. `secondary` é o padrão. */
+  /** `primary` stands out, as on a selected item. `secondary` is the default. */
   variant?: 'primary' | 'secondary'
 }
 
-/** Uma contagem ao lado do texto que diz o que se conta. */
+/** A count next to the text that says what is being counted. */
 export function CounterLabel({ variant = 'secondary', className = '', ...props }: CounterLabelProps) {
   return <span {...props} className={`counter-label counter-label--${variant} ${className}`.trim()} />
 }

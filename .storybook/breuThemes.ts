@@ -1,8 +1,15 @@
 import { create } from 'storybook/theming/create'
+import { PANTHER_EYES, PANTHER_HEAD } from '../src/components/atoms/Logo/paths.ts'
+
+/** A marca no topo do menu: a pantera e o nome. O olho contrasta com a cabeça, como no `Logo`. */
+const brand = (eye: string) =>
+  `<span style="display:inline-flex;align-items:center;gap:0.625rem;font-size:1.25rem;font-weight:800;font-stretch:125%;letter-spacing:-0.02em"><svg viewBox="0 0 512 512" width="32" height="32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${PANTHER_HEAD}"/><path fill="${eye}" d="${PANTHER_EYES}"/></svg>Breu</span>`
 
 // O tema do Storybook só aceita valores diretos, não `var(--...)`. Estes hex são os mesmos
 // de `src/styles/tokens/tokens.css` (paleta neutral e teal). Se a paleta mudar, mude aqui também.
 const shared = {
+  brandUrl: './',
+  brandTarget: '_self',
   fontBase: '"Archivo", system-ui, sans-serif',
   fontCode: '"Geist Mono", ui-monospace, Consolas, monospace',
   // O Storybook pede um número, em pixels. É o `--radius-md` (0.25rem) do Breu.
@@ -13,6 +20,7 @@ const shared = {
 export const breuLight = create({
   base: 'light',
   ...shared,
+  brandTitle: brand('#4FB8C2'),
   colorPrimary: '#006D77',
   colorSecondary: '#006D77',
   appBg: '#FFFFFF',
@@ -39,6 +47,7 @@ export const breuLight = create({
 export const breuDark = create({
   base: 'dark',
   ...shared,
+  brandTitle: brand('#006D77'),
   colorPrimary: '#4FB8C2',
   colorSecondary: '#4FB8C2',
   appBg: '#0C0C0B',

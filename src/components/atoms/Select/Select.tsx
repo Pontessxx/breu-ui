@@ -6,32 +6,32 @@ import type { Visual } from '../Button/Button.tsx'
 import './Select.scss'
 
 type OptionProps = {
-  /** O valor da opção. Não aparece: é o que o formulário envia e o que `value` guarda. */
+  /** The option's value. Not shown: it is what the form submits and what `value` holds. */
   value: string
-  /** O texto da opção. */
+  /** The option's text. */
   children: string
   disabled?: boolean
-  /** Um ícone, desenhado num quadrado com a cor. */
+  /** An icon, drawn on a colored square. */
   leadingVisual?: Visual
-  /** Cor do quadrado do ícone, como medida CSS, ex.: `var(--color-chart-2)`. */
+  /** Color of the icon's square, as a CSS color, e.g. `var(--color-chart-2)`. */
   color?: string
 }
 
 type OptGroupProps = {
-  /** O título da seção, em caixa alta, no topo das opções. */
+  /** The section title, in uppercase, above the options. */
   label: string
-  /** Desliga todas as opções do grupo. */
+  /** Disables every option in the group. */
   disabled?: boolean
   children: ReactNode
 }
 
-/** Uma opção. Quem desenha é o `Select`: este componente só carrega as props dela. */
+/** An option. `Select` does the drawing: this component only carries its props. */
 function Option(props: OptionProps): null {
   void props
   return null
 }
 
-/** Uma seção de opções, com título. Quem desenha é o `Select`. */
+/** A titled section of options. `Select` does the drawing. */
 function OptGroup(props: OptGroupProps): null {
   void props
   return null
@@ -40,14 +40,14 @@ function OptGroup(props: OptGroupProps): null {
 type Entry = OptionProps & { index: number }
 type Section = { label?: string; items: Entry[] }
 
-/** Os filhos em lista, abrindo os fragmentos (`<>…</>`) e as listas de `map`. */
+/** The children as a list, opening fragments (`<>…</>`) and `map` lists. */
 function flatten(children: ReactNode): ReactNode[] {
   return Children.toArray(children).flatMap((child) =>
     isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment ? flatten(child.props.children) : [child],
   )
 }
 
-/** Lê as `Select.Option` e `Select.OptGroup` dos filhos, na ordem, e as numera. */
+/** Reads the `Select.Option` and `Select.OptGroup` children, in order, and numbers them. */
 function collect(children: ReactNode): Section[] {
   const sections: Section[] = []
   let index = 0
@@ -72,26 +72,35 @@ function collect(children: ReactNode): Section[] {
 }
 
 type SelectProps = {
-  /** `Select.Option` e `Select.OptGroup`. */
+  /** `Select.Option` and `Select.OptGroup`. */
   children: ReactNode
-  /** Com `value`, o seletor é controlado. Sem ele, guarda a própria escolha. */
+  /** With `value`, the select is controlled. Without it, it keeps its own choice. */
   value?: string
+  /** The option selected at first, when the select keeps its own choice. */
   defaultValue?: string
+  /** Called with the `value` of the chosen option. */
   onChange?: (value: string) => void
-  /** Aparece quando nada está escolhido. Não substitui o rótulo. */
+  /** Shown when nothing is selected. It does not replace the label. */
   placeholder?: string
-  /** Altura e texto, da escala de controles. O padrão é md. */
+  /** Height and text, from the control scale. Defaults to md. */
   controlSize?: 'sm' | 'md' | 'lg' | 'xl'
-  /** Ocupa a largura toda do espaço que tem. */
+  /** Takes all the width available. */
   block?: boolean
-  /** Só informa aria-invalid. Para o erro de verdade, use `FormControl.Validation`. */
+  /** Only sets aria-invalid. For the actual error, use `FormControl.Validation`. */
   validationStatus?: 'error' | 'success'
+  /** The id of the button. `FormControl` fills it in. */
   id?: string
+  /** The name of the field in a form. */
   name?: string
+  /** Turns the select off. */
   disabled?: boolean
+  /** Marks the choice as required. */
   required?: boolean
+  /** The name for screen readers, when there is no visible label. */
   'aria-label'?: string
+  /** The id of the text that describes the field. `FormControl` fills it in. */
   'aria-describedby'?: string
+  /** Marks the value as invalid, in the markup and in the border. */
   'aria-invalid'?: boolean | 'true' | 'false'
 }
 
@@ -107,9 +116,9 @@ function Badge({ option }: { option: OptionProps }) {
 }
 
 /**
- * Seletor de uma opção, com a lista própria do Breu (e não a do navegador).
- * Segue o padrão "combobox só de seleção": o foco fica no botão e a lista é lida por aria-activedescendant.
- * Compõe-se com `Select.Option` e `Select.OptGroup`.
+ * Picks one option, with Breu's own list (not the browser's).
+ * Follows the "select-only combobox" pattern: focus stays on the button and the list is read through aria-activedescendant.
+ * Composed with `Select.Option` and `Select.OptGroup`.
  */
 export function Select({ children, value, defaultValue, onChange, placeholder = 'Select', controlSize = 'md', block = false, validationStatus, name, 'aria-label': ariaLabel, ...fieldProps }: SelectProps) {
   const control = useFormControlProps({

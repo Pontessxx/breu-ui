@@ -3,6 +3,7 @@
 
 .scale-table {
   @include data-table.frame;
+  @include data-table.stack;
 
   &__label {
     margin-left: breu.space(sm);

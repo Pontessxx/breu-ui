@@ -2,13 +2,13 @@ import { CopyButton } from '../CopyButton/CopyButton.tsx'
 import './CodeBlock.scss'
 
 type CodeBlockProps = {
-  /** Texto do código, em várias linhas. */
+  /** The code, across several lines. */
   children: string
-  /** Nome do arquivo ou da linguagem, mostrado no topo. */
+  /** Name of the file or the language, shown at the top. */
   title?: string
 }
 
-/** Bloco de código com botão de copiar. */
+/** A code block with a copy button. */
 export function CodeBlock({ children, title }: CodeBlockProps) {
   const code = children.replace(/^\n|\n$/g, '')
 

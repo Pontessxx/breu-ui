@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Archive, Plus } from 'lucide-react'
 import { Blankslate } from './Blankslate.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const content = (
   <>
@@ -18,6 +19,11 @@ const meta = {
   title: 'Molecules/Blankslate',
   component: Blankslate,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'size', 'border', 'narrow', 'spacious'),
+    noControl('children'),
+  ),
   args: { children: content },
 } satisfies Meta<typeof Blankslate>
 

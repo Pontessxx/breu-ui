@@ -1,10 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ArrowLeftRight, LayoutDashboard, PiggyBank } from 'lucide-react'
 import { UnderlineNav } from './UnderlineNav.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/UnderlineNav',
   component: UnderlineNav,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Accessibility', 'aria-label'),
+    noControl('children'),
+  ),
   // A rota da story decide qual item é o atual.
   parameters: { route: '/account' },
   args: { 'aria-label': 'Account', children: null },
@@ -55,7 +62,7 @@ export const WithLinks: Story = {
   ),
 }
 
-/** Numa caixa estreita, os itens que não cabem vão para o menu "…". */
+/** In a narrow box, the items that do not fit move to the "…" menu. */
 export const Overflow: Story = {
   render: (args) => (
     <div style={{ width: '20rem' }}>

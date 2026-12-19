@@ -4,19 +4,19 @@ import { Link as RouterLink } from 'react-router-dom'
 import './Link.scss'
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
-  /** Para o roteador da aplicação. */
+  /** For the application's router. */
   to?: string
-  /** Para um link comum. */
+  /** For a regular link. */
   href?: string
-  /** Uma cor menos chamativa. Muda só o visual: não use para diferenciar links. */
+  /** A quieter color. It only changes the look: do not use it to tell links apart. */
   muted?: boolean
-  /** Para um link dentro de um texto: fica sempre sublinhado, para não depender só da cor. */
+  /** For a link inside running text: always underlined, so it does not depend on color alone. */
   inline?: boolean
-  /** Abre em outra aba, com o ícone e o aviso para leitores de tela. */
+  /** Opens in another tab, with the icon and the notice for screen readers. */
   external?: boolean
 }
 
-/** Leva a outro lugar: outra página, outra aba ou um arquivo. Para uma ação, use um Button. */
+/** Takes you somewhere else: another page, another tab or a file. For an action, use a Button. */
 export function Link({ to, href, muted = false, inline = false, external = false, className, children, ...rest }: LinkProps) {
   const classes = ['link', muted && 'link--muted', inline && 'link--inline', className].filter(Boolean).join(' ')
   const content = (

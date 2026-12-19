@@ -1,0 +1,57 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { Fragment } from 'react'
+import { ContrastTable } from '../components/organisms/ContrastTable/ContrastTable.tsx'
+import { TokenTable } from '../components/organisms/TokenTable/TokenTable.tsx'
+import { semanticGroups } from './tokens.ts'
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Components never pick a color by its value. They pick a role, and each role has one value per theme.
+
+## Choosing a color
+
+- **Most of the screen is neutral**: backgrounds, borders and text. Color is kept for things that have a function.
+- **Primary** is the most important action: near-black in the light theme, white in the dark one.
+- **Accent** is for links, focus and selected items.
+- **Feedback** colors tell the result of an action, always with a text or an icon next to them.
+- **Never use a raw value** or a `--palette-*` token in a component: it would not change with the theme.
+
+{semanticGroups.map(({ id, title, rows }) => (
+  <Fragment key={id}>
+    <h2>{title}</h2>
+    <Unstyled>
+      <TokenTable rows={rows} />
+    </Unstyled>
+  </Fragment>
+))}
+
+## Contrast
+
+Text needs at least 4.5:1 against its background. These are measured from the real values, on `--color-bg`.
+
+<Unstyled>
+  <ContrastTable
+    tokens={['--color-text', '--color-text-secondary', '--color-text-muted', '--color-accent', '--color-success', '--color-warning', '--color-danger', '--color-info']}
+    against="--color-bg"
+    required={4.5}
+  />
+</Unstyled>
+
+The edge of a field or another control needs 3:1.
+
+<Unstyled>
+  <ContrastTable tokens={['--color-border-control']} against="--color-bg" required={3} />
+</Unstyled>
+
+`--color-text-disabled` stays below 4.5:1 on purpose. Use it only on controls that are truly disabled. For a placeholder, or anything people still need to read, use `--color-text-muted`.
+
+## In code
+
+```scss
+.card {
+  background: breu.color(bg-raised);
+  color: breu.color(text);
+}
+```

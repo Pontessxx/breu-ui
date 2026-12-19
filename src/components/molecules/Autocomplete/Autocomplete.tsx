@@ -9,23 +9,23 @@ import { AutocompleteContext, useAutocomplete } from './AutocompleteContext.ts'
 import './Autocomplete.scss'
 
 export type AutocompleteItem = {
-  /** Identifica o item. É o que `selectedItemIds` guarda. */
+  /** Identifies the item. It is what `selectedItemIds` holds. */
   id: string
-  /** O texto da sugestão. O filtro compara com ele. */
+  /** The suggestion's text. The filter compares against it. */
   text: string
-  /** Um ícone antes do texto. É decorativo. */
+  /** An icon before the text. Decorative. */
   leadingVisual?: Visual
 }
 
 type AutocompleteProps = {
-  /** `Autocomplete.Input` e `Autocomplete.Overlay`, com o `Autocomplete.Menu` dentro dele. */
+  /** `Autocomplete.Input` and `Autocomplete.Overlay`, with the `Autocomplete.Menu` inside it. */
   children: ReactNode
 }
 
 /**
- * Campo de texto que sugere valores enquanto se digita. Padrão "combobox com lista":
- * o foco fica no campo e a sugestão ativa é anunciada por aria-activedescendant.
- * Compõe-se com `Autocomplete.Input`, `Autocomplete.Overlay` e `Autocomplete.Menu`.
+ * A text field that suggests values as you type. "Combobox with a list" pattern:
+ * focus stays on the field and the active suggestion is announced through aria-activedescendant.
+ * Composed with `Autocomplete.Input`, `Autocomplete.Overlay` and `Autocomplete.Menu`.
  */
 export function Autocomplete({ children }: AutocompleteProps) {
   const uid = useId()
@@ -33,8 +33,10 @@ export function Autocomplete({ children }: AutocompleteProps) {
   const chooseRef = useRef<((index: number) => void) | null>(null)
   const [text, setText] = useState('')
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(0)
+  const [highlighted, setActive] = useState(0)
   const [panel, setPanel] = useState({ count: 0, visible: false })
+  // A lista encolhe depois de uma escolha ou quando `items` muda: o destaque fica sempre numa sugestão que existe.
+  const active = Math.max(0, Math.min(highlighted, panel.count - 1))
 
   useClickOutside(root, open, () => setOpen(false))
 
@@ -50,17 +52,17 @@ export function Autocomplete({ children }: AutocompleteProps) {
 }
 
 type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'role' | 'defaultValue'> & {
-  /** O texto inicial, quando o campo guarda o próprio texto. */
+  /** The initial text, when the field keeps its own text. */
   defaultValue?: string
-  /** Altura e texto, da escala de controles. */
+  /** Height and text, from the control scale. */
   controlSize?: 'sm' | 'md' | 'lg' | 'xl'
-  /** Os itens escolhidos, como tokens dentro do campo. Use no multi select. */
+  /** The chosen items, as tokens inside the field. Use it for multi select. */
   tokens?: AutocompleteItem[]
-  /** Chamado ao clicar no × de um token, ou ao apertar Backspace com o campo vazio (remove o último). */
+  /** Called when a token's × is clicked, or when Backspace is pressed with the field empty (removes the last one). */
   onTokenRemove?: (id: string) => void
 }
 
-/** O campo de texto. Aceita as props de um `TextInput`, como `id`, `placeholder` e `aria-invalid`. */
+/** The text field. Accepts the props of a `TextInput`, such as `id`, `placeholder` and `aria-invalid`. */
 function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, tokens, onTokenRemove, className = '', ...props }: InputProps) {
   const { text, setText, open, setOpen, active, setActive, panel, chooseRef, listId, optionId } = useAutocomplete()
   const controlled = typeof value === 'string'
@@ -83,7 +85,7 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, t
         event.preventDefault()
         if (!open) return setOpen(true)
         const step = event.key === 'ArrowDown' ? 1 : -1
-        setActive((index) => Math.min(panel.count - 1, Math.max(0, index + step)))
+        setActive(Math.min(panel.count - 1, Math.max(0, active + step)))
         break
       }
       case 'Enter':
@@ -140,7 +142,7 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, t
   )
 }
 
-/** A caixa que aparece sob o campo e guarda o `Autocomplete.Menu`. */
+/** The box that appears under the field and holds the `Autocomplete.Menu`. */
 function Overlay({ children }: { children: ReactNode }) {
   const { open, panel } = useAutocomplete()
   return (
@@ -151,36 +153,36 @@ function Overlay({ children }: { children: ReactNode }) {
 }
 
 type AddNewItem = {
-  /** O texto da linha, como `Add “Pets”`. */
+  /** The row's text, such as `Add “Pets”`. */
   text: string
   id?: string
-  /** Roda ao escolher a linha. Crie o item e o inclua em `items`. */
+  /** Runs when the row is chosen. Create the item and include it in `items`. */
   handleAddItem: (item: { id: string; text: string }) => void
 }
 
 type MenuProps = {
   items: AutocompleteItem[]
-  /** Os ids dos itens escolhidos. Eles ganham um visto. */
+  /** The ids of the chosen items. They get a check mark. */
   selectedItemIds: string[]
-  /** `single`: escolher fecha o menu e põe o texto no campo. `multiple`: o menu fica aberto e cada item liga e desliga. */
+  /** `single`: choosing closes the menu and puts the text in the field. `multiple`: the menu stays open and each item toggles. */
   selectionVariant?: 'single' | 'multiple'
-  /** Chamado ao escolher. Recebe o item, ou a lista dos itens escolhidos em `multiple`. */
+  /** Called on choice. Receives the item, or the list of chosen items in `multiple`. */
   onSelectedChange?: (selected: AutocompleteItem | AutocompleteItem[]) => void
-  /** Troca o filtro. O padrão compara o texto do campo com o texto do item, sem diferenciar maiúsculas. */
+  /** Replaces the filter. The default compares the field's text with the item's text, case-insensitively. */
   filterFn?: (item: AutocompleteItem, index: number) => boolean
-  /** Uma linha no fim da lista para um valor que não existe. Mostre só quando o campo tem texto e nada combina. */
+  /** A row at the end of the list for a value that does not exist. Show it only when the field has text and nothing matches. */
   addNewItem?: AddNewItem
-  /** O que mostrar sem sugestões. `false` esconde o menu. */
+  /** What to show when there are no suggestions. `false` hides the menu. */
   emptyStateText?: ReactNode | false
   loading?: boolean
-  /** Dá nome à lista. Use um dos dois: o rótulo visível do campo, ou um texto. */
+  /** Names the list. Use one of the two: the field's visible label, or a text. */
   'aria-labelledby'?: string
   'aria-label'?: string
 }
 
 type Entry = { key: string; item?: AutocompleteItem }
 
-/** A lista de sugestões. O filtro, o item ativo e a escolha são dela. */
+/** The list of suggestions. It owns the filter, the active item and the choice. */
 function Menu({
   items,
   selectedItemIds,
@@ -234,35 +236,42 @@ function Menu({
   }, [active, optionId])
 
   return (
-    <div id={listId} className="autocomplete__menu" role="listbox" aria-multiselectable={selectionVariant === 'multiple' || undefined} {...labels}>
-      {entries.map((entry, index) => {
-        const Icon = entry.item?.leadingVisual
-        const selected = entry.item ? selectedItemIds.includes(entry.item.id) : false
-        return (
-          <div
-            key={entry.key}
-            id={optionId(index)}
-            role="option"
-            aria-selected={selected}
-            className={`autocomplete__option${index === active ? ' autocomplete__option--active' : ''}`}
-            // O foco fica no campo: o clique não pode tirá-lo de lá.
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={() => choose(index)}
-          >
-            {Icon && <Icon className="autocomplete__icon" aria-hidden="true" />}
-            {entry.item ? entry.item.text : addNewItem?.text}
-            {entry.item && <Check className="autocomplete__check" aria-hidden="true" />}
-          </div>
-        )
-      })}
+    <>
+      <div id={listId} className="autocomplete__menu" role="listbox" aria-multiselectable={selectionVariant === 'multiple' || undefined} {...labels}>
+        {entries.map((entry, index) => {
+          const Icon = entry.item?.leadingVisual
+          const selected = entry.item ? selectedItemIds.includes(entry.item.id) : false
+          return (
+            <div
+              key={entry.key}
+              id={optionId(index)}
+              role="option"
+              aria-selected={selected}
+              className={`autocomplete__option${index === active ? ' autocomplete__option--active' : ''}`}
+              // O foco fica no campo: o clique não pode tirá-lo de lá.
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => choose(index)}
+            >
+              {Icon && <Icon className="autocomplete__icon" aria-hidden="true" />}
+              {entry.item ? entry.item.text : addNewItem?.text}
+              {entry.item && <Check className="autocomplete__check" aria-hidden="true" />}
+            </div>
+          )
+        })}
+      </div>
+      {/* Fora da lista: uma `listbox` só pode ter opções dentro. */}
       {loading && (
         <div className="autocomplete__status" role="status">
           <Spinner size="sm" srText="Loading suggestions" />
           Loading…
         </div>
       )}
-      {empty && emptyStateText !== false && <div className="autocomplete__status">{emptyStateText}</div>}
-    </div>
+      {empty && emptyStateText !== false && (
+        <div className="autocomplete__status" role="status">
+          {emptyStateText}
+        </div>
+      )}
+    </>
   )
 }
 

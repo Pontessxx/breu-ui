@@ -3,7 +3,7 @@ import { useCopyToClipboard } from '../../../hooks/useCopyToClipboard.ts'
 import './CopyButton.scss'
 
 type CopyButtonProps = {
-  /** Texto que vai para a área de transferência. */
+  /** The text that goes to the clipboard. */
   value: string
 }
 

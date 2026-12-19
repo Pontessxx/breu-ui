@@ -1,10 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { FormControl } from '../../molecules/FormControl/FormControl.tsx'
 import { Textarea } from './Textarea.tsx'
+import { argTypes, disabledArgType, inCategory } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Atoms/Textarea',
   component: Textarea,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'placeholder'),
+    inCategory('Accessibility', 'aria-label'),
+    inCategory('Appearance', 'resize', 'minHeight', 'maxHeight'),
+    inCategory('Behavior', 'autoSize', 'characterLimit'),
+    inCategory('State', 'validationStatus'),
+    disabledArgType,
+  ),
   args: { placeholder: 'Tell us a little bit about yourself', 'aria-label': 'Bio' },
   decorators: [(Story) => <div style={{ width: '100%', maxWidth: '20rem' }}><Story /></div>],
 } satisfies Meta<typeof Textarea>

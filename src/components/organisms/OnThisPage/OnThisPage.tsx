@@ -4,12 +4,13 @@ import './OnThisPage.scss'
 export type TocItem = { id: string; label: string; level: 2 | 3 }
 
 type OnThisPageProps = {
+  /** The titles of the page, in order. */
   items: TocItem[]
 }
 
 /**
- * Índice da página. Mostra todos os títulos principais (h2) e só os subtítulos (h3)
- * da seção que está na tela, para a lista não ficar longa.
+ * The page index. Shows every main title (h2) and only the subtitles (h3)
+ * of the section on screen, so the list does not get long.
  */
 export function OnThisPage({ items }: OnThisPageProps) {
   const [active, setActive] = useState<string | null>(null)

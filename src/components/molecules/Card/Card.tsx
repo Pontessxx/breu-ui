@@ -3,15 +3,15 @@ import { Link, type To } from 'react-router-dom'
 import './Card.scss'
 
 type CardProps = HTMLAttributes<HTMLElement> & {
-  /** `Card.Image`, `Card.Header`, `Card.Body` e `Card.Footer`. */
+  /** `Card.Image`, `Card.Header`, `Card.Body` and `Card.Footer`. */
   children: ReactNode
-  /** Cor apagada e sem reação ao ponteiro: o assunto ainda não está disponível. */
+  /** Muted color and no hover reaction: the subject is not available yet. */
   disabled?: boolean
 }
 
 /**
- * Uma caixa que agrupa um assunto. Com `to` no `Card.Heading`, o card inteiro vira o link. Para um número com
- * contexto, use `StatCard`.
+ * A box that groups one subject. With `to` on `Card.Heading`, the whole card becomes the link. For a number with
+ * context, use `StatCard`.
  */
 export function Card({ children, disabled = false, className = '', ...props }: CardProps) {
   return (
@@ -21,7 +21,7 @@ export function Card({ children, disabled = false, className = '', ...props }: C
   )
 }
 
-/** A figura no topo. É decorativa: o título já diz o que é. */
+/** The picture at the top. Decorative: the title already says what it is. */
 function Image({ src, darkSrc }: { src: string; darkSrc?: string }) {
   return (
     <div className="card__media">
@@ -31,7 +31,7 @@ function Image({ src, darkSrc }: { src: string; darkSrc?: string }) {
   )
 }
 
-/** O título e uma ação, separados do conteúdo por uma linha. */
+/** The title and an action, separated from the content by a line. */
 function Header({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div {...props} className={`card__header ${className}`.trim()} />
 }
@@ -41,9 +41,9 @@ function Body({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
 }
 
 type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
-  /** O nível certo para a página. */
+  /** The right heading level for the page. */
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
-  /** Para o roteador da aplicação. A área de clique é o card todo. */
+  /** For the application's router. The click area is the whole card. */
   to?: To
 }
 
@@ -65,7 +65,7 @@ function Description({ className = '', ...props }: HTMLAttributes<HTMLParagraphE
   return <p {...props} className={`card__description ${className}`.trim()} />
 }
 
-/** Uma nota no pé do card. */
+/** A note at the bottom of the card. */
 function Footer({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div {...props} className={`card__footer ${className}`.trim()} />
 }

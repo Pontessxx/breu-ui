@@ -17,7 +17,7 @@ import './Tooltip.scss'
 
 type Direction = 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w' | 'nw'
 
-/** A direção diz onde o tooltip aparece em relação ao elemento: `s` é abaixo, `n` é acima. */
+/** The direction says where the tooltip appears relative to the element: `s` is below, `n` is above. */
 const PLACEMENT: Record<Direction, { side: OverlaySide; align: OverlayAlign }> = {
   s: { side: 'outside-bottom', align: 'center' },
   se: { side: 'outside-bottom', align: 'start' },
@@ -29,27 +29,27 @@ const PLACEMENT: Record<Direction, { side: OverlaySide; align: OverlayAlign }> =
   w: { side: 'outside-left', align: 'center' },
 }
 
-/** Quanto tempo o ponteiro espera sobre o elemento antes do tooltip aparecer. */
+/** How long the pointer waits over the element before the tooltip appears. */
 const DELAYS = { short: 50, medium: 400, long: 1200 } as const
 
 // O tempo que o ponteiro tem para ir do elemento ao tooltip sem que ele suma.
 const LEAVE_GRACE = 100
 
 export type TooltipProps = {
-  /** O texto. Só texto: a estrutura não chega aos leitores de tela. Curto, de preferência uma palavra ou duas. */
+  /** The text. Text only: structure does not reach screen readers. Short, preferably a word or two. */
   text: string
   /**
-   * `description` (padrão) acrescenta uma informação ao que o elemento já diz, e é lida depois do nome.
-   * `label` dá o nome ao elemento: use só em controles sem texto visível, como um botão de ícone.
+   * `description` (default) adds information to what the element already says, and is read after the name.
+   * `label` gives the element its name: use it only on controls with no visible text, such as an icon button.
    */
   type?: 'label' | 'description'
-  /** Onde aparece em relação ao elemento. O padrão é `s`, abaixo e centralizado. Inverte sozinho se faltar espaço. */
+  /** Where it appears relative to the element. Defaults to `s`, below and centered. It flips by itself if there is no room. */
   direction?: Direction
-  /** A espera antes de aparecer com o mouse: `short` 50ms (padrão), `medium` 400ms, `long` 1200ms. Com o teclado, aparece na hora. */
+  /** The wait before appearing with the mouse: `short` 50ms (default), `medium` 400ms, `long` 1200ms. With the keyboard, it appears right away. */
   delay?: keyof typeof DELAYS
-  /** O atalho do teclado, mostrado no tooltip: `'Control+K'`. Uma lista mostra vários, com "or". */
+  /** The keyboard shortcut, shown in the tooltip: `'Control+K'`. A list shows several, with "or". */
   keybindingHint?: string | string[]
-  /** O elemento. Um só, interativo: um botão ou um link. */
+  /** The element. Only one, and interactive: a button or a link. */
   children: ReactElement<Record<string, unknown>>
 }
 
@@ -61,11 +61,11 @@ const assign = <T,>(ref: Ref<T> | undefined, value: T | null) => {
 const keys = (hint: string) => hint.split('+').map((key) => key.trim())
 
 /**
- * Acrescenta contexto a um elemento interativo. Aparece com o mouse sobre ele ou com o foco do teclado, fica
- * enquanto o mouse estiver sobre o elemento ou o tooltip (ou o foco no elemento), e fecha com Esc sem tirar o foco.
+ * Adds context to an interactive element. It appears on hover or on keyboard focus, stays
+ * while the mouse is over the element or the tooltip (or focus is on the element), and closes with Esc without moving focus.
  *
- * O texto também fica no DOM, escondido, e liga ao elemento por `aria-labelledby` (`label`) ou `aria-describedby`
- * (`description`). Só para controles que a pessoa alcança: nunca num elemento desativado, nem num `div` ou `span`.
+ * The text is also in the DOM, hidden, and linked to the element through `aria-labelledby` (`label`) or `aria-describedby`
+ * (`description`). Only for controls people can reach: never on a disabled element, nor on a `div` or `span`.
  */
 export function Tooltip({ text, type = 'description', direction = 's', delay = 'short', keybindingHint, children }: TooltipProps) {
   const uid = useId()

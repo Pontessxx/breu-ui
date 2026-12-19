@@ -1,0 +1,60 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { Hero } from './components/organisms/Hero/Hero.tsx'
+import { WelcomeSections } from './stories/WelcomeSections.tsx'
+
+<Meta title="Welcome" />
+
+<Unstyled>
+  <Hero />
+</Unstyled>
+
+## What is here
+
+Every component of the design system, live. Each one has its props, its variants and the rules for using it, in a light and a dark theme.
+
+<Unstyled>
+  <WelcomeSections />
+</Unstyled>
+
+## Reading a component
+
+Open the **Docs** page of any component. It starts with a live example, followed by its props in groups:
+
+- **Content**: what it shows, such as the label and the icons.
+- **Appearance**: how it looks, such as the variant and the size.
+- **State**: what is going on, such as loading, selected or disabled.
+- **Behavior**: what it does, such as its events.
+- **Accessibility**: the name and the role screen readers get.
+
+Change a value in the **Control** column and the example follows. Below the table there is one story per variant.
+
+## Themes
+
+The theme switcher in the toolbar flips between **dark**, the default, and **light**. In an app, the theme is an attribute on the root element:
+
+```html
+<html data-theme="dark">
+```
+
+Without it, the light theme is used. Components hold no color of their own: they read tokens, and the theme changes the tokens.
+
+## Tokens
+
+Tokens are CSS custom properties. Use them directly, or through the Sass shortcuts in `src/styles/_breu.scss`.
+
+```css
+.card {
+  padding: var(--space-lg);
+  background: var(--color-bg-raised);
+  border: var(--line-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+```
+
+## Conventions
+
+- **Sizes** go from `xs` to `xl`. Each component offers the ones that make sense for it.
+- **Composition**: larger components are built from parts, such as `ActionList.Item`, instead of long lists of props.
+- **No raw values**: colors come from tokens, and lengths are in `rem`.
+- **Accessibility** is part of the component: keyboard, roles and focus are documented for each one.

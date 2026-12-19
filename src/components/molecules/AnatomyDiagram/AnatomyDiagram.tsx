@@ -2,20 +2,21 @@ import type { ReactNode } from 'react'
 import './AnatomyDiagram.scss'
 
 export type AnatomyRow = {
-  /** Nome da parte, à esquerda do elemento. */
+  /** Name of the part, to the left of the element. */
   left?: string
-  /** Nome da parte, à direita do elemento. */
+  /** Name of the part, to the right of the element. */
   right?: string
   children: ReactNode
 }
 
 type AnatomyDiagramProps = {
-  /** Descrição para leitores de tela. Os controles desenhados dentro não são interativos. */
+  /** Description for screen readers. The controls drawn inside are not interactive. */
   label: string
+  /** The parts to name, from top to bottom. */
   rows: AnatomyRow[]
 }
 
-/** Um componente real com cada parte nomeada por uma linha e um ponto. */
+/** A real component with each part named by a line and a dot. */
 export function AnatomyDiagram({ label, rows }: AnatomyDiagramProps) {
   return (
     <div className="anatomy" role="img" aria-label={label} inert>

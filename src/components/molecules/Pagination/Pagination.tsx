@@ -5,25 +5,25 @@ import { useSlidingThumb } from '../../../hooks/useSlidingThumb.ts'
 import './Pagination.scss'
 
 type PaginationProps = {
-  /** A página atual, de 1 até `pageCount`. */
+  /** The current page, from 1 to `pageCount`. */
   currentPage: number
-  /** O total de páginas. */
+  /** The total number of pages. */
   pageCount: number
-  /** Chamada com o evento e o número da página escolhida. Com `hrefBuilder`, o link segue depois dela. */
+  /** Called with the event and the number of the chosen page. With `hrefBuilder`, the link is followed afterwards. */
   onPageChange?: (event: MouseEvent<HTMLElement>, page: number) => void
-  /** Quantas páginas ficam sempre visíveis no começo e no fim. */
+  /** How many pages are always visible at the start and at the end. */
   marginPageCount?: number
-  /** Quantas páginas ficam de cada lado da atual. */
+  /** How many pages sit on each side of the current one. */
   surroundingPageCount?: number
-  /** Mostra os números das páginas. Com `false`, só anterior e próxima. */
+  /** Shows the page numbers. With `false`, only previous and next. */
   showPages?: boolean
-  /** Dá a URL de uma página. Com ela, cada página é um link; sem ela, um botão. */
+  /** Returns the URL of a page. With it, each page is a link; without it, a button. */
   hrefBuilder?: (page: number) => string
-  /** O nome da navegação para o leitor de tela. */
+  /** The name of the navigation for screen readers. */
   'aria-label'?: string
 }
 
-/** Anterior, números e próxima. O destaque da página atual desliza até a página escolhida. */
+/** Previous, numbers and next. The highlight of the current page slides to the chosen one. */
 export function Pagination({
   currentPage,
   pageCount,

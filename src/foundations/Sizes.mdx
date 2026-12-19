@@ -1,0 +1,68 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { ScaleTable } from '../components/organisms/ScaleTable/ScaleTable.tsx'
+import { SizeTable } from '../components/organisms/SizeTable/SizeTable.tsx'
+
+<Meta title="Foundations/Sizes" />
+
+# Sizes
+
+The same names everywhere: in tokens, in Sass and in the `size` prop of a component.
+
+<Unstyled>
+  <ScaleTable
+    rows={[
+      { label: 'Control height', prefix: 'control' },
+      { label: 'Icons', prefix: 'icon' },
+      { label: 'Text', prefix: 'font-size' },
+      { label: 'Spacing', prefix: 'space' },
+    ]}
+  />
+</Unstyled>
+
+## Controls
+
+The height of buttons, fields, selects and anything else people click. Controls of the same size line up in a row.
+
+<Unstyled>
+  <SizeTable source={false} rows={['sm', 'md', 'lg', 'xl'].map((step) => ({ name: `--control-${step}`, preview: 'control' }))} />
+</Unstyled>
+
+- **md** is the default.
+- **sm** is for dense places, such as a toolbar or a table row.
+- **On a phone**, below 48rem, `sm`, `md` and `lg` grow to 2.75rem, so a finger can reach them. The table shows the values for your current width.
+
+## Overlays
+
+The widths a dialog or a panel can take.
+
+<Unstyled>
+  <SizeTable source={false} rows={['sm', 'md', 'lg', 'xl'].map((step) => ({ name: `--overlay-width-${step}` }))} />
+</Unstyled>
+
+## Breakpoints
+
+Start from the phone and add from there. A media query cannot read a CSS variable, so in Sass use the `above` mixin.
+
+<Unstyled>
+  <SizeTable source={false} rows={['sm', 'md', 'lg', 'xl'].map((step) => ({ name: `--breakpoint-${step}` }))} />
+</Unstyled>
+
+## Page width
+
+Pages stay within this width. Apps with large tables can use the full width.
+
+<Unstyled>
+  <SizeTable source={false} rows={[{ name: '--container-max' }]} />
+</Unstyled>
+
+## In code
+
+```scss
+.field {
+  height: breu.control(md);
+
+  @include breu.above(lg) {
+    width: 50%;
+  }
+}
+```

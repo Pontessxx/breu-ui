@@ -2,10 +2,20 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { FormControl } from '../FormControl/FormControl.tsx'
 import { TextInputWithTokens, type TextInputToken } from './TextInputWithTokens.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/TextInputWithTokens',
   component: TextInputWithTokens,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Accessibility', 'aria-label'),
+    inCategory('Content', 'tokens'),
+    inCategory('Appearance', 'hideTokenRemoveButtons', 'controlSize', 'preventTokenWrapping', 'maxHeight', 'visibleTokenCount'),
+    inCategory('State', 'validationStatus'),
+    inCategory('Behavior', 'onTokenRemove'),
+    noControl('tokens', 'onTokenRemove'),
+  ),
   args: { 'aria-label': 'Tags', tokens: [], onTokenRemove: () => {} },
   decorators: [(Story) => <div style={{ width: '100%', maxWidth: '20rem' }}><Story /></div>],
 } satisfies Meta<typeof TextInputWithTokens>

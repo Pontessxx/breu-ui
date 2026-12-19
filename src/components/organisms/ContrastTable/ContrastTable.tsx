@@ -5,11 +5,11 @@ import { Code } from '../../atoms/Code/Code.tsx'
 import './ContrastTable.scss'
 
 type ContrastTableProps = {
-  /** Tokens de cor a medir. */
+  /** Color tokens to measure. */
   tokens: string[]
-  /** Token do fundo sobre o qual cada um é medido. */
+  /** Token of the background each one is measured against. */
   against: string
-  /** Razão mínima, ex.: 3 ou 4.5. */
+  /** Minimum ratio, e.g. 3 or 4.5. */
   required: number
 }
 
@@ -18,7 +18,7 @@ const themes = [
   { id: 'dark', label: 'Dark' },
 ] as const
 
-/** Razão de contraste de cada token contra um fundo, nos dois temas. Calculada dos valores reais. */
+/** Contrast ratio of each token against a background, in both themes. Calculated from the real values. */
 export function ContrastTable({ tokens, against, required }: ContrastTableProps) {
   const values = useThemeValues([...tokens, against])
 

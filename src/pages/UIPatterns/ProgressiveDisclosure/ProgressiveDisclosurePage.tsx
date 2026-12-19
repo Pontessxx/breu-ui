@@ -121,7 +121,7 @@ export function ProgressiveDisclosurePage() {
       <DocsSection id="optional-fields" title="Optional fields">
         <p>
           Ask for the extra field only when the person says it applies. The field appears right after the choice, so the
-          keyboard order stays natural. See <Link to="/patterns/forms">Forms</Link>.
+          keyboard order stays natural. See <Link inline to="/patterns/forms">Forms</Link>.
         </p>
         <DocsExample>
           <OptionalFieldsDemo />
@@ -181,9 +181,9 @@ export function ProgressiveDisclosurePage() {
       <DocsSection id="components-used" title="Components used">
         <ul>
           <li><Link to="/components/button">Button</Link>, <Link to="/components/checkbox">Checkbox</Link> and <Link to="/components/formcontrol">FormControl</Link>, for the controls.</li>
-          <li><Link to="/components/labelgroup">LabelGroup</Link> and <Link to="/components/avatarstack">AvatarStack</Link>, for groups that collapse.</li>
-          <li><Link to="/components/actionmenu">ActionMenu</Link>, for the actions that do not fit.</li>
-          <li><Link to="/components/splitpagelayout">SplitPageLayout</Link>, for the detail of an item.</li>
+          <li><Link inline to="/components/labelgroup">LabelGroup</Link> and <Link inline to="/components/avatarstack">AvatarStack</Link>, for groups that collapse.</li>
+          <li><Link inline to="/components/actionmenu">ActionMenu</Link>, for the actions that do not fit.</li>
+          <li><Link inline to="/components/splitpagelayout">SplitPageLayout</Link>, for the detail of an item.</li>
         </ul>
       </DocsSection>
     </DocsPage>

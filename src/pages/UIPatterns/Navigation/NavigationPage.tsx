@@ -107,7 +107,7 @@ export function NavigationPage() {
             tab changes the URL, or every tab only changes the panel.
           </p>
           <p>
-            <Link to="/components/underlinenav">UnderlineNav</Link> is for tabs that are links. Each one has its own URL.
+            <Link inline to="/components/underlinenav">UnderlineNav</Link> is for tabs that are links. Each one has its own URL.
           </p>
           <DocsExample>
             <UnderlineNav aria-label="Account">
@@ -117,7 +117,7 @@ export function NavigationPage() {
             </UnderlineNav>
           </DocsExample>
           <p>
-            <Link to="/components/underlinepanels">UnderlinePanels</Link> is for tabs that only change the panel below them.
+            <Link inline to="/components/underlinepanels">UnderlinePanels</Link> is for tabs that only change the panel below them.
           </p>
           <DocsExample>
             <UnderlinePanels aria-label="Period">
@@ -211,7 +211,7 @@ export function NavigationPage() {
           <p>
             <b>Parent and detail.</b> A sidebar that stays on the page lists the parents. The content area shows the detail
             of the one selected. The settings of a product work this way. Use{' '}
-            <Link to="/components/splitpagelayout">SplitPageLayout</Link> for the two columns.
+            <Link inline to="/components/splitpagelayout">SplitPageLayout</Link> for the two columns.
           </p>
           <WireframeRow>
             <Wireframe title="Regular" size="regular" regions={[{ kind: 'nav', label: 'Nav' }, { kind: 'content', label: 'Detail' }]} />
@@ -246,8 +246,8 @@ export function NavigationPage() {
           ]}
         />
         <p>
-          <Link to="/components/appshell">AppShell</Link> does this switch for you. See also the{' '}
-          <Link to="/foundations/layout">Layout</Link> foundation.
+          <Link inline to="/components/appshell">AppShell</Link> does this switch for you. See also the{' '}
+          <Link inline to="/foundations/layout">Layout</Link> foundation.
         </p>
         <p>
           On a wide screen, the sidebar is always visible. On a narrow one, what it does depends on how it relates to the

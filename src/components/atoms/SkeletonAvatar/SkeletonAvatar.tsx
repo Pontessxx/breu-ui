@@ -2,13 +2,13 @@ import type { HTMLAttributes } from 'react'
 import './SkeletonAvatar.scss'
 
 type SkeletonAvatarProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
-  /** O lado, em qualquer medida CSS. */
+  /** The side, in any CSS length. */
   size?: string
-  /** Quadrado, para o que não é uma pessoa. */
+  /** Square, for anything that is not a person. */
   square?: boolean
 }
 
-/** O lugar de um avatar. */
+/** The placeholder of an avatar. */
 export function SkeletonAvatar({ size = '1.25rem', square = false, className = '', style, ...props }: SkeletonAvatarProps) {
   return (
     <span

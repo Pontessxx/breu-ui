@@ -2,7 +2,7 @@ import { useId, useRef, type KeyboardEvent, type MouseEvent, type ReactElement, 
 import { useAnchoredPosition, type OverlayAlign, type OverlaySide } from '../../../hooks/useAnchoredPosition.ts'
 import { Overlay, type OverlayHeight, type OverlayWidth } from '../Overlay/Overlay.tsx'
 
-/** O que `renderAnchor` recebe para espalhar no elemento que abre a superfície. */
+/** What `renderAnchor` receives to spread on the element that opens the surface. */
 export type AnchorProps = {
   ref: (node: HTMLElement | null) => void
   id: string
@@ -14,38 +14,43 @@ export type AnchorProps = {
 }
 
 export type AnchoredOverlayProps = {
-  /** Se a superfície está aberta. Quem usa guarda esse estado. */
+  /** Whether the surface is open. The consumer keeps this state. */
   open: boolean
-  /** Chamado quando está fechada e alguém tenta abri-la: clicando na âncora, ou com a seta para baixo. */
+  /** Called when it is closed and someone tries to open it: by clicking the anchor, or with the down arrow. */
   onOpen?: (gesture: 'anchor-click' | 'anchor-key-press') => void
-  /** Chamado quando está aberta e alguém tenta fechá-la: clicando na âncora, clicando fora ou com Esc. */
+  /** Called when it is open and someone tries to close it: by clicking the anchor, clicking outside or with Esc. */
   onClose?: (gesture: 'anchor-click' | 'click-outside' | 'escape') => void
-  /** Desenha a âncora. Espalhe as props recebidas no elemento: ele ganha nome, estado e teclado. */
+  /** Draws the anchor. Spread the props it receives on the element: they give it the name, the state and the keyboard. */
   renderAnchor: ((props: AnchorProps) => ReactElement) | null
-  /** O elemento que posiciona a superfície. Com `renderAnchor` nulo, é obrigatório: serve para uma âncora que está longe. */
+  /** The element that positions the surface. Required when `renderAnchor` is null: for an anchor that lives elsewhere. */
   anchorRef?: RefObject<HTMLElement | null>
-  /** De que lado da âncora a superfície fica. O padrão é `outside-bottom`. */
+  /** Which side of the anchor the surface is on. Defaults to `outside-bottom`. */
   side?: OverlaySide
-  /** Como alinha à âncora no outro eixo. O padrão é `start`. */
+  /** How it aligns to the anchor on the other axis. Defaults to `start`. */
   align?: OverlayAlign
-  /** Distância, em rem, até a âncora. O padrão é 0,25. */
+  /** Distance, in rem, to the anchor. Defaults to 0.25. */
   anchorOffset?: number
-  /** Empurrão, em rem, para dentro a partir da borda de alinhamento. O padrão é 0. */
+  /** Inward shift, in rem, from the alignment edge. Defaults to 0. */
   alignmentOffset?: number
-  /** O papel da superfície. O padrão é `dialog`. */
+  /** The role of the surface. Defaults to `dialog`. */
   role?: 'dialog' | 'menu' | 'listbox' | 'region'
-  /** O nome da superfície para leitores de tela. Obrigatório, a menos que `aria-labelledby` dê um. */
+  /** The name of the surface for screen readers. Required, unless `aria-labelledby` gives it one. */
   'aria-label'?: string
+  /** The id of the visible title that names the surface. */
   'aria-labelledby'?: string
+  /** Width, from the overlay scale. */
   width?: OverlayWidth
+  /** Height, from the overlay scale. */
   height?: OverlayHeight
+  /** Extra class for the surface. */
   className?: string
+  /** The content of the surface. */
   children: ReactNode
 }
 
 /**
- * Abre uma superfície junto a uma âncora, e a mantém junto dela. Inverte de lado quando falta espaço, entra e sai do
- * foco do teclado, e fecha com Esc ou com um clique fora. O foco fica preso dentro dela enquanto está aberta.
+ * Opens a surface next to an anchor and keeps it there. It flips sides when there is no room, takes and returns
+ * keyboard focus, and closes with Esc or a click outside. Focus is trapped inside while it is open.
  */
 export function AnchoredOverlay({
   open,

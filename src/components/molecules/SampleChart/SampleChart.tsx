@@ -17,7 +17,7 @@ const step = 2500
 const brl = (value: number) => `R$${value.toLocaleString('en-US')}`
 const short = (value: number) => `${value / 1000}k`
 
-/** Gráfico de linha com área, só com tokens: o saldo mês a mês, com tooltip e filtro de período. */
+/** An area line chart, built with tokens only: the balance month by month, with a tooltip and a period filter. */
 export function SampleChart() {
   const gradientId = useId()
   const [range, setRange] = useState<(typeof ranges)[number]>(12)

@@ -2,11 +2,20 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Tag } from 'lucide-react'
 import { IssueLabelToken } from './IssueLabelToken.tsx'
 import { Token } from './Token.tsx'
+import { argTypes, iconProps, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Atoms/Token',
   component: Token,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'text', 'href', 'leadingVisual'),
+    inCategory('Appearance', 'size', 'hideRemoveButton'),
+    inCategory('State', 'isSelected', 'disabled'),
+    inCategory('Behavior', 'as', 'onRemove'),
+    iconProps('leadingVisual'),
+    noControl('onRemove'),
+  ),
   args: { text: 'token' },
 } satisfies Meta<typeof Token>
 

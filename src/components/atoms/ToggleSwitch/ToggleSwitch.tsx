@@ -3,37 +3,37 @@ import './ToggleSwitch.scss'
 
 type Name =
   | {
-      /** Texto ao lado. O trilho desligado tem pouco contraste, então o rótulo é obrigatório. Escreva a ação ("Discussions"), não o estado. */
+      /** Text alongside. The track has low contrast when off, so the label is required. Write the action ("Discussions"), not the state. */
       children: ReactNode
     }
   | {
-      /** Sem texto ao lado, outro texto da tela precisa nomear o interruptor. */
+      /** With no text alongside, some other text on the screen has to name the switch. */
       children?: undefined
       'aria-label': string
     }
   | {
       children?: undefined
-      /** O id do texto da tela que nomeia o interruptor. */
+      /** The id of the on-screen text that names the switch. */
       'aria-labelledby': string
     }
 
 type ToggleSwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'role' | 'children' | 'size'> & Name & {
-  /** Texto de apoio sob o rótulo. Fica ligado ao campo por aria-describedby. */
+  /** Supporting text under the label. Linked to the field through aria-describedby. */
   caption?: ReactNode
-  /** Altura do trilho. O padrão é md. */
+  /** Height of the track. Defaults to md. */
   size?: 'sm' | 'md'
-  /** Mostra "On" ou "Off" em texto, antes do interruptor. A cor sozinha não deve dizer o estado. */
+  /** Shows "On" or "Off" as text, before the switch. Color alone should not tell the state. */
   statusLabel?: boolean
-  /** O texto do estado ligado. Mude só para um contexto mais específico, como "Show". */
+  /** The text of the on state. Change it only for a more specific context, such as "Show". */
   labelOn?: string
-  /** O texto do estado desligado, como "Hide". */
+  /** The text of the off state, such as "Hide". */
   labelOff?: string
   ref?: Ref<HTMLInputElement>
 }
 
 /**
- * Liga e desliga, com efeito na hora. O input é um checkbox com `role="switch"`, então o teclado funciona
- * e o leitor de tela diz "interruptor, ligado".
+ * Turns something on and off, with immediate effect. The input is a checkbox with `role="switch"`, so the keyboard works
+ * and screen readers say "switch, on".
  */
 export function ToggleSwitch({
   children,

@@ -1,11 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Code } from '../../atoms/Code/Code.tsx'
 import { DocsTable } from './DocsTable.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Organisms/DocsTable',
   component: DocsTable,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'columns', 'rows'),
+    noControl('columns', 'rows'),
+  ),
   args: {
     columns: ['Word', 'Meaning', 'Example'],
     rows: [

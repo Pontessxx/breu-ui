@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type ElementType, type HTMLAttributes, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import './SplitPageLayout.scss'
 
-/** As larguras nomeadas do painel, em rem. A `sm` é a barra lateral de 240px do DS. */
+/** The named widths of the pane, in rem. `sm` is the DS 240px sidebar. */
 const PANE_WIDTHS = { sm: 15, md: 20, lg: 25 } as const
-/** Os limites do arrasto, em rem. */
+/** The limits of the drag, in rem. */
 const MIN_WIDTH = 12
 const MAX_WIDTH = 40
-/** O espaço que o conteúdo mantém, em rem: o painel não cresce além disso. */
+/** The space the content keeps, in rem: the pane does not grow past it. */
 const MIN_CONTENT = 16
 const STEP = 1
 const BIG_STEP = 5
@@ -18,12 +18,13 @@ const rootSize = () => parseFloat(getComputedStyle(document.documentElement).fon
 const round = (value: number) => Math.round(value * 100) / 100
 
 type SplitPageLayoutProps = HTMLAttributes<HTMLElement> & {
+  /** The HTML element to render. */
   as?: ElementType
-  /** Um `SplitPageLayout.Pane` e um `SplitPageLayout.Content`. A ordem no código é a ordem na tela. */
+  /** A `SplitPageLayout.Pane` and a `SplitPageLayout.Content`. The order in the code is the order on screen. */
   children?: ReactNode
 }
 
-/** Duas colunas: um painel ao lado e o conteúdo. Abaixo de 36rem de largura, empilha. */
+/** Two columns: a pane on the side and the content. Below 36rem of width, they stack. */
 export function SplitPageLayout({ as: Element = 'div', className = '', children, ...props }: SplitPageLayoutProps) {
   // O quadro de dentro é quem vira coluna: um container não responde à própria consulta.
   return (
@@ -34,24 +35,24 @@ export function SplitPageLayout({ as: Element = 'div', className = '', children,
 }
 
 type PaneProps = HTMLAttributes<HTMLElement> & {
-  /** `aside` por padrão; use `nav` se o painel for uma lista de links. */
+  /** `aside` by default; use `nav` if the pane is a list of links. */
   as?: ElementType
-  /** O nome do painel para leitores de tela. Obrigatório. */
+  /** The name of the pane for screen readers. Required. */
   'aria-label': string
-  /** `sm`, `md`, `lg` ou um número em rem. Com `resizable`, é a largura de partida. */
+  /** `sm`, `md`, `lg` or a number in rem. With `resizable`, it is the starting width. */
   width?: PaneWidth
-  /** Mostra uma alça para arrastar (ou usar as setas). */
+  /** Shows a handle to drag (or to move with the arrow keys). */
   resizable?: boolean
-  /** O painel acompanha a rolagem da página. */
+  /** The pane follows the page scroll. */
   sticky?: boolean
-  /** Uma medida CSS: quanto do topo o painel `sticky` deixa livre, como a altura do header. */
+  /** A CSS length: how much the `sticky` pane leaves free at the top, such as the height of the header. */
   offset?: string
   padding?: 'normal' | 'none'
-  /** Chamado com a nova largura, em rem, ao soltar a alça ou apertar uma tecla. Guarde-a e devolva em `width` para lembrar. */
+  /** Called with the new width, in rem, when the handle is released or a key is pressed. Store it and pass it back in `width` to remember it. */
   onResizeEnd?: (width: number) => void
 }
 
-/** O painel lateral. Fica do lado em que está escrito: antes do `Content` à esquerda, depois dele à direita. */
+/** The side pane. It sits on the side where it is written: before `Content` on the left, after it on the right. */
 function Pane({
   as: Element = 'aside',
   width = 'md',
@@ -79,7 +80,7 @@ function Pane({
     now = start
   }
 
-  /** O maior valor de agora: o limite fixo, ou o que deixa `MIN_CONTENT` para o conteúdo. */
+  /** The largest value right now: the fixed limit, or the one that leaves `MIN_CONTENT` for the content. */
   const maxNow = () => {
     const frame = ref.current?.parentElement
     const room = frame ? frame.getBoundingClientRect().width / rootSize() - MIN_CONTENT : MAX_WIDTH
@@ -92,7 +93,7 @@ function Pane({
     return value
   }
 
-  /** A borda de dentro, a que se arrasta, está à direita do painel? Depende de qual lado ele ocupa na tela. */
+  /** Is the inner edge, the one you drag, on the right of the pane? It depends on which side of the screen it is on. */
   const innerEdgeOnRight = () => {
     const pane = ref.current
     const other = (pane?.nextElementSibling ?? pane?.previousElementSibling) as HTMLElement | null
@@ -195,7 +196,7 @@ type ContentProps = HTMLAttributes<HTMLElement> & {
   padding?: 'normal' | 'none'
 }
 
-/** O conteúdo da página. Usa `div`: se a página já tem um `main`, não ponha outro dentro dele. */
+/** The page content. It uses `div`: if the page already has a `main`, do not put another one inside it. */
 function Content({ as: Element = 'div', padding = 'normal', className = '', ...props }: ContentProps) {
   return <Element {...props} className={`split-layout__content${padding === 'none' ? ' split-layout__content--flush' : ''} ${className}`.trim()} />
 }

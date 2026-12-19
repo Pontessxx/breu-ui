@@ -2,11 +2,17 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { Card } from './Card.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/Card',
   component: Card,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('State', 'disabled'),
+    noControl('children'),
+  ),
   args: {
     children: (
       <Card.Body>

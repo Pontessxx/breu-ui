@@ -2,14 +2,15 @@ import type { ReactNode } from 'react'
 import './DocsExample.scss'
 
 type DocsExampleProps = {
+  /** The live example. */
   children: ReactNode
-  /** Limita a largura, para exemplos que são estreitos por natureza (menu, sidebar). */
+  /** Limits the width, for examples that are narrow by nature (menu, sidebar). */
   narrow?: boolean
-  /** `row`: itens lado a lado, centralizados, com mais espaço em volta. Serve para vitrines. */
+  /** `row`: items side by side, centered, with more space around them. Good for showcases. */
   layout?: 'column' | 'row'
 }
 
-/** Moldura de um exemplo vivo dentro de uma página de documentação. */
+/** The frame of a live example inside a documentation page. */
 export function DocsExample({ children, narrow = false, layout = 'column' }: DocsExampleProps) {
   return (
     <div className={`docs-example docs-example--${layout}${narrow ? ' docs-example--narrow' : ''}`}>{children}</div>

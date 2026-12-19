@@ -3,12 +3,15 @@ import { useId, useRef } from "react";
 import "./SearchField.scss";
 
 type SearchFieldProps = {
+  /** The text of the field. The consumer keeps this state. */
   value: string;
+  /** Called with the new text, on typing and on clearing. */
   onChange: (value: string) => void;
+  /** An example of what to search for. It does not replace the label. */
   placeholder?: string;
-  /** Nome do campo. Vai para leitores de tela e, com `showLabel`, também aparece acima do campo. */
+  /** Name of the field. It goes to screen readers and, with `showLabel`, also appears above the field. */
   label: string;
-  /** Mostra o rótulo na tela. Use quando a busca é o assunto do bloco; no menu lateral, fica só para leitores de tela. */
+  /** Shows the label on screen. Use it when search is the subject of the block; in the side menu, it stays for screen readers only. */
   showLabel?: boolean;
 };
 

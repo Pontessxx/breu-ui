@@ -3,10 +3,18 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ActionList } from '../ActionList/ActionList.tsx'
 import { ActionMenu } from './ActionMenu.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/ActionMenu',
   component: ActionMenu,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('State', 'open'),
+    inCategory('Behavior', 'onOpenChange'),
+    noControl('children', 'onOpenChange'),
+  ),
   decorators: [(Story) => <div style={{ minHeight: '14rem' }}><Story /></div>],
 } satisfies Meta<typeof ActionMenu>
 

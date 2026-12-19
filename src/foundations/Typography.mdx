@@ -1,0 +1,65 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { Fragment } from 'react'
+import { TextSample } from '../components/molecules/TextSample/TextSample.tsx'
+import { SizeTable } from '../components/organisms/SizeTable/SizeTable.tsx'
+import { textStyles } from './tokens.ts'
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Every text uses one of eight styles. A style sets the size, the weight, the line height and the letter spacing together.
+
+## Text styles
+
+{textStyles.map(({ id, title, use }) => (
+  <Fragment key={id}>
+    <h3>{title}</h3>
+    <p>{use}</p>
+    <Unstyled>
+      <TextSample textStyle={id} />
+    </Unstyled>
+  </Fragment>
+))}
+
+## Font families
+
+Archivo for the whole interface, in a wide width. Geist Mono for code, token names and technical labels.
+
+<Unstyled>
+  <SizeTable
+    source={false}
+    rows={[
+      { name: '--font-sans', preview: 'family', sample: 'Archivo' },
+      { name: '--font-mono', preview: 'family', sample: 'Geist Mono' },
+    ]}
+  />
+</Unstyled>
+
+## Weights
+
+Build hierarchy with size and weight, not with color.
+
+<Unstyled>
+  <SizeTable
+    source={false}
+    rows={[
+      { name: '--font-weight-regular', preview: 'weight', sample: 'Regular' },
+      { name: '--font-weight-medium', preview: 'weight', sample: 'Medium' },
+      { name: '--font-weight-strong', preview: 'weight', sample: 'Strong' },
+      { name: '--font-weight-heavy', preview: 'weight', sample: 'Heavy' },
+    ]}
+  />
+</Unstyled>
+
+## In code
+
+Use the `type` mixin. It also sets the font and its width.
+
+```scss
+.card__title {
+  @include breu.type(h3);
+}
+```
+
+For numbers people compare, such as prices and table columns, add `@include breu.tnum`: every digit gets the same width.

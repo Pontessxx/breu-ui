@@ -2,10 +2,20 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { AnchoredOverlay, type AnchoredOverlayProps } from './AnchoredOverlay.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/AnchoredOverlay',
   component: AnchoredOverlay,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'side', 'align', 'anchorOffset', 'alignmentOffset', 'width', 'height', 'className'),
+    inCategory('State', 'open'),
+    inCategory('Behavior', 'onOpen', 'onClose', 'renderAnchor', 'anchorRef'),
+    inCategory('Accessibility', 'role', 'aria-label', 'aria-labelledby'),
+    noControl('onOpen', 'onClose', 'renderAnchor', 'anchorRef', 'children'),
+  ),
   args: { open: false, renderAnchor: null, children: null, 'aria-label': 'Details' },
 } satisfies Meta<typeof AnchoredOverlay>
 
@@ -31,7 +41,7 @@ function Demo({ initial = false, ...props }: { initial?: boolean } & Partial<Anc
   )
 }
 
-export const Default: Story = { render: () => <Demo /> }
+export const Default: Story = { render: (args) => <Demo {...args} /> }
 export const Open: Story = { render: () => <Demo initial /> }
 export const WidthAndHeight: Story = { render: () => <Demo width="sm" height="sm" /> }
 export const CustomPosition: Story = { render: () => <Demo side="outside-right" align="end" anchorOffset={1.25} alignmentOffset={0.25} /> }

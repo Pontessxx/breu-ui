@@ -5,7 +5,7 @@ import './ScaleTable.scss'
 const steps = ['sm', 'md', 'lg', 'xl'] as const
 
 type ScaleTableProps = {
-  /** Cada linha é um prefixo de token: `control` lê --control-sm, --control-md... */
+  /** Each row is a token prefix: `control` reads --control-sm, --control-md... */
   rows: { label: string; prefix: string }[]
 }
 
@@ -15,26 +15,26 @@ export function ScaleTable({ rows }: ScaleTableProps) {
 
   return (
     <div className="scale-table">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Token</th>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Token</th>
             {steps.map((step) => (
-              <th key={step} scope="col">
+              <th key={step} scope="col" role="columnheader">
                 {step}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map((row) => (
-            <tr key={row.prefix}>
-              <td>
+            <tr key={row.prefix} role="row">
+              <td role="cell">
                 <Code size="md">{`--${row.prefix}-*`}</Code>
                 <span className="scale-table__label">{row.label}</span>
               </td>
               {steps.map((step) => (
-                <td key={step} className="scale-table__value">
+                <td key={step} className="scale-table__value" role="cell" data-label={step}>
                   {values[`--${row.prefix}-${step}`].output}
                 </td>
               ))}

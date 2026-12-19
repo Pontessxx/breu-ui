@@ -4,18 +4,19 @@ import { Link } from '../../atoms/Link/Link.tsx'
 import './Blankslate.scss'
 
 type BlankslateProps = HTMLAttributes<HTMLDivElement> & {
-  /** `Blankslate.Visual`, `.Heading`, `.Description`, `.PrimaryAction` e `.SecondaryAction`, nesta ordem. */
+  /** `Blankslate.Visual`, `.Heading`, `.Description`, `.PrimaryAction` and `.SecondaryAction`, in this order. */
   children: ReactNode
+  /** Size of the icon, the text and the space around them. */
   size?: 'sm' | 'md' | 'lg'
-  /** Uma borda, para quando há outras coisas na tela. */
+  /** A border, for when there are other things on the screen. */
   border?: boolean
-  /** Limita a largura e centraliza. */
+  /** Limits the width and centers it. */
   narrow?: boolean
-  /** Mais respiro em volta. */
+  /** More breathing room around it. */
   spacious?: boolean
 }
 
-/** O estado vazio: diz por que não há nada ali e o que fazer. */
+/** The empty state: says why nothing is there and what to do. */
 export function Blankslate({ children, size = 'md', border = false, narrow = false, spacious = false, className = '', ...props }: BlankslateProps) {
   const classes = [
     'blankslate',
@@ -35,7 +36,7 @@ export function Blankslate({ children, size = 'md', border = false, narrow = fal
   )
 }
 
-/** O ícone, numa caixa. É decorativo; se disser algo que o texto não diz, passe `aria-label`. */
+/** The icon, in a box. Decorative; if it says something the text does not, pass `aria-label`. */
 function Visual({ children, className = '', 'aria-label': label, ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
@@ -49,7 +50,7 @@ function Visual({ children, className = '', 'aria-label': label, ...props }: HTM
 }
 
 type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
-  /** O nível certo para a página. */
+  /** The right heading level for the page. */
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 }
 
@@ -62,11 +63,11 @@ function Description({ className = '', ...props }: HTMLAttributes<HTMLParagraphE
 }
 
 type PrimaryActionProps = Omit<ButtonProps, 'variant' | 'size'> & {
-  /** Com `href`, é um link com cara de botão. */
+  /** With `href`, it is a link that looks like a button. */
   href?: string
 }
 
-/** A ação principal, como criar o primeiro item. Uma só. */
+/** The main action, such as creating the first item. Only one. */
 function PrimaryAction({ href, className = '', children, leadingVisual: Leading, ...props }: PrimaryActionProps) {
   const classes = `blankslate__primary ${className}`.trim()
   if (href === undefined) {
@@ -88,7 +89,7 @@ function PrimaryAction({ href, className = '', children, leadingVisual: Leading,
   )
 }
 
-/** Um link de apoio, como a documentação do assunto. */
+/** A supporting link, such as documentation on the subject. */
 function SecondaryAction({ className = '', ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   return <Link {...props} className={`blankslate__secondary ${className}`.trim()} />
 }

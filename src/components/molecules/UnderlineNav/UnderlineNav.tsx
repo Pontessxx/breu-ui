@@ -9,23 +9,23 @@ import { flattenChildren } from '../../../utils/children.ts'
 import './UnderlineNav.scss'
 
 type ItemProps = {
-  /** O rótulo. Use o título da vista. No menu de estouro, só texto cabe. */
+  /** The label. Use the title of the view. In the overflow menu, only text fits. */
   children: string
-  /** Para o roteador da aplicação. O item marca `aria-current="page"` sozinho quando a rota é a dele. */
+  /** For the application's router. The item sets `aria-current="page"` by itself when the route is its own. */
   to?: string
-  /** Para um link comum. Aqui a marca da página atual é com `aria-current`. */
+  /** For a regular link. Here the current page is marked with `aria-current`. */
   href?: string
-  /** A página atual de um link comum. Use `"location"` para o lugar atual dentro da página. */
+  /** The current page of a regular link. Use `"location"` for the current place within the page. */
   'aria-current'?: 'page' | 'location'
-  /** Só ativo na rota exata. Passe `false` para ficar ativo também nas rotas filhas. */
+  /** Only active on the exact route. Pass `false` to stay active on child routes too. */
   end?: boolean
-  /** Um número ao lado do rótulo, como os pedidos em aberto. */
+  /** A number next to the label, such as the open requests. */
   counter?: number | string
-  /** Um ícone antes do rótulo. Ou todos os itens têm, ou nenhum. */
+  /** An icon before the label. Either every item has one, or none does. */
   leadingVisual?: LucideIcon
 }
 
-/** Uma vista. É um link: cada item leva a uma URL. */
+/** A view. It is a link: each item leads to a URL. */
 function Item({ children, to, href, 'aria-current': current, end = true, counter, leadingVisual: Icon }: ItemProps) {
   const content = (
     <>
@@ -49,15 +49,15 @@ function Item({ children, to, href, 'aria-current': current, end = true, counter
 }
 
 type UnderlineNavProps = {
-  /** O nome do landmark de navegação. Precisa ser único na página. */
+  /** The name of the navigation landmark. It has to be unique on the page. */
   'aria-label': string
-  /** Os `UnderlineNav.Item`. */
+  /** The `UnderlineNav.Item` elements. */
   children: ReactNode
 }
 
 type ItemElement = ReactElement<ItemProps>
 
-/** Vistas relacionadas, em linha, com um traço sob a atual. Os itens que não cabem vão para um menu "…". */
+/** Related views, in a row, with a line under the current one. Items that do not fit move to a "…" menu. */
 export function UnderlineNav({ 'aria-label': label, children }: UnderlineNavProps) {
   const items = flattenChildren(children).filter(isValidElement) as ItemElement[]
   const list = useRef<HTMLUListElement>(null)

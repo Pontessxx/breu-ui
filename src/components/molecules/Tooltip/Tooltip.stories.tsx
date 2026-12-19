@@ -3,8 +3,22 @@ import { Pencil } from 'lucide-react'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { Tooltip } from './Tooltip.tsx'
+import { argTypes, inCategory, noControl, textProps } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Molecules/Tooltip', component: Tooltip, args: { text: 'Saves the job to your list', children: <Button>Save job</Button> } } satisfies Meta<typeof Tooltip>
+const meta = {
+  title: 'Molecules/Tooltip',
+  component: Tooltip,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'text', 'keybindingHint', 'children'),
+    inCategory('Appearance', 'direction'),
+    inCategory('Behavior', 'delay'),
+    inCategory('Accessibility', 'type'),
+    textProps('keybindingHint'),
+    noControl('children'),
+  ),
+  args: { text: 'Saves the job to your list', children: <Button>Save job</Button> },
+} satisfies Meta<typeof Tooltip>
 
 export default meta
 type Story = StoryObj<typeof meta>

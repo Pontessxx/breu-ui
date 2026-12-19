@@ -1,7 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { argTypes, inCategory } from '../../../stories/argTypes.ts'
 import { Link } from './Link.tsx'
 
-const meta = { title: 'Atoms/Link', component: Link, args: { href: '#', children: 'Link' } } satisfies Meta<typeof Link>
+const meta = {
+  title: 'Atoms/Link',
+  component: Link,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'href', 'to'),
+    inCategory('Appearance', 'muted', 'inline'),
+    inCategory('Behavior', 'external'),
+  ),
+  args: { href: '#', children: 'Link' },
+} satisfies Meta<typeof Link>
 
 export default meta
 type Story = StoryObj<typeof meta>

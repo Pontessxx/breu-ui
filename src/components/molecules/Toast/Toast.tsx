@@ -24,29 +24,30 @@ const icons = { info: Info, success: Check, warning: TriangleAlert, critical: X 
 
 export type ToastVariant = keyof typeof icons | 'loading'
 
-/** Quanto arrastar para o lado, em pixels de tela, para o toast ir embora. */
+/** How far to drag sideways, in screen pixels, for the toast to go away. */
 const SWIPE_DISTANCE = 80
 
 type ToastProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
-  /** `Toast.Title` (obrigatório), `Toast.Description` e `Toast.Action`. */
+  /** `Toast.Title` (required), `Toast.Description` and `Toast.Action`. */
   children: ReactNode
+  /** The kind of message. It sets the icon, the color and how it is announced. */
   variant?: ToastVariant
   /**
-   * Milissegundos até fechar sozinho: 5000, ou 8000 com ação. `0` fica até alguém fechar. Toasts `critical`,
-   * `loading` ou com `progress` nunca fecham sozinhos.
+   * Milliseconds until it closes by itself: 5000, or 8000 with an action. `0` stays until someone closes it. Toasts that are `critical`,
+   * `loading` or have `progress` never close by themselves.
    */
   duration?: number
-  /** Mostra a linha do tempo que falta. Não muda o tempo, e não é a barra de `progress`. */
+  /** Shows the line of time remaining. It does not change the time, and it is not the `progress` bar. */
   showProgressBar?: boolean
-  /** O andamento de uma tarefa, de 0 a 100. Mostra uma `ProgressBar`. */
+  /** The progress of a task, from 0 to 100. Shows a `ProgressBar`. */
   progress?: number
-  /** Outro ícone no lugar do da variante. É decorativo. */
+  /** Another icon in place of the variant's. Decorative. */
   leadingVisual?: Visual
 }
 
 /**
- * Uma confirmação curta que flutua no canto da tela. Mostre com `useToast().show(<Toast>…</Toast>)`. Para o que a
- * pessoa precisa ler ou resolver, use `Banner` ou `InlineMessage`.
+ * A short confirmation that floats in the corner of the screen. Show it with `useToast().show(<Toast>…</Toast>)`. For what
+ * the person has to read or solve, use `Banner` or `InlineMessage`.
  */
 export function Toast({
   children,
@@ -188,7 +189,7 @@ function Description({ children }: { children: ReactNode }) {
   return <span className="toast__description">{children}</span>
 }
 
-/** Uma ação sobre o que acabou de acontecer, como Undo. Fecha o toast; `event.preventDefault()` o mantém. */
+/** An action on what just happened, such as Undo. It closes the toast; `event.preventDefault()` keeps it. */
 function Action({ className = '', onClick, ...props }: Omit<ButtonProps, 'variant' | 'size'>) {
   const item = useContext(ToastItemContext)
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {

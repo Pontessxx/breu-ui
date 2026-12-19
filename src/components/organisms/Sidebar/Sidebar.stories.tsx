@@ -1,11 +1,16 @@
 import { House, Settings, User } from 'lucide-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Sidebar } from './Sidebar.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Organisms/Sidebar',
   component: Sidebar,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'title', 'sections'),
+    noControl('sections'),
+  ),
   args: { title: 'Product UI' },
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Sidebar>
@@ -15,10 +20,10 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
-/** Com um item aberto e ativo, por causa da rota. */
+/** With an item open and active, because of the route. */
 export const WithActivePage: Story = { parameters: { route: '/foundations/colors' } }
 
-/** Os ícones são opcionais, item por item. Aqui, uns têm e outros não. */
+/** Icons are optional, item by item. Here, some have one and others do not. */
 export const WithIcons: Story = {
   args: {
     sections: [

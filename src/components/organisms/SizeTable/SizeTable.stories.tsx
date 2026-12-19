@@ -1,7 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SizeTable } from './SizeTable.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Organisms/SizeTable', component: SizeTable, tags: ['autodocs'] } satisfies Meta<typeof SizeTable>
+const meta = {
+  title: 'Organisms/SizeTable',
+  component: SizeTable,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'rows'),
+    inCategory('Appearance', 'source'),
+    noControl('rows'),
+  ),
+} satisfies Meta<typeof SizeTable>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -18,7 +28,7 @@ export const FontSize: Story = {
   args: { rows: ['sm', 'md', 'lg', '2xl'].map((step) => ({ name: `--font-size-${step}`, preview: 'font' as const })) },
 }
 
-/** Sem `preview`, a coluna some. */
+/** Without `preview`, the column is hidden. */
 export const ValuesOnly: Story = {
   args: { rows: ['sm', 'md', 'lg', 'xl'].map((step) => ({ name: `--breakpoint-${step}` })) },
 }
@@ -42,7 +52,7 @@ export const Outline: Story = {
   args: { rows: ['width', 'offset'].map((name) => ({ name: `--outline-focus-${name}`, preview: 'outline' as const })) },
 }
 
-/** Sem `source`, a coluna Source value some. */
+/** Without `source`, the Source value column is hidden. */
 export const NotMeasured: Story = {
   args: { source: false, rows: ['narrow', 'regular', 'wide'].map((name) => ({ name: `--viewport-${name}` })) },
 }

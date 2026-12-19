@@ -5,20 +5,21 @@ import { flattenChildren } from '../../../utils/children.ts'
 import './AvatarStack.scss'
 
 type AvatarStackProps = HTMLAttributes<HTMLSpanElement> & {
-  /** Os `Avatar`. */
+  /** The `Avatar` elements. */
   children: ReactNode
-  /** `cascade`: do terceiro em diante, cada um se esconde mais. `stack`: todos com a mesma sobreposição. */
+  /** `cascade`: from the third on, each one hides a little more. `stack`: all with the same overlap. */
   variant?: 'cascade' | 'stack'
+  /** The shape of every avatar: `square` for teams and companies. */
   shape?: 'circle' | 'square'
-  /** O tamanho de todos. Sem ele, vale o do menor. */
+  /** The size of all of them. Without it, the smallest one's size applies. */
   size?: AvatarSize
-  /** Empilha a partir da direita. */
+  /** Stacks from the right. */
   alignRight?: boolean
-  /** Não abre no ponteiro nem no foco. */
+  /** Does not expand on hover or focus. */
   disableExpand?: boolean
 }
 
-/** Várias pessoas em pouco espaço. Fechada, mostra até quatro; no ponteiro ou no foco, abre e mostra todas. */
+/** Several people in little space. Collapsed, it shows up to four; on hover or focus, it expands and shows them all. */
 export function AvatarStack({
   children,
   variant = 'cascade',

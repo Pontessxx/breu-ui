@@ -4,16 +4,17 @@ import { ActionListContext, type SelectEvent } from './ActionListContext.ts'
 import './ActionList.scss'
 
 type ActionListProps = Omit<HTMLAttributes<HTMLUListElement>, 'role'> & {
-  /** `menu` quando a lista está dentro de um ActionMenu. Define os papéis dos itens. */
+  /** `menu` when the list is inside an ActionMenu. It sets the roles of the items. */
   role?: 'menu' | 'listbox'
-  /** `single`: um item marcado por vez, `multiple`: vários. Marque o escolhido com `selected` no item. */
+  /** `single`: one item checked at a time, `multiple`: several. Mark the chosen one with `selected` on the item. */
   selectionVariant?: 'single' | 'multiple'
-  /** Uma linha entre cada item. Combina com `ActionList.Description variant="block"`. */
+  /** A line between items. Works well with `ActionList.Description variant="block"`. */
   showDividers?: boolean
+  /** The `ActionList.Item`, `ActionList.Group` and `ActionList.Divider` elements. */
   children: ReactNode
 }
 
-/** Uma lista de ações. Os itens são `ActionList.Item`, agrupados por `ActionList.Group` e separados por `ActionList.Divider`. */
+/** A list of actions. The items are `ActionList.Item`, grouped by `ActionList.Group` and separated by `ActionList.Divider`. */
 export function ActionList({ role, selectionVariant, showDividers = false, children, className = '', ...props }: ActionListProps) {
   const parent = useContext(ActionListContext)
   const value = { ...parent, role: role ?? parent.role, selectionVariant: selectionVariant ?? parent.selectionVariant }
@@ -32,17 +33,17 @@ export function ActionList({ role, selectionVariant, showDividers = false, child
 
 type ItemProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'onSelect' | 'disabled' | 'role'> & {
   ref?: Ref<HTMLButtonElement>
-  /** O texto do item, mais `ActionList.LeadingVisual`, `Description` e `TrailingVisual`, se houver. */
+  /** The item's text, plus `ActionList.LeadingVisual`, `Description` and `TrailingVisual`, if any. */
   children: ReactNode
-  /** `danger`: ação que destrói dados. O item fica vermelho. */
+  /** `danger`: an action that destroys data. The item turns red. */
   variant?: 'default' | 'danger'
-  /** Marcado. Só vale numa lista com `selectionVariant`. */
+  /** Checked. Only applies in a list with `selectionVariant`. */
   selected?: boolean
-  /** Dimmed e sem efeito, mas continua focável. */
+  /** Dimmed and with no effect, but still focusable. */
   disabled?: boolean
-  /** Explica por que o item está inativo, como "Unavailable due to an outage". O item fica focável. */
+  /** Explains why the item is inactive, such as "Unavailable due to an outage". The item stays focusable. */
   inactiveText?: string
-  /** Roda ao escolher o item, com o mouse ou o teclado. `event.preventDefault()` mantém o menu aberto. */
+  /** Runs when the item is chosen, with the mouse or the keyboard. `event.preventDefault()` keeps the menu open. */
   onSelect?: (event: SelectEvent) => void
 }
 
@@ -107,7 +108,7 @@ function Item({
   )
 }
 
-/** Um ícone antes do texto do item. É decorativo. */
+/** An icon before the item's text. Decorative. */
 function LeadingVisual({ children }: { children: ReactNode }) {
   return (
     <span className="action-list__leading" aria-hidden="true">
@@ -116,7 +117,7 @@ function LeadingVisual({ children }: { children: ReactNode }) {
   )
 }
 
-/** Um ícone ou atalho depois do texto, no fim da linha. */
+/** An icon or shortcut after the text, at the end of the row. */
 function TrailingVisual({ children }: { children: ReactNode }) {
   return (
     <span className="action-list__trailing" aria-hidden="true">
@@ -125,14 +126,14 @@ function TrailingVisual({ children }: { children: ReactNode }) {
   )
 }
 
-/** Uma explicação curta. `inline` fica ao lado do texto, `block` numa linha abaixo. */
+/** A short explanation. `inline` sits next to the text, `block` on a line below. */
 function Description({ children, variant = 'inline' }: { children: ReactNode; variant?: 'inline' | 'block' }) {
   return <span className={`action-list__description action-list__description--${variant}`}>{children}</span>
 }
 
 const GroupContext = createContext<string | undefined>(undefined)
 
-/** Um conjunto de itens com um título. */
+/** A set of items with a title. */
 function Group({ children }: { children: ReactNode }) {
   const id = useId()
   return (
@@ -146,7 +147,7 @@ function Group({ children }: { children: ReactNode }) {
   )
 }
 
-/** O título de um `ActionList.Group`. */
+/** The title of an `ActionList.Group`. */
 function GroupHeading({ children }: { children: ReactNode }) {
   const id = useContext(GroupContext)
   return (
@@ -156,9 +157,11 @@ function GroupHeading({ children }: { children: ReactNode }) {
   )
 }
 
-/** Uma linha entre dois grupos de itens. */
+/** A line between two groups of items. */
 function Divider() {
-  return <li role="separator" className="action-list__divider" />
+  const { role } = useContext(ActionListContext)
+  // Só o menu aceita um separador entre os itens. Nas outras listas, a linha é decorativa e fica fora da leitura.
+  return <li {...(role === 'menu' ? { role: 'separator' } : { 'aria-hidden': true })} className="action-list__divider" />
 }
 
 ActionList.Item = Item

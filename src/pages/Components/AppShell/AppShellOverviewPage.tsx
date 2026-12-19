@@ -1,9 +1,12 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
+import { CodeBlock } from '../../../components/atoms/CodeBlock/CodeBlock.tsx'
 import { Link } from '../../../components/atoms/Link/Link.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
+import { fullSource } from '../exampleSource.ts'
+import routesSource from './AppShellRoutes.tsx?raw'
 import { ScreenPreview } from './ScreenPreview.tsx'
 
 const c = (text: string) => <Code size="md">{text}</Code>
@@ -22,18 +25,25 @@ export function AppShellOverviewPage() {
     >
       <p>
         One per app. The navigation changes shape with the screen, and your pages stay the same.{' '}
-        <Link to="/examples/appshell">Open the full example</Link> and resize the window.
+        <Link inline to="/examples/appshell">Open the full example</Link> and resize the window.
       </p>
 
       <DocsSection id="examples" title="React examples">
         <DocsSubsection id="desktop" title="Desktop">
-          <p>From 1024px: a sidebar of 240px, with the main action on top.</p>
-          <CodeExample imports={[IMPORT]} name="App" code={`<AppShell>
+          <p>
+            From 1024px: a sidebar of 240px, with the main action on top. Keep the destinations in an array and turn each one
+            into an {c('AppShell.NavItem')} with {c('map')}.
+          </p>
+          <CodeExample imports={["import { ArrowLeftRight, LayoutDashboard } from 'lucide-react'", IMPORT]} name="App" setup={`const destinations = [
+  { to: '/', label: 'Overview', icon: LayoutDashboard },
+  { to: '/activity', label: 'Activity', icon: ArrowLeftRight },
+]`} code={`<AppShell>
   <AppShell.Header>…</AppShell.Header>
   <AppShell.Nav>
     <AppShell.NavAction>New entry</AppShell.NavAction>
-    <AppShell.NavItem to="/" icon={LayoutDashboard}>Overview</AppShell.NavItem>
-    <AppShell.NavItem to="/transactions" icon={ArrowLeftRight}>Activity</AppShell.NavItem>
+    {destinations.map((item) => (
+      <AppShell.NavItem key={item.to} to={item.to} icon={item.icon}>{item.label}</AppShell.NavItem>
+    ))}
   </AppShell.Nav>
   <AppShell.Main>
     <Container>…</Container>
@@ -56,6 +66,14 @@ export function AppShellOverviewPage() {
             into “More”.
           </p>
           <ScreenPreview width={390} height={700} title="AppShell on a phone" />
+        </DocsSubsection>
+
+        <DocsSubsection id="routes" title="Filling it with your pages">
+          <p>
+            With React Router, the shell is the layout of the routes: it stays in place, and {c('Outlet')} shows the page of
+            the current address.
+          </p>
+          <CodeBlock title="App.tsx">{fullSource(routesSource)}</CodeBlock>
         </DocsSubsection>
       </DocsSection>
 

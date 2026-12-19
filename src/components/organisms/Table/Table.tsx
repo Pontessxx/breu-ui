@@ -10,18 +10,18 @@ export type SortDirection = 'ascending' | 'descending' | 'none'
 type Align = 'start' | 'end'
 
 type TableProps = TableHTMLAttributes<HTMLTableElement> & {
-  /** A altura das linhas: 1.5, 2, 2.5 (padrão, a do DS), 3 e 4rem. */
+  /** The height of the rows: 1.5, 2, 2.5 (default, the DS one), 3 and 4rem. */
   size?: TableSize
   /**
-   * Em pouco espaço (menos de 40rem de largura), cada linha vira um card, com o título da coluna em cima de cada valor.
-   * Como no DS, dado não rola para o lado. Com `false`, a tabela rola.
+   * In little space (less than 40rem of width), each row becomes a card, with the column title above each value.
+   * As in the DS, data does not scroll sideways. With `false`, the table scrolls.
    */
   responsive?: boolean
 }
 
 /**
- * Uma tabela de dados. Precisa de um nome: `aria-label` ou `aria-labelledby`. Quando não cabe na largura, rola para
- * o lado, e a área passa a receber o foco para rolar pelo teclado.
+ * A data table. It needs a name: `aria-label` or `aria-labelledby`. When it does not fit the width, it scrolls
+ * sideways, and the area becomes focusable so it can be scrolled with the keyboard.
  */
 export function Table({ size = 'md', responsive = true, className = '', ...props }: TableProps) {
   const scroll = useRef<HTMLDivElement>(null)
@@ -68,25 +68,26 @@ export function Table({ size = 'md', responsive = true, className = '', ...props
   )
 }
 
-/** A moldura que junta a barra de cima, a tabela e o rodapé. */
+/** The frame that holds the top bar, the table and the footer. */
 function Container({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div {...props} className={`table-container ${className}`.trim()} />
 }
 
-/** A barra de cima: busca de um lado, ações do outro. */
+/** The top bar: search on one side, actions on the other. */
 function Toolbar({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div {...props} className={`table-container__toolbar ${className}`.trim()} />
 }
 
 type BatchActionsProps = {
-  /** Quantas linhas estão marcadas. Com zero, a barra não aparece. */
+  /** How many rows are selected. With zero, the bar is hidden. */
   count: number
+  /** Called by the Cancel button. Clear the selection here. */
   onCancel: () => void
-  /** Os botões que agem sobre as linhas marcadas. */
+  /** The buttons that act on the selected rows. */
   children: ReactNode
 }
 
-/** A barra das ações em lote. Ponha no lugar da `Table.Toolbar` enquanto houver linhas marcadas. */
+/** The bulk actions bar. Put it in place of `Table.Toolbar` while there are selected rows. */
 function BatchActions({ count, onCancel, children }: BatchActionsProps) {
   if (count === 0) return null
   return (
@@ -102,32 +103,41 @@ function BatchActions({ count, onCancel, children }: BatchActionsProps) {
   )
 }
 
-/** O rodapé, em geral com a `Pagination`. */
+/** The footer, usually with the `Pagination`. */
 function Footer({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div {...props} className={`table-container__footer ${className}`.trim()} />
 }
 
+/** The header of the table. It holds one `Table.Row` with a `Table.Header` for each column. */
 function Head(props: HTMLAttributes<HTMLTableSectionElement>) {
   return <thead role="rowgroup" {...props} />
 }
 
+/** The body of the table. Put one `Table.Row` here for each item of your data. */
 function Body(props: HTMLAttributes<HTMLTableSectionElement>) {
   return <tbody role="rowgroup" {...props} />
 }
 
-function Row({ selected, className = '', ...props }: HTMLAttributes<HTMLTableRowElement> & { selected?: boolean }) {
+type RowProps = HTMLAttributes<HTMLTableRowElement> & {
+  /** Highlights the row and tells screen readers that it is selected. */
+  selected?: boolean
+}
+
+/** One row. In the body, give it the `key` of the item: an id that does not change when the order does. */
+function Row({ selected, className = '', ...props }: RowProps) {
   return <tr role="row" {...props} aria-selected={selected} className={`table__row${selected ? ' table__row--selected' : ''} ${className}`.trim()} />
 }
 
 type HeaderProps = Omit<ThHTMLAttributes<HTMLTableCellElement>, 'align'> & {
-  /** `end` para números. */
+  /** `end` for numbers. */
   align?: Align
-  /** Com `onSort`, o título vira um botão. Diz como a coluna está ordenada. */
+  /** With `onSort`, the title becomes a button. It tells how the column is sorted. */
   sortDirection?: SortDirection
-  /** Chamado ao pedir outra ordem. Quem usa ordena as linhas. */
+  /** Called when another order is requested. The consumer sorts the rows. */
   onSort?: () => void
 }
 
+/** The title of a column. With no visible title, as in a column of buttons, name it with `aria-label`. */
 function Header({ align = 'start', sortDirection = 'none', onSort, className = '', children, ...props }: HeaderProps) {
   const Icon = sortDirection === 'ascending' ? ArrowUp : sortDirection === 'descending' ? ArrowDown : ArrowUpDown
   return (
@@ -138,35 +148,44 @@ function Header({ align = 'start', sortDirection = 'none', onSort, className = '
           <Icon className="table__sort-icon" aria-hidden="true" />
         </button>
       ) : (
-        children
+        // Uma coluna sem título visível, como a dos botões: o nome entra como texto, só para leitores de tela.
+        (children ?? (props['aria-label'] && <span className="table__hidden">{props['aria-label']}</span>))
       )}
     </th>
   )
 }
 
 type CellProps = Omit<TdHTMLAttributes<HTMLTableCellElement>, 'align'> & {
-  /** `end` para números, que ficam alinhados pela direita. */
+  /** `end` for numbers, which are aligned to the right. */
   align?: Align
-  /** Cor do texto. */
+  /** Text color. */
   tone?: 'default' | 'secondary' | 'muted'
-  /** A célula que dá nome à linha, como a empresa. Vira um cabeçalho de linha. */
+  /** The cell that names the row, such as the company. It becomes a row header. */
   rowHeader?: boolean
 }
 
+/** One value of the row: text, a `Label`, a menu. Use as many cells as there are columns, in the same order. */
 function Cell({ align = 'start', tone = 'default', rowHeader = false, className = '', ...props }: CellProps) {
   const Element = rowHeader ? 'th' : 'td'
   return <Element role={rowHeader ? 'rowheader' : 'cell'} {...(rowHeader && { scope: 'row' })} {...props} className={`table__cell table__cell--${align} table__cell--${tone} ${className}`.trim()} />
 }
 
 type SelectProps = {
+  /** Whether the checkbox is checked. */
   checked: boolean
+  /** Called with the new value. Update your list of selected rows here. */
   onChange: (checked: boolean) => void
-  /** O que a caixa marca, como "Select Rent". */
+  /** What the checkbox selects, such as "Select Rent". */
   'aria-label': string
 }
 
-/** O "marcar todas", no cabeçalho. `indeterminate` quando só parte está marcada. */
-function SelectHeader({ checked, indeterminate = false, onChange, 'aria-label': label }: SelectProps & { indeterminate?: boolean }) {
+type SelectHeaderProps = SelectProps & {
+  /** Only some of the rows are selected. */
+  indeterminate?: boolean
+}
+
+/** The "select all" checkbox, in the header. */
+function SelectHeader({ checked, indeterminate = false, onChange, 'aria-label': label }: SelectHeaderProps) {
   return (
     <th scope="col" role="columnheader" className="table__header table__select">
       <Checkbox checked={checked} indeterminate={indeterminate} aria-label={label} onChange={(event) => onChange(event.target.checked)} />
@@ -174,6 +193,7 @@ function SelectHeader({ checked, indeterminate = false, onChange, 'aria-label': 
   )
 }
 
+/** The checkbox of one row. It is the first cell, under `Table.SelectHeader`. */
 function SelectCell({ checked, onChange, 'aria-label': label }: SelectProps) {
   return (
     <td role="cell" className="table__cell table__select">
@@ -182,8 +202,15 @@ function SelectCell({ checked, onChange, 'aria-label': label }: SelectProps) {
   )
 }
 
-/** Linhas de espera, enquanto os dados chegam. Ponha no lugar das linhas e avise o carregamento com `aria-busy`. */
-function Loading({ columns, rows = 5 }: { columns: number; rows?: number }) {
+type LoadingProps = {
+  /** How many columns the table has, counting the checkbox one. */
+  columns: number
+  /** How many placeholder rows to show. */
+  rows?: number
+}
+
+/** Placeholder rows, while the data arrives. Put them in place of the rows and announce the loading with `aria-busy`. */
+function Loading({ columns, rows = 5 }: LoadingProps) {
   return Array.from({ length: rows }, (_, row) => (
     <tr key={row} role="row" className="table__row table__row--static">
       {Array.from({ length: columns }, (_, column) => (
@@ -195,8 +222,15 @@ function Loading({ columns, rows = 5 }: { columns: number; rows?: number }) {
   ))
 }
 
-/** Uma linha só, de ponta a ponta, para o `Blankslate` de quando não há nada. */
-function Empty({ columns, children }: { columns: number; children: ReactNode }) {
+type EmptyProps = {
+  /** How many columns the table has, counting the checkbox one. */
+  columns: number
+  /** What to show in place of the rows, usually a `Blankslate`. */
+  children: ReactNode
+}
+
+/** A single row, from edge to edge, for the `Blankslate` when there is nothing. */
+function Empty({ columns, children }: EmptyProps) {
   return (
     <tr role="row" className="table__row table__row--static">
       <td role="cell" className="table__empty" colSpan={columns}>

@@ -3,19 +3,19 @@ import { DocsExample } from '../DocsExample/DocsExample.tsx'
 import { ShowcaseItem } from '../ShowcaseItem/ShowcaseItem.tsx'
 
 type DoDontProps = {
-  /** O que fazer, numa frase. */
+  /** What to do, in one sentence. */
   do: string
-  /** O que evitar, numa frase. */
+  /** What to avoid, in one sentence. */
   dont: string
-  /** Exemplo vivo acima da frase do Do. */
+  /** Live example above the Do sentence. */
   doSample?: ReactNode
-  /** Exemplo vivo acima da frase do Don't. */
+  /** Live example above the Don't sentence. */
   dontSample?: ReactNode
-  /** Exemplos largos: cada lado pede mais largura, e os dois se empilham quando não cabem lado a lado. */
+  /** Wide examples: each side asks for more width, and the two stack when they do not fit side by side. */
   wide?: boolean
 }
 
-/** Um par certo e errado, lado a lado. */
+/** A right and wrong pair, side by side. */
 export function DoDont({ do: doText, dont, doSample, dontSample, wide }: DoDontProps) {
   return (
     <DocsExample layout="row">

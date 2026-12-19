@@ -7,21 +7,21 @@ import { DocsPage } from '../DocsPage/DocsPage.tsx'
 import './ComponentPage.scss'
 
 type ComponentPageProps = {
-  /** Nome do componente, como no código: Button. */
+  /** Name of the component, as in the code: Button. */
   name: string
-  /** Pasta da página: `button` leva a /components/button. */
+  /** The page's folder: `button` leads to /components/button. */
   slug: string
   description: string
   /** Ready: pode usar. Experimental: ainda pode mudar. Deprecated: vai sair, evite. */
   status: 'Ready' | 'Experimental' | 'Deprecated'
-  /** Onde está o código, a partir da raiz do projeto. */
+  /** Where the code is, from the project root. */
   source: string
-  /** Id do componente no Storybook: o título da story em minúsculas, com "-" no lugar de "/". Atoms/Button vira `atoms-button`. */
+  /** Id of the component in Storybook: the story title in lowercase, with "-" in place of "/". Atoms/Button becomes `atoms-button`. */
   storybookId: string
   children: ReactNode
 }
 
-/** Moldura das páginas de um componente: situação, links e as três abas Overview, Guidelines e Accessibility. */
+/** The frame of a component's pages: status, links and the three tabs Overview, Guidelines and Accessibility. */
 export function ComponentPage({ name, slug, description, status, source, storybookId, children }: ComponentPageProps) {
   const base = `/components/${slug}`
 

@@ -1,0 +1,44 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { SizeTable } from '../components/organisms/SizeTable/SizeTable.tsx'
+
+<Meta title="Foundations/Spacing" />
+
+# Spacing
+
+Ten steps on a base of 0.25rem. Gaps, padding and margins use only these.
+
+## Scale
+
+<Unstyled>
+  <SizeTable
+    source={false}
+    rows={['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'].map((step) => ({ name: `--space-${step}`, preview: 'space' }))}
+  />
+</Unstyled>
+
+## Choosing a step
+
+- **2xs and xs**: inside a component, such as between an icon and its label.
+- **sm and md**: the padding of a block, and the gap between related items.
+- **lg and xl**: between groups, and the padding of larger surfaces.
+- **2xl and up**: between the sections of a page.
+
+The closer two things are in meaning, the smaller the space between them.
+
+## Stack density
+
+For items in a column, pick one of three densities. Each one points to a step of the scale.
+
+<Unstyled>
+  <SizeTable rows={['condensed', 'normal', 'spacious'].map((step) => ({ name: `--stack-gap-${step}`, preview: 'stack' }))} />
+</Unstyled>
+
+## In code
+
+```scss
+.card {
+  display: grid;
+  gap: breu.space(xs);
+  padding: breu.space(md);
+}
+```

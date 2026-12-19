@@ -8,6 +8,9 @@ import { UnderlineNav } from '../../../components/molecules/UnderlineNav/Underli
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { PageHeader } from '../../../components/organisms/PageHeader/PageHeader.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
+import { exampleParts } from '../exampleSource.ts'
+import { AccountHeader } from './AccountHeader.tsx'
+import accountSource from './AccountHeader.tsx?raw'
 
 const c = (text: string) => <Code size="md">{text}</Code>
 const full = { width: '100%' } as const
@@ -68,6 +71,17 @@ export function PageHeaderOverviewPage() {
                   <Button>Export</Button>
                 </PageHeader.Actions>
               </PageHeader>
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+        <DocsSubsection id="data" title="Filling it with data">
+          <p>
+            The header of a record, like an account. The status picks a {c('Label')}, the date goes through {c('Intl')}, and the
+            description only shows when there is one.
+          </p>
+          <CodeExample {...exampleParts(accountSource)}>
+            <div style={full}>
+              <AccountHeader />
             </div>
           </CodeExample>
         </DocsSubsection>

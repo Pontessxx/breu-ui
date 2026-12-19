@@ -2,8 +2,22 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useRef, useState } from 'react'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { Dialog, type DialogProps } from './Dialog.tsx'
+import { argTypes, choices, inCategory, noControl } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Molecules/Dialog', component: Dialog, args: { onClose: () => undefined, children: null } } satisfies Meta<typeof Dialog>
+const meta = {
+  title: 'Molecules/Dialog',
+  component: Dialog,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'width', 'height', 'position', 'align', 'className'),
+    inCategory('Behavior', 'onClose', 'closeOnBackdropClick', 'initialFocusRef', 'returnFocusRef'),
+    inCategory('Accessibility', 'role', 'aria-label'),
+    choices('position', 'center', 'left', 'right', 'bottom', 'fullscreen'),
+    noControl('children', 'onClose', 'initialFocusRef', 'returnFocusRef'),
+  ),
+  args: { onClose: () => undefined, children: null },
+} satisfies Meta<typeof Dialog>
 
 export default meta
 type Story = StoryObj<typeof meta>
@@ -42,7 +56,7 @@ function Demo({ initial = false, subtitle = false, footer = false, long = false,
   )
 }
 
-export const Default: Story = { render: () => <Demo /> }
+export const Default: Story = { render: (args) => <Demo {...args} /> }
 export const Open: Story = { render: () => <Demo initial subtitle footer width="sm" /> }
 export const WithSubtitle: Story = { render: () => <Demo subtitle /> }
 export const WithFooter: Story = { render: () => <Demo footer /> }

@@ -1,0 +1,45 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { SizeTable } from '../components/organisms/SizeTable/SizeTable.tsx'
+import { IconGallery } from './IconGallery.tsx'
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Breu uses [Lucide](https://lucide.dev/icons), in React through `lucide-react`.
+
+## Sizes
+
+Never go below 1rem, or the icon blurs on common screens.
+
+<Unstyled>
+  <SizeTable source={false} rows={['sm', 'md', 'lg', 'xl'].map((step) => ({ name: `--icon-${step}`, preview: 'icon' }))} />
+</Unstyled>
+
+## Style
+
+- **Stroke**: always 2, the Lucide default.
+- **Color**: inherited from the text. Do not set a color on the icon.
+- **Distance to the label**: `--space-xs`.
+
+## Icons in use
+
+The icons the components use today, and what each one means. Use the same icon for the same meaning.
+
+<Unstyled>
+  <IconGallery />
+</Unstyled>
+
+## Accessibility
+
+- **Next to a text**, an icon is decorative. Lucide hides it from screen readers.
+- **Alone in a button**, the name goes on the button, not on the icon. `IconButton` asks for it.
+- **Alone, with a meaning**, the icon itself gets an `aria-label` that says what it means, not what it looks like.
+
+## In code
+
+```tsx
+import { Search } from 'lucide-react'
+
+<Search size="var(--icon-md)" />
+```

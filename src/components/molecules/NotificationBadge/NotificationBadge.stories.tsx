@@ -5,6 +5,7 @@ import { Avatar } from '../../atoms/Avatar/Avatar.tsx'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { NotificationBadge } from './NotificationBadge.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const bell = <IconButton icon={Bell} variant="ghost" aria-label="Notifications" />
 
@@ -12,6 +13,12 @@ const meta = {
   title: 'Molecules/NotificationBadge',
   component: NotificationBadge,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'count'),
+    inCategory('Appearance', 'dot', 'max', 'size', 'placement', 'animate'),
+    inCategory('Accessibility', 'label'),
+    noControl('children'),
+  ),
   args: { label: 'unread notifications', count: 3, children: bell },
 } satisfies Meta<typeof NotificationBadge>
 
@@ -45,7 +52,7 @@ function AnimatedDemo() {
 
 export const Animated: Story = { render: () => <AnimatedDemo /> }
 
-/** A foto do card na documentação. */
+/** The picture of the card in the documentation. */
 export const Cover: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', justifyContent: 'center' }}>

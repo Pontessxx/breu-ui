@@ -3,7 +3,7 @@ import { SampleChart } from './SampleChart.tsx'
 
 const meta = {
   title: 'Molecules/SampleChart',
-  component: SampleChart,
+  component: SampleChart, tags: ['autodocs'],
 } satisfies Meta<typeof SampleChart>
 
 export default meta

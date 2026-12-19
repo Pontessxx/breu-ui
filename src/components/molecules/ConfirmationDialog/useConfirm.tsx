@@ -6,14 +6,14 @@ export type ConfirmOptions = Pick<
   ConfirmationDialogProps,
   'title' | 'confirmButtonContent' | 'cancelButtonContent' | 'confirmButtonType' | 'overrideButtonFocus' | 'width' | 'height'
 > & {
-  /** O corpo do diálogo. */
+  /** The body of the dialog. */
   content: ReactNode
 }
 
 /**
- * Pergunta e espera: `await confirm({ title, content })` devolve `true` se a pessoa confirmou, e `false` se cancelou,
- * fechou ou apertou Esc. Dispensa guardar o estado de aberto, e serve para fluxos que são escritos em linha.
- * O foco volta a quem o tinha antes da pergunta.
+ * Asks and waits: `await confirm({ title, content })` returns `true` if the person confirmed, and `false` if they canceled,
+ * closed it or pressed Esc. There is no open state to keep, and it suits flows that are written inline.
+ * Focus returns to whatever had it before the question.
  */
 export function useConfirm() {
   return (options: ConfirmOptions) =>

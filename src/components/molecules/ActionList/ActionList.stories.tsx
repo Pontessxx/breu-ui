@@ -1,10 +1,19 @@
 import { Copy, Pencil, Trash2 } from 'lucide-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ActionList } from './ActionList.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/ActionList',
   component: ActionList,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'showDividers'),
+    inCategory('Behavior', 'selectionVariant'),
+    inCategory('Accessibility', 'role'),
+    noControl('children'),
+  ),
   decorators: [(Story) => <div style={{ width: '16rem' }}><Story /></div>],
 } satisfies Meta<typeof ActionList>
 

@@ -4,20 +4,20 @@ import type { Visual } from '../Button/Button.tsx'
 import './Checkbox.scss'
 
 type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'children'> & {
-  /** Texto ao lado da caixa. Sem ele, passe `aria-label`. */
+  /** Text next to the box. Without it, pass `aria-label`. */
   children?: ReactNode
-  /** Texto de apoio sob o rótulo. Fica ligado ao campo por aria-describedby. */
+  /** Supporting text under the label. Linked to the field through aria-describedby. */
   caption?: ReactNode
-  /** Um ícone entre a caixa e o texto. É decorativo: o rótulo precisa fazer sentido sem ele. */
+  /** An icon between the box and the text. Decorative: the label has to make sense without it. */
   leadingVisual?: Visual
-  /** O estado "misto", para quando só parte das opções de um grupo está marcada. Quem usa decide o que ele faz ao clicar. */
+  /** The "mixed" state, for when only some of the options in a group are checked. The consumer decides what clicking it does. */
   indeterminate?: boolean
-  /** Só informa aria-invalid. Um checkbox solto não tem estilo de erro: mostre a validação no grupo. */
+  /** Only sets aria-invalid. A standalone checkbox has no error style: show the validation on the group. */
   validationStatus?: 'error' | 'success'
   ref?: Ref<HTMLInputElement>
 }
 
-/** Caixa de seleção. O input fica no lugar, escondido só à vista, então o teclado funciona. */
+/** A checkbox. The input stays in place, only visually hidden, so the keyboard works. */
 export function Checkbox({ children, caption, leadingVisual: LeadingVisual, indeterminate = false, validationStatus, className = '', id, ref, ...props }: CheckboxProps) {
   const generated = useId()
   const inputId = id ?? generated

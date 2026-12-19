@@ -1,10 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Spinner } from './Spinner.tsx'
+import { argTypes, choices, inCategory } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Atoms/Spinner',
   component: Spinner,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Appearance', 'size'),
+    inCategory('Behavior', 'delay'),
+    inCategory('Accessibility', 'srText'),
+    choices('delay', 'short', 'long'),
+  ),
   args: { size: 'md', srText: 'Loading' },
 } satisfies Meta<typeof Spinner>
 

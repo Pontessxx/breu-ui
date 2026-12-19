@@ -6,13 +6,14 @@ import './TokenTable.scss'
 export type TokenRow = {
   /** Nome completo, ex.: --color-bg */
   name: string
-  /** `text` mostra "Aa" na cor; `swatch` mostra um quadrado preenchido. */
+  /** `text` shows "Aa" in the color; `swatch` shows a filled square. */
   sample?: 'swatch' | 'text'
 }
 
 type TokenTableProps = {
+  /** The tokens, one per row. */
   rows: TokenRow[]
-  /** `true`: uma coluna por tema (Light e Dark). `false`: um valor só, para tokens que não mudam. */
+  /** `true`: one column per theme (Light and Dark). `false`: a single value, for tokens that do not change. */
   themes?: boolean
 }
 

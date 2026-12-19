@@ -7,11 +7,11 @@ export type ControlPart = 'size' | 'gap' | 'padding-block' | 'padding-inline'
 type ControlSampleProps = {
   step: ControlStep
   part: ControlPart
-  /** O token da linha, para o trecho listrado. Ex.: --control-md-padding-inline-normal */
+  /** The row's token, for the striped part. E.g. --control-md-padding-inline-normal */
   token: string
 }
 
-/** Um controle com o trecho medido listrado: é ali que o token atua. */
+/** A control with the measured part striped: that is where the token acts. */
 export function ControlSample({ step, part, token }: ControlSampleProps) {
   const inline = part === 'padding-inline' ? `var(${token})` : `var(--control-${step}-padding-inline-normal)`
   const style = {
@@ -39,7 +39,7 @@ type StackSampleProps = {
   token: string
 }
 
-/** Gap: três itens com o espaço listrado. Padding: o miolo cercado de listras. */
+/** Gap: three items with the space striped. Padding: the core surrounded by stripes. */
 export function StackSample({ part, token }: StackSampleProps) {
   const size = `var(${token})`
 

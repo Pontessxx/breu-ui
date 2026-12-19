@@ -2,19 +2,19 @@ import type { ReactNode } from 'react'
 import './ShowcaseItem.scss'
 
 type ShowcaseItemProps = {
-  /** Nome do que está sendo mostrado, na etiqueta. */
+  /** Name of what is being shown, on the tag. */
   title: string
-  /** Marca a etiqueta como exemplo certo (`do`) ou errado (`dont`). */
+  /** Marks the tag as a right (`do`) or wrong (`dont`) example. */
   tone?: 'do' | 'dont'
-  /** Texto curto embaixo, explicando o exemplo. */
+  /** Short text below, explaining the example. */
   caption?: string
-  /** O exemplo. Sem ele, a etiqueta e a legenda bastam. */
+  /** The example. Without it, the tag and the caption are enough. */
   children?: ReactNode
-  /** Para exemplos largos, como um controle com três segmentos com ícone: pede mais largura antes de dividir a linha. */
+  /** For wide examples, such as a control with three icon segments: asks for more width before sharing the row. */
   wide?: boolean
 }
 
-/** Um exemplo com uma etiqueta em cima, para vitrines de componentes. */
+/** An example with a tag above it, for component showcases. */
 export function ShowcaseItem({ title, tone, caption, children, wide = false }: ShowcaseItemProps) {
   return (
     <figure className={`showcase-item${wide ? ' showcase-item--wide' : ''}`}>

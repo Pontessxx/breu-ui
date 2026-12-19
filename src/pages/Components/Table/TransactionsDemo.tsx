@@ -31,7 +31,7 @@ const date = new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', 
 
 type Sort = { key: 'name' | 'day' | 'amount'; direction: SortDirection }
 
-/** A ordenação, a busca, a seleção e a página são de quem usa a tabela. */
+/** The sorting, the search, the selection and the page belong to whoever uses the table. */
 export function TransactionsDemo() {
   const [entries, setEntries] = useState<(typeof ENTRIES)[number][]>([...ENTRIES])
   const [query, setQuery] = useState('')

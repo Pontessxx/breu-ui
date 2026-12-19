@@ -1,10 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Archive, Bold, Code, Heart, Italic, Link, Paperclip, Pencil, Search } from 'lucide-react'
 import { ActionBar } from './ActionBar.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/ActionBar',
   component: ActionBar,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'size'),
+    inCategory('Accessibility', 'aria-label'),
+    noControl('children'),
+  ),
   args: {
     'aria-label': 'Text formatting',
     children: (
@@ -68,7 +76,7 @@ export const WithDisabled: Story = {
   },
 }
 
-/** Numa coluna estreita, o que não cabe vai para o menu "…". */
+/** In a narrow column, what does not fit moves to the "…" menu. */
 export const Overflow: Story = {
   args: {
     children: (

@@ -1,10 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { OnThisPage } from './OnThisPage.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Organisms/OnThisPage',
   component: OnThisPage,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'items'),
+    noControl('items'),
+  ),
   args: {
     items: [
       { id: 'semantic', label: 'Semantic', level: 2 },

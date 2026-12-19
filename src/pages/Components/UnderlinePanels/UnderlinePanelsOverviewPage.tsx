@@ -1,35 +1,18 @@
 import { Calendar, Layers, Send } from 'lucide-react'
-import { useState } from 'react'
-import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { UnderlinePanels } from '../../../components/molecules/UnderlinePanels/UnderlinePanels.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
+import { exampleParts } from '../exampleSource.ts'
+import { ControlledTabs } from './ControlledTabs.tsx'
+import controlledSource from './ControlledTabs.tsx?raw'
+import { TransactionTabs } from './TransactionTabs.tsx'
+import transactionSource from './TransactionTabs.tsx?raw'
 
 const c = (text: string) => <Code size="md">{text}</Code>
-const IMPORT = "import { UnderlinePanels } from './components/molecules/UnderlinePanels/UnderlinePanels.tsx'"
 const full = { width: '100%' } as const
-
-function ControlledDemo() {
-  const [index, setIndex] = useState(0)
-  return (
-    <div style={{ display: 'grid', gap: '1rem' }}>
-      <UnderlinePanels aria-label="Applications" selectedIndex={index} onSelect={setIndex}>
-        <UnderlinePanels.Tab>All</UnderlinePanels.Tab>
-        <UnderlinePanels.Tab>Applied</UnderlinePanels.Tab>
-        <UnderlinePanels.Panel>All applications.</UnderlinePanels.Panel>
-        <UnderlinePanels.Panel>Applications awaiting a reply.</UnderlinePanels.Panel>
-      </UnderlinePanels>
-      <div>
-        <Button size="sm" onClick={() => setIndex(1)}>
-          Open Applied
-        </Button>
-      </div>
-    </div>
-  )
-}
 
 export function UnderlinePanelsOverviewPage() {
   return (
@@ -66,6 +49,17 @@ export function UnderlinePanelsOverviewPage() {
                 <UnderlinePanels.Panel>12 applications awaiting a reply.</UnderlinePanels.Panel>
                 <UnderlinePanels.Panel>Nothing archived yet.</UnderlinePanels.Panel>
               </UnderlinePanels>
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+        <DocsSubsection id="data" title="Filling it with data">
+          <p>
+            Keep a list of views, each with its items. One {c('map')} makes the tabs and another makes the panels, so both follow
+            the same order.
+          </p>
+          <CodeExample {...exampleParts(transactionSource)}>
+            <div style={full}>
+              <TransactionTabs />
             </div>
           </CodeExample>
         </DocsSubsection>
@@ -127,11 +121,9 @@ export function UnderlinePanelsOverviewPage() {
         </DocsSubsection>
         <DocsSubsection id="controlled" title="You keep the state">
           <p>Pass {c('selectedIndex')} and {c('onSelect')} to know which tab is open, or to open one from outside.</p>
-          <CodeExample imports={[IMPORT]} name="ControlledTabs" code={`const [index, setIndex] = useState(0)
-
-<UnderlinePanels aria-label="Applications" selectedIndex={index} onSelect={setIndex}>…</UnderlinePanels>`}>
+          <CodeExample {...exampleParts(controlledSource)}>
             <div style={full}>
-              <ControlledDemo />
+              <ControlledTabs />
             </div>
           </CodeExample>
         </DocsSubsection>

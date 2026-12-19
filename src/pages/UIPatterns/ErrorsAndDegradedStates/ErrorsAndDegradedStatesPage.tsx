@@ -39,7 +39,7 @@ function PartialFailureDemo() {
       ) : (
         <Card>
           <Card.Body>
-            <Card.Heading as="h4">Spending this month</Card.Heading>
+            <Card.Heading as="h3">Spending this month</Card.Heading>
             <InlineMessage variant="critical">We could not load this figure.</InlineMessage>
             <div style={{ marginBlockStart: '0.5rem' }}>
               <Button size="sm" leadingVisual={RefreshCw} loading={state === 'loading'} loadingAnnouncement="Loading spending" onClick={retry}>
@@ -60,7 +60,7 @@ function FailedActionDemo() {
     <div style={{ display: 'grid', gap: '0.75rem', width: '100%', maxWidth: '24rem' }}>
       {failed && (
         <Banner variant="critical">
-          <Banner.Title as="h4">We could not save the account</Banner.Title>
+          <Banner.Title as="h3">We could not save the account</Banner.Title>
           <Banner.Description>Your changes are still here. Check your connection and try again.</Banner.Description>
         </Banner>
       )}
@@ -101,9 +101,9 @@ export function ErrorsAndDegradedStatesPage() {
           ]}
         />
         <p>
-          For the weight and the placement of a message, see <Link to="/patterns/notification-messaging">Notification messaging</Link>.
-          For forms, see <Link to="/patterns/forms">Forms</Link>. For the screens that have nothing, see{' '}
-          <Link to="/patterns/empty-states">Empty states</Link>.
+          For the weight and the placement of a message, see <Link inline to="/patterns/notification-messaging">Notification messaging</Link>.
+          For forms, see <Link inline to="/patterns/forms">Forms</Link>. For the screens that have nothing, see{' '}
+          <Link inline to="/patterns/empty-states">Empty states</Link>.
         </p>
       </DocsSection>
 
@@ -134,7 +134,7 @@ export function ErrorsAndDegradedStatesPage() {
         </p>
         <DocsExample>
           <Banner variant="warning">
-            <Banner.Title as="h4">You are offline</Banner.Title>
+            <Banner.Title as="h3">You are offline</Banner.Title>
             <Banner.Description>Changes are saved on this device and will be sent when you reconnect.</Banner.Description>
           </Banner>
         </DocsExample>
@@ -152,7 +152,7 @@ export function ErrorsAndDegradedStatesPage() {
             <Blankslate.Visual>
               <WifiOff />
             </Blankslate.Visual>
-            <Blankslate.Heading as="h4">We could not load your accounts</Blankslate.Heading>
+            <Blankslate.Heading as="h3">We could not load your accounts</Blankslate.Heading>
             <Blankslate.Description>Check your connection and try again.</Blankslate.Description>
             <Blankslate.PrimaryAction leadingVisual={RefreshCw}>Try again</Blankslate.PrimaryAction>
           </Blankslate>
@@ -195,10 +195,10 @@ export function ErrorsAndDegradedStatesPage() {
 
       <DocsSection id="components-used" title="Components used">
         <ul>
-          <li><Link to="/components/banner">Banner</Link> and <Link to="/components/inlinemessage">InlineMessage</Link>, for the message.</li>
-          <li><Link to="/components/blankslate">Blankslate</Link>, for an area that has nothing to show.</li>
-          <li><Link to="/components/formcontrol">FormControl</Link>, for the message of a field.</li>
-          <li><Link to="/components/button">Button</Link>, with its loading state, for the retry.</li>
+          <li><Link inline to="/components/banner">Banner</Link> and <Link inline to="/components/inlinemessage">InlineMessage</Link>, for the message.</li>
+          <li><Link inline to="/components/blankslate">Blankslate</Link>, for an area that has nothing to show.</li>
+          <li><Link inline to="/components/formcontrol">FormControl</Link>, for the message of a field.</li>
+          <li><Link inline to="/components/button">Button</Link>, with its loading state, for the retry.</li>
         </ul>
       </DocsSection>
     </DocsPage>

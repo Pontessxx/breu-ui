@@ -6,23 +6,23 @@ import { Spinner } from '../Spinner/Spinner.tsx'
 import './TextInput.scss'
 
 type TextInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
-  /** Altura e texto, da escala de controles. O padrão é md. */
+  /** Height and text, from the control scale. Defaults to md. */
   controlSize?: 'sm' | 'md' | 'lg' | 'xl'
-  /** Fonte monoespaçada, para valores de código, como um token de configuração. */
+  /** Monospaced font, for code values such as a configuration token. */
   monospace?: boolean
-  /** No começo do campo, dentro dele: um ícone, ou um texto curto como "$". É decorativo. */
+  /** At the start of the field, inside it: an icon, or a short text such as "$". Decorative. */
   leadingVisual?: Visual | string
-  /** No fim do campo, dentro dele. Evite usar junto com `leadingVisual`. */
+  /** At the end of the field, inside it. Avoid using it together with `leadingVisual`. */
   trailingVisual?: Visual | string
-  /** Um botão no fim do campo que age sobre ele, em geral o de limpar. Use `TextInput.Action`. */
+  /** A button at the end of the field that acts on it, usually to clear it. Use `TextInput.Action`. */
   trailingAction?: ReactElement
-  /** Mostra um spinner no lugar de um visual, sem mexer no layout. Avise o estado por outro meio, se o contexto não explicar. */
+  /** Shows a spinner in place of a visual, without shifting the layout. Communicate the state some other way if the context does not explain it. */
   loading?: boolean
-  /** Onde fica o spinner. `auto`: no fim, ou no começo se houver `leadingVisual`. */
+  /** Where the spinner goes. `auto`: at the end, or at the start if there is a `leadingVisual`. */
   loaderPosition?: 'auto' | 'leading' | 'trailing'
-  /** O texto que leitores de tela leem enquanto carrega. Diga o que carrega. */
+  /** The text screen readers read while loading. Say what is loading. */
   loaderText?: string
-  /** Só informa aria-invalid. Para a mensagem, use `FormControl.Validation`. */
+  /** Only sets aria-invalid. For the message, use `FormControl.Validation`. */
   validationStatus?: 'error' | 'success'
   ref?: Ref<HTMLInputElement>
 }
@@ -40,9 +40,9 @@ function Visual({ visual }: { visual: Visual | string }) {
 }
 
 /**
- * Campo de texto de uma linha. Só a caixa: o rótulo, a legenda e a mensagem vêm do `FormControl`.
- * Para marcar erro, use `aria-invalid="true"` (ou `validationStatus`):
- * o próprio atributo muda a borda, então visual e leitor de tela nunca se desencontram.
+ * A single-line text field. Only the box: the label, the caption and the message come from `FormControl`.
+ * To mark an error, use `aria-invalid="true"` (or `validationStatus`):
+ * the attribute itself changes the border, so the visual and the screen reader never disagree.
  */
 export function TextInput({
   controlSize = 'md',
@@ -98,7 +98,7 @@ export function TextInput({
 
 type ActionProps = Omit<IconButtonProps, 'variant' | 'size'>
 
-/** O botão de dentro do campo. Precisa de `icon` e de `aria-label`, como um IconButton. */
+/** The button inside the field. It needs `icon` and `aria-label`, like an IconButton. */
 function Action(props: ActionProps) {
   return <IconButton variant="ghost" size="sm" {...props} />
 }

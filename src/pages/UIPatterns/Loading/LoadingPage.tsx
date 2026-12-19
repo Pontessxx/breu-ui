@@ -62,7 +62,7 @@ export function LoadingPage() {
         stopped. Without any sign, a slow request looks like a failure.
       </p>
       <Banner>
-        <Banner.Title as="h3">Not defined in the design system yet</Banner.Title>
+        <Banner.Title as="h2">Not defined in the design system yet</Banner.Title>
         <Banner.Description>
           The Breu design system does not have loading rules yet. The time limits, the skeleton pulse and the sizes on this
           page are a proposal, based on the Primer pattern, and need to be confirmed.
@@ -233,8 +233,8 @@ export function LoadingPage() {
       <DocsSection id="tables-and-lists" title="Tables and lists">
         <p>
           Keep the column headers and replace the rows with {c('Table.Loading')}, so the layout does not jump when the data
-          arrives. Set {c('aria-busy')} on the table. See <Link to="/patterns/tables-and-lists">Tables and lists</Link> for the
-          other states, and <Link to="/patterns/empty-states">Empty states</Link> for when the answer is nothing.
+          arrives. Set {c('aria-busy')} on the table. See <Link inline to="/patterns/tables-and-lists">Tables and lists</Link> for the
+          other states, and <Link inline to="/patterns/empty-states">Empty states</Link> for when the answer is nothing.
         </p>
         <DocsExample>
           <Table.Container>

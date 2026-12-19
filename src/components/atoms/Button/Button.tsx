@@ -2,32 +2,32 @@ import type { ComponentType, ButtonHTMLAttributes, MouseEvent, ReactNode, Ref, S
 import { Spinner } from '../Spinner/Spinner.tsx'
 import './Button.scss'
 
-/** Um ícone do lucide-react, ou qualquer componente que aceite as props de um SVG. */
+/** An icon from lucide-react, or any component that accepts the props of an SVG. */
 export type Visual = ComponentType<SVGProps<SVGSVGElement>>
 
 export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   ref?: Ref<HTMLButtonElement>
-  /** O rótulo. Um verbo e, se preciso, o objeto: "Save job", não "OK". */
+  /** The label. A verb and, if needed, the object: "Save job", not "OK". */
   children: ReactNode
-  /** `primary`: a ação principal da tela, só uma. `danger`: ação destrutiva. */
+  /** `primary`: the main action on the screen, only one. `danger`: a destructive action. */
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
-  /** Altura e texto, da escala de controles. O padrão é `md`. */
+  /** Height and text, from the control scale. Defaults to `md`. */
   size?: 'sm' | 'md' | 'lg' | 'xl'
-  /** Ícone antes do rótulo. É decorativo. */
+  /** Icon before the label. Decorative. */
   leadingVisual?: Visual
-  /** Ícone depois do rótulo. É decorativo. */
+  /** Icon after the label. Decorative. */
   trailingVisual?: Visual
-  /** Tem cara de desativado, mas continua focável e aceita cliques. Para uma falha do sistema, como uma queda de serviço. */
+  /** Looks disabled, but stays focusable and accepts clicks. For a system failure, such as a service outage. */
   inactive?: boolean
-  /** Em andamento: mostra o spinner no lugar do ícone, ignora cliques e continua focável. */
+  /** In progress: shows the spinner in place of the icon, ignores clicks and stays focusable. */
   loading?: boolean
-  /** Texto lido por leitores de tela enquanto carrega, como "Saving job". Só com `loading`. */
+  /** Text read by screen readers while loading, such as "Saving job". Only with `loading`. */
   loadingAnnouncement?: string
-  /** Ocupa a largura do contêiner. */
+  /** Takes the full width of the container. */
   block?: boolean
 }
 
-/** Botão do Breu. Medidas, cores e estados vêm do `.btn` do HTML do design system. */
+/** The Breu button. Sizes, colors and states come from the `.btn` in the design system's HTML. */
 export function Button({
   children,
   variant = 'secondary',

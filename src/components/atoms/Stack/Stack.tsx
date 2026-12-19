@@ -6,21 +6,23 @@ export type StackDirection = 'vertical' | 'horizontal'
 type Breakpoint = 'base' | 'sm' | 'md' | 'lg' | 'xl'
 
 type StackProps = HTMLAttributes<HTMLElement> & {
+  /** The HTML element to render. */
   as?: ElementType
-  /** Um valor, ou um por largura de tela, do celular para cima: `{ base: 'vertical', md: 'horizontal' }`. */
+  /** One value, or one per screen width, from the phone up: `{ base: 'vertical', md: 'horizontal' }`. */
   direction?: StackDirection | Partial<Record<Breakpoint, StackDirection>>
-  /** O espaço entre os filhos, na escala do DS. */
+  /** The space between the children, on the DS scale. */
   gap?: StackSpace
+  /** The space around the children, on the DS scale. */
   padding?: StackSpace
-  /** No eixo cruzado: na vertical, a horizontal. */
+  /** On the cross axis: horizontal when the stack is vertical. */
   align?: 'stretch' | 'start' | 'center' | 'end' | 'baseline'
-  /** No eixo principal. */
+  /** On the main axis. */
   justify?: 'start' | 'center' | 'end' | 'space-between' | 'space-evenly'
-  /** Passa para a linha de baixo quando não cabe. */
+  /** Wraps to the next line when it does not fit. */
   wrap?: boolean
 }
 
-/** Empilha os filhos na vertical ou na horizontal, com o mesmo espaço entre eles. */
+/** Stacks its children vertically or horizontally, with the same space between them. */
 export function Stack({
   as: Element = 'div',
   direction = 'vertical',
@@ -50,14 +52,15 @@ export function Stack({
 }
 
 type ItemProps = HTMLAttributes<HTMLElement> & {
+  /** The HTML element to render, such as `li` inside a `ul`. */
   as?: ElementType
-  /** Ocupa o espaço que sobra. */
+  /** Takes the remaining space. */
   grow?: boolean
-  /** Pode encolher. Com `false`, mantém o tamanho do conteúdo. */
+  /** Can shrink. With `false`, keeps the size of its content. */
   shrink?: boolean
 }
 
-/** Só é preciso quando um filho cresce ou não pode encolher. */
+/** Only needed when a child grows or must not shrink. */
 function Item({ as: Element = 'div', grow = false, shrink = true, className = '', ...props }: ItemProps) {
   return <Element {...props} className={`stack__item${grow ? ' stack__item--grow' : ''}${shrink ? '' : ' stack__item--fixed'} ${className}`.trim()} />
 }

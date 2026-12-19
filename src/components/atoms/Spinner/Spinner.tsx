@@ -4,14 +4,14 @@ import './Spinner.scss'
 const DELAYS = { short: 300, long: 1000 }
 
 type SpinnerProps = Omit<SVGProps<SVGSVGElement>, 'ref'> & {
-  /** `small` 1rem, `medium` 2rem (padrão), `large` 4rem. */
+  /** `small` 1rem, `medium` 2rem (default), `large` 4rem. */
   size?: 'sm' | 'md' | 'lg'
   /**
-   * Texto para leitores de tela. Seja específico: "Loading status checks". `null` quando um texto na página já diz
-   * que está carregando.
+   * Text for screen readers. Be specific: "Loading status checks". `null` when a text on the page already says
+   * that it is loading.
    */
   srText?: string | null
-  /** Espera antes de aparecer: `true` ou `long` 1000ms, `short` 300ms, ou milissegundos. */
+  /** Waits before appearing: `true` or `long` 1000ms, `short` 300ms, or milliseconds. */
   delay?: boolean | 'short' | 'long' | number
 }
 
@@ -21,7 +21,7 @@ function toMilliseconds(delay: NonNullable<SpinnerProps['delay']>) {
   return delay ? DELAYS.long : 0
 }
 
-/** Indicador de espera sem fim conhecido. Usa a cor do texto em volta (`currentColor`). */
+/** A waiting indicator with no known end. Uses the color of the surrounding text (`currentColor`). */
 export function Spinner({ size = 'md', srText = 'Loading', delay = false, className = '', ...props }: SpinnerProps) {
   const wait = toMilliseconds(delay)
   const [ready, setReady] = useState(wait === 0)

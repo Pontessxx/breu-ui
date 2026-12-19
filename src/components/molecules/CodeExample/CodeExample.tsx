@@ -7,20 +7,21 @@ import { highlightLine } from './highlight.tsx'
 import './CodeExample.scss'
 
 type CodeExampleProps = {
-  /** O trecho que produz o exemplo, como o leitor vai escrevê-lo. */
+  /** The snippet that produces the example, as the reader will write it. */
   code: string
-  /** Linhas de `import` do arquivo completo, uma por item. */
+  /** `import` lines of the full file, one per item. */
   imports: string[]
-  /** Nome da função do arquivo completo, como `DefaultButton`. */
+  /** Name of the function in the full file, such as `DefaultButton`. */
   name: string
-  /** Linhas antes do JSX, como um `useState`. Entram na função do arquivo completo e no trecho. */
+  /** Lines before the JSX, such as a `useState`. They go into the function of the full file and into the snippet. */
   setup?: string
-  /** O exemplo vivo, em cima do código. */
+  /** The live example, above the code. */
   children: ReactNode
+  /** `column` stacks the examples, `row` puts them side by side. */
   layout?: 'column' | 'row'
 }
 
-/** Monta o arquivo completo: os imports e uma função que devolve o trecho. Vários elementos na raiz ganham um fragmento. */
+/** Builds the full file: the imports and a function that returns the snippet. Several root elements get a fragment. */
 function fullFile(snippet: string[], imports: string[], name: string, setup: string[]) {
   const roots = snippet.filter((line) => /^<[A-Za-z]/.test(line)).length
   const wrap = roots > 1
@@ -39,7 +40,7 @@ function fullFile(snippet: string[], imports: string[], name: string, setup: str
   ]
 }
 
-/** Um exemplo vivo com o código embaixo: copiar e "Show full code", que mostra o arquivo com os imports. */
+/** A live example with its code below: copy and "Show full code", which shows the file with its imports. */
 export function CodeExample({ code, imports, name, setup, children, layout = 'row' }: CodeExampleProps) {
   const snippet = code.replace(/^\n|\n$/g, '').split('\n')
   const setupLines = setup ? setup.replace(/^\n|\n$/g, '').split('\n') : []

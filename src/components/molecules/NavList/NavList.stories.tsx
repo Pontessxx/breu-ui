@@ -1,10 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ExternalLink, FolderClosed, Settings, User } from 'lucide-react'
 import { NavList } from './NavList.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/NavList',
   component: NavList,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Accessibility', 'aria-label', 'aria-labelledby'),
+    noControl('children'),
+  ),
   args: { children: null, 'aria-label': 'Settings' },
   parameters: { route: '/account/profile' },
   decorators: [(Story) => <div style={{ width: '100%', maxWidth: '16rem' }}><Story /></div>],

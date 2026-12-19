@@ -1,8 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Avatar } from './Avatar.tsx'
 import { AVATAR_SIZES } from './sizes.ts'
+import { argTypes, inCategory } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Atoms/Avatar', component: Avatar, tags: ['autodocs'], args: { alt: 'Ana Souza' } } satisfies Meta<typeof Avatar>
+const meta = {
+  title: 'Atoms/Avatar',
+  component: Avatar,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'src', 'name'),
+    inCategory('Appearance', 'size', 'square', 'border'),
+    inCategory('Accessibility', 'alt'),
+  ),
+  args: { alt: 'Ana Souza' },
+} satisfies Meta<typeof Avatar>
 
 export default meta
 type Story = StoryObj<typeof meta>

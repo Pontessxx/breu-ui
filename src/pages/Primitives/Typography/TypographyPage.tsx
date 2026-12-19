@@ -2,17 +2,7 @@ import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsS
 import { TextSample, type TextStyleName } from '../../../components/molecules/TextSample/TextSample.tsx'
 import { SizeTable, type SizeRow } from '../../../components/organisms/SizeTable/SizeTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
-
-const textStyles: { id: TextStyleName; title: string; use: string }[] = [
-  { id: 'display', title: 'Display', use: 'Page covers and big numbers. Fluid, from 2.5rem to 4.5rem.' },
-  { id: 'h1', title: 'Heading 1', use: 'The title of a page. Fluid, from 2rem to 2.75rem.' },
-  { id: 'h2', title: 'Heading 2', use: 'Section titles. Fluid, from 1.5rem to 1.75rem.' },
-  { id: 'h3', title: 'Heading 3', use: 'Titles inside cards and panels.' },
-  { id: 'body-lg', title: 'Body large', use: 'Introductions and lead text.' },
-  { id: 'body', title: 'Body', use: 'Default text, tables and fields.' },
-  { id: 'body-sm', title: 'Body small', use: 'Captions and notes.' },
-  { id: 'label', title: 'Label', use: 'Short uppercase labels, never for sentences.' },
-]
+import { textStyles } from '../../../foundations/tokens.ts'
 
 const styleRows = (id: TextStyleName): SizeRow[] => [
   { name: `--text-${id}-size`, property: 'Size' },

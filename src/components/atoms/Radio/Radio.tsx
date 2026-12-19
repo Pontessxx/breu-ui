@@ -4,18 +4,18 @@ import type { Visual } from '../Button/Button.tsx'
 import './Radio.scss'
 
 type RadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'children'> & {
-  /** Texto ao lado do círculo. Sem ele, passe `aria-label`. */
+  /** Text next to the circle. Without it, pass `aria-label`. */
   children?: ReactNode
-  /** Texto de apoio sob o rótulo. Fica ligado ao campo por aria-describedby. */
+  /** Supporting text under the label. Linked to the field through aria-describedby. */
   caption?: ReactNode
-  /** Um ícone entre o círculo e o texto. É decorativo: o rótulo precisa fazer sentido sem ele. */
+  /** An icon between the circle and the text. Decorative: the label has to make sense without it. */
   leadingVisual?: Visual
   ref?: Ref<HTMLInputElement>
 }
 
 /**
- * Uma escolha entre várias. Nunca use sozinho: ponha dentro de um `RadioGroup`, que dá o `name` e o `required` a todas.
- * Um rádio não se desmarca, então só use quando a escolha é obrigatória.
+ * One choice among several. Never use it alone: put it inside a `RadioGroup`, which gives the `name` and `required` to all of them.
+ * A radio cannot be unchecked, so only use it when the choice is required.
  */
 export function Radio({ children, caption, leadingVisual: LeadingVisual, className = '', id, ref, ...props }: RadioProps) {
   const group = useContext(RadioGroupContext)

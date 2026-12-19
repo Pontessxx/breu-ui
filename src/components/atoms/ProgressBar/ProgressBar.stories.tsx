@@ -1,10 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ProgressBar } from './ProgressBar.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Atoms/ProgressBar',
   component: ProgressBar,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Accessibility', 'aria-label'),
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'bg', 'barSize', 'animated', 'inline'),
+    inCategory('State', 'progress'),
+    noControl('children'),
+  ),
   args: { progress: 33, 'aria-label': '4 of 12 tasks completed' },
   decorators: [(Story) => <div style={{ width: '20rem' }}><Story /></div>],
 } satisfies Meta<typeof ProgressBar>

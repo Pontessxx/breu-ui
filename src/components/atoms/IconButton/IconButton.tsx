@@ -5,19 +5,21 @@ import '../Button/Button.scss'
 
 export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-label'> & {
   ref?: Ref<HTMLButtonElement>
-  /** O ícone, centrado no botão. */
+  /** The icon, centered in the button. */
   icon: Visual
-  /** O nome da ação. Obrigatório: sem texto visível, é o que leitores de tela leem. Vira também a dica. */
+  /** The name of the action. Required: with no visible text, it is what screen readers read. It also becomes the hint. */
   'aria-label': string
+  /** `primary`: the main action on the screen, only one. `danger`: a destructive action. Defaults to `secondary`. */
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  /** Height and width, from the control scale. Defaults to `md`. */
   size?: 'sm' | 'md' | 'lg' | 'xl'
-  /** Tem cara de desativado, mas continua focável e aceita cliques. */
+  /** Looks disabled, but stays focusable and accepts clicks. */
   inactive?: boolean
-  /** Em andamento: mostra o spinner no lugar do ícone e ignora cliques. */
+  /** In progress: shows the spinner in place of the icon and ignores clicks. */
   loading?: boolean
 }
 
-/** Um botão só com ícone. Usa as medidas e as cores do Button; o `aria-label` é o seu nome. */
+/** An icon-only button. It uses the sizes and colors of Button; the `aria-label` is its name. */
 export function IconButton({
   icon: Icon,
   'aria-label': ariaLabel,

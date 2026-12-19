@@ -3,10 +3,19 @@ import { useState } from 'react'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { ConfirmationDialog, type ConfirmationDialogProps } from './ConfirmationDialog.tsx'
 import { useConfirm } from './useConfirm.tsx'
+import { argTypes, inCategory, noControl, textProps } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/ConfirmationDialog',
   component: ConfirmationDialog,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'title', 'children', 'confirmButtonContent', 'cancelButtonContent'),
+    inCategory('Appearance', 'confirmButtonType', 'width', 'height', 'className'),
+    inCategory('Behavior', 'onClose', 'overrideButtonFocus'),
+    textProps('title', 'confirmButtonContent', 'cancelButtonContent'),
+    noControl('children', 'onClose'),
+  ),
   args: { title: 'Delete job?', onClose: () => undefined, children: null },
 } satisfies Meta<typeof ConfirmationDialog>
 
@@ -54,7 +63,10 @@ function WithHook() {
   )
 }
 
-export const Default: Story = { render: () => <Demo /> }
+export const Default: Story = {
+  args: { title: 'Archive job?', confirmButtonContent: 'Archive job' },
+  render: (args) => <Demo {...args} />,
+}
 export const Open: Story = { render: () => <Demo initial danger /> }
 export const Danger: Story = { render: () => <Demo danger /> }
 export const CustomButtons: Story = { render: () => <Demo title="Publish draft?" confirmButtonContent="Publish now" cancelButtonContent="Keep as draft" /> }

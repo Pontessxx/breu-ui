@@ -4,24 +4,24 @@ import { useFormControlProps } from '../../../hooks/FormControlContext.ts'
 import './Textarea.scss'
 
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  /** Em quais direções a caixa pode ser redimensionada. O padrão é `vertical`. */
+  /** Which directions the box can be resized in. Defaults to `vertical`. */
   resize?: 'none' | 'both' | 'horizontal' | 'vertical'
-  /** A caixa cresce com o texto, em vez de rolar. Use com `maxHeight` para ela não crescer sem fim. */
+  /** The box grows with the text instead of scrolling. Use it with `maxHeight` so it does not grow forever. */
   autoSize?: boolean
-  /** A altura mínima, em rem, como `6rem`. */
+  /** The minimum height, in rem, such as `6rem`. */
   minHeight?: string
-  /** A altura máxima, em rem, como `16rem`. O texto que passar disso rola. */
+  /** The maximum height, in rem, such as `16rem`. Text beyond it scrolls. */
   maxHeight?: string
-  /** O máximo de caracteres. Mostra quantos faltam, ou quantos passaram. O campo não bloqueia a digitação. */
+  /** The maximum number of characters. Shows how many are left, or how many are over. The field does not block typing. */
   characterLimit?: number
-  /** Só informa aria-invalid e a cor da borda. Para a mensagem, use `FormControl.Validation`. */
+  /** Only sets aria-invalid and the border color. For the message, use `FormControl.Validation`. */
   validationStatus?: 'error' | 'success'
   ref?: Ref<HTMLTextAreaElement>
 }
 
 /**
- * Texto de várias linhas. Só a caixa: o rótulo, a legenda e a mensagem vêm do `FormControl`.
- * Para marcar erro, use `aria-invalid="true"` (ou `validationStatus`), como no TextInput.
+ * Multi-line text. Only the box: the label, the caption and the message come from `FormControl`.
+ * To mark an error, use `aria-invalid="true"` (or `validationStatus`), as in TextInput.
  */
 export function Textarea({
   className = '',

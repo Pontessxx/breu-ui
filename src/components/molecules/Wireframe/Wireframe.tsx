@@ -3,25 +3,26 @@ import './Wireframe.scss'
 
 export type WireframeRegion = {
   /**
-   * `nav` e `content` são blocos. `bar` é uma faixa fina: abas, link de voltar, botão de filtro.
-   * `alert`, `message` e `field` desenham mensagens e campos. `dialog`, com `children`, desenha um diálogo.
+   * `nav` and `content` are blocks. `bar` is a thin strip: tabs, a back link, a filter button.
+   * `alert`, `message` and `field` draw messages and fields. `dialog`, with `children`, draws a dialog.
    */
   kind: 'nav' | 'content' | 'bar' | 'alert' | 'message' | 'field' | 'dialog'
-  /** Texto curto dentro do bloco. */
+  /** Short text inside the block. */
   label?: string
-  /** Blocos dentro, empilhados na vertical. */
+  /** Blocks inside it, stacked vertically. */
   children?: WireframeRegion[]
 }
 
 type WireframeProps = {
-  /** Nome na etiqueta acima da janela. */
+  /** Name on the tag above the window. */
   title: string
+  /** The shape of the window: phone, tablet or desktop. */
   size: 'narrow' | 'regular' | 'wide'
-  /** Marca a etiqueta como exemplo certo (`do`) ou errado (`dont`). */
+  /** Marks the tag as a right (`do`) or wrong (`dont`) example. */
   tone?: 'do' | 'dont'
-  /** Janela mais alta, para desenhos com mais camadas. */
+  /** A taller window, for drawings with more layers. */
   tall?: boolean
-  /** Blocos lado a lado, da esquerda para a direita. */
+  /** Blocks side by side, from left to right. */
   regions: WireframeRegion[]
 }
 
@@ -38,7 +39,7 @@ function Region({ kind, label, children }: WireframeRegion) {
   return <span className={`wireframe__region wireframe__region--${kind}`}>{label}</span>
 }
 
-/** Desenho esquemático de uma janela, para mostrar como uma navegação se organiza. */
+/** A schematic drawing of a window, to show how a navigation is organized. */
 export function Wireframe({ title, size, tone, tall = false, regions }: WireframeProps) {
   return (
     <figure className={`wireframe wireframe--${size}`}>
@@ -58,7 +59,7 @@ export function Wireframe({ title, size, tone, tall = false, regions }: Wirefram
   )
 }
 
-/** Várias janelas lado a lado, numa moldura só. */
+/** Several windows side by side, in a single frame. */
 export function WireframeRow({ children }: { children: React.ReactNode }) {
   return <div className="wireframe-row">{children}</div>
 }

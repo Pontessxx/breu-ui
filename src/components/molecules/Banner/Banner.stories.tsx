@@ -2,10 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { Banner, type BannerVariant } from './Banner.tsx'
+import { argTypes, inCategory, noControl, textProps } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/Banner',
   component: Banner,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children', 'leadingVisual'),
+    inCategory('Appearance', 'variant', 'hideTitle', 'layout', 'actionsLayout', 'flush'),
+    inCategory('Behavior', 'onDismiss'),
+    textProps('leadingVisual'),
+    noControl('children', 'onDismiss'),
+  ),
   args: { children: null },
   decorators: [(Story) => <div style={{ maxWidth: '40rem' }}><Story /></div>],
 } satisfies Meta<typeof Banner>
@@ -39,7 +48,15 @@ function Dismissible() {
   )
 }
 
-export const Default: Story = { render: () => one('info') }
+export const Default: Story = {
+  args: { variant: 'info' },
+  render: (args) => (
+    <Banner {...args}>
+      <Banner.Title>{TEXTS[args.variant ?? 'info'][0]}</Banner.Title>
+      <Banner.Description>{TEXTS[args.variant ?? 'info'][1]}</Banner.Description>
+    </Banner>
+  ),
+}
 export const Variants: Story = {
   render: () => <div style={{ display: 'grid', gap: '1rem' }}>{(Object.keys(TEXTS) as BannerVariant[]).map((variant) => <div key={variant}>{one(variant)}</div>)}</div>,
 }

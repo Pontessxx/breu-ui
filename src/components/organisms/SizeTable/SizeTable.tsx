@@ -8,17 +8,18 @@ import './SizeTable.scss'
 export type SizeRow = {
   /** Nome completo, ex.: --space-md */
   name: string
-  /** Texto da amostra nas tabelas de fonte. Padrão: Breu 0123. */
+  /** Sample text in the font tables. Defaults to Breu 0123. */
   sample?: string
-  /** Nome da propriedade (Size, Weight...). Se alguma linha tiver, aparece a coluna Property. */
+  /** Name of the property (Size, Weight...). If any row has one, the Property column appears. */
   property?: string
-  /** O que desenhar na coluna Sample. Sem nenhum, a coluna some. */
+  /** What to draw in the Sample column. With none, the column is hidden. */
   preview?: 'control' | 'tier' | 'stack' | 'space' | 'icon' | 'font' | 'line' | 'radius' | 'outline' | 'family' | 'weight' | 'stretch'
 }
 
 type SizeTableProps = {
+  /** The tokens, one per row. */
   rows: SizeRow[]
-  /** `false` esconde a coluna Source value (ex.: media queries, que não apontam para outro token). */
+  /** `false` hides the Source value column (e.g. media queries, which do not point to another token). */
   source?: boolean
 }
 
@@ -92,7 +93,7 @@ export function SizeTable({ rows, source = true }: SizeTableProps) {
                     <Preview name={name} kind={preview} text={sample} />
                   </td>
                 )}
-                <td role="cell" data-label="CSS variable">
+                <td className="size-table__variable" role="cell" data-label="CSS variable">
                   <span className="size-table__name">
                     <Code size="md">{name}</Code>
                     <CopyButton value={name} />

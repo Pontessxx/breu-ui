@@ -10,37 +10,39 @@ import './Dialog.scss'
 export type DialogPosition = 'center' | 'left' | 'right' | 'bottom' | 'fullscreen'
 
 export type DialogProps = {
+  /** The `Dialog.Header`, `Dialog.Body` and `Dialog.Footer`. */
   children: ReactNode
-  /** Chamado quando alguém pede para fechar. Quem usa deixa de renderizar o diálogo. */
+  /** Called when someone asks to close it. The consumer stops rendering the dialog. */
   onClose: (gesture: 'close-button' | 'escape' | 'backdrop') => void
-  /** Largura: `sm` 20rem, `md` 30rem (padrão), `lg` 40rem, `xl` 60rem. Aceita também um comprimento CSS, como `'36rem'`. */
+  /** Width: `sm` 20rem, `md` 30rem (default), `lg` 40rem, `xl` 60rem. Also accepts a CSS length, such as `'36rem'`. */
   width?: 'sm' | 'md' | 'lg' | 'xl' | (string & {})
-  /** `auto` cresce com o conteúdo (padrão). `sm` 27rem de altura, `lg` 37.5rem. Passando da altura, o corpo rola. */
+  /** `auto` grows with the content (default). `sm` is 27rem tall, `lg` 37.5rem. Beyond the height, the body scrolls. */
   height?: 'auto' | 'sm' | 'lg'
-  /** Onde o diálogo aparece. Um valor só, ou um por tamanho de tela: `{ narrow: 'bottom', regular: 'center' }`. O padrão é `center`. */
+  /** Where the dialog appears. A single value, or one per screen size: `{ narrow: 'bottom', regular: 'center' }`. Defaults to `center`. */
   position?: DialogPosition | { narrow?: DialogPosition; regular?: DialogPosition }
-  /** O alinhamento vertical, só com `position="center"`. O padrão é `center`. */
+  /** The vertical alignment, only with `position="center"`. Defaults to `center`. */
   align?: 'top' | 'center' | 'bottom'
-  /** `alertdialog` é para quem precisa de uma resposta, como uma confirmação. */
+  /** `alertdialog` is for when an answer is needed, such as a confirmation. */
   role?: 'dialog' | 'alertdialog'
-  /** Fecha ao clicar no fundo escuro. O padrão é `true`. Desligue quando há um formulário com algo por salvar. */
+  /** Closes on a click on the dark backdrop. Defaults to `true`. Turn it off when there is a form with something unsaved. */
   closeOnBackdropClick?: boolean
-  /** Quem recebe o foco ao abrir. O padrão é o primeiro elemento que o Tab alcança: o botão de fechar. */
+  /** Who receives focus on open. Defaults to the first element Tab reaches: the close button. */
   initialFocusRef?: RefObject<HTMLElement | null>
-  /** Quem recebe o foco ao fechar. O padrão é quem tinha o foco antes de abrir. */
+  /** Who receives focus on close. Defaults to whatever had focus before opening. */
   returnFocusRef?: RefObject<HTMLElement | null>
-  /** Um nome para o diálogo, quando não há um `Dialog.Title`. */
+  /** A name for the dialog, when there is no `Dialog.Title`. */
   'aria-label'?: string
+  /** Extra class for the dialog. */
   className?: string
 }
 
 const WIDTHS = ['sm', 'md', 'lg', 'xl']
 
 /**
- * Uma superfície que pede a atenção toda: o resto da página fica parado, escurecido e inerte até o diálogo fechar.
- * Compõe-se com `Dialog.Header` (com `Dialog.Title` e `Dialog.Subtitle`), `Dialog.Body` e `Dialog.Footer`.
+ * A surface that asks for full attention: the rest of the page is paused, dimmed and inert until the dialog closes.
+ * Composed with `Dialog.Header` (with `Dialog.Title` and `Dialog.Subtitle`), `Dialog.Body` and `Dialog.Footer`.
  *
- * Existir é estar aberto: renderize-o para abrir, e deixe de renderizá-lo em `onClose`.
+ * Rendered means open: render it to open, and stop rendering it in `onClose`.
  */
 export function Dialog({
   children,
@@ -124,7 +126,7 @@ export function Dialog({
   )
 }
 
-/** O cabeçalho: o título, um subtítulo opcional, e o botão de fechar, que nunca falta. */
+/** The header: the title, an optional subtitle, and the close button, which is always there. */
 function Header({ children }: { children: ReactNode }) {
   const { close } = useDialog()
   return (
@@ -135,7 +137,7 @@ function Header({ children }: { children: ReactNode }) {
   )
 }
 
-/** O título do diálogo: dá o nome a ele. Diga o que o diálogo é ou faz. */
+/** The dialog's title: it names the dialog. Say what the dialog is or does. */
 function Title({ children, as: Tag = 'h2' }: { children: ReactNode; as?: 'h1' | 'h2' | 'h3' }) {
   const { titleId } = useDialog()
   return (
@@ -145,7 +147,7 @@ function Title({ children, as: Tag = 'h2' }: { children: ReactNode; as?: 'h1' | 
   )
 }
 
-/** Uma linha a mais de contexto, sob o título. Descreve o diálogo para leitores de tela. */
+/** One more line of context, under the title. Describes the dialog for screen readers. */
 function Subtitle({ children }: { children: ReactNode }) {
   const { subtitleId, registerSubtitle } = useDialog()
   useLayoutEffect(() => {
@@ -159,7 +161,7 @@ function Subtitle({ children }: { children: ReactNode }) {
   )
 }
 
-/** O conteúdo. Rola sozinho quando passa da altura do diálogo, e então entra na ordem do Tab para dar para rolar pelo teclado. */
+/** The content. It scrolls on its own when taller than the dialog, and then joins the Tab order so it can be scrolled with the keyboard. */
 function Body({ children }: { children: ReactNode }) {
   const { bodyId, titleId } = useDialog()
   const ref = useRef<HTMLDivElement>(null)
@@ -188,7 +190,7 @@ function Body({ children }: { children: ReactNode }) {
   )
 }
 
-/** O rodapé: os botões. A ação principal fica à direita, e as secundárias à esquerda dela. */
+/** The footer: the buttons. The main action goes on the right, and the secondary ones to its left. */
 function Footer({ children }: { children: ReactNode }) {
   return <div className="dialog__footer">{children}</div>
 }

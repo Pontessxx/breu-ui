@@ -7,12 +7,13 @@ import { SearchField } from '../../molecules/SearchField/SearchField.tsx'
 import './Sidebar.scss'
 
 type SidebarProps = {
+  /** The title at the top of the menu. */
   title: string
-  /** Seções do menu. Sem elas, usa a navegação do site. */
+  /** Menu sections. Without them, it uses the site's navigation. */
   sections?: NavSection[]
 }
 
-/** O ícone de um item do menu, quando ele tem um. */
+/** The icon of a menu item, when it has one. */
 function Visual({ icon: Icon }: { icon?: LucideIcon }) {
   return Icon ? (
     <NavList.LeadingVisual>

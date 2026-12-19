@@ -2,10 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Eye, FileCode, Users } from 'lucide-react'
 import { useState } from 'react'
 import { SegmentedControl } from './SegmentedControl.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/SegmentedControl',
   component: SegmentedControl,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'children'),
+    inCategory('Appearance', 'fullWidth'),
+    inCategory('Behavior', 'onChange'),
+    inCategory('Accessibility', 'aria-label'),
+    noControl('onChange', 'children'),
+  ),
   args: { 'aria-label': 'File view', children: null },
 } satisfies Meta<typeof SegmentedControl>
 

@@ -6,6 +6,17 @@ import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsS
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { Table } from '../../../components/organisms/Table/Table.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
+import { exampleParts } from '../exampleSource.ts'
+import { ExpensesFromData } from './ExpensesFromData.tsx'
+import fromDataSource from './ExpensesFromData.tsx?raw'
+import { FormattedExpenses } from './FormattedExpenses.tsx'
+import formattedSource from './FormattedExpenses.tsx?raw'
+import { LoadedExpenses } from './LoadedExpenses.tsx'
+import loadedSource from './LoadedExpenses.tsx?raw'
+import { SelectableExpenses } from './SelectableExpenses.tsx'
+import selectableSource from './SelectableExpenses.tsx?raw'
+import { SortableExpenses } from './SortableExpenses.tsx'
+import sortableSource from './SortableExpenses.tsx?raw'
 import { TransactionsDemo } from './TransactionsDemo.tsx'
 
 const c = (text: string) => <Code size="md">{text}</Code>
@@ -67,6 +78,65 @@ export function TableOverviewPage() {
   </Table>
 </Table.Container>`}>
             <div style={full}>{basic('md')}</div>
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="data" title="Filling it with data">
+          <p>
+            The table takes no data prop. Keep your data in an array and turn each item into a {c('Table.Row')} with {c('map')}.
+            The {c('key')} is the id of the item, and the cells follow the order of the headers.
+          </p>
+          <CodeExample {...exampleParts(fromDataSource)}>
+            <div style={full}>
+              <ExpensesFromData />
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="formatting" title="Formatting the values">
+          <p>
+            Keep raw values in the data, and format them in the cell: {c('Intl')} for money and dates, a {c('Label')} for the
+            status, and “—” when there is no value.
+          </p>
+          <CodeExample {...exampleParts(formattedSource)}>
+            <div style={full}>
+              <FormattedExpenses />
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="server" title="Data from a server">
+          <p>
+            Show {c('Table.Loading')} until the data arrives. Then show the rows, or {c('Table.Empty')} when the list comes empty.
+          </p>
+          <CodeExample {...exampleParts(loadedSource)}>
+            <div style={full}>
+              <LoadedExpenses />
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="sorting" title="Sorting">
+          <p>
+            {c('onSort')} makes the title a button. The table only shows the direction: you keep it in the state and sort the
+            array before the {c('map')}.
+          </p>
+          <CodeExample {...exampleParts(sortableSource)}>
+            <div style={full}>
+              <SortableExpenses />
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="selection" title="Selection">
+          <p>
+            Keep the ids of the selected rows in the state. While there are any, {c('Table.BatchActions')} takes the place of
+            the toolbar.
+          </p>
+          <CodeExample {...exampleParts(selectableSource)}>
+            <div style={full}>
+              <SelectableExpenses />
+            </div>
           </CodeExample>
         </DocsSubsection>
 
@@ -217,7 +287,12 @@ export function TableOverviewPage() {
             [c('rowHeader'), c('boolean'), c('false'), 'Cell. Names the row.'],
             [c('selected'), c('boolean'), '–', 'Row.'],
             [c('count'), c('number'), 'Required', 'BatchActions. 0 hides the bar.'],
-            [c('columns'), c('number'), 'Required', 'Loading and Empty.'],
+            [c('onCancel'), c('() => void'), 'Required', 'BatchActions. Clear the selection here.'],
+            [c('checked'), c('boolean'), 'Required', 'SelectHeader and SelectCell.'],
+            [c('indeterminate'), c('boolean'), c('false'), 'SelectHeader. Only some rows are selected.'],
+            [c('onChange'), c('(checked: boolean) => void'), 'Required', 'SelectHeader and SelectCell.'],
+            [c('columns'), c('number'), 'Required', 'Loading and Empty. How many columns the table has.'],
+            [c('rows'), c('number'), c('5'), 'Loading. How many placeholder rows.'],
           ]}
         />
       </DocsSection>

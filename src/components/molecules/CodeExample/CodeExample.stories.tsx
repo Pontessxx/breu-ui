@@ -1,11 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { CodeExample } from './CodeExample.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
 const meta = {
   title: 'Molecules/CodeExample',
   component: CodeExample,
   tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'code', 'imports', 'name', 'setup', 'children'),
+    inCategory('Appearance', 'layout'),
+    noControl('imports', 'children'),
+  ),
   args: {
     code: `<Button variant="primary">Save job</Button>`,
     imports: ["import { Button } from './components/atoms/Button/Button.tsx'"],

@@ -5,23 +5,23 @@ import { InlineMessage } from '../InlineMessage/InlineMessage.tsx'
 import './FieldGroup.scss'
 
 export type FieldGroupProps = {
-  /** Escolha o id só quando algo precisa apontar para o grupo, como um teste. */
+  /** Set the id only when something has to point to the group, such as a test. */
   id?: string
-  /** Marca a escolha como obrigatória. O rótulo mostra o asterisco e leitores de tela ouvem "required". */
+  /** Marks the choice as required. The label shows the asterisk and screen readers hear "required". */
   required?: boolean
-  /** Desliga todas as opções do grupo. */
+  /** Disables every option in the group. */
   disabled?: boolean
-  /** Para nomear o grupo com um texto que já está na página, em vez de um `Label`. Vira um `div` com role="group". */
+  /** To name the group with a text that is already on the page, instead of a `Label`. It becomes a `div` with role="group". */
   'aria-labelledby'?: string
   onChange?: (event: ChangeEvent<HTMLElement>) => void
   role?: 'group' | 'radiogroup'
-  /** O `Label`, a `Caption` e a `Validation`, e as opções. */
+  /** The `Label`, the `Caption` and the `Validation`, and the options. */
   children: ReactNode
 }
 
 /**
- * A base do `CheckboxGroup` e do `RadioGroup`: um `fieldset` com o título (a `legend`), uma legenda, as opções
- * e uma validação só. Não é um componente para usar direto.
+ * The base of `CheckboxGroup` and `RadioGroup`: a `fieldset` with the title (the `legend`), a caption, the options
+ * and a single validation. Not a component to use directly.
  */
 export function FieldGroup({ id: idProp, required = false, disabled = false, role, onChange, children, ...props }: FieldGroupProps) {
   const generated = useId()
@@ -70,7 +70,7 @@ export function FieldGroup({ id: idProp, required = false, disabled = false, rol
   )
 }
 
-/** O título do grupo. Quem usa leitor de tela o ouve antes de cada opção. */
+/** The title of the group. Screen reader users hear it before each option. */
 function Label({ children }: { children: ReactNode }) {
   const { required } = useFieldGroup()
   return (
@@ -89,7 +89,7 @@ function Label({ children }: { children: ReactNode }) {
   )
 }
 
-/** Texto de apoio do grupo: contexto sobre a escolha. Não repita o título. */
+/** Supporting text for the group: context about the choice. Do not repeat the title. */
 function Caption({ children }: { children: ReactNode }) {
   const { captionId } = useFieldGroup()
   return (
@@ -99,7 +99,7 @@ function Caption({ children }: { children: ReactNode }) {
   )
 }
 
-/** Uma só mensagem para o grupo, não uma por opção. */
+/** A single message for the group, not one per option. */
 function Validation({ variant, children }: { variant: 'danger' | 'success'; children: string }) {
   const { validationId } = useFieldGroup()
   return (

@@ -1,27 +1,11 @@
-import { Check, ChevronDown, ChevronRight, CircleCheck, CircleX, Copy, Info, Moon, Search, Settings, Sun, TriangleAlert } from 'lucide-react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { SizeTable } from '../../../components/organisms/SizeTable/SizeTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
-import './IconsPage.scss'
+import { IconGallery } from '../../../foundations/IconGallery.tsx'
 
 const c = (text: string) => <Code size="md">{text}</Code>
-
-const gallery = [
-  { name: 'Check', Icon: Check },
-  { name: 'ChevronDown', Icon: ChevronDown },
-  { name: 'ChevronRight', Icon: ChevronRight },
-  { name: 'CircleCheck', Icon: CircleCheck },
-  { name: 'CircleX', Icon: CircleX },
-  { name: 'Copy', Icon: Copy },
-  { name: 'Info', Icon: Info },
-  { name: 'Moon', Icon: Moon },
-  { name: 'Search', Icon: Search },
-  { name: 'Settings', Icon: Settings },
-  { name: 'Sun', Icon: Sun },
-  { name: 'TriangleAlert', Icon: TriangleAlert },
-]
 
 export function IconsPage() {
   return (
@@ -48,15 +32,8 @@ export function IconsPage() {
           />
         </DocsSubsection>
         <DocsSubsection id="gallery" title="Icons in use">
-          <p>The icons Breu uses today. Search the full set at lucide.dev.</p>
-          <ul className="icons-page__gallery">
-            {gallery.map(({ name, Icon }) => (
-              <li key={name} className="icons-page__item">
-                <Icon size="var(--icon-lg)" aria-hidden="true" />
-                <Code size="sm">{name}</Code>
-              </li>
-            ))}
-          </ul>
+          <p>The icons the components use today, and what each one means. Use the same icon for the same meaning. Search the full set at lucide.dev.</p>
+          <IconGallery />
         </DocsSubsection>
       </DocsSection>
 

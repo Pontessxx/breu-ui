@@ -1,7 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Wireframe, WireframeRow } from './Wireframe.tsx'
+import { argTypes, inCategory, noControl } from '../../../stories/argTypes.ts'
 
-const meta = { title: 'Molecules/Wireframe', component: Wireframe } satisfies Meta<typeof Wireframe>
+const meta = {
+  title: 'Molecules/Wireframe',
+  component: Wireframe,
+  tags: ['autodocs'],
+  argTypes: argTypes(
+    inCategory('Content', 'title', 'regions'),
+    inCategory('Appearance', 'size', 'tone', 'tall'),
+    noControl('regions'),
+  ),
+} satisfies Meta<typeof Wireframe>
 
 export default meta
 type Story = StoryObj<typeof meta>

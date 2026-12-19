@@ -39,21 +39,21 @@ function unlockScroll() {
 }
 
 export type OverlayBehavior = {
-  /** Chamado ao apertar Esc, quando esta é a camada de cima. */
+  /** Called when Esc is pressed, while this is the top layer. */
   onEscape?: () => void
-  /** Chamado ao clicar fora, quando esta é a camada de cima. */
+  /** Called on a click outside, while this is the top layer. */
   onClickOutside?: () => void
-  /** Elementos em que um clique não conta como "fora": em geral, o botão que abre. */
+  /** Elements where a click does not count as "outside": usually, the button that opens it. */
   ignoreClickRefs?: RefObject<HTMLElement | null>[]
-  /** Quem recebe o foco ao abrir. O padrão é o primeiro elemento que o Tab alcança. */
+  /** Who receives focus on open. Defaults to the first element Tab reaches. */
   initialFocusRef?: RefObject<HTMLElement | null>
-  /** Quem recebe o foco ao fechar. O padrão é quem tinha o foco antes de abrir. */
+  /** Who receives focus on close. Defaults to whatever had focus before opening. */
   returnFocusRef?: RefObject<HTMLElement | null>
-  /** Não devolve o foco ao fechar. Quem usa passa a cuidar dele. */
+  /** Does not return focus on close. The consumer takes care of it. */
   preventFocusOnClose?: boolean
-  /** O Tab e o Shift+Tab giram dentro do elemento. */
+  /** Tab and Shift+Tab cycle inside the element. */
   trapFocus?: boolean
-  /** Modal: trava a rolagem da página e a deixa inerte (sem foco, sem cliques, fora dos leitores de tela). */
+  /** Modal: locks the page scroll and makes it inert (no focus, no clicks, hidden from screen readers). */
   modal?: boolean
 }
 

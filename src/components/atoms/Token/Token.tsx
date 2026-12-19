@@ -4,26 +4,29 @@ import type { Visual } from '../Button/Button.tsx'
 import './Token.scss'
 
 export type TokenProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
-  /** O rótulo, curto. Também nomeia o botão de remover. */
+  /** The label, short. It also names the remove button. */
   text: string
+  /** Height of the token, from the control scale. */
   size?: 'sm' | 'md' | 'lg' | 'xl'
-  /** `span` só informa. `a` e `button` são interativos. */
+  /** `span` only informs. `a` and `button` are interactive. */
   as?: 'span' | 'a' | 'button'
-  /** Só com `as="a"`. */
+  /** Only with `as="a"`. */
   href?: string
-  /** Ícone decorativo antes do texto. Não aparece no tamanho `small`. */
+  /** Decorative icon before the text. Not shown at the `small` size. */
   leadingVisual?: Visual
-  /** Torna o token removível: pelo ×, ou com Backspace e Delete quando ele tem o foco. */
+  /** Makes the token removable: through the ×, or with Backspace and Delete while it has focus. */
   onRemove?: () => void
-  /** Esconde o ×. Continua removível pelo teclado. */
+  /** Hides the ×. It can still be removed with the keyboard. */
   hideRemoveButton?: boolean
+  /** Highlights the token as the selected one. */
   isSelected?: boolean
+  /** Turns the token off. It can no longer be clicked or removed. */
   disabled?: boolean
 }
 
 const HINT = ' (press backspace or delete to remove)'
 
-/** Uma representação compacta de um objeto, como uma etiqueta ou um valor escolhido. */
+/** A compact representation of an object, such as a label or a chosen value. */
 export function Token({
   text,
   size = 'md',
