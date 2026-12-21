@@ -11,6 +11,16 @@ export default defineConfig({
   // Preparada antes de começar: se o Vite a descobre no meio, recarrega a página e derruba os testes em andamento.
   optimizeDeps: { include: ['@storybook/react'] },
   test: {
+    // Só o código que se escreve para usar: as páginas de documentação, as stories e o `.storybook` ficam de fora,
+    // porque só de desenhá-los a conta sobe sem que nada seja testado.
+    coverage: {
+      provider: 'v8',
+      include: ['src/components/**', 'src/hooks/**', 'src/utils/**'],
+      exclude: ['**/*.stories.*', '**/*.scss', '**/*.d.ts'],
+      reporter: ['text-summary', 'html'],
+      // Abaixo disto, `npm test -- --coverage` falha. Sem `--coverage` nada é medido.
+      thresholds: { statements: 90, branches: 85, functions: 90, lines: 90 },
+    },
     projects: [
       {
         extends: true,

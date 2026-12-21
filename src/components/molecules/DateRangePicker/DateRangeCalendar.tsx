@@ -45,23 +45,31 @@ export function DateRangeCalendar({ view, onViewChange, start, end, onPick, focu
 
   const outOfBounds = (date: Date) => (!!min && date < min) || (!!max && date > max)
 
-  const go = (date: Date) => {
+  // O dia que recebe o Tab. Se o dia em foco saiu de vista ou dos limites, passa a ser o primeiro que dá para escolher no
+  // mês mostrado: sem isso, nenhum dia seria alcançado pelo teclado.
+  const choosable = days.filter((date) => !outOfBounds(date))
+  const stop = choosable.find((date) => isSameDay(date, focused)) ?? choosable.find((date) => date.getMonth() === view.getMonth()) ?? focused
+
+  const go = (target: Date) => {
+    // As teclas param no limite: um dia desligado não recebe foco.
+    const date = min && target < min ? startOfDay(min) : max && target > max ? startOfDay(max) : target
+    if (outOfBounds(date)) return
     moveFocus.current = true
     onFocusedChange(date)
     if (date.getMonth() !== view.getMonth() || date.getFullYear() !== view.getFullYear()) onViewChange(startOfMonth(date))
   }
 
   const onKeyDown = (event: KeyboardEvent) => {
-    const col = (focused.getDay() - weekStartsOn + 7) % 7
+    const col = (stop.getDay() - weekStartsOn + 7) % 7
     const next: Record<string, Date> = {
-      ArrowLeft: addDays(focused, -1),
-      ArrowRight: addDays(focused, 1),
-      ArrowUp: addDays(focused, -7),
-      ArrowDown: addDays(focused, 7),
-      Home: addDays(focused, -col),
-      End: addDays(focused, 6 - col),
-      PageUp: addMonths(focused, event.shiftKey ? -12 : -1),
-      PageDown: addMonths(focused, event.shiftKey ? 12 : 1),
+      ArrowLeft: addDays(stop, -1),
+      ArrowRight: addDays(stop, 1),
+      ArrowUp: addDays(stop, -7),
+      ArrowDown: addDays(stop, 7),
+      Home: addDays(stop, -col),
+      End: addDays(stop, 6 - col),
+      PageUp: addMonths(stop, event.shiftKey ? -12 : -1),
+      PageDown: addMonths(stop, event.shiftKey ? 12 : 1),
     }
     const target = next[event.key]
     if (!target) return
@@ -111,7 +119,7 @@ export function DateRangeCalendar({ view, onViewChange, start, end, onPick, focu
                     <button
                       type="button"
                       className={classes}
-                      tabIndex={isSameDay(date, focused) ? 0 : -1}
+                      tabIndex={isSameDay(date, stop) ? 0 : -1}
                       disabled={disabled}
                       aria-current={isSameDay(date, today) ? 'date' : undefined}
                       aria-label={`${full.format(date)}${isStart ? ', start of the range' : ''}${isEnd && !isStart ? ', end of the range' : ''}`}

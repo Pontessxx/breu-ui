@@ -15,7 +15,7 @@ export function buildPageItems(current: number, count: number, margin: number, s
     const previous = pages[index - 1]
     if (previous !== undefined) {
       if (page - previous === 2) items.push(previous + 1) // um salto de uma só página mostra a página, não "…"
-      else if (page - previous > 2) items.push(page < current ? 'gap-start' : 'gap-end')
+      else if (page - previous > 2) items.push(page <= current ? 'gap-start' : 'gap-end')
     }
     items.push(page)
   })
