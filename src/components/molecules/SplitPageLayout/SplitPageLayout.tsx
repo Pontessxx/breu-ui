@@ -115,27 +115,38 @@ function Pane({
   useEffect(() => {
     if (!dragging) return
     let last: number | undefined
+    let done = false
+    const end = () => {
+      if (done) return
+      done = true
+      setDragging(false)
+      latest.current.onResizeEnd?.(last ?? latest.current.now)
+    }
     const move = (event: globalThis.PointerEvent) => {
+      // Sem botão apertado, ele foi solto fora da janela e o pointerup não chegou: o arrasto acabou.
+      if (event.buttons === 0) {
+        end()
+        return
+      }
       const pane = ref.current
       if (!pane) return
       const rect = pane.getBoundingClientRect()
       const px = latest.current.innerEdgeOnRight() ? event.clientX - rect.left : rect.right - event.clientX
       last = latest.current.commit(px / rootSize())
     }
-    const end = () => {
-      setDragging(false)
-      latest.current.onResizeEnd?.(last ?? latest.current.now)
-    }
     const previous = document.body.style.userSelect
     document.body.style.userSelect = 'none'
     document.addEventListener('pointermove', move)
     document.addEventListener('pointerup', end)
     document.addEventListener('pointercancel', end)
+    // Trocar de janela no meio do arrasto também o termina: a volta não traz o botão apertado.
+    window.addEventListener('blur', end)
     return () => {
       document.body.style.userSelect = previous
       document.removeEventListener('pointermove', move)
       document.removeEventListener('pointerup', end)
       document.removeEventListener('pointercancel', end)
+      window.removeEventListener('blur', end)
     }
   }, [dragging])
 

@@ -1,6 +1,9 @@
 @use 'breu';
 
 .breadcrumbs {
+  // Numa linha flex, como um cabeçalho com título e ações, o caminho encolhe e recolhe em vez de empurrar o resto.
+  min-width: 0;
+
   &__list {
     display: flex;
     flex-wrap: wrap;

@@ -256,6 +256,10 @@ export function SelectOverviewPage() {
 
       <DocsSection id="props" title="Props">
         <DocsSubsection id="select" title="Select">
+          <p>
+            The list is drawn at the end of the page, under the field and at least as wide as it, so a container that
+            scrolls, such as a table or a dialog body, does not cut it. It opens above the field when there is no room below.
+          </p>
           <DocsTable
             columns={['Name', 'Type', 'Default', 'Description']}
             rows={[

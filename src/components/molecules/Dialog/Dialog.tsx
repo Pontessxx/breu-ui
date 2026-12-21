@@ -172,9 +172,23 @@ function Body({ children }: { children: ReactNode }) {
     if (!node) return
     const measure = () => setScrolls(node.scrollHeight > node.clientHeight)
     measure()
+    // O corpo e o que está dentro dele: com a altura do diálogo fixa, o corpo não muda de tamanho quando o conteúdo
+    // cresce depois de aberto, como uma lista que carrega. Mudar a região não muda tamanho nenhum: não há laço.
     const observer = new ResizeObserver(measure)
-    observer.observe(node)
-    return () => observer.disconnect()
+    const track = () => {
+      observer.observe(node)
+      for (const child of node.children) observer.observe(child)
+    }
+    track()
+    const mutations = new MutationObserver(() => {
+      track()
+      measure()
+    })
+    mutations.observe(node, { childList: true, subtree: true, characterData: true })
+    return () => {
+      observer.disconnect()
+      mutations.disconnect()
+    }
   }, [])
 
   return (

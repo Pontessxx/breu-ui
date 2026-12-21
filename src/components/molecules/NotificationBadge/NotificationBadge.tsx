@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { CounterLabel } from '../../atoms/CounterLabel/CounterLabel.tsx'
+import type { ColorToken } from '../../../theme/colorTokens.ts'
 import type { NotificationBadgeSize } from './sizes.ts'
 import './NotificationBadge.scss'
 
@@ -20,6 +21,13 @@ export type NotificationBadgeProps = {
   placement?: 'top-end' | 'bottom-end'
   /** The badge pops in, and the number pops when it changes. Respects `prefers-reduced-motion`. */
   animate?: boolean
+  /** Any Breu color, such as `danger` or `chart-1`, for the background of the number and for the dot. Defaults to `primary`. */
+  color?: ColorToken
+  /**
+   * Any Breu color for the number. Defaults to the base color on a `-subtle` background, like `info` on `info-subtle`, then to the matching `on-` color when there is one, like `on-danger`, and to the
+   * page background otherwise. Not used by the dot.
+   */
+  textColor?: ColorToken
 }
 
 /** A notice on the corner of something: a number of new items, or a dot. The number uses `CounterLabel`. */
@@ -32,6 +40,8 @@ export function NotificationBadge({
   size = 'md',
   placement = 'top-end',
   animate = false,
+  color,
+  textColor,
 }: NotificationBadgeProps) {
   const visible = count === undefined ? dot : count > 0
   const text = count === undefined ? null : count > max ? `${max}+` : String(count)
@@ -60,9 +70,9 @@ export function NotificationBadge({
           aria-hidden="true"
         >
           {dot ? (
-            <span className="notification-badge__dot" />
+            <span className="notification-badge__dot" style={color ? { background: `var(--color-${color})` } : undefined} />
           ) : (
-            <CounterLabel variant="primary">
+            <CounterLabel variant="primary" color={color} textColor={textColor}>
               <span key={pops} className={animate && pops > 0 ? 'notification-badge__value notification-badge__value--pop' : 'notification-badge__value'}>
                 {shown}
               </span>

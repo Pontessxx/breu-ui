@@ -1,11 +1,13 @@
 import { ChevronRight, Ellipsis } from 'lucide-react'
-import { isValidElement, useLayoutEffect, useRef, useState } from 'react'
+import { isValidElement, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactElement, ReactNode } from 'react'
 import { Link, useNavigate, type To } from 'react-router-dom'
 import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { ActionList } from '../ActionList/ActionList.tsx'
-import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+
 import { flattenChildren } from '../../../utils/children.ts'
+import { watchItemWidths } from '../../../utils/watchItemWidths.ts'
 import './Breadcrumbs.scss'
 
 type ItemProps = {
@@ -70,23 +72,58 @@ export function Breadcrumbs({ overflow = 'wrap', 'aria-label': label = 'Breadcru
   const navigate = useNavigate()
   const canCollapse = overflow !== 'wrap' && items.length > 2
 
-  // A cada mudança de largura, tenta de novo com tudo à vista: só estoura quem realmente não cabe.
+  // Com o menu aberto, medir o fecharia na cara de quem o usa: a medida espera ele fechar.
+  const menuOpen = useRef(false)
+  const pending = useRef(false)
+  // Medir mostra tudo de novo por um instante e o "…" sai da tela: se ele tinha o foco, recebe de volta no fim.
+  const refocus = useRef(false)
+
+  // A cada mudança de tamanho, tenta de novo com tudo à vista: só estoura quem realmente não cabe.
+  const retry = useCallback(() => {
+    pending.current = menuOpen.current
+    if (menuOpen.current) return
+    // Vale o foco no "…" e o foco ainda no menu que acabou de fechar, que voltaria para o "…".
+    const active = document.activeElement
+    refocus.current ||= !!active && (active.classList.contains('breadcrumbs__more') || !!active.closest('[role="menu"]'))
+    setCollapsed(false)
+    setCheck((n) => n + 1)
+  }, [])
   useLayoutEffect(() => {
     const node = nav.current
     if (!node || !canCollapse) return
-    const observer = new ResizeObserver(() => {
-      setCollapsed(false)
-      setCheck((n) => n + 1)
-    })
+    const observer = new ResizeObserver(retry)
     observer.observe(node)
-    return () => observer.disconnect()
-  }, [canCollapse])
+    // Os itens também: um texto que muda ou a fonte que termina de carregar os alarga sem a caixa mudar.
+    const stopItems = watchItemWidths(node, '.breadcrumbs__item', retry)
+    let active = true
+    void document.fonts?.ready.then(() => {
+      if (active) retry()
+    })
+    return () => {
+      active = false
+      observer.disconnect()
+      stopItems()
+    }
+  }, [canCollapse, retry])
+  const onMenuChange = (open: boolean) => {
+    menuOpen.current = open
+    if (!open && pending.current) retry()
+  }
 
   // A medida é feita na hora, antes de pintar: se a lista é mais larga que a caixa, os itens passam para o menu.
   useLayoutEffect(() => {
     const node = list.current
-    if (!canCollapse || collapsed || !node) return
-    if (node.scrollWidth > node.clientWidth) setCollapsed(true)
+    if (!canCollapse || !node) return
+    if (!collapsed && node.scrollWidth > node.clientWidth) {
+      setCollapsed(true)
+      return
+    }
+    // A medida terminou: o foco volta ao "…" ou, se ele sumiu porque tudo coube, vai para o primeiro link.
+    if (refocus.current) {
+      refocus.current = false
+      const target = node.querySelector<HTMLElement>('.breadcrumbs__more') ?? node.querySelector<HTMLElement>('a')
+      target?.focus()
+    }
   }, [canCollapse, collapsed, check, items.length])
 
   const hiddenFrom = overflow === 'menu-with-root' ? 0 : 1
@@ -104,9 +141,9 @@ export function Breadcrumbs({ overflow = 'wrap', 'aria-label': label = 'Breadcru
   const menu = (
     <li className="breadcrumbs__item" key="overflow">
       {hiddenFrom > 0 && separator}
-      <ActionMenu>
+      <ActionMenu onOpenChange={onMenuChange}>
         <ActionMenu.Anchor>
-          <IconButton icon={Ellipsis} variant="ghost" size="sm" aria-label="Show more breadcrumbs" />
+          <IconButton className="breadcrumbs__more" icon={Ellipsis} variant="ghost" size="sm" aria-label="Show more breadcrumbs" />
         </ActionMenu.Anchor>
         <ActionMenu.Overlay aria-label="More breadcrumbs">
           {menuItems.map((item, index) => (

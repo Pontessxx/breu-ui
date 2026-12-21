@@ -3,6 +3,7 @@ import { Children, Fragment, isValidElement, useEffect, useId, useRef, useState,
 import { useFormControlProps } from '../../../hooks/FormControlContext.ts'
 import { useClickOutside } from '../../../hooks/useClickOutside.ts'
 import type { Visual } from '../Button/Button.tsx'
+import { DropdownSurface } from '../DropdownSurface/DropdownSurface.tsx'
 import './Select.scss'
 
 type OptionProps = {
@@ -133,6 +134,7 @@ export function Select({ children, value, defaultValue, onChange, placeholder = 
   const id = idProp ?? generated
   const listId = `${generated}-list`
   const root = useRef<HTMLSpanElement>(null)
+  const list = useRef<HTMLDivElement>(null)
 
   const sections = collect(children)
   const options = sections.flatMap((section) => section.items)
@@ -159,7 +161,8 @@ export function Select({ children, value, defaultValue, onChange, placeholder = 
     setOpen(false)
   }
 
-  useClickOutside(root, open, () => setOpen(false))
+  // A lista é desenhada no fim da página: um clique nela também é dentro.
+  useClickOutside([root, list], open, () => setOpen(false))
 
   // Mantém a opção ativa à vista, quando a lista rola.
   useEffect(() => {
@@ -225,7 +228,7 @@ export function Select({ children, value, defaultValue, onChange, placeholder = 
         className="select__trigger"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls={listId}
+        aria-controls={open ? listId : undefined}
         aria-activedescendant={open ? optionId(active) : undefined}
         aria-label={ariaLabel}
         aria-describedby={describedBy}
@@ -250,38 +253,40 @@ export function Select({ children, value, defaultValue, onChange, placeholder = 
         <ChevronDown className="select__chevron" aria-hidden="true" />
       </button>
 
-      <div id={listId} className="select__list" role="listbox" aria-label={ariaLabel} aria-labelledby={ariaLabel ? undefined : id} hidden={!open}>
-        {sections.map((section, position) => {
-          const headingId = `${generated}-group-${position}`
-          return (
-            <div key={section.label ?? 'options'} role={section.label ? 'group' : 'presentation'} aria-labelledby={section.label ? headingId : undefined}>
-              {section.label && (
-                <div id={headingId} className="select__group">
-                  {section.label}
-                </div>
-              )}
-              {section.items.map((option) => (
-                <div
-                  key={option.value}
-                  id={optionId(option.index)}
-                  role="option"
-                  aria-selected={option.index === selectedIndex}
-                  aria-disabled={option.disabled || undefined}
-                  className={`select__option${option.index === active ? ' select__option--active' : ''}`}
-                  // O foco fica no botão: o clique não pode tirá-lo de lá.
-                  onMouseDown={(event) => event.preventDefault()}
-                  onMouseMove={() => !option.disabled && setActive(option.index)}
-                  onClick={() => choose(option)}
-                >
-                  <Badge option={option} />
-                  {option.children}
-                  <Check className="select__check" aria-hidden="true" />
-                </div>
-              ))}
-            </div>
-          )
-        })}
-      </div>
+      {open && (
+        <DropdownSurface ref={list} anchorRef={root} matchWidth id={listId} className="select__list" role="listbox" aria-label={ariaLabel} aria-labelledby={ariaLabel ? undefined : id}>
+          {sections.map((section, position) => {
+            const headingId = `${generated}-group-${position}`
+            return (
+              <div key={section.label ?? 'options'} role={section.label ? 'group' : 'presentation'} aria-labelledby={section.label ? headingId : undefined}>
+                {section.label && (
+                  <div id={headingId} className="select__group">
+                    {section.label}
+                  </div>
+                )}
+                {section.items.map((option) => (
+                  <div
+                    key={option.value}
+                    id={optionId(option.index)}
+                    role="option"
+                    aria-selected={option.index === selectedIndex}
+                    aria-disabled={option.disabled || undefined}
+                    className={`select__option${option.index === active ? ' select__option--active' : ''}`}
+                    // O foco fica no botão: o clique não pode tirá-lo de lá.
+                    onMouseDown={(event) => event.preventDefault()}
+                    onMouseMove={() => !option.disabled && setActive(option.index)}
+                    onClick={() => choose(option)}
+                  >
+                    <Badge option={option} />
+                    {option.children}
+                    <Check className="select__check" aria-hidden="true" />
+                  </div>
+                ))}
+              </div>
+            )
+          })}
+        </DropdownSurface>
+      )}
       {name && <input type="hidden" name={name} value={current} />}
     </span>
   )

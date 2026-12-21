@@ -1,7 +1,8 @@
 import { Check } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from 'react'
 import { useClickOutside } from '../../../hooks/useClickOutside.ts'
 import type { Visual } from '../../atoms/Button/Button.tsx'
+import { DropdownSurface } from '../../atoms/DropdownSurface/DropdownSurface.tsx'
 import { Token } from '../../atoms/Token/Token.tsx'
 import { Spinner } from '../../atoms/Spinner/Spinner.tsx'
 import { TextInput } from '../../atoms/TextInput/TextInput.tsx'
@@ -30,6 +31,7 @@ type AutocompleteProps = {
 export function Autocomplete({ children }: AutocompleteProps) {
   const uid = useId()
   const root = useRef<HTMLSpanElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   const chooseRef = useRef<((index: number) => void) | null>(null)
   const [text, setText] = useState('')
   const [open, setOpen] = useState(false)
@@ -38,11 +40,26 @@ export function Autocomplete({ children }: AutocompleteProps) {
   // A lista encolhe depois de uma escolha ou quando `items` muda: o destaque fica sempre numa sugestão que existe.
   const active = Math.max(0, Math.min(highlighted, panel.count - 1))
 
-  useClickOutside(root, open, () => setOpen(false))
+  // A lista é desenhada no fim da página: um clique nela também é dentro.
+  useClickOutside([root, list], open, () => setOpen(false))
 
   return (
     <AutocompleteContext.Provider
-      value={{ text, setText, open, setOpen, active, setActive, panel, setPanel, chooseRef, listId: `${uid}-list`, optionId: (index) => `${uid}-option-${index}` }}
+      value={{
+        text,
+        setText,
+        open,
+        setOpen,
+        active,
+        setActive,
+        panel,
+        setPanel,
+        chooseRef,
+        rootRef: root,
+        listRef: list,
+        listId: `${uid}-list`,
+        optionId: (index) => `${uid}-option-${index}`,
+      }}
     >
       <span ref={root} className="autocomplete">
         {children}
@@ -114,7 +131,7 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, t
       autoComplete="off"
       aria-autocomplete="list"
       aria-expanded={showList}
-      aria-controls={listId}
+      aria-controls={showList ? listId : undefined}
       aria-activedescendant={showList && panel.count > 0 ? optionId(active) : undefined}
       value={controlled ? value : text}
       onChange={(event: ChangeEvent<HTMLInputElement>) => {
@@ -142,13 +159,18 @@ function AutocompleteInput({ value, defaultValue, onChange, onKeyDown, onBlur, t
   )
 }
 
-/** The box that appears under the field and holds the `Autocomplete.Menu`. */
+/**
+ * The box that appears under the field and holds the `Autocomplete.Menu`. It is drawn at the end of the page, so a
+ * container that scrolls (a table, a dialog body) does not cut it.
+ */
 function Overlay({ children }: { children: ReactNode }) {
-  const { open, panel } = useAutocomplete()
+  const { open, panel, rootRef, listRef } = useAutocomplete()
+  // Montada enquanto aberta: o menu decide se há algo a mostrar (sugestões, carregando ou aviso de vazio).
+  if (!open) return null
   return (
-    <div className="autocomplete__overlay" hidden={!open || !panel.visible}>
+    <DropdownSurface ref={listRef} anchorRef={rootRef} matchWidth className="autocomplete__overlay" hidden={!panel.visible}>
       {children}
-    </div>
+    </DropdownSurface>
   )
 }
 
@@ -225,8 +247,9 @@ function Menu({
     chooseRef.current = choose
   })
 
-  // O campo precisa saber quantas sugestões há e se o menu aparece, para o teclado e o aria-activedescendant.
-  useEffect(() => {
+  // O campo precisa saber quantas sugestões há e se o menu aparece, para o teclado e o aria-activedescendant. Antes de
+  // pintar: a lista recém-aberta não aparece vazia nem com a contagem da vez anterior.
+  useLayoutEffect(() => {
     if (panel.count !== entries.length || panel.visible !== visible) setPanel({ count: entries.length, visible })
   }, [entries.length, visible, panel.count, panel.visible, setPanel])
 

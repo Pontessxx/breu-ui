@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Archive, Pencil } from 'lucide-react'
 import { expect, fn, screen, waitFor } from 'storybook/test'
 import { ActionBar } from './ActionBar.tsx'
+import { overflowOf, wait } from '../../../stories/overflow.ts'
 
 const onEdit = fn()
 const onArchive = fn()
@@ -89,5 +90,33 @@ export const WhatDoesNotFitGoesToTheMenu: Story = {
     await userEvent.click(screen.getByRole('menuitem', { name: 'Archive' }))
     await expect(onArchive).toHaveBeenCalledTimes(1)
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
+  },
+}
+
+/** Actions that get wider without the bar changing, as when the font loads, are measured again. */
+export const ActionsThatWidenAreMeasuredAgain: Story = {
+  args: {
+    children: (
+      <>
+        <ActionBar.Button>Duplicate</ActionBar.Button>
+        <ActionBar.Button>Archive</ActionBar.Button>
+        <ActionBar.Button>Export</ActionBar.Button>
+      </>
+    ),
+  },
+  render: (args) => (
+    <div data-box style={{ width: '24rem' }}>
+      <ActionBar {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement, canvas }) => {
+    const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
+    await wait(200)
+    // Em 24rem, as três cabem.
+    await expect(canvas.queryByRole('button', { name: 'More Entry actions items' })).not.toBeInTheDocument()
+    box.querySelectorAll<HTMLElement>('[data-action-bar-entry] button').forEach((button) => (button.style.paddingInline = '3rem'))
+    await wait(400)
+    await expect(overflowOf(box, '[data-action-bar-entry]').past).toEqual([])
+    await expect(canvas.getByRole('button', { name: 'More Entry actions items' })).toBeVisible()
   },
 }

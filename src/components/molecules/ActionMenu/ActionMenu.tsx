@@ -20,6 +20,7 @@ import {
 } from 'react'
 import { useClickOutside } from '../../../hooks/useClickOutside.ts'
 import { Button, type ButtonProps } from '../../atoms/Button/Button.tsx'
+import { DropdownSurface } from '../../atoms/DropdownSurface/DropdownSurface.tsx'
 import { ActionList } from '../ActionList/ActionList.tsx'
 import { ActionListContext } from '../ActionList/ActionListContext.ts'
 import './ActionMenu.scss'
@@ -34,6 +35,10 @@ type MenuContextValue = {
   closeAll: (returnFocus: boolean) => void
   /** It is a submenu: it opens next to the item that contains it. */
   isSub: boolean
+  /** The menu's own box: the list of a top-level menu lines up with it. */
+  rootRef: RefObject<HTMLSpanElement | null>
+  /** The open list, which a top-level menu draws at the end of the page. */
+  listRef: RefObject<HTMLDivElement | null>
   triggerRef: RefObject<HTMLElement | null>
   registerTrigger: (element: HTMLElement | null) => void
   triggerId: string
@@ -73,6 +78,7 @@ export function ActionMenu({ children, open: openProp, onOpenChange }: ActionMen
   const uid = useId()
   const parent = useContext(MenuContext)
   const root = useRef<HTMLSpanElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
   const [openState, setOpenState] = useState(false)
   const [initial, setInitial] = useState<'first' | 'last'>('first')
@@ -83,7 +89,8 @@ export function ActionMenu({ children, open: openProp, onOpenChange }: ActionMen
     onOpenChange?.(next)
   }
 
-  useClickOutside(root, open, () => setOpen(false))
+  // A lista de um menu de primeiro nível é desenhada no fim da página: um clique nela também é dentro.
+  useClickOutside([root, list], open, () => setOpen(false))
 
   const closeAll = (returnFocus: boolean) => {
     setOpen(false)
@@ -101,6 +108,8 @@ export function ActionMenu({ children, open: openProp, onOpenChange }: ActionMen
     },
     closeAll,
     isSub: parent !== null,
+    rootRef: root,
+    listRef: list,
     triggerRef,
     registerTrigger: (element) => {
       triggerRef.current = element
@@ -139,7 +148,7 @@ function Anchor({ children }: AnchorProps) {
     id: own.id ?? triggerId,
     'aria-haspopup': 'menu',
     'aria-expanded': open,
-    'aria-controls': listId,
+    'aria-controls': open ? listId : undefined,
     ref: (element: HTMLElement | null) => {
       registerTrigger(element)
       assignRef(own.ref, element)
@@ -185,17 +194,19 @@ type OverlayProps = {
 
 const ITEMS = '[role^="menuitem"]:not([hidden])'
 
-/** The list that appears under the button, or next to the item in a submenu. */
-function Overlay({ children, align = 'start', 'aria-label': ariaLabel }: OverlayProps) {
-  const { open, setOpen, initial, triggerRef, triggerId, listId, closeAll, isSub } = useMenu()
-  const list = useRef<HTMLDivElement>(null)
-  const [place, setPlace] = useState<CSSProperties>()
+/** Os itens de uma lista, sem os de um submenu aberto dentro dela, que são dele. */
+function itemsOf(list: HTMLElement | null) {
+  const own = list?.querySelector('[role="menu"]')
+  return [...(list?.querySelectorAll<HTMLElement>(ITEMS) ?? [])].filter((item) => item.closest('[role="menu"]') === own)
+}
 
-  // Só os itens desta lista: os de um submenu aberto dentro dela são dele.
-  const items = () => {
-    const own = list.current?.querySelector('[role="menu"]')
-    return [...(list.current?.querySelectorAll<HTMLElement>(ITEMS) ?? [])].filter((item) => item.closest('[role="menu"]') === own)
-  }
+/**
+ * The list that appears under the button, or next to the item in a submenu. A top-level list is drawn at the end of the
+ * page, so a container that scrolls (a table, a dialog body) does not cut it. A submenu stays inside it.
+ */
+function Overlay({ children, align = 'start', 'aria-label': ariaLabel }: OverlayProps) {
+  const { open, setOpen, initial, rootRef, listRef: list, triggerRef, triggerId, listId, closeAll, isSub } = useMenu()
+  const [place, setPlace] = useState<CSSProperties>()
 
   // O submenu é `fixed`, para não ser cortado pela rolagem do menu de fora. A posição é medida do item que o abre.
   useLayoutEffect(() => {
@@ -205,17 +216,17 @@ function Overlay({ children, align = 'start', 'aria-label': ariaLabel }: Overlay
     if (!rect) return
     const fitsRight = rect.right + width <= window.innerWidth
     setPlace({ top: rect.top, ...(fitsRight ? { left: rect.right } : { right: window.innerWidth - rect.left }) })
-  }, [isSub, open, triggerRef])
+  }, [isSub, open, triggerRef, list])
 
-  // Ao abrir, o foco vai para o primeiro (ou o último) item.
+  // Ao abrir, o foco vai para o primeiro (ou o último) item. Sem rolar: a lista ainda pode estar a caminho do lugar dela.
   useEffect(() => {
     if (!open) return
-    const all = items()
-    all[initial === 'last' ? all.length - 1 : 0]?.focus()
-  }, [open, initial])
+    const all = itemsOf(list.current)
+    all[initial === 'last' ? all.length - 1 : 0]?.focus({ preventScroll: true })
+  }, [open, initial, list])
 
   const onKeyDown = (event: KeyboardEvent) => {
-    const all = items()
+    const all = itemsOf(list.current)
     const index = all.indexOf(document.activeElement as HTMLElement)
     const handled = () => {
       event.preventDefault()
@@ -250,8 +261,9 @@ function Overlay({ children, align = 'start', 'aria-label': ariaLabel }: Overlay
         setOpen(false)
         triggerRef.current?.focus()
         break
+      // O foco volta ao botão antes de o Tab agir: ele segue para o que vem depois do botão, não do fim da página.
       case 'Tab':
-        closeAll(false)
+        closeAll(true)
         break
       default:
         // Mnemônico: a primeira letra leva ao próximo item que começa com ela.
@@ -265,32 +277,35 @@ function Overlay({ children, align = 'start', 'aria-label': ariaLabel }: Overlay
 
   const hasList = Children.toArray(children).some((child) => isValidElement(child) && child.type === ActionList)
 
-  return (
-    <div
-      ref={list}
-      id={listId}
-      className={`action-menu__overlay action-menu__overlay--${align}${isSub ? ' action-menu__overlay--sub' : ''}`}
-      style={isSub ? place : undefined}
-      hidden={!open}
-      onKeyDown={onKeyDown}
+  if (!open) return null
+
+  const content = (
+    <ActionListContext.Provider
+      value={{
+        role: 'menu',
+        onItemSelect: (event, keepOpen) => {
+          if (!event.defaultPrevented && !keepOpen) closeAll(true)
+        },
+      }}
     >
-      <ActionListContext.Provider
-        value={{
-          role: 'menu',
-          onItemSelect: (event, keepOpen) => {
-            if (!event.defaultPrevented && !keepOpen) closeAll(true)
-          },
-        }}
-      >
-        {hasList ? (
-          children
-        ) : (
-          <ActionList role="menu" aria-labelledby={ariaLabel ? undefined : triggerId} aria-label={ariaLabel}>
-            {children}
-          </ActionList>
-        )}
-      </ActionListContext.Provider>
+      {hasList ? (
+        children
+      ) : (
+        <ActionList role="menu" aria-labelledby={ariaLabel ? undefined : triggerId} aria-label={ariaLabel}>
+          {children}
+        </ActionList>
+      )}
+    </ActionListContext.Provider>
+  )
+
+  return isSub ? (
+    <div ref={list} id={listId} className="action-menu__overlay action-menu__overlay--sub" style={place} onKeyDown={onKeyDown}>
+      {content}
     </div>
+  ) : (
+    <DropdownSurface ref={list} anchorRef={rootRef} align={align} id={listId} className="action-menu__overlay" onKeyDown={onKeyDown}>
+      {content}
+    </DropdownSurface>
   )
 }
 

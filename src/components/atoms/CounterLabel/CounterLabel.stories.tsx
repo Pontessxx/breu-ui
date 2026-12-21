@@ -8,7 +8,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: argTypes(
     inCategory('Content', 'children'),
-    inCategory('Appearance', 'variant'),
+    inCategory('Appearance', 'variant', 'color', 'textColor'),
   ),
   args: { children: 12 },
 } satisfies Meta<typeof CounterLabel>
@@ -18,6 +18,23 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 export const Primary: Story = { args: { variant: 'primary' } }
+
+/** `color` takes any Breu color for the background. `textColor` picks the color of the number. */
+export const Colors: Story = {
+  render: () => (
+    <p style={{ display: 'flex', gap: '1.5rem' }}>
+      <span>
+        Failed <CounterLabel color="danger">2</CounterLabel>
+      </span>
+      <span>
+        Paid <CounterLabel color="success-subtle" textColor="success">18</CounterLabel>
+      </span>
+      <span>
+        Scheduled <CounterLabel color="info-subtle" textColor="info">4</CounterLabel>
+      </span>
+    </p>
+  ),
+}
 export const InContext: Story = {
   render: () => (
     <p style={{ display: 'flex', gap: '1.5rem' }}>

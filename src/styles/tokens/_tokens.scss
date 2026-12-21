@@ -33,6 +33,16 @@
   @return var(--control-#{$size});
 }
 
+// A altura desenhada, sem a subida do celular (veja --control-*-visual). Para o que ganha o alvo de toque por fora.
+@function control-visual($size) {
+  @return var(--control-#{$size}-visual);
+}
+
+// O menor alvo de toque.
+@function touch-target() {
+  @return var(--touch-target);
+}
+
 @function icon($size) {
   @return var(--icon-#{$size});
 }

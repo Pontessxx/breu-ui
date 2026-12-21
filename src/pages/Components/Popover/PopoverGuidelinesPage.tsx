@@ -56,6 +56,12 @@ export function PopoverGuidelinesPage() {
           <li>
             <b>Always give a visible way out.</b> A “Got it” or a close button. People should not have to find Esc.
           </li>
+          <li>
+            <b>Keep it out of containers that scroll.</b> The Popover is drawn where you put it, and you position it. Inside a
+            table or a dialog body, the edge of that container can cut it. Place it outside the container, or use{' '}
+            {c('AnchoredOverlay')}, which is drawn at the end of the page and follows its element, when it must open from
+            something that scrolls.
+          </li>
         </ul>
       </DocsSection>
 

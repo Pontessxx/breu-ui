@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useLocation } from 'react-router-dom'
 import { expect, screen, waitFor } from 'storybook/test'
 import { UnderlineNav } from './UnderlineNav.tsx'
+import { overflowOf, wait } from '../../../stories/overflow.ts'
 
 const Where = () => <output>{useLocation().pathname}</output>
 
@@ -68,5 +69,28 @@ export const AResizeDoesNotCloseTheMenuNorLoseFocus: Story = {
     frame.style.width = '60rem'
     await waitFor(() => expect(canvas.getByRole('link', { name: 'Help' })).toBeVisible())
     await expect(canvas.queryByRole('button', { name: 'More Account items' })).not.toBeInTheDocument()
+  },
+}
+
+/** Items that get wider without the bar changing, like a counter that grows, are measured again. */
+export const ItemsThatWidenAreMeasuredAgain: Story = {
+  render: () => (
+    <div data-box style={{ width: '40rem' }}>
+      <UnderlineNav aria-label="Account">
+        <UnderlineNav.Item to="/summary">Summary</UnderlineNav.Item>
+        <UnderlineNav.Item to="/transactions">Transactions</UnderlineNav.Item>
+        <UnderlineNav.Item to="/statements" counter={4}>Statements</UnderlineNav.Item>
+        <UnderlineNav.Item href="#help">Help</UnderlineNav.Item>
+      </UnderlineNav>
+    </div>
+  ),
+  play: async ({ canvasElement, canvas }) => {
+    const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
+    await wait(200)
+    // Em 40rem, tudo cabe.
+    await expect(canvas.queryByRole('button', { name: 'More Account items' })).not.toBeInTheDocument()
+    box.querySelectorAll<HTMLElement>('li a').forEach((link) => (link.style.paddingInline = '4rem'))
+    await waitFor(() => expect(overflowOf(box, 'li').past).toEqual([]))
+    await expect(canvas.getByRole('button', { name: 'More Account items' })).toBeVisible()
   },
 }

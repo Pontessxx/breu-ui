@@ -1,4 +1,4 @@
-import { ArrowRight, Plus, Trash2 } from 'lucide-react'
+import { ArrowRight, Check, Plus, Trash2 } from 'lucide-react'
 import { Button } from '../../../components/atoms/Button/Button.tsx'
 import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
@@ -60,9 +60,37 @@ export function ButtonOverviewPage() {
           </CodeExample>
         </DocsSubsection>
 
+        <DocsSubsection id="colors" title="Colors">
+          <p>
+            {c('color')} takes any Breu color, by its name without {c('--color-')}. The variant keeps the shape: {c('primary')}{' '}
+            fills the background, {c('secondary')} colors the border and the label, {c('ghost')} colors the label. On a filled
+            button the label uses the base color on a {c('-subtle')} background, like {c('info')} on {c('info-subtle')}, then the matching {c('on-')} color when there is one, like {c('on-accent')}, and the page background
+            otherwise. {c('iconColor')} changes only the icon.
+          </p>
+          <CodeExample
+            imports={["import { Check } from 'lucide-react'", BUTTON]}
+            name="ButtonColors"
+            code={`<Button variant="primary" color="accent">Invest</Button>
+<Button variant="secondary" color="violet">Tag</Button>
+<Button variant="ghost" color="success" leadingVisual={Check}>Approve</Button>
+<Button leadingVisual={Check} iconColor="success">Approve</Button>`}
+          >
+            <Button variant="primary" color="accent">Invest</Button>
+            <Button variant="secondary" color="violet">Tag</Button>
+            <Button variant="ghost" color="success" leadingVisual={Check}>Approve</Button>
+            <Button leadingVisual={Check} iconColor="success">Approve</Button>
+          </CodeExample>
+        </DocsSubsection>
+
         <DocsSubsection id="size-variants" title="Size variants">
           <p>
             The four sizes are the control scale of Breu, the same as the text field. Use {c('md')} unless there is a reason.
+          </p>
+          <p>
+            On a phone, below 48rem, a button keeps the size it is drawn at, and its touch area grows to 2.75rem with an area you
+            do not see, so a finger can reach it. The area is only as large as the button needs: an {c('xl')} button already
+            has it. A button with an icon only grows sideways too. When buttons sit next to each other with little space,
+            the grown area of one can cover the edge of its neighbor, but a touch in the middle of a button is always its own.
           </p>
           <CodeExample
             imports={[BUTTON]}
@@ -177,7 +205,25 @@ export function ButtonOverviewPage() {
           columns={['Name', 'Type', 'Default', 'Description']}
           rows={[
             [c('children'), c('ReactNode'), 'Required', 'The label. A verb and, if needed, the object: “Save job”.'],
-            [c('variant'), c("'primary' | 'secondary' | 'ghost' | 'danger'"), c("'secondary'"), 'How much attention the button asks for.'],
+            [
+              c('variant'),
+              c('ButtonVariant'),
+              c("'secondary'"),
+              <>
+                The shape: {c("'primary'")} (filled), {c("'secondary'")} (with a border), {c("'ghost'")} (no background) or{' '}
+                {c("'danger'")} (filled in red).
+              </>,
+            ],
+            [
+              c('color'),
+              c('ColorToken'),
+              '–',
+              <>
+                Any Breu color, like {c("'success'")} or {c("'chart-1'")}. It fills {c("'primary'")}, colors the border and the
+                label of {c("'secondary'")} and the label of {c("'ghost'")}. {c("'danger'")} ignores it.
+              </>,
+            ],
+            [c('iconColor'), c('ColorToken'), '–', 'Any Breu color, for the icon only. It wins over the color the variant gives.'],
             [c('size'), c("'sm' | 'md' | 'lg' | 'xl'"), c("'md'"), 'Height and text, from the control scale.'],
             [c('leadingVisual'), c('LucideIcon'), '–', 'An icon before the label. It is hidden from screen readers.'],
             [c('trailingVisual'), c('LucideIcon'), '–', 'An icon after the label. It is hidden from screen readers.'],
@@ -189,7 +235,7 @@ export function ButtonOverviewPage() {
             [c('disabled'), c('boolean'), c('false'), 'Turns the button off. Avoid it.'],
           ]}
         />
-        <p>IconButton takes the same {c('variant')}, {c('size')}, {c('inactive')} and {c('loading')}, plus:</p>
+        <p>IconButton takes the same {c('variant')}, {c('color')}, {c('iconColor')}, {c('size')}, {c('inactive')} and {c('loading')}, plus:</p>
         <DocsTable
           columns={['Name', 'Type', 'Default', 'Description']}
           rows={[

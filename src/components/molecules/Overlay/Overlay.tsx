@@ -64,7 +64,7 @@ export function Overlay({
   ...behavior
 }: OverlayProps) {
   const own = useRef<HTMLDivElement | null>(null)
-  useOverlayBehavior(own, behavior)
+  const { onPointerDownCapture } = useOverlayBehavior(own, behavior)
 
   const classes = ['overlay', visibility === 'hidden' && 'overlay--hidden', inPage && 'overlay--in-page', `overlay--width-${width}`, `overlay--height-${height}`, maxHeight && `overlay--max-${maxHeight}`, className]
     .filter(Boolean)
@@ -85,6 +85,7 @@ export function Overlay({
       aria-modal={behavior.modal ? true : undefined}
       tabIndex={-1}
       data-overlay-layer=""
+      onPointerDownCapture={onPointerDownCapture}
       style={{ '--overlay-top': `${top}px`, '--overlay-left': `${left}px` } as CSSProperties}
     >
       {children}

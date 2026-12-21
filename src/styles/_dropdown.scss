@@ -2,15 +2,22 @@
 // Cada componente a usa com @include, para as três serem idênticas.
 @use 'breu';
 
+// A lista é desenhada no fim da página pelo `DropdownSurface`, para nenhum contêiner que rola a cortar. Ele mede o
+// controle e entrega a posição em `--dropdown-top`/`--dropdown-left` (pixels medidos) e a largura dele em
+// `--dropdown-anchor-width`. `data-placement`: `page` rola com a página, sob o cabeçalho preso, como o conteúdo;
+// `window` acompanha uma camada presa (diálogo, cabeçalho) e fica acima dela. `data-side`: abriu acima do controle.
+//
 // No celular, o DS faz a lista subir de baixo, como um painel (`$sheet`). O autocomplete fica sob o campo: o teclado
 // ocupa a parte de baixo, e a lista precisa ficar perto do que se digita.
 @mixin list($sheet: true) {
-  position: absolute;
-  inset-inline: 0;
-  z-index: 30;
-  inset-block-start: calc(100% + breu.space(2xs));
+  position: fixed;
+  top: var(--dropdown-top, 0);
+  left: var(--dropdown-left, 0);
+  z-index: 60;
+  width: max-content;
+  min-width: var(--dropdown-anchor-width, 0);
+  max-width: calc(100vw - 2 * #{breu.space(xs)});
   max-height: 18rem;
-  min-width: max-content;
   padding: breu.space(2xs);
   border: var(--line-width) solid breu.color(border-control);
   border-radius: breu.radius(md);
@@ -18,20 +25,40 @@
   overflow-y: auto;
   animation: dropdown-in var(--duration-base) var(--ease-enter);
 
+  &[data-placement='page'] {
+    position: absolute;
+    z-index: 35;
+  }
+
+  &[data-side='top'] {
+    transform-origin: bottom center;
+    animation-name: dropdown-in-above;
+  }
+
+  // Os seletores com atributo repetem os de cima, para vencê-los: no celular, o painel ignora a posição medida.
   @if $sheet {
     @media (width < 48rem) {
-      position: fixed;
-      z-index: 60;
-      inset: auto breu.space(xs) calc(#{breu.space(xs)} + env(safe-area-inset-bottom));
-      max-height: 70vh;
-      min-width: 0;
-      transform-origin: bottom center;
-      animation-name: sheet-in;
+      &,
+      &[data-placement],
+      &[data-side] {
+        position: fixed;
+        z-index: 60;
+        inset: auto breu.space(xs) calc(#{breu.space(xs)} + env(safe-area-inset-bottom));
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        max-height: 70vh;
+        transform-origin: bottom center;
+        animation-name: sheet-in;
+      }
     }
   }
 
   @include breu.reduced-motion {
-    animation: none;
+    &,
+    &[data-side] {
+      animation: none;
+    }
   }
 }
 

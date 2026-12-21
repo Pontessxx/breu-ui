@@ -19,6 +19,12 @@ type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   ref?: Ref<HTMLTextAreaElement>
 }
 
+// A altura que cabe o texto todo. O scrollHeight não conta a borda, então ela entra na conta.
+function fitHeight(node: HTMLTextAreaElement) {
+  node.style.height = 'auto'
+  node.style.height = `${node.scrollHeight + (node.offsetHeight - node.clientHeight)}px`
+}
+
 /**
  * Multi-line text. Only the box: the label, the caption and the message come from `FormControl`.
  * To mark an error, use `aria-invalid="true"` (or `validationStatus`), as in TextInput.
@@ -55,10 +61,30 @@ export function Textarea({
   useLayoutEffect(() => {
     const node = own.current
     if (!autoSize || !node) return
-    node.style.height = 'auto'
-    // O scrollHeight não conta a borda, então ela entra na conta.
-    node.style.height = `${node.scrollHeight + (node.offsetHeight - node.clientHeight)}px`
+    fitHeight(node)
   }, [autoSize, count, props.value])
+
+  // A largura também muda a altura: mais estreita, o texto quebra em mais linhas. A fonte que termina de carregar, idem.
+  // Só a largura conta: a altura é a própria medida, e reagir a ela mediria sem fim.
+  useEffect(() => {
+    const node = own.current
+    if (!autoSize || !node) return
+    let width = node.offsetWidth
+    const observer = new ResizeObserver(() => {
+      if (node.offsetWidth === width) return
+      width = node.offsetWidth
+      fitHeight(node)
+    })
+    observer.observe(node)
+    let active = true
+    void document.fonts?.ready.then(() => {
+      if (active) fitHeight(node)
+    })
+    return () => {
+      active = false
+      observer.disconnect()
+    }
+  }, [autoSize])
 
   // Quem usa leitor de tela ouve o restante só depois de uma pausa, não a cada tecla.
   useEffect(() => {

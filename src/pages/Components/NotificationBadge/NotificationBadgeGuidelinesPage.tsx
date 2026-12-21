@@ -50,6 +50,15 @@ export function NotificationBadgeGuidelinesPage() {
           </p>
         </DocsSubsection>
 
+        <DocsSubsection id="colors" title="Colors">
+          <p>
+            Keep {c('primary')} for news. Use {c('color')} when the color helps to read the notice, like red for something
+            that failed, and use the same color for the same kind of notice everywhere. The color only adds to the{' '}
+            {c('label')}, which must still say what is counted. The number is small text, so it needs 4.5:1 against the
+            badge color, in both themes; the dot needs 3:1 against the page.
+          </p>
+        </DocsSubsection>
+
         <DocsSubsection id="placement" title="Placement">
           <p>
             {c('top-end')} is for a count of news. {c('bottom-end')} is for the state of a person, like online. Do not put

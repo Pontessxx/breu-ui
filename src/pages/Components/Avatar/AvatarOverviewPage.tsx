@@ -64,6 +64,27 @@ export function AvatarOverviewPage() {
             </div>
           </CodeExample>
         </DocsSubsection>
+        <DocsSubsection id="colors" title="Colors">
+          <p>
+            {c('color')} takes any Breu color, by its name without {c('--color-')}, for the background of the initials.{' '}
+            {c('textColor')} picks the color of the initials. With {c('color')} alone, the initials use the base color on a{' '}
+            {c('-subtle')} background, like {c('info')} on {c('info-subtle')}, then the matching {c('on-')} color when there is one, like {c('on-accent')}, and the page background otherwise. When the picture
+            shows, neither is used. The initials are text, so check the contrast: 4.5:1 in both themes.
+          </p>
+          <CodeExample
+            imports={["import { Avatar } from './components/atoms/Avatar/Avatar.tsx'"]}
+            name="AvatarColors"
+            code={`<Avatar alt="Ana Souza" color="violet-subtle" textColor="violet" />
+<Avatar alt="Bruno Lima" color="success-subtle" textColor="success" />
+<Avatar alt="Daniel Reis" color="accent" />`}
+          >
+            <div style={row}>
+              <Avatar alt="Ana Souza" color="violet-subtle" textColor="violet" />
+              <Avatar alt="Bruno Lima" color="success-subtle" textColor="success" />
+              <Avatar alt="Daniel Reis" color="accent" />
+            </div>
+          </CodeExample>
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="props" title="Props">
@@ -76,6 +97,8 @@ export function AvatarOverviewPage() {
             [c("size"), c("'xs' | 'sm' | 'md' | 'lg' | 'xl'"), c("md"), "The width and the height."],
             [c("border"), c("boolean"), c("false"), "A ring in the color of the page. In an AvatarStack, true unless you say otherwise."],
             [c("square"), c("boolean"), c("false"), "Square shape."],
+            [c('color'), c('ColorToken'), '\u2013', 'Any Breu color, for the background of the initials.'],
+            [c('textColor'), c('ColorToken'), '\u2013', 'Any Breu color, for the initials. By default, the base color of a -subtle background, the matching on- color, or the page background.'],
           ]}
         />
       </DocsSection>

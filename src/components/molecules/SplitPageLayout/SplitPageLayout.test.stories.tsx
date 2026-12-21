@@ -107,11 +107,11 @@ export const DraggingResizesAndReportsOnce: Story = {
   play: async ({ args, canvas }) => {
     const handle = canvas.getByRole('separator')
     const left = canvas.getByRole('complementary').getBoundingClientRect().left
-    await fireEvent.pointerDown(handle, { button: 0 })
+    await fireEvent.pointerDown(handle, { button: 0, buttons: 1 })
     await waitFor(() => expect(document.body.style.userSelect).toBe('none'))
-    await fireEvent.pointerMove(document, { clientX: left + 26 * REM })
+    await fireEvent.pointerMove(document, { clientX: left + 26 * REM, buttons: 1 })
     await expect(handle).toHaveAttribute('aria-valuenow', '26')
-    await fireEvent.pointerMove(document, { clientX: left + 30 * REM })
+    await fireEvent.pointerMove(document, { clientX: left + 30 * REM, buttons: 1 })
     await expect(args.onResizeEnd).not.toHaveBeenCalled()
     await fireEvent.pointerUp(document)
     await expect(args.onResizeEnd).toHaveBeenCalledTimes(1)
@@ -142,5 +142,36 @@ export const DoubleClickRestoresEvenWhenYouStoreTheWidth: Story = {
     await userEvent.dblClick(handle)
     await expect(args.onResizeEnd).toHaveBeenLastCalledWith(20)
     await expect(handle).toHaveAttribute('aria-valuenow', '20')
+  },
+}
+
+/** Released outside the window, or the window lost focus mid-drag: the next move with no button down ends the drag. */
+export const ADragEndsWhenTheButtonIsNoLongerDown: Story = {
+  play: async ({ args, canvas }) => {
+    const handle = canvas.getByRole('separator')
+    const left = canvas.getByRole('complementary').getBoundingClientRect().left
+    await fireEvent.pointerDown(handle, { button: 0, buttons: 1 })
+    await waitFor(() => expect(document.body.style.userSelect).toBe('none'))
+    await fireEvent.pointerMove(document, { clientX: left + 26 * REM, buttons: 1 })
+    await expect(handle).toHaveAttribute('aria-valuenow', '26')
+    // O botão foi solto fora da janela: o pointerup nunca chegou.
+    await fireEvent.pointerMove(document, { clientX: left + 14 * REM, buttons: 0 })
+    await expect(handle).toHaveAttribute('aria-valuenow', '26')
+    await expect(args.onResizeEnd).toHaveBeenCalledTimes(1)
+    await expect(args.onResizeEnd).toHaveBeenCalledWith(26)
+    await waitFor(() => expect(document.body.style.userSelect).not.toBe('none'))
+  },
+}
+
+export const ADragEndsWhenTheWindowLosesFocus: Story = {
+  play: async ({ args, canvas }) => {
+    const handle = canvas.getByRole('separator')
+    const left = canvas.getByRole('complementary').getBoundingClientRect().left
+    await fireEvent.pointerDown(handle, { button: 0, buttons: 1 })
+    await waitFor(() => expect(document.body.style.userSelect).toBe('none'))
+    await fireEvent.pointerMove(document, { clientX: left + 26 * REM, buttons: 1 })
+    window.dispatchEvent(new Event('blur'))
+    await expect(args.onResizeEnd).toHaveBeenCalledWith(26)
+    await waitFor(() => expect(document.body.style.userSelect).not.toBe('none'))
   },
 }

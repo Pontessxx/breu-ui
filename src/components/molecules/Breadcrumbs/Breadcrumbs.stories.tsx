@@ -49,7 +49,7 @@ export const WithSection: Story = {
 
 const DEEP = ['Home', 'Products', 'Hardware', 'Keyboards', 'Mechanical', 'Switches', 'Linear switches']
 const deep = (overflow: 'wrap' | 'menu' | 'menu-with-root') => (
-  <div style={{ width: '22rem', border: 'var(--line-width) dashed var(--color-border)', padding: '0.5rem' }}>
+  <div style={{ width: '22rem', maxWidth: '100%', boxSizing: 'border-box', border: 'var(--line-width) dashed var(--color-border)', padding: '0.5rem' }}>
     <Breadcrumbs overflow={overflow}>
       {DEEP.map((label, index) => (
         <Breadcrumbs.Item key={label} to={`/${index}`} selected={index === DEEP.length - 1}>

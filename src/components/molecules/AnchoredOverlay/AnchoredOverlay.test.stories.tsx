@@ -1,13 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { expect, fn, screen, waitFor } from 'storybook/test'
 import { Button } from '../../atoms/Button/Button.tsx'
+import { Select } from '../../atoms/Select/Select.tsx'
+import { ActionList } from '../ActionList/ActionList.tsx'
+import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+import { Autocomplete } from '../Autocomplete/Autocomplete.tsx'
 import { AnchoredOverlay } from './AnchoredOverlay.tsx'
 
 const onOpen = fn()
 const onClose = fn()
 
-function Example() {
+function Example({ children = <Button>Apply</Button> }: { children?: ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
     <div style={{ display: 'flex', gap: '20rem' }}>
@@ -24,7 +28,7 @@ function Example() {
         aria-label="Filters"
         renderAnchor={(anchor) => <Button {...anchor}>Filter</Button>}
       >
-        <Button>Apply</Button>
+        {children}
       </AnchoredOverlay>
       <Button>Elsewhere</Button>
     </div>
@@ -84,5 +88,55 @@ export const AClickOutsideCloses: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Elsewhere' }))
     await closed()
     await expect(onClose).toHaveBeenCalledWith('click-outside')
+  },
+}
+
+/** Lists opened from inside the surface belong to it: choosing in them is not a click outside. */
+export const ListsInsideBelongToTheSurface: Story = {
+  render: () => (
+    <Example>
+      <Select aria-label="Category" defaultValue="food">
+        <Select.Option value="food">Food</Select.Option>
+        <Select.Option value="health">Health</Select.Option>
+      </Select>
+      <ActionMenu>
+        <ActionMenu.Button>More</ActionMenu.Button>
+        <ActionMenu.Overlay>
+          <ActionList.Item>Duplicate</ActionList.Item>
+        </ActionMenu.Overlay>
+      </ActionMenu>
+      <Autocomplete>
+        <Autocomplete.Input aria-label="Payee" />
+        <Autocomplete.Overlay>
+          <Autocomplete.Menu aria-label="Payees" items={[{ id: 'market', text: 'Market' }]} selectedItemIds={[]} />
+        </Autocomplete.Overlay>
+      </Autocomplete>
+    </Example>
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Filter' }))
+    await opened()
+    await step('Select', async () => {
+      const select = screen.getByRole('combobox', { name: 'Category' })
+      await userEvent.click(select)
+      await userEvent.click(await screen.findByRole('option', { name: 'Health' }))
+      await expect(select).toHaveTextContent('Health')
+      await opened()
+    })
+    await step('ActionMenu', async () => {
+      const more = screen.getByRole('button', { name: 'More' })
+      await userEvent.click(more)
+      await userEvent.click(await screen.findByRole('menuitem', { name: 'Duplicate' }))
+      await expect(more).toHaveFocus()
+      await opened()
+    })
+    await step('Autocomplete', async () => {
+      const payee = screen.getByRole('combobox', { name: 'Payee' })
+      await userEvent.type(payee, 'ma')
+      await userEvent.click(await screen.findByRole('option', { name: 'Market' }))
+      await expect(payee).toHaveValue('Market')
+      await opened()
+    })
+    await expect(onClose).not.toHaveBeenCalled()
   },
 }

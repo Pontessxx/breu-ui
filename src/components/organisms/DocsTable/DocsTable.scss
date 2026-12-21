@@ -26,7 +26,7 @@
 
   // O código de uma célula fica inteiro numa linha: `RefObject<HTMLElement | null>` não quebra nos espaços. Quem cede é a
   // coluna da descrição. Se mesmo assim a tabela não cabe, o `DocsTable` marca com `data-wrap` os trechos que podem
-  // quebrar, do mais comprido para o menor, só até caber. No card, em pouco espaço, todo código pode quebrar.
+  // quebrar, do mais comprido para o menor, só até caber. O mesmo vale no card (veja abaixo).
   td code {
     white-space: nowrap;
   }
@@ -41,9 +41,11 @@
     overflow-wrap: anywhere;
   }
 
+  // No card, a célula com código ocupa a linha toda: em meia coluna, `--color-bg-hover` não cabe e seria partido nos
+  // hifens. Com a linha inteira ele cabe numa linha só, e só o que ainda assim não cabe recebe `data-wrap`.
   @container (max-width: 40rem) {
-    td code {
-      white-space: normal;
+    td:has(code) {
+      grid-column: 1 / -1;
     }
   }
 }

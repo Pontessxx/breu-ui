@@ -283,6 +283,16 @@
   --control-lg: 2.5rem;
   --control-xl: 3rem;
 
+  /* Altura desenhada de um controle que pode ser menor que o alvo de toque (os botões). É a de --control-*, mas não
+     sobe no celular: o botão mantém o desenho e ganha o alvo de toque com uma área invisível. */
+  --control-sm-visual: 1.5rem;
+  --control-md-visual: 2rem;
+  --control-lg-visual: 2.5rem;
+  --control-xl-visual: 3rem;
+
+  /* O menor alvo de toque: a área que responde ao dedo no celular. */
+  --touch-target: 2.75rem;
+
   --icon-sm: 1rem;
   --icon-md: 1.25rem;
   --icon-lg: 1.5rem;
@@ -361,11 +371,12 @@
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* No celular, sm, md e lg sobem para 2.75rem: o dedo precisa de alvo maior. */
+/* No celular, sm, md e lg sobem para o alvo de toque: o dedo precisa de alvo maior. Os botões não sobem: usam
+   --control-*-visual e esticam só a área de toque. */
 @media (width < 48rem) {
   :root {
-    --control-sm: 2.75rem;
-    --control-md: 2.75rem;
-    --control-lg: 2.75rem;
+    --control-sm: var(--touch-target);
+    --control-md: var(--touch-target);
+    --control-lg: var(--touch-target);
   }
 }

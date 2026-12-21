@@ -94,6 +94,15 @@ export function ButtonGuidelinesPage() {
           </p>
         </DocsSubsection>
 
+        <DocsSubsection id="colors" title="Colors">
+          <p>
+            Use {c('color')} when the color helps to read the action, like green to approve, and keep the same color for the same
+            kind of action everywhere. The color only adds to the label: the text or the {c('aria-label')} must still say what
+            happens. Any color is allowed, so check the contrast: text needs 4.5:1 and an icon 3:1 against its background, in
+            both themes. See the <Link inline to="/foundations/colors">Colors</Link> page for what each color is for.
+          </p>
+        </DocsSubsection>
+
         <DocsSubsection id="danger" title="Danger variant">
           <p>
             Use danger for an action that destroys data. Ask for confirmation before it runs, unless it can be undone. The

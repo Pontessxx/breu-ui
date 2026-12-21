@@ -11,8 +11,9 @@
   height: var(--avatar-size);
   overflow: hidden;
   border-radius: breu.radius(full);
-  background: breu.color(accent-subtle);
-  color: breu.color(accent);
+  // `color` e `textColor` chegam em variáveis e vencem as cores de sempre.
+  background: var(--avatar-color, #{breu.color(accent-subtle)});
+  color: var(--avatar-text, #{breu.color(accent)});
   font-size: max(0.625rem, calc(var(--avatar-size) * 0.4));
   font-weight: var(--font-weight-strong);
   line-height: 1;
@@ -26,8 +27,8 @@
 
   &--square {
     // Empresas e times são neutros, como o quadrado de logo do DS; o teal fica para pessoas.
-    background: var(--color-bg-hover);
-    color: var(--color-text-secondary);
+    background: var(--avatar-color, #{breu.color(bg-hover)});
+    color: var(--avatar-text, #{breu.color(text-secondary)});
     border-radius: breu.radius(md);
   }
 

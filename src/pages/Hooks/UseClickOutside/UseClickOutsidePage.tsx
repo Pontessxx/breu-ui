@@ -64,7 +64,13 @@ useClickOutside(ref, open, () => setOpen(false))`}
         <DocsTable
           columns={['Argument', 'Type', 'Description']}
           rows={[
-            [c('ref'), c('RefObject<HTMLElement | null>'), 'The element that counts as inside.'],
+            [
+              c('refs'),
+              <>
+                {c('RefObject<HTMLElement | null>')}, or an array of them
+              </>,
+              'The element that counts as inside. With an array, a press inside any of them is inside: use it for a trigger whose surface is drawn elsewhere on the page, such as at the end of the body.',
+            ],
             [c('active'), c('boolean'), 'Listens only while it is true. Pass the open state, so a closed surface costs nothing.'],
             [c('onOutside'), c('() => void'), 'Called on a pointer press outside the element. It can be written inline: a new function does not restart the listener.'],
           ]}

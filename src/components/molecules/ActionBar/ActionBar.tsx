@@ -17,6 +17,7 @@ import { IconButton, type IconButtonProps } from '../../atoms/IconButton/IconBut
 import { ActionList } from '../ActionList/ActionList.tsx'
 import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
 import { flattenChildren } from '../../../utils/children.ts'
+import { watchItemWidths } from '../../../utils/watchItemWidths.ts'
 import './ActionBar.scss'
 
 type Size = 'sm' | 'md' | 'lg'
@@ -144,13 +145,30 @@ export function ActionBar({ 'aria-label': ariaLabel, children, size = 'md' }: Ac
     const element = root.current
     if (!element) return
     // Um item escondido mede 0: guarda a última largura conhecida.
-    widths.current = [...element.querySelectorAll<HTMLElement>('[data-action-bar-entry]')].map(
-      (node, index) => node.offsetWidth || widths.current[index] || 0,
-    )
+    const remember = () => {
+      widths.current = [...element.querySelectorAll<HTMLElement>('[data-action-bar-entry]')].map(
+        (node, index) => node.offsetWidth || widths.current[index] || 0,
+      )
+    }
+    remember()
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(element)
-    return () => observer.disconnect()
+    // Um item que cresce sem a barra mudar, como quando a fonte termina de carregar, pede medida nova.
+    const again = () => {
+      remember()
+      measure()
+    }
+    const stopItems = watchItemWidths(element, '[data-action-bar-entry]', again)
+    let active = true
+    void document.fonts?.ready.then(() => {
+      if (active) again()
+    })
+    return () => {
+      active = false
+      observer.disconnect()
+      stopItems()
+    }
   }, [count, size, measure])
 
   const overflowed = entries.slice(visible)

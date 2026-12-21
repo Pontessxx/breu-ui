@@ -2,7 +2,8 @@
 
 // Do `.btn` do HTML do design system: pílula, altura da escala de controles, borda de 1 linha.
 .button {
-  --button-height: #{breu.control(md)};
+  // A altura desenhada não sobe no celular: o alvo de toque vem da área invisível (`::after`, abaixo).
+  --button-height: #{breu.control-visual(md)};
   --button-padding: #{breu.space(md)};
 
   position: relative;
@@ -42,18 +43,18 @@
 
   // ---------- Tamanhos ----------
   &--sm {
-    --button-height: #{breu.control(sm)};
+    --button-height: #{breu.control-visual(sm)};
     --button-padding: #{breu.space(sm)};
     font-size: var(--font-size-sm);
   }
 
   &--lg {
-    --button-height: #{breu.control(lg)};
+    --button-height: #{breu.control-visual(lg)};
     --button-padding: #{breu.space(lg)};
   }
 
   &--xl {
-    --button-height: #{breu.control(xl)};
+    --button-height: #{breu.control-visual(xl)};
     --button-padding: #{breu.space(xl)};
     font-size: var(--font-size-lg);
   }
@@ -67,6 +68,27 @@
   &--icon-only {
     width: var(--button-height);
     padding: 0;
+  }
+
+  // ---------- Alvo de toque ----------
+  // No celular o alvo de toque tem no mínimo `--touch-target`. O botão mantém o tamanho desenhado, e esta área, que
+  // não se vê, estica o que responde ao dedo até lá. Num botão que já tem esse tamanho, `min()` a deixa em zero.
+  // Só cresce para os lados no botão de ícone: um botão com texto já é largo. Perto de outro botão, a área estendida
+  // pode cobrir a beira dele: o toque no meio de cada botão é sempre dele.
+  // `inset` conta a partir da borda de dentro: a linha da borda sai da conta, para o alvo fechar em `--touch-target`.
+  @media (width < 48rem) {
+    --button-reach: min(0px, calc((var(--button-height) - #{breu.touch-target()}) / 2 - var(--line-width)));
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: var(--button-reach);
+      inset-inline: 0;
+    }
+
+    &--icon-only::after {
+      inset-inline: var(--button-reach);
+    }
   }
 
   // ---------- Variantes ----------
@@ -123,6 +145,56 @@
     &:active:not(:disabled):not(.button--inactive) {
       background: breu.color(danger-press);
     }
+  }
+
+  // ---------- Cor livre (`color` e `iconColor`) ----------
+  // A cor vem nas variáveis que o componente põe no `style`. O desligado e o inativo ficam de fora: mantêm as cores deles.
+  &--colored:not(:disabled):not(.button--inactive) {
+    // Cheio: o fundo na cor. Quase nenhuma cor tem token de hover, então o hover mistura a cor com o texto, como o
+    // `success-hover` dos tokens. O press repete o hover e o botão encolhe.
+    &.button--primary {
+      background: var(--button-color);
+      color: var(--button-on-color);
+
+      &:hover,
+      &:active {
+        background: color-mix(in srgb, var(--button-color) 82%, var(--color-text));
+      }
+    }
+
+    // Borda: a borda e o conteúdo na cor; o hover e o press usam os fundos neutros.
+    &.button--secondary {
+      border-color: var(--button-color);
+      color: var(--button-color);
+
+      &:hover,
+      &:active {
+        border-color: var(--button-color);
+        color: var(--button-color);
+      }
+
+      &:hover {
+        background: breu.color(bg-hover);
+      }
+
+      &:active {
+        background: breu.color(bg-press);
+      }
+    }
+
+    // Sem fundo: o conteúdo na cor; o fundo do hover continua o do ghost.
+    &.button--ghost {
+      &,
+      &:hover,
+      &:active {
+        color: var(--button-color);
+      }
+    }
+  }
+
+  // Só o ícone muda de cor, em qualquer variante. No Button, o texto fica como está.
+  &--icon-colored:not(:disabled):not(.button--inactive) .button__icon {
+    color: var(--button-icon-color);
   }
 
   // ---------- Estados ----------

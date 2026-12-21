@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, screen, waitFor } from 'storybook/test'
+import { expect, screen, waitFor, within } from 'storybook/test'
 import { Label } from '../../atoms/Label/Label.tsx'
 import { LabelGroup } from './LabelGroup.tsx'
+import { fitContentBox, flexRowBox, overflowOf, wait } from '../../../stories/overflow.ts'
 
 const meta = {
   title: 'Tests/LabelGroup',
@@ -37,5 +38,75 @@ export const OverlayShowsAllOfThem: Story = {
     await opened()
     await userEvent.keyboard('{Escape}')
     await closed()
+  },
+}
+
+const many = ['Food', 'Transport', 'Housing', 'Health', 'Leisure', 'Education', 'Travel', 'Savings'].map((name) => (
+  <Label key={name}>{name}</Label>
+))
+
+// Em `auto`, cabe o que cabe, nada passa da borda e a conta não muda sozinha depois.
+const fitsIn = (style: object, change?: (box: HTMLElement) => void): Story => ({
+  render: () => (
+    <div data-box style={style}>
+      <LabelGroup visibleChildCount="auto">{many}</LabelGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
+    await wait(200)
+    change?.(box)
+    await wait(400)
+    const first = overflowOf(box, '.label-group__item')
+    await wait(400)
+    const second = overflowOf(box, '.label-group__item')
+    await expect(first.past).toEqual([])
+    await expect(second.shown).toBe(first.shown)
+    // Em 16rem cabem vários rótulos, além do botão.
+    await expect(first.shown).toBeGreaterThan(2)
+  },
+})
+
+/** Inside something that sizes to its content, like a table cell: hiding labels must not shrink the room and hide more. */
+export const AutoInFitContentKeepsWhatFits = fitsIn(fitContentBox)
+export const AutoInFlexRowKeepsWhatFits = fitsIn(flexRowBox)
+/** Labels that get wider without the box changing, as when the font loads, are measured again. */
+export const AutoMeasuresAgainWhenLabelsWiden: Story = {
+  render: () => (
+    <div data-box style={{ width: '40rem' }}>
+      <LabelGroup visibleChildCount="auto">{many}</LabelGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
+    await wait(200)
+    // Em 40rem, todos cabem.
+    await expect(within(box).queryByRole('button', { name: /^Show \+\d+ more$/ })).toBeNull()
+    box.querySelectorAll<HTMLElement>('[data-label]').forEach((item) => (item.style.paddingInline = '2rem'))
+    await wait(400)
+    await expect(overflowOf(box, '.label-group__item').past).toEqual([])
+    await expect(within(box).getByRole('button', { name: /^Show \+\d+ more$/ })).toBeVisible()
+  },
+}
+
+export const AutoKeepsTheOverlayOpenWhenTheWidthChanges: Story = {
+  render: () => (
+    <div data-box style={{ width: '20rem' }}>
+      <LabelGroup visibleChildCount="auto">{many}</LabelGroup>
+    </div>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
+    await wait(200)
+    await userEvent.click(within(box).getByRole('button', { name: /^Show \+\d+ more$/ }))
+    await waitFor(() => expect(screen.getByRole('dialog', { name: 'All labels' })).toBeVisible())
+    box.style.width = '18rem'
+    await wait(400)
+    await expect(screen.getByRole('dialog', { name: 'All labels' })).toBeVisible()
+    // Ao fechar, a medida que esperou é feita.
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    await wait(300)
+    await expect(overflowOf(box, '.label-group__item').past).toEqual([])
   },
 }

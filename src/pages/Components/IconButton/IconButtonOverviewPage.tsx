@@ -1,4 +1,4 @@
-import { Bell, EllipsisVertical, Heart, Inbox, Trash2 } from 'lucide-react'
+import { Bell, Check, EllipsisVertical, Flag, Heart, Inbox, Trash2 } from 'lucide-react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { IconButton } from '../../../components/atoms/IconButton/IconButton.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
@@ -58,6 +58,25 @@ export function IconButtonOverviewPage() {
             <ShowcaseItem title="danger" caption="An action that destroys data.">
               <IconButton variant="danger" icon={Trash2} aria-label="Delete job" />
             </ShowcaseItem>
+          </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="colors" title="Colors">
+          <p>
+            {c('color')} takes any Breu color, by its name without {c('--color-')}. The variant keeps the shape: {c('primary')}{' '}
+            fills the background, {c('secondary')} colors the border and the icon, {c('ghost')} colors the icon.{' '}
+            {c('iconColor')} picks the color of the icon, also over a {c('color')} background.
+          </p>
+          <CodeExample
+            imports={["import { Check, Flag, Heart } from 'lucide-react'", ICON_BUTTON]}
+            name="IconButtonColors"
+            code={`<IconButton variant="primary" color="success" icon={Check} aria-label="Approve" />
+<IconButton variant="ghost" color="warning" icon={Flag} aria-label="Flag" />
+<IconButton variant="primary" color="accent-subtle" iconColor="accent" icon={Heart} aria-label="Favorite" />`}
+          >
+            <IconButton variant="primary" color="success" icon={Check} aria-label="Approve" />
+            <IconButton variant="ghost" color="warning" icon={Flag} aria-label="Flag" />
+            <IconButton variant="primary" color="accent-subtle" iconColor="accent" icon={Heart} aria-label="Favorite" />
           </CodeExample>
         </DocsSubsection>
 
@@ -124,7 +143,25 @@ export function IconButtonOverviewPage() {
           rows={[
             [c('icon'), c('LucideIcon'), 'Required', 'The icon, centered in the button. It is hidden from screen readers.'],
             [c('aria-label'), c('string'), 'Required', 'The accessible name and the tooltip: “Delete job”. It says what the button does.'],
-            [c('variant'), c("'primary' | 'secondary' | 'ghost' | 'danger'"), c("'secondary'"), 'How much attention the button asks for.'],
+            [
+              c('variant'),
+              c('ButtonVariant'),
+              c("'secondary'"),
+              <>
+                The shape: {c("'primary'")} (filled), {c("'secondary'")} (with a border), {c("'ghost'")} (no background) or{' '}
+                {c("'danger'")} (filled in red).
+              </>,
+            ],
+            [
+              c('color'),
+              c('ColorToken'),
+              '–',
+              <>
+                Any Breu color, like {c("'success'")} or {c("'chart-1'")}. It fills {c("'primary'")}, colors the border and the
+                icon of {c("'secondary'")} and the icon of {c("'ghost'")}. {c("'danger'")} ignores it.
+              </>,
+            ],
+            [c('iconColor'), c('ColorToken'), '–', 'Any Breu color, for the icon only. It wins over the color the variant gives.'],
             [c('size'), c("'sm' | 'md' | 'lg' | 'xl'"), c("'md'"), 'Width and height, from the control scale.'],
             [c('inactive'), c('boolean'), c('false'), 'Looks disabled but stays focusable and takes clicks.'],
             [c('loading'), c('boolean'), c('false'), 'Shows a spinner and ignores clicks. The button stays focusable.'],

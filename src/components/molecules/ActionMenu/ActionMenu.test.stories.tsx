@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { expect, fn, waitFor } from 'storybook/test'
+import { expect, fn, screen, waitFor } from 'storybook/test'
+import { isReachable, scrollBox } from '../../../stories/layers.ts'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { ActionList } from '../ActionList/ActionList.tsx'
 import { ActionMenu } from './ActionMenu.tsx'
@@ -39,10 +40,10 @@ export const ClickOpensOnTheFirstItem: Story = {
     await expect(button).toHaveAttribute('aria-expanded', 'false')
     await userEvent.click(button)
     await expect(button).toHaveAttribute('aria-expanded', 'true')
-    await waitFor(() => expect(canvas.getByRole('menu', { name: 'Actions' })).toBeVisible())
-    await expect(canvas.getByRole('menuitem', { name: 'Edit' })).toHaveFocus()
+    await waitFor(() => expect(screen.getByRole('menu', { name: 'Actions' })).toBeVisible())
+    await expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus()
     await userEvent.click(button)
-    await expect(canvas.queryByRole('menu')).not.toBeInTheDocument()
+    await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   },
 }
 
@@ -50,15 +51,15 @@ export const ArrowsOpenFromTheButton: Story = {
   play: async ({ canvas, userEvent }) => {
     canvas.getByRole('button', { name: 'Actions' }).focus()
     await userEvent.keyboard('{ArrowDown}')
-    await expect(canvas.getByRole('menuitem', { name: 'Edit' })).toHaveFocus()
+    await expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus()
     await userEvent.keyboard('{Escape}{ArrowUp}')
-    await expect(canvas.getByRole('menuitem', { name: 'Delete' })).toHaveFocus()
+    await expect(screen.getByRole('menuitem', { name: 'Delete' })).toHaveFocus()
   },
 }
 
 export const KeyboardMovesThroughTheItems: Story = {
   play: async ({ canvas, userEvent, step }) => {
-    const item = (name: string) => canvas.getByRole('menuitem', { name })
+    const item = (name: string) => screen.getByRole('menuitem', { name })
     await userEvent.click(canvas.getByRole('button', { name: 'Actions' }))
     await step('Arrows go around', async () => {
       await userEvent.keyboard('{ArrowDown}')
@@ -88,7 +89,7 @@ export const EscapeClosesAndReturnsFocus: Story = {
     const button = canvas.getByRole('button', { name: 'Actions' })
     await userEvent.click(button)
     await userEvent.keyboard('{Escape}')
-    await expect(canvas.queryByRole('menu')).not.toBeInTheDocument()
+    await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
     await expect(button).toHaveFocus()
     await expect(args.onSelect).not.toHaveBeenCalled()
   },
@@ -102,15 +103,15 @@ export const ChoosingRunsTheActionOnce: Story = {
       await userEvent.keyboard('{ArrowDown}{Enter}')
       await expect(args.onSelect).toHaveBeenCalledTimes(1)
       await expect(args.onSelect).toHaveBeenCalledWith('duplicate')
-      await expect(canvas.queryByRole('menu')).not.toBeInTheDocument()
+      await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
       await expect(button).toHaveFocus()
     })
     await step('With the mouse', async () => {
       await userEvent.click(button)
-      await userEvent.click(canvas.getByRole('menuitem', { name: 'Delete' }))
+      await userEvent.click(screen.getByRole('menuitem', { name: 'Delete' }))
       await expect(args.onSelect).toHaveBeenCalledTimes(2)
       await expect(args.onSelect).toHaveBeenLastCalledWith('delete')
-      await expect(canvas.queryByRole('menu')).not.toBeInTheDocument()
+      await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
     })
   },
 }
@@ -119,7 +120,7 @@ export const ClickOutsideCloses: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Actions' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Outside' }))
-    await expect(canvas.queryByRole('menu')).not.toBeInTheDocument()
+    await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
     await expect(canvas.getByRole('button', { name: 'Outside' })).toHaveFocus()
   },
 }
@@ -128,7 +129,7 @@ export const TabCloses: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Actions' }))
     await userEvent.tab()
-    await expect(canvas.queryByRole('menu')).not.toBeInTheDocument()
+    await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   },
 }
 
@@ -145,7 +146,7 @@ export const BlockedItemsDoNothing: Story = {
   ),
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Actions' }))
-    const [disabled, inactive] = canvas.getAllByRole('menuitem')
+    const [disabled, inactive] = screen.getAllByRole('menuitem')
     await expect(disabled).toHaveFocus()
     await expect(disabled).toHaveAttribute('aria-disabled', 'true')
     await userEvent.keyboard('{Enter}{ArrowDown}')
@@ -153,7 +154,7 @@ export const BlockedItemsDoNothing: Story = {
     await expect(inactive).toHaveAccessibleDescription('Unavailable due to an outage')
     await userEvent.keyboard('{Enter}')
     await expect(args.onSelect).not.toHaveBeenCalled()
-    await waitFor(() => expect(canvas.getByRole('menu')).toBeVisible())
+    await waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
   },
 }
 
@@ -182,12 +183,12 @@ export const SingleSelectionClosesTheMenu: Story = {
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Categories' })
     await userEvent.click(button)
-    await expect(canvas.getByRole('menuitemradio', { name: 'Food' })).toBeChecked()
-    await userEvent.click(canvas.getByRole('menuitemradio', { name: 'Housing' }))
-    await expect(canvas.queryByRole('menu')).not.toBeInTheDocument()
+    await expect(screen.getByRole('menuitemradio', { name: 'Food' })).toBeChecked()
+    await userEvent.click(screen.getByRole('menuitemradio', { name: 'Housing' }))
+    await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
     await userEvent.click(button)
-    await expect(canvas.getByRole('menuitemradio', { name: 'Housing' })).toBeChecked()
-    await expect(canvas.getByRole('menuitemradio', { name: 'Food' })).not.toBeChecked()
+    await expect(screen.getByRole('menuitemradio', { name: 'Housing' })).toBeChecked()
+    await expect(screen.getByRole('menuitemradio', { name: 'Food' })).not.toBeChecked()
   },
 }
 
@@ -195,11 +196,11 @@ export const MultipleSelectionKeepsTheMenuOpen: Story = {
   render: () => <Selection variant="multiple" />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Categories' }))
-    const health = canvas.getByRole('menuitemcheckbox', { name: 'Health' })
+    const health = screen.getByRole('menuitemcheckbox', { name: 'Health' })
     await userEvent.click(health)
     await expect(health).toBeChecked()
-    await expect(canvas.getByRole('menuitemcheckbox', { name: 'Food' })).toBeChecked()
-    await waitFor(() => expect(canvas.getByRole('menu')).toBeVisible())
+    await expect(screen.getByRole('menuitemcheckbox', { name: 'Food' })).toBeChecked()
+    await waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
   },
 }
 
@@ -223,7 +224,7 @@ export const Submenu: Story = {
   ),
   play: async ({ args, canvas, userEvent, step }) => {
     const button = canvas.getByRole('button', { name: 'Actions' })
-    const item = (name: string) => canvas.getByRole('menuitem', { name })
+    const item = (name: string) => screen.getByRole('menuitem', { name })
     await userEvent.click(button)
     await userEvent.keyboard('{ArrowDown}')
     await step('Right opens it and left closes only it', async () => {
@@ -238,8 +239,47 @@ export const Submenu: Story = {
       await userEvent.keyboard('{ArrowRight}{ArrowDown}{Enter}')
       await expect(args.onSelect).toHaveBeenCalledTimes(1)
       await expect(args.onSelect).toHaveBeenCalledWith('trash')
-      await expect(canvas.queryByRole('menu')).not.toBeInTheDocument()
+      await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
       await expect(button).toHaveFocus()
     })
+  },
+}
+
+/** Tab leaves the menu as it would leave the button: focus goes on to what comes after the button. */
+export const TabMovesOnFromTheButton: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Actions' }))
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus())
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Outside' })).toHaveFocus()
+    await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  },
+}
+
+/** Inside a container that scrolls, like a table, the menu is not cut by its edge: every item can be clicked. */
+export const MenuIsNotCutByAScrollingContainer: Story = {
+  decorators: [(Story) => <div style={scrollBox}><Story /></div>],
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Actions' }))
+    const last = await screen.findByRole('menuitem', { name: 'Delete' })
+    await waitFor(() => expect(isReachable(last)).toBe(true))
+    await userEvent.click(last)
+    await expect(args.onSelect).toHaveBeenCalledWith('delete')
+    await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+  },
+}
+
+/** A submenu opened from a menu inside a scrolling container can also be reached and used with the mouse. */
+export const SubmenuIsNotCutByAScrollingContainer: Story = {
+  ...Submenu,
+  decorators: [(Story) => <div style={scrollBox}><Story /></div>],
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Actions' }))
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Move to' }))
+    const trash = await screen.findByRole('menuitem', { name: 'Trash' })
+    await waitFor(() => expect(isReachable(trash)).toBe(true))
+    await userEvent.click(trash)
+    await expect(args.onSelect).toHaveBeenCalledWith('trash')
+    await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   },
 }

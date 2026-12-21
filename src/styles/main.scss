@@ -41,3 +41,11 @@ body {
     transform: translateY(-0.25rem) scale(0.98);
   }
 }
+
+// A mesma entrada, para a lista que abriu acima do controle: ela vem de baixo.
+@keyframes dropdown-in-above {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+  }
+}

@@ -15,7 +15,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: argTypes(
     inCategory('Content', 'children', 'count'),
-    inCategory('Appearance', 'dot', 'max', 'size', 'placement', 'animate'),
+    inCategory('Appearance', 'color', 'textColor', 'dot', 'max', 'size', 'placement', 'animate'),
     inCategory('Accessibility', 'label'),
     noControl('children'),
   ),
@@ -28,6 +28,23 @@ type Story = StoryObj<typeof meta>
 export const Count: Story = {}
 export const Dot: Story = { args: { count: undefined, dot: true, label: 'New activity' } }
 export const Max: Story = { args: { count: 120 } }
+
+/** `color` takes any Breu color, for the number and the dot. `textColor` picks the color of the number. */
+export const Colors: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+      <NotificationBadge count={3} color="danger" label="unread messages">
+        <IconButton icon={Bell} aria-label="Messages" />
+      </NotificationBadge>
+      <NotificationBadge count={12} color="accent-subtle" textColor="accent" label="new transactions">
+        <IconButton icon={Bell} aria-label="Transactions" />
+      </NotificationBadge>
+      <NotificationBadge dot color="success" label="Online">
+        <IconButton icon={Bell} aria-label="Status" />
+      </NotificationBadge>
+    </div>
+  ),
+}
 export const OnAvatar: Story = {
   args: {
     dot: true,

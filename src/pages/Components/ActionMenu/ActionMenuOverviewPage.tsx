@@ -409,6 +409,11 @@ const toggle = (name: string) =>
           />
         </DocsSubsection>
         <DocsSubsection id="actionmenu-overlay" title="ActionMenu.Overlay">
+          <p>
+            The list is drawn at the end of the page, next to its button, so a container that scrolls, such as a table or a
+            dialog body, does not cut it. It opens above the button when there is no room below. A submenu opens beside its
+            item.
+          </p>
           <DocsTable
             columns={['Name', 'Type', 'Default', 'Description']}
             rows={[

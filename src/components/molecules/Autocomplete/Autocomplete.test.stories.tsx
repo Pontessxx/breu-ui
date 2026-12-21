@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { expect, fn, waitFor } from 'storybook/test'
+import { expect, fn, screen, waitFor } from 'storybook/test'
+import { isReachable, scrollBox } from '../../../stories/layers.ts'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { Autocomplete, type AutocompleteItem } from './Autocomplete.tsx'
 
@@ -85,10 +86,10 @@ export const TypingFilters: Story = {
     const field = canvas.getByRole('combobox', { name: 'Category' })
     await expect(field).toHaveAttribute('aria-expanded', 'false')
     await userEvent.type(field, 'O')
-    await waitFor(() => expect(canvas.getByRole('listbox', { name: 'Categories' })).toBeVisible())
-    await expect(canvas.getAllByRole('option').map((option) => option.textContent)).toEqual(['Housing', 'Food', 'Transport'])
+    await waitFor(() => expect(screen.getByRole('listbox', { name: 'Categories' })).toBeVisible())
+    await expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Housing', 'Food', 'Transport'])
     await userEvent.type(field, 'o')
-    await expect(canvas.getAllByRole('option').map((option) => option.textContent)).toEqual(['Food'])
+    await expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['Food'])
     await expect(field).toHaveFocus()
   },
 }
@@ -131,7 +132,7 @@ export const ReopensOnAValidSuggestion: Story = {
     await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{Enter}')
     await expect(field).toHaveValue('Transport')
     await userEvent.keyboard('{ArrowDown}')
-    await expect(canvas.getAllByRole('option')).toHaveLength(1)
+    await expect(screen.getAllByRole('option')).toHaveLength(1)
     await expect(active(field)).toHaveTextContent('Transport')
     await userEvent.keyboard('{Enter}')
     await expect(args.onChoose).toHaveBeenCalledTimes(2)
@@ -143,7 +144,7 @@ export const MouseChooses: Story = {
   play: async ({ args, canvas, userEvent }) => {
     const field = canvas.getByRole('combobox', { name: 'Category' })
     await userEvent.type(field, 'tr')
-    await userEvent.click(canvas.getByRole('option', { name: 'Transport' }))
+    await userEvent.click(screen.getByRole('option', { name: 'Transport' }))
     await expect(field).toHaveValue('Transport')
     await expect(field).toHaveFocus()
     await expect(field).toHaveAttribute('aria-expanded', 'false')
@@ -178,8 +179,8 @@ export const SaysWhenNothingMatches: Story = {
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole('combobox', { name: 'Category' })
     await userEvent.type(field, 'xyz')
-    await waitFor(() => expect(canvas.getByText('No results')).toBeVisible())
-    await expect(canvas.queryByRole('option')).not.toBeInTheDocument()
+    await waitFor(() => expect(screen.getByText('No results')).toBeVisible())
+    await expect(screen.queryByRole('option')).not.toBeInTheDocument()
     await expect(field).not.toHaveAttribute('aria-activedescendant')
   },
 }
@@ -190,10 +191,10 @@ export const MultipleKeepsTheListOpen: Story = {
     const field = canvas.getByRole('combobox', { name: 'Category' })
     field.focus()
     await userEvent.keyboard('{ArrowDown}')
-    await expect(canvas.getByRole('option', { name: 'Food' })).toHaveAttribute('aria-selected', 'true')
-    await userEvent.click(canvas.getByRole('option', { name: 'Leisure' }))
+    await expect(screen.getByRole('option', { name: 'Food' })).toHaveAttribute('aria-selected', 'true')
+    await userEvent.click(screen.getByRole('option', { name: 'Leisure' }))
     await expect(args.onChoose).toHaveBeenLastCalledWith(['housing', 'food', 'leisure'])
-    await userEvent.click(canvas.getByRole('option', { name: 'Food' }))
+    await userEvent.click(screen.getByRole('option', { name: 'Food' }))
     await expect(args.onChoose).toHaveBeenLastCalledWith(['housing', 'leisure'])
     await expect(field).toHaveAttribute('aria-expanded', 'true')
     await expect(field).toHaveFocus()
@@ -242,5 +243,19 @@ export const AddsANewItem: Story = {
     await expect(onAdd).toHaveBeenCalledTimes(1)
     await expect(onAdd).toHaveBeenCalledWith({ id: 'pets', text: 'Add “Pets”' })
     await expect(field).toHaveAttribute('aria-expanded', 'false')
+  },
+}
+
+/** Inside a container that scrolls, like a table, the suggestions are not cut by its edge. */
+export const ListIsNotCutByAScrollingContainer: Story = {
+  decorators: [(Story) => <div style={scrollBox}><Story /></div>],
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Category' }))
+    await userEvent.keyboard('{ArrowDown}')
+    const options = await screen.findAllByRole('option')
+    const last = options[options.length - 1]
+    await waitFor(() => expect(isReachable(last)).toBe(true))
+    await userEvent.click(last)
+    await expect(args.onChoose).toHaveBeenCalledTimes(1)
   },
 }

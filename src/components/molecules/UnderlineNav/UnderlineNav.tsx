@@ -4,8 +4,10 @@ import type { ReactElement, ReactNode } from 'react'
 import { matchPath, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { IconButton } from '../../atoms/IconButton/IconButton.tsx'
 import { ActionList } from '../ActionList/ActionList.tsx'
-import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+import { ActionMenu } from '../ActionMenu/ActionMenu.tsx'
+
 import { flattenChildren } from '../../../utils/children.ts'
+import { watchItemWidths } from '../../../utils/watchItemWidths.ts'
 import './UnderlineNav.scss'
 
 type ItemProps = {
@@ -81,6 +83,8 @@ export function UnderlineNav({ 'aria-label': label, children }: UnderlineNavProp
     if (!node) return
     const observer = new ResizeObserver(measure)
     observer.observe(node)
+    // Um item que cresce sem a lista mudar, como um contador, também pede medida. O "…" fica de fora.
+    const stopItems = watchItemWidths(node, ':scope > li:not(:last-child)', measure)
     // Quando a fonte termina de carregar, os itens mudam de largura sem a lista mudar: mede de novo.
     let active = true
     void document.fonts?.ready.then(() => {
@@ -89,6 +93,7 @@ export function UnderlineNav({ 'aria-label': label, children }: UnderlineNavProp
     return () => {
       active = false
       observer.disconnect()
+      stopItems()
     }
   }, [measure])
   const onMenuChange = (open: boolean) => {

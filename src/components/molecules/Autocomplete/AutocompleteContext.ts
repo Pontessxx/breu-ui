@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, type RefObject } from 'react'
 
 export type AutocompleteContextValue = {
   /** O texto do campo. */
@@ -14,6 +14,10 @@ export type AutocompleteContextValue = {
   setPanel: (panel: { count: number; visible: boolean }) => void
   /** O menu entrega a ação de escolher a sugestão ativa; o campo a chama no Enter. */
   chooseRef: { current: ((index: number) => void) | null }
+  /** A caixa do Autocomplete: a lista se alinha a ela e tem, no mínimo, a largura dela. */
+  rootRef: RefObject<HTMLSpanElement | null>
+  /** A lista aberta, desenhada no fim da página. */
+  listRef: RefObject<HTMLDivElement | null>
   listId: string
   optionId: (index: number) => string
 }

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fn, waitFor } from 'storybook/test'
+import { expect, fn, screen, waitFor } from 'storybook/test'
+import { isReachable, scrollBox } from '../../../stories/layers.ts'
 import { Button } from '../Button/Button.tsx'
 import { Select } from './Select.tsx'
 
@@ -40,8 +41,8 @@ export const MouseChooses: Story = {
     const select = canvas.getByRole('combobox', { name: 'Category' })
     await userEvent.click(select)
     await expect(select).toHaveAttribute('aria-expanded', 'true')
-    await expect(canvas.getByRole('option', { name: 'Food' })).toHaveAttribute('aria-selected', 'true')
-    await userEvent.click(canvas.getByRole('option', { name: 'Health' }))
+    await expect(screen.getByRole('option', { name: 'Food' })).toHaveAttribute('aria-selected', 'true')
+    await userEvent.click(screen.getByRole('option', { name: 'Health' }))
     await expect(args.onChange).toHaveBeenCalledTimes(1)
     await expect(args.onChange).toHaveBeenCalledWith('health')
     await expect(select).toHaveAttribute('aria-expanded', 'false')
@@ -56,7 +57,7 @@ export const KeyboardChooses: Story = {
     select.focus()
     await step('The arrow opens it on the current option', async () => {
       await userEvent.keyboard('{ArrowDown}')
-      await waitFor(() => expect(canvas.getByRole('listbox')).toBeVisible())
+      await waitFor(() => expect(screen.getByRole('listbox')).toBeVisible())
       await expect(active(select)).toHaveTextContent('Food')
     })
     await step('Moving skips the disabled option and stops at the ends', async () => {
@@ -72,7 +73,7 @@ export const KeyboardChooses: Story = {
       await userEvent.keyboard('{ArrowDown}{Enter}')
       await expect(args.onChange).toHaveBeenCalledTimes(1)
       await expect(args.onChange).toHaveBeenCalledWith('health')
-      await expect(canvas.queryByRole('listbox')).not.toBeInTheDocument()
+      await expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
       await expect(select).toHaveFocus()
     })
   },
@@ -118,11 +119,11 @@ export const ClickOutsideCloses: Story = {
 export const DisabledOptionCannotBeChosen: Story = {
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Category' }))
-    const housing = canvas.getByRole('option', { name: 'Housing' })
+    const housing = screen.getByRole('option', { name: 'Housing' })
     await expect(housing).toHaveAttribute('aria-disabled', 'true')
     await userEvent.click(housing)
     await expect(args.onChange).not.toHaveBeenCalled()
-    await waitFor(() => expect(canvas.getByRole('listbox')).toBeVisible())
+    await waitFor(() => expect(screen.getByRole('listbox')).toBeVisible())
   },
 }
 
@@ -132,7 +133,7 @@ export const DisabledSelectDoesNotOpen: Story = {
     const select = canvas.getByRole('combobox', { name: 'Category' })
     await expect(select).toBeDisabled()
     await userEvent.click(select)
-    await expect(canvas.queryByRole('listbox')).not.toBeInTheDocument()
+    await expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   },
 }
 
@@ -150,5 +151,66 @@ export const SendsItsValueInAForm: Story = {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Category' }))
     await userEvent.keyboard('{End}{Enter}')
     await expect(value()).toBe('transport')
+  },
+}
+
+/** Inside a container that scrolls, like a table, the list is not cut by its edge: every option can be clicked. */
+export const ListIsNotCutByAScrollingContainer: Story = {
+  decorators: [(Story) => <div style={scrollBox}><Story /></div>],
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Category' }))
+    const last = await screen.findByRole('option', { name: 'Transport' })
+    await waitFor(() => expect(isReachable(last)).toBe(true))
+    await userEvent.click(last)
+    await expect(args.onChange).toHaveBeenCalledWith('transport')
+  },
+}
+
+/** When the container scrolls with the list open, the list moves with the field and keeps its distance. */
+export const ListFollowsTheFieldWhenTheContainerScrolls: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ height: '8rem', overflow: 'auto' }} data-testid="scroller">
+        <div style={{ paddingBlock: '2rem 20rem' }}>
+          <Story />
+        </div>
+      </div>
+    ),
+  ],
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole('combobox', { name: 'Category' })
+    await userEvent.click(select)
+    const list = await screen.findByRole('listbox')
+    const gap = () => list.getBoundingClientRect().top - select.getBoundingClientRect().bottom
+    // A entrada da lista desliza: mede depois que ela termina.
+    await Promise.all(list.getAnimations().map((animation) => animation.finished))
+    const before = gap()
+    canvas.getByTestId('scroller').scrollTop = 24
+    await waitFor(() => expect(Math.abs(gap() - before)).toBeLessThan(1))
+    await expect(select.getBoundingClientRect().top).toBeLessThan(list.getBoundingClientRect().top)
+  },
+}
+
+/** The list is at least as wide as the field, even when the options are short. */
+export const ListIsAtLeastAsWideAsTheField: Story = {
+  args: { block: true },
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole('combobox', { name: 'Category' })
+    await userEvent.click(select)
+    const list = await screen.findByRole('listbox')
+    await waitFor(() => expect(list.getBoundingClientRect().width).toBeGreaterThanOrEqual(select.getBoundingClientRect().width - 1))
+  },
+}
+
+/** Near the bottom of the window, the list opens above the field instead of running off the screen. */
+export const ListOpensAboveWhenThereIsNoRoomBelow: Story = {
+  decorators: [(Story) => <div style={{ paddingTop: 'calc(100vh - 4rem)' }}><Story /></div>],
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole('combobox', { name: 'Category' })
+    select.scrollIntoView({ block: 'end' })
+    await userEvent.click(select)
+    const list = await screen.findByRole('listbox')
+    await waitFor(() => expect(list.getBoundingClientRect().bottom).toBeLessThanOrEqual(select.getBoundingClientRect().top))
+    await expect(isReachable(screen.getByRole('option', { name: 'Transport' }))).toBe(true)
   },
 }

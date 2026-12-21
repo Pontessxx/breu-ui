@@ -14,13 +14,14 @@
   line-height: 1;
   vertical-align: middle;
 
+  // `color` e `textColor` chegam em variáveis e vencem as cores da variante.
   &--primary {
-    background: breu.color(primary);
-    color: breu.color(on-primary);
+    background: var(--counter-color, #{breu.color(primary)});
+    color: var(--counter-text, #{breu.color(on-primary)});
   }
 
   &--secondary {
-    background: breu.color(bg-hover);
-    color: breu.color(text-secondary);
+    background: var(--counter-color, #{breu.color(bg-hover)});
+    color: var(--counter-text, #{breu.color(text-secondary)});
   }
 }

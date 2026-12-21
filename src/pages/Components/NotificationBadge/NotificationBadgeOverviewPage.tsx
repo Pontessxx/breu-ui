@@ -110,6 +110,39 @@ export function NotificationBadgeOverviewPage() {
           </CodeExample>
         </DocsSubsection>
 
+        <DocsSubsection id="colors" title="Colors">
+          <p>
+            {c('color')} takes any Breu color, by its name without {c('--color-')}, for the background of the number and for
+            the dot. The number uses the base color on a {c('-subtle')} background, like {c('info')} on {c('info-subtle')}, then the matching {c('on-')} color when there is one, like {c('on-danger')}, and the page
+            background otherwise. {c('textColor')} picks the color of the number.
+          </p>
+          <CodeExample
+            imports={IMPORTS}
+            name="BadgeColors"
+            code={`<NotificationBadge count={3} color="danger" label="unread messages">
+  <IconButton icon={Bell} variant="ghost" aria-label="Messages" />
+</NotificationBadge>
+<NotificationBadge count={12} color="accent-subtle" textColor="accent" label="new transactions">
+  <IconButton icon={Bell} variant="ghost" aria-label="Transactions" />
+</NotificationBadge>
+<NotificationBadge dot color="success" label="Online">
+  <IconButton icon={Bell} variant="ghost" aria-label="Status" />
+</NotificationBadge>`}
+          >
+            <div style={row}>
+              <NotificationBadge count={3} color="danger" label="unread messages">
+                <IconButton icon={Bell} variant="ghost" aria-label="Messages" />
+              </NotificationBadge>
+              <NotificationBadge count={12} color="accent-subtle" textColor="accent" label="new transactions">
+                <IconButton icon={Bell} variant="ghost" aria-label="Transactions" />
+              </NotificationBadge>
+              <NotificationBadge dot color="success" label="Online">
+                <IconButton icon={Bell} variant="ghost" aria-label="Status" />
+              </NotificationBadge>
+            </div>
+          </CodeExample>
+        </DocsSubsection>
+
         <DocsSubsection id="avatar" title="On an avatar">
           <p>
             Use {c('bottom-end')} for the state of a person, like online. Pass the size of the avatar to the dot.
@@ -165,6 +198,8 @@ export function NotificationBadgeOverviewPage() {
             [c('size'), c("'xs' | 'sm' | 'md' | 'lg' | 'xl'"), c('md'), 'The size of the dot. The number has one size, from CounterLabel.'],
             [c('placement'), c("'top-end' | 'bottom-end'"), c('top-end'), 'The corner.'],
             [c('animate'), c('boolean'), c('false'), 'Pops in, and pops when the number changes.'],
+            [c('color'), c('ColorToken'), c('primary'), 'Any Breu color, for the background of the number and for the dot.'],
+            [c('textColor'), c('ColorToken'), '–', 'Any Breu color, for the number. By default, the base color of a -subtle background, the matching on- color, or the page background.'],
             [c('children'), c('ReactNode'), '–', 'What carries the notice.'],
           ]}
         />

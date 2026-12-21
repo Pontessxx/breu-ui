@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { expect, fn, screen, waitFor } from 'storybook/test'
+import { isReachable } from '../../../stories/layers.ts'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { Select } from '../../atoms/Select/Select.tsx'
 import { TextInput } from '../../atoms/TextInput/TextInput.tsx'
@@ -200,5 +201,73 @@ export const EscapeClosesTheListFirst: Story = {
       await userEvent.keyboard('{Escape}')
       await expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
+  },
+}
+
+/** Lists inside the dialog are used with the mouse and the keyboard as they are on the page: the dialog stays open. */
+export const ListsInsideWorkLikeOnThePage: Story = {
+  args: {
+    children: (
+      <>
+        <Select aria-label="Category" defaultValue="food">
+          <Select.Option value="food">Food</Select.Option>
+          <Select.Option value="housing">Housing</Select.Option>
+        </Select>
+        <ActionMenu>
+          <ActionMenu.Button>More</ActionMenu.Button>
+          <ActionMenu.Overlay>
+            <ActionList.Item>Duplicate</ActionList.Item>
+          </ActionMenu.Overlay>
+        </ActionMenu>
+        <TextInput aria-label="Note" />
+      </>
+    ),
+  },
+  play: async ({ args, canvas, userEvent, step }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }))
+    await step('A click chooses an option', async () => {
+      const select = screen.getByRole('combobox', { name: 'Category' })
+      await userEvent.click(select)
+      const housing = await screen.findByRole('option', { name: 'Housing' })
+      await waitFor(() => expect(isReachable(housing)).toBe(true))
+      await userEvent.click(housing)
+      await expect(select).toHaveTextContent('Housing')
+      await expect(select).toHaveFocus()
+    })
+    await step('Tab leaves a menu for what comes after its button', async () => {
+      await userEvent.click(screen.getByRole('button', { name: 'More' }))
+      await waitFor(() => expect(screen.getByRole('menuitem', { name: 'Duplicate' })).toHaveFocus())
+      await userEvent.tab()
+      await expect(screen.getByRole('textbox', { name: 'Note' })).toHaveFocus()
+      await expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+    })
+    await expect(dialog()).toBeVisible()
+    await expect(args.onClose).not.toHaveBeenCalled()
+  },
+}
+
+/** Content that arrives after the dialog opens, like a list that loads, makes the body scroll. */
+function LoadsMore() {
+  const [entries, setEntries] = useState(2)
+  return (
+    <>
+      <Button onClick={() => setEntries(40)}>Load more</Button>
+      {Array.from({ length: entries }, (_, index) => (
+        <p key={index}>Entry {index + 1}</p>
+      ))}
+    </>
+  )
+}
+
+export const BodyThatGrowsLaterBecomesReachable: Story = {
+  args: { height: 'sm', children: <LoadsMore /> },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }))
+    await screen.findByRole('dialog')
+    // Pouco conteúdo: não rola, então não é parada do Tab.
+    await expect(screen.queryByRole('region', { name: 'Edit budget' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Load more' }))
+    const body = await screen.findByRole('region', { name: 'Edit budget' })
+    await expect(body).toHaveAttribute('tabindex', '0')
   },
 }

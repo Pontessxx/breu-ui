@@ -30,6 +30,14 @@ export type AnchoredPosition = {
   side: OverlaySide
 }
 
+/** O que `useAnchoredPosition` devolve: a posição, em que camada ela vale e a largura da âncora. */
+export type AnchoredPlacement = AnchoredPosition & {
+  /** `true`: a âncora está numa camada presa e `top`/`left` são da janela (`position: fixed`). `false`: são do documento. */
+  pinned: boolean
+  /** A largura da âncora, em pixels: para uma lista que tem, no mínimo, a largura do campo que a abre. */
+  anchorWidth: number
+}
+
 const OPPOSITE: Partial<Record<OverlaySide, OverlaySide>> = {
   'outside-top': 'outside-bottom',
   'outside-bottom': 'outside-top',
@@ -142,7 +150,7 @@ export function useAnchoredPosition(
   enabled: boolean,
   options: AnchoredPositionOptions,
 ) {
-  const [position, setPosition] = useState<(AnchoredPosition & { pinned: boolean }) | null>(null)
+  const [position, setPosition] = useState<AnchoredPlacement | null>(null)
   const { side, align, anchorOffset, alignmentOffset } = options
 
   useLayoutEffect(() => {
@@ -159,13 +167,18 @@ export function useAnchoredPosition(
         { side, align, anchorOffset, alignmentOffset },
         remSize(),
       )
-      const next = {
+      const next: AnchoredPlacement = {
         side: measured.side,
         top: measured.top + (pinned ? 0 : Math.round(window.scrollY)),
         left: measured.left + (pinned ? 0 : Math.round(window.scrollX)),
         pinned,
+        anchorWidth: Math.round(anchor.getBoundingClientRect().width),
       }
-      setPosition((current) => (current && current.top === next.top && current.left === next.left && current.side === next.side && current.pinned === next.pinned ? current : next))
+      setPosition((current) =>
+        current && current.top === next.top && current.left === next.left && current.side === next.side && current.pinned === next.pinned && current.anchorWidth === next.anchorWidth
+          ? current
+          : next,
+      )
     }
     // A rolagem da própria página não mede de novo: o elemento já rola junto, e medir o faria pular de lado.
     const onScroll = (event: Event) => {

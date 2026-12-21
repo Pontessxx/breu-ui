@@ -29,7 +29,8 @@ The height of buttons, fields, selects and anything else people click. Controls 
 
 - **md** is the default.
 - **sm** is for dense places, such as a toolbar or a table row.
-- **On a phone**, below 48rem, `sm`, `md` and `lg` grow to 2.75rem, so a finger can reach them. The table shows the values for your current width.
+- **On a phone**, below 48rem, the fields `sm`, `md` and `lg` grow to 2.75rem (`--touch-target`), so a finger can reach them. The table shows the values for your current width.
+- **Buttons** keep the drawn height (`--control-*-visual`) and grow only the touch area, so the four sizes stay different on a phone.
 
 ## Overlays
 

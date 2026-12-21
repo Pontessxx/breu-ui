@@ -37,6 +37,26 @@ export function CounterLabelOverviewPage() {
             </div>
           </CodeExample>
         </DocsSubsection>
+        <DocsSubsection id="colors" title="Colors">
+          <p>
+            {c('color')} takes any Breu color, by its name without {c('--color-')}, for the background. The number uses the
+            base color on a {c('-subtle')} background, like {c('info')} on {c('info-subtle')}, then the matching {c('on-')} color
+            when there is one, like {c('on-danger')}, and the page background otherwise.{' '}
+            {c('textColor')} picks the color of the number. Any color is allowed, so check the contrast: the number needs 4.5:1
+            against the background, in both themes.
+          </p>
+          <CodeExample
+            imports={["import { CounterLabel } from './components/atoms/CounterLabel/CounterLabel.tsx'"]}
+            name="CounterLabelColors"
+            code={`<span>Failed <CounterLabel color="danger">2</CounterLabel></span>
+<span>Paid <CounterLabel color="success-subtle" textColor="success">18</CounterLabel></span>`}
+          >
+            <div style={row}>
+              <span>Failed <CounterLabel color="danger">2</CounterLabel></span>
+              <span>Paid <CounterLabel color="success-subtle" textColor="success">18</CounterLabel></span>
+            </div>
+          </CodeExample>
+        </DocsSubsection>
         <DocsSubsection id="context" title="In context">
           <CodeExample imports={["import { CounterLabel } from './components/atoms/CounterLabel/CounterLabel.tsx'"]} name="CounterLabelContext" code={`<span>Applied <CounterLabel>12</CounterLabel></span>
 <span>Interviews <CounterLabel>5</CounterLabel></span>`}>
@@ -53,6 +73,8 @@ export function CounterLabelOverviewPage() {
           columns={['Name', 'Type', 'Default', 'Description']}
           rows={[
             [c("variant"), c("'primary' | 'secondary'"), c("secondary"), "Emphasis."],
+            [c('color'), c('ColorToken'), '–', 'Any Breu color, for the background. It wins over the variant.'],
+            [c('textColor'), c('ColorToken'), '–', 'Any Breu color, for the number. By default, the base color of a -subtle background, the matching on- color, or the page background.'],
           ]}
         />
       </DocsSection>

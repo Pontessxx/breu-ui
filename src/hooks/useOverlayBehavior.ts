@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, type RefObject } from 'react'
+import { useEffect, useEffectEvent, useRef, type PointerEvent as ReactPointerEvent, type RefObject } from 'react'
 
 /** As camadas abertas, da mais antiga à mais nova. Só a de cima responde a Esc e a cliques fora. */
 const layers: symbol[] = []
@@ -60,9 +60,15 @@ export type OverlayBehavior = {
 /**
  * O comportamento de qualquer superfície que flutua: Esc, clique fora, foco que entra e volta, foco preso e página
  * travada. Vale enquanto o elemento de `ref` estiver montado.
+ *
+ * Devolve `onPointerDownCapture`, para pôr no elemento: um clique no que a camada desenha em outro lugar da página
+ * (a lista de um seletor dentro dela) não conta como fora.
  */
 export function useOverlayBehavior(ref: RefObject<HTMLElement | null>, behavior: OverlayBehavior) {
   const layer = useRef(Symbol('overlay-layer'))
+  // O evento do React sobe pela árvore dos componentes, não pela do documento: passa por aqui mesmo quando o clique
+  // foi numa lista desenhada no fim da página. Guardamos o evento, e o listener do documento, que vem depois, o reconhece.
+  const pressedInside = useRef<Event | null>(null)
   const handleEscape = useEffectEvent(() => behavior.onEscape?.())
   const handleOutside = useEffectEvent(() => behavior.onClickOutside?.())
   const ignored = useEffectEvent(() => behavior.ignoreClickRefs ?? [])
@@ -92,7 +98,7 @@ export function useOverlayBehavior(ref: RefObject<HTMLElement | null>, behavior:
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node
       if (!isTop(id) || !target.isConnected) return
-      if (ref.current?.contains(target)) return
+      if (pressedInside.current === event || ref.current?.contains(target)) return
       // Um clique num toast não conta como "fora".
       if (target instanceof Element && target.closest('[data-toast-region]')) return
       if (ignored().some((item) => item.current?.contains(target))) return
@@ -180,4 +186,9 @@ export function useOverlayBehavior(ref: RefObject<HTMLElement | null>, behavior:
     }
   }, [ref, trapFocus])
 
+  return {
+    onPointerDownCapture: (event: ReactPointerEvent) => {
+      pressedInside.current = event.nativeEvent
+    },
+  }
 }

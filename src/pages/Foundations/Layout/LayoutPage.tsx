@@ -97,8 +97,9 @@ export function LayoutPage() {
         </DocsSubsection>
         <DocsSubsection id="touch-targets" title="Touch targets">
           <p>
-            Below md, the controls sm, md and lg grow to 2.75rem, so a finger can reach them. Desktop sizes come back
-            from md up.
+            Below md, the fields (text input, select and the like) sm, md and lg grow to 2.75rem, so a finger can reach them.
+            Desktop sizes come back from md up. Buttons keep their drawn size and grow only the touch area, with the
+            {c('--touch-target')} token, so the four sizes stay different on a phone.
           </p>
         </DocsSubsection>
       </DocsSection>
