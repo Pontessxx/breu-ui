@@ -51,7 +51,7 @@ export function DialogOverviewPage() {
       name="Dialog"
       slug="dialog"
       description="Dialog is a floating surface used to display transient content such as confirmation actions, selection options, and more"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Dialog"
       storybookId="molecules-dialog"
     >

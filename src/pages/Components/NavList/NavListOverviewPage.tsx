@@ -21,7 +21,7 @@ export function NavListOverviewPage() {
       name="NavList"
       slug="navlist"
       description="NavList renders a vertical list of navigation links"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/NavList"
       storybookId="molecules-navlist"
     >

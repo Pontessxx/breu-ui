@@ -12,7 +12,7 @@ export function AvatarStackGuidelinesPage() {
       name="AvatarStack"
       slug="avatarstack"
       description="AvatarStack shows several avatars in little space"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/AvatarStack"
       storybookId="molecules-avatarstack"
     >

@@ -27,10 +27,13 @@ const fitsIn = (style: object, change?: (box: HTMLElement) => void): Story => ({
   ),
   play: async ({ canvasElement }) => {
     const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
-    await wait(200)
+    const more = () => within(box).getByRole('button', { name: 'Show more breadcrumbs' })
+    await waitFor(() => expect(more()).toBeVisible())
     change?.(box)
-    await wait(400)
+    await waitFor(() => expect(more()).toBeVisible())
+    await waitFor(() => expect(overflowOf(box, '.breadcrumbs__item').past).toEqual([]))
     const first = overflowOf(box, '.breadcrumbs__item')
+    // Espera de propósito: a conta não pode mudar sozinha depois de assentar.
     await wait(400)
     const second = overflowOf(box, '.breadcrumbs__item')
     await expect(first.past).toEqual([])
@@ -53,13 +56,11 @@ export const MenuMeasuresAgainWhenItemsWiden: Story = {
   ),
   play: async ({ canvasElement }) => {
     const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
-    await wait(200)
     // Em 40rem, tudo cabe.
-    await expect(within(box).queryByRole('button', { name: 'Show more breadcrumbs' })).toBeNull()
+    await waitFor(() => expect(within(box).queryByRole('button', { name: 'Show more breadcrumbs' })).toBeNull())
     box.querySelectorAll<HTMLElement>('.breadcrumbs__item a, .breadcrumbs__item span').forEach((item) => (item.style.paddingInline = '3rem'))
-    await wait(400)
-    await expect(overflowOf(box, '.breadcrumbs__item').past).toEqual([])
-    await expect(within(box).getByRole('button', { name: 'Show more breadcrumbs' })).toBeVisible()
+    await waitFor(() => expect(within(box).getByRole('button', { name: 'Show more breadcrumbs' })).toBeVisible())
+    await waitFor(() => expect(overflowOf(box, '.breadcrumbs__item').past).toEqual([]))
   },
 }
 
@@ -71,18 +72,17 @@ export const MenuStaysOpenWhenTheWidthChanges: Story = {
   ),
   play: async ({ canvasElement, userEvent }) => {
     const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
-    await wait(200)
-    const more = within(box).getByRole('button', { name: 'Show more breadcrumbs' })
+    const more = await within(box).findByRole('button', { name: 'Show more breadcrumbs' })
     await userEvent.click(more)
     await waitFor(() => expect(screen.getByRole('menu', { name: 'More breadcrumbs' })).toBeVisible())
     box.style.width = '15rem'
+    // Espera de propósito: o menu aberto não pode fechar quando a largura muda.
     await wait(400)
     await expect(screen.getByRole('menu', { name: 'More breadcrumbs' })).toBeVisible()
     // Ao fechar, o foco volta ao "…" e a medida que esperou é feita.
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
     await expect(within(box).getByRole('button', { name: 'Show more breadcrumbs' })).toHaveFocus()
-    await wait(300)
-    await expect(overflowOf(box, '.breadcrumbs__item').past).toEqual([])
+    await waitFor(() => expect(overflowOf(box, '.breadcrumbs__item').past).toEqual([]))
   },
 }

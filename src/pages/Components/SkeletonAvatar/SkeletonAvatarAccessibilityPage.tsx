@@ -10,7 +10,7 @@ export function SkeletonAvatarAccessibilityPage() {
       name="SkeletonAvatar"
       slug="skeletonavatar"
       description="A placeholder for a loading avatar"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/SkeletonAvatar"
       storybookId="atoms-skeletonavatar"
     >

@@ -19,7 +19,7 @@ export function PaginationGuidelinesPage() {
       name="Pagination"
       slug="pagination"
       description="Pagination is a horizontal set of links to navigate paginated content"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Pagination"
       storybookId="molecules-pagination"
     >

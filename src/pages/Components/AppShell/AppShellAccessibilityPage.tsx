@@ -10,7 +10,7 @@ export function AppShellAccessibilityPage() {
       name="AppShell"
       slug="appshell"
       description="AppShell is the frame of an app: header, navigation and content"
-      status="Experimental"
+      status="Ready"
       source="src/components/templates/AppShell"
       storybookId="templates-appshell"
     >

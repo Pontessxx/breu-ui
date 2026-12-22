@@ -3,7 +3,7 @@ import { Plus, Wallet } from 'lucide-react'
 import { Button } from '../../atoms/Button/Button.tsx'
 import { Label } from '../../atoms/Label/Label.tsx'
 import { Stack } from '../../atoms/Stack/Stack.tsx'
-import { UnderlineNav } from '../../molecules/UnderlineNav/UnderlineNav.tsx'
+import { UnderlineTabs } from '../../molecules/UnderlineTabs/UnderlineTabs.tsx'
 import { PageHeader } from './PageHeader.tsx'
 import { AccountHeader } from '../../../pages/Components/PageHeader/AccountHeader.tsx'
 import accountSource from '../../../pages/Components/PageHeader/AccountHeader.tsx?raw'
@@ -23,7 +23,7 @@ whatever the order.
 - \`PageHeader.Title\`: the name of the page, with an icon before it and a status after it.
 - \`PageHeader.Description\`: one or two sentences.
 - \`PageHeader.Actions\`: what can be done with the whole page. At most one primary.
-- \`PageHeader.Navigation\`: the views of the page, with \`UnderlineNav\`.
+- \`PageHeader.Navigation\`: the views of the page, with \`UnderlineTabs\`.
 
 **What you have to do**
 
@@ -103,11 +103,11 @@ export const WithViews: Story = {
     <PageHeader {...args}>
       <PageHeader.Title size="md">Transactions</PageHeader.Title>
       <PageHeader.Navigation>
-        <UnderlineNav aria-label="Transaction views">
-          <UnderlineNav.Item to="/transactions">All</UnderlineNav.Item>
-          <UnderlineNav.Item to="/pending">Pending</UnderlineNav.Item>
-          <UnderlineNav.Item to="/archived">Archived</UnderlineNav.Item>
-        </UnderlineNav>
+        <UnderlineTabs aria-label="Transaction views">
+          <UnderlineTabs.Item to="/transactions">All</UnderlineTabs.Item>
+          <UnderlineTabs.Item to="/pending">Pending</UnderlineTabs.Item>
+          <UnderlineTabs.Item to="/archived">Archived</UnderlineTabs.Item>
+        </UnderlineTabs>
       </PageHeader.Navigation>
     </PageHeader>
   ),

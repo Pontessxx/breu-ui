@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Archive, Pencil } from 'lucide-react'
 import { expect, fn, screen, waitFor } from 'storybook/test'
 import { ActionBar } from './ActionBar.tsx'
-import { overflowOf, wait } from '../../../stories/overflow.ts'
+import { overflowOf } from '../../../stories/overflow.ts'
 
 const onEdit = fn()
 const onArchive = fn()
@@ -111,12 +111,10 @@ export const ActionsThatWidenAreMeasuredAgain: Story = {
   ),
   play: async ({ canvasElement, canvas }) => {
     const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
-    await wait(200)
     // Em 24rem, as três cabem.
-    await expect(canvas.queryByRole('button', { name: 'More Entry actions items' })).not.toBeInTheDocument()
+    await waitFor(() => expect(canvas.queryByRole('button', { name: 'More Entry actions items' })).not.toBeInTheDocument())
     box.querySelectorAll<HTMLElement>('[data-action-bar-entry] button').forEach((button) => (button.style.paddingInline = '3rem'))
-    await wait(400)
-    await expect(overflowOf(box, '[data-action-bar-entry]').past).toEqual([])
-    await expect(canvas.getByRole('button', { name: 'More Entry actions items' })).toBeVisible()
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'More Entry actions items' })).toBeVisible())
+    await waitFor(() => expect(overflowOf(box, '[data-action-bar-entry]').past).toEqual([]))
   },
 }

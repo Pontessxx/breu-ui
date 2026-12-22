@@ -14,7 +14,7 @@ export function CounterLabelOverviewPage() {
       name="CounterLabel"
       slug="counterlabel"
       description="CounterLabel adds a count to a navigation item or a button"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/CounterLabel"
       storybookId="atoms-counterlabel"
     >

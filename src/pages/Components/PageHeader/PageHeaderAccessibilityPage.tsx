@@ -10,7 +10,7 @@ export function PageHeaderAccessibilityPage() {
       name="PageHeader"
       slug="pageheader"
       description="PageHeader is the top of a page: where people are and what they can do there"
-      status="Experimental"
+      status="Ready"
       source="src/components/organisms/PageHeader"
       storybookId="organisms-pageheader"
     >

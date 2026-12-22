@@ -42,7 +42,7 @@ export function PopoverOverviewPage() {
       name="Popover"
       slug="popover"
       description="Popover is used to bring attention to specific user interface elements"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Popover"
       storybookId="molecules-popover"
     >

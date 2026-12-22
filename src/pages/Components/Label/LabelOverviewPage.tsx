@@ -15,7 +15,7 @@ export function LabelOverviewPage() {
       name="Label"
       slug="label"
       description="Label shows the category or the status of something"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/Label"
       storybookId="atoms-label"
     >

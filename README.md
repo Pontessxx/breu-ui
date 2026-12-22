@@ -23,6 +23,6 @@ src/
 ├── routes/          router.tsx: caminhos das páginas
 ├── foundations/     stories dos tokens
 └── styles/          estilos globais em Sass (_breu.scss: atalhos dos tokens)
-    └── tokens/      cópia dos tokens do DS-pontes
+    └── tokens/      os tokens do Breu (tokens.css e _tokens.scss)
 ```
 # breu-ui

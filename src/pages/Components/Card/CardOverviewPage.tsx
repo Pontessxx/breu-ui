@@ -16,7 +16,7 @@ export function CardOverviewPage() {
       name="Card"
       slug="card"
       description="Card groups the content of one subject in a box"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Card"
       storybookId="molecules-card"
     >

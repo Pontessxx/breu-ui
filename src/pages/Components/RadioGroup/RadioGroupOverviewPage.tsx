@@ -17,7 +17,7 @@ export function RadioGroupOverviewPage() {
       name="RadioGroup"
       slug="radiogroup"
       description="RadioGroup is used to render a short list of mutually exclusive options"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/RadioGroup"
       storybookId="molecules-radiogroup"
     >

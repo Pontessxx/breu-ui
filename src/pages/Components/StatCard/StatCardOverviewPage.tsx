@@ -16,7 +16,7 @@ export function StatCardOverviewPage() {
       name="StatCard"
       slug="statcard"
       description="StatCard shows one number with its context"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/StatCard"
       storybookId="molecules-statcard"
     >

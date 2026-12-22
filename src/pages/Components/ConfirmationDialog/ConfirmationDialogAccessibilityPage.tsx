@@ -11,7 +11,7 @@ export function ConfirmationDialogAccessibilityPage() {
       name="ConfirmationDialog"
       slug="confirmationdialog"
       description="ConfirmationDialog asks users to confirm or cancel important or destructive actions"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/ConfirmationDialog"
       storybookId="molecules-confirmationdialog"
     >

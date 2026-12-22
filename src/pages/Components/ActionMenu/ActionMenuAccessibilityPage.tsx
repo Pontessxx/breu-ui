@@ -11,7 +11,7 @@ export function ActionMenuAccessibilityPage() {
       name="ActionMenu"
       slug="actionmenu"
       description="ActionMenu is a button that opens a list of actions"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/ActionMenu"
       storybookId="molecules-actionmenu"
     >

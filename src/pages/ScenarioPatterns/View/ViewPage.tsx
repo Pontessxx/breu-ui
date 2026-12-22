@@ -1,7 +1,7 @@
 import { DocsExample } from '../../../components/molecules/DocsExample/DocsExample.tsx'
 import { DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DoDont } from '../../../components/molecules/DoDont/DoDont.tsx'
-import { UnderlineNav } from '../../../components/molecules/UnderlineNav/UnderlineNav.tsx'
+import { UnderlineTabs } from '../../../components/molecules/UnderlineTabs/UnderlineTabs.tsx'
 import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
 import { ScenarioPage } from '../scenario.tsx'
 import { c } from '../scenarios.tsx'
@@ -28,7 +28,7 @@ export function ViewPage() {
         'tables-and-lists': 'Show many items as a table or a list.',
       }}
       guidelines={[
-        <>Use a {c('NavList')} for side lists, {c('UnderlineNav')} for views of the same data that change the URL, and a {c('SegmentedControl')} for views that do not.</>,
+        <>Use a {c('NavList')} for side lists, {c('UnderlineTabs')} for views of the same data that change the URL, and a {c('SegmentedControl')} for views that do not.</>,
         <>Open substantial detail in a side panel, and use a centered dialog only for short, read-only content.</>,
         <>Use progressive disclosure for content that opens and closes.</>,
         <>Show a {c('Spinner')} or a {c('Skeleton')} in the content area only. Show errors in place, with a {c('Banner')}.</>,
@@ -71,13 +71,13 @@ export function ViewPage() {
       <DocsSubsection id="current-position" title="Make the current position unmistakable">
         <p>
           The active view, the selected item and what is open need a cue that is not only color, and must be exposed to
-          assistive technology. The UnderlineNav uses a line and {c('aria-current')}.
+          assistive technology. The UnderlineTabs uses a line and {c('aria-current')}.
         </p>
         <DocsExample layout="row">
-          <UnderlineNav aria-label="Budget views">
-            <UnderlineNav.Item href="#month" aria-current="page">By month</UnderlineNav.Item>
-            <UnderlineNav.Item href="#category" counter={8}>By category</UnderlineNav.Item>
-          </UnderlineNav>
+          <UnderlineTabs aria-label="Budget views">
+            <UnderlineTabs.Item href="#month" aria-current="page">By month</UnderlineTabs.Item>
+            <UnderlineTabs.Item href="#category" counter={8}>By category</UnderlineTabs.Item>
+          </UnderlineTabs>
         </DocsExample>
       </DocsSubsection>
 

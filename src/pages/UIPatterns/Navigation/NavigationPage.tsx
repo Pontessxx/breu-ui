@@ -10,8 +10,7 @@ import { ActionMenu } from '../../../components/molecules/ActionMenu/ActionMenu.
 import { NavList } from '../../../components/molecules/NavList/NavList.tsx'
 import { Pagination } from '../../../components/molecules/Pagination/Pagination.tsx'
 import { SegmentedControl } from '../../../components/molecules/SegmentedControl/SegmentedControl.tsx'
-import { UnderlineNav } from '../../../components/molecules/UnderlineNav/UnderlineNav.tsx'
-import { UnderlinePanels } from '../../../components/molecules/UnderlinePanels/UnderlinePanels.tsx'
+import { UnderlineTabs } from '../../../components/molecules/UnderlineTabs/UnderlineTabs.tsx'
 import { Wireframe, WireframeRow } from '../../../components/molecules/Wireframe/Wireframe.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
@@ -107,25 +106,26 @@ export function NavigationPage() {
             tab changes the URL, or every tab only changes the panel.
           </p>
           <p>
-            <Link inline to="/components/underlinenav">UnderlineNav</Link> is for tabs that are links. Each one has its own URL.
+            <Link inline to="/components/underlinetabs">UnderlineTabs</Link> has both forms. Items with {c('to')} or {c('href')} are
+            tabs that are links, and each one has its own URL.
           </p>
           <DocsExample>
-            <UnderlineNav aria-label="Account">
-              <UnderlineNav.Item href="#overview" aria-current="page">Overview</UnderlineNav.Item>
-              <UnderlineNav.Item href="#transactions" counter={12}>Transactions</UnderlineNav.Item>
-              <UnderlineNav.Item href="#goals">Goals</UnderlineNav.Item>
-            </UnderlineNav>
+            <UnderlineTabs aria-label="Account">
+              <UnderlineTabs.Item href="#overview" aria-current="page">Overview</UnderlineTabs.Item>
+              <UnderlineTabs.Item href="#transactions" counter={12}>Transactions</UnderlineTabs.Item>
+              <UnderlineTabs.Item href="#goals">Goals</UnderlineTabs.Item>
+            </UnderlineTabs>
           </DocsExample>
           <p>
-            <Link inline to="/components/underlinepanels">UnderlinePanels</Link> is for tabs that only change the panel below them.
+            Items with no address, followed by a {c('UnderlineTabs.Panel')} for each, are tabs that only change the panel below them.
           </p>
           <DocsExample>
-            <UnderlinePanels aria-label="Period">
-              <UnderlinePanels.Tab>Month</UnderlinePanels.Tab>
-              <UnderlinePanels.Tab>Quarter</UnderlinePanels.Tab>
-              <UnderlinePanels.Panel>Spending for this month.</UnderlinePanels.Panel>
-              <UnderlinePanels.Panel>Spending for this quarter.</UnderlinePanels.Panel>
-            </UnderlinePanels>
+            <UnderlineTabs aria-label="Period">
+              <UnderlineTabs.Item>Month</UnderlineTabs.Item>
+              <UnderlineTabs.Item>Quarter</UnderlineTabs.Item>
+              <UnderlineTabs.Panel>Spending for this month.</UnderlineTabs.Panel>
+              <UnderlineTabs.Panel>Spending for this quarter.</UnderlineTabs.Panel>
+            </UnderlineTabs>
           </DocsExample>
         </DocsSubsection>
 
@@ -197,8 +197,8 @@ export function NavigationPage() {
         <DocsTable
           columns={['If picking it…', 'Use']}
           rows={[
-            ['Changes the URL, and loads another page', 'UnderlineNav, where every tab is a link'],
-            ['Only changes the panel on the same page', 'UnderlinePanels'],
+            ['Changes the URL, and loads another page', 'UnderlineTabs, where every item is a link'],
+            ['Only changes the panel on the same page', 'UnderlineTabs, with a Panel for each item'],
             ['Is a filter, a sort, or a format, not a place', 'Segmented control'],
             ['Has no room, with many tabs', 'A menu for the ones that do not fit'],
           ]}

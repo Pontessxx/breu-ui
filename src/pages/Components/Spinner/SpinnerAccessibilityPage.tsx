@@ -10,7 +10,7 @@ export function SpinnerAccessibilityPage() {
       name="Spinner"
       slug="spinner"
       description="Spinner is an indeterminate loading indicator"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/Spinner"
       storybookId="atoms-spinner"
     >

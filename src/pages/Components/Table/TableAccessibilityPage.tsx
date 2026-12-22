@@ -10,7 +10,7 @@ export function TableAccessibilityPage() {
       name="Table"
       slug="table"
       description="Table shows records in rows and columns, to compare, sort and act on them"
-      status="Experimental"
+      status="Ready"
       source="src/components/organisms/Table"
       storybookId="organisms-table"
     >

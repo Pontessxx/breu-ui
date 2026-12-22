@@ -10,7 +10,7 @@ export function AvatarAccessibilityPage() {
       name="Avatar"
       slug="avatar"
       description="Avatar is an image that represents a person or an organization"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/Avatar"
       storybookId="atoms-avatar"
     >

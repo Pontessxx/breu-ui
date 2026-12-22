@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, waitFor } from 'storybook/test'
 import { Textarea } from './Textarea.tsx'
-import { wait } from '../../../stories/overflow.ts'
 
 const meta = { title: 'Tests/Textarea' } satisfies Meta
 
@@ -21,17 +20,14 @@ export const AutoSizeFollowsTheWidth: Story = {
   play: async ({ canvasElement, canvas }) => {
     const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
     const field = canvas.getByRole('textbox', { name: 'Note' })
-    await wait(200)
+    await waitFor(() => expect(field.scrollHeight).toBeLessThanOrEqual(field.clientHeight + 1))
     const wide = field.offsetHeight
-    await expect(field.scrollHeight).toBeLessThanOrEqual(field.clientHeight + 1)
     box.style.width = '12rem'
-    await wait(300)
     // Mais estreita, a caixa cresce até caber o texto todo, sem rolagem.
-    await expect(field.offsetHeight).toBeGreaterThan(wide)
-    await expect(field.scrollHeight).toBeLessThanOrEqual(field.clientHeight + 1)
+    await waitFor(() => expect(field.offsetHeight).toBeGreaterThan(wide))
+    await waitFor(() => expect(field.scrollHeight).toBeLessThanOrEqual(field.clientHeight + 1))
     box.style.width = '40rem'
-    await wait(300)
     // Larga de novo, volta à altura de antes.
-    await expect(field.offsetHeight).toBe(wide)
+    await waitFor(() => expect(field.offsetHeight).toBe(wide))
   },
 }

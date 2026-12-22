@@ -133,13 +133,18 @@ function Description({ children, variant = 'inline' }: { children: ReactNode; va
 
 const GroupContext = createContext<string | undefined>(undefined)
 
-/** A set of items with a title. */
+/**
+ * A set of items with a title. In a menu or a listbox it is a `group` named by its heading. In a plain list it is a nested
+ * list named by the heading: the roles `none` and `group` only make sense inside a menu.
+ */
 function Group({ children }: { children: ReactNode }) {
+  const { role } = useContext(ActionListContext)
   const id = useId()
+  const managed = role !== undefined
   return (
-    <li role="none" className="action-list__group">
+    <li role={managed ? 'none' : undefined} className="action-list__group">
       <GroupContext.Provider value={id}>
-        <ul role="group" aria-labelledby={id} className="action-list__group-list">
+        <ul role={managed ? 'group' : undefined} aria-labelledby={id} className="action-list__group-list">
           {children}
         </ul>
       </GroupContext.Provider>
@@ -150,8 +155,9 @@ function Group({ children }: { children: ReactNode }) {
 /** The title of an `ActionList.Group`. */
 function GroupHeading({ children }: { children: ReactNode }) {
   const id = useContext(GroupContext)
+  const { role } = useContext(ActionListContext)
   return (
-    <li role="presentation" id={id} className="action-list__heading">
+    <li role={role !== undefined ? 'presentation' : undefined} id={id} className="action-list__heading">
       {children}
     </li>
   )

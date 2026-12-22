@@ -11,7 +11,7 @@ export function AutocompleteAccessibilityPage() {
       name="Autocomplete"
       slug="autocomplete"
       description="Autocomplete lets people filter a list of options as they type, and pick one or more values for a field"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Autocomplete"
       storybookId="molecules-autocomplete"
     >

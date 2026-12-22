@@ -15,7 +15,7 @@ export function ActionBarGuidelinesPage() {
       name="ActionBar"
       slug="actionbar"
       description="ActionBar is a horizontal row of icon buttons with optional dividers and an overflow menu"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/ActionBar"
       storybookId="molecules-actionbar"
     >

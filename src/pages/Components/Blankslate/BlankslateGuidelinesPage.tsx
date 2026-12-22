@@ -9,7 +9,7 @@ export function BlankslateGuidelinesPage() {
       name="Blankslate"
       slug="blankslate"
       description="Blankslate is used as a placeholder to tell people why content is missing and what to do next"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Blankslate"
       storybookId="molecules-blankslate"
     >

@@ -10,7 +10,7 @@ export function OverlayAccessibilityPage() {
       name="Overlay"
       slug="overlay"
       description="Overlay components codify design patterns related to floating surfaces such as dialogs and menus"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Overlay"
       storybookId="molecules-overlay"
     >

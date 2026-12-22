@@ -2,7 +2,7 @@ import { Atom } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { REPO_BRANCH, REPO_URL, STORYBOOK_URL } from '../../../config.ts'
 import { Link } from '../../atoms/Link/Link.tsx'
-import { UnderlineNav } from '../../molecules/UnderlineNav/UnderlineNav.tsx'
+import { UnderlineTabs } from '../../molecules/UnderlineTabs/UnderlineTabs.tsx'
 import { DocsPage } from '../DocsPage/DocsPage.tsx'
 import './ComponentPage.scss'
 
@@ -46,11 +46,11 @@ export function ComponentPage({ name, slug, description, status, source, storybo
           </li>
         </ul>
       </section>
-      <UnderlineNav aria-label={`${name} documentation`}>
-        <UnderlineNav.Item to={base}>Overview</UnderlineNav.Item>
-        <UnderlineNav.Item to={`${base}/guidelines`}>Guidelines</UnderlineNav.Item>
-        <UnderlineNav.Item to={`${base}/accessibility`}>Accessibility</UnderlineNav.Item>
-      </UnderlineNav>
+      <UnderlineTabs aria-label={`${name} documentation`}>
+        <UnderlineTabs.Item to={base}>Overview</UnderlineTabs.Item>
+        <UnderlineTabs.Item to={`${base}/guidelines`}>Guidelines</UnderlineTabs.Item>
+        <UnderlineTabs.Item to={`${base}/accessibility`}>Accessibility</UnderlineTabs.Item>
+      </UnderlineTabs>
       {children}
     </DocsPage>
   )

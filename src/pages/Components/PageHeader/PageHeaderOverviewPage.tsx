@@ -4,7 +4,7 @@ import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { Label } from '../../../components/atoms/Label/Label.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
-import { UnderlineNav } from '../../../components/molecules/UnderlineNav/UnderlineNav.tsx'
+import { UnderlineTabs } from '../../../components/molecules/UnderlineTabs/UnderlineTabs.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { PageHeader } from '../../../components/organisms/PageHeader/PageHeader.tsx'
 import { ComponentPage } from '../../../components/templates/ComponentPage/ComponentPage.tsx'
@@ -21,7 +21,7 @@ export function PageHeaderOverviewPage() {
       name="PageHeader"
       slug="pageheader"
       description="PageHeader is the top of a page: where people are and what they can do there"
-      status="Experimental"
+      status="Ready"
       source="src/components/organisms/PageHeader"
       storybookId="organisms-pageheader"
     >
@@ -86,24 +86,24 @@ export function PageHeaderOverviewPage() {
           </CodeExample>
         </DocsSubsection>
         <DocsSubsection id="navigation" title="With views">
-          <p>{c('Navigation')} holds the views of the page, with UnderlineNav.</p>
-          <CodeExample imports={["import { UnderlineNav } from './components/molecules/UnderlineNav/UnderlineNav.tsx'", "import { PageHeader } from './components/organisms/PageHeader/PageHeader.tsx'"]} name="ViewsTop" code={`<PageHeader>
+          <p>{c('Navigation')} holds the views of the page, with UnderlineTabs.</p>
+          <CodeExample imports={["import { UnderlineTabs } from './components/molecules/UnderlineTabs/UnderlineTabs.tsx'", "import { PageHeader } from './components/organisms/PageHeader/PageHeader.tsx'"]} name="ViewsTop" code={`<PageHeader>
   <PageHeader.Title as="h2" size="md">Transactions</PageHeader.Title>
   <PageHeader.Navigation>
-    <UnderlineNav aria-label="Transaction views">
-      <UnderlineNav.Item to="/components/pageheader">All</UnderlineNav.Item>
-      <UnderlineNav.Item to="/components">Pending</UnderlineNav.Item>
-    </UnderlineNav>
+    <UnderlineTabs aria-label="Transaction views">
+      <UnderlineTabs.Item to="/components/pageheader">All</UnderlineTabs.Item>
+      <UnderlineTabs.Item to="/components">Pending</UnderlineTabs.Item>
+    </UnderlineTabs>
   </PageHeader.Navigation>
 </PageHeader>`}>
             <div style={full}>
               <PageHeader>
                 <PageHeader.Title as="h2" size="md">Transactions</PageHeader.Title>
                 <PageHeader.Navigation>
-                  <UnderlineNav aria-label="Transaction views">
-                    <UnderlineNav.Item to="/components/pageheader">All</UnderlineNav.Item>
-                    <UnderlineNav.Item to="/components">Pending</UnderlineNav.Item>
-                  </UnderlineNav>
+                  <UnderlineTabs aria-label="Transaction views">
+                    <UnderlineTabs.Item to="/components/pageheader">All</UnderlineTabs.Item>
+                    <UnderlineTabs.Item to="/components">Pending</UnderlineTabs.Item>
+                  </UnderlineTabs>
                 </PageHeader.Navigation>
               </PageHeader>
             </div>

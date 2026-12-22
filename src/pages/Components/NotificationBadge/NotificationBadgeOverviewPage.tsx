@@ -43,7 +43,7 @@ export function NotificationBadgeOverviewPage() {
       name="NotificationBadge"
       slug="notificationbadge"
       description="NotificationBadge puts a count or a dot on the corner of something, to say that there is news"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/NotificationBadge"
       storybookId="molecules-notificationbadge"
     >

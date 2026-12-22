@@ -34,7 +34,7 @@ export function SegmentedControlGuidelinesPage() {
           <p>
             Good uses are a sort, a filter that has a segment for the whole list, and a format for the same content, like a
             period on a chart. A segment is a button: do not use it when choosing one changes the URL. For that, use{' '}
-            {c('UnderlineNav')} or links. See the <Link inline to="/patterns/navigation">Navigation</Link> pattern.
+            {c('UnderlineTabs')} or links. See the <Link inline to="/patterns/navigation">Navigation</Link> pattern.
           </p>
         </DocsSubsection>
       </DocsSection>

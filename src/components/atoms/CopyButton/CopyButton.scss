@@ -26,4 +26,15 @@
     width: breu.icon(sm);
     height: breu.icon(sm);
   }
+
+  // Lido só por leitores de tela: o resultado da cópia, sem mudar o nome do botão.
+  &__status {
+    position: absolute;
+    width: var(--line-width);
+    height: var(--line-width);
+    margin: calc(var(--line-width) * -1);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

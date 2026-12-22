@@ -82,11 +82,11 @@ function Actions({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
 }
 
 type NavigationProps = {
-  /** The `UnderlineNav`, with its `aria-label`. */
+  /** The `UnderlineTabs`, with its `aria-label`. */
   children: ReactNode
 }
 
-/** The page's views, usually an `UnderlineNav`. */
+/** The page's views, usually an `UnderlineTabs`. */
 function Navigation({ children }: NavigationProps) {
   return <div className="page-header__navigation">{children}</div>
 }

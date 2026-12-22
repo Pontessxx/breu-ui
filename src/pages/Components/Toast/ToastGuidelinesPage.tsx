@@ -12,7 +12,7 @@ export function ToastGuidelinesPage() {
       name="Toast"
       slug="toast"
       description="A toast is a brief message that floats in a corner of the screen to confirm something that happened"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Toast"
       storybookId="molecules-toast"
     >

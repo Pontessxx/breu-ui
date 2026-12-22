@@ -10,7 +10,7 @@ export function SkeletonBoxAccessibilityPage() {
       name="SkeletonBox"
       slug="skeletonbox"
       description="A placeholder for what is not text or an avatar, like an image"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/SkeletonBox"
       storybookId="atoms-skeletonbox"
     >

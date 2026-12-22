@@ -17,7 +17,7 @@ export function SkeletonTextOverviewPage() {
       name="SkeletonText"
       slug="skeletontext"
       description="A placeholder for loading text"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/SkeletonText"
       storybookId="atoms-skeletontext"
     >

@@ -16,7 +16,7 @@ export function ContainerOverviewPage() {
       name="Container"
       slug="container"
       description="Container gives the content of a page its width and side margins"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/Container"
       storybookId="atoms-container"
     >

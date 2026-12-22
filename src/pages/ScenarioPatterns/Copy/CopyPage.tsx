@@ -69,7 +69,9 @@ export function CopyPage() {
 
       <DocsSubsection id="screen-readers" title="Confirm the copy for screen reader users too">
         <p>
-          The icon swap is visual. Pair it with a message in a visually hidden live region, like “Account number copied”.
+          The icon swap is visual. Pair it with a message in a visually hidden live region, like “Account number copied”. The
+          {' '}{c('CopyButton')} already does this with “Copied” and “Could not copy”. For a different message, use the{' '}
+          {c('useCopyToClipboard')} hook and write your own.
         </p>
       </DocsSubsection>
 

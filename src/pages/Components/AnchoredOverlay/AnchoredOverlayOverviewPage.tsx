@@ -88,7 +88,7 @@ export function AnchoredOverlayOverviewPage() {
       name="AnchoredOverlay"
       slug="anchoredoverlay"
       description="AnchoredOverlay opens an Overlay relative to the anchor position"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/AnchoredOverlay"
       storybookId="molecules-anchoredoverlay"
     >

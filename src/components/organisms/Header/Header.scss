@@ -23,26 +23,26 @@
 
     // As abas ficam à direita, perto do botão de tema. A margem automática do primeiro item some quando falta lugar,
     // e aí o que não cabe vai para o menu "…" como sempre.
-    .underline-nav__list > li:first-child {
+    .underline-tabs__list > li:first-child {
       margin-inline-start: auto;
     }
 
     // Uma folga no fim: com a última aba encostada na borda, o arredondamento da medida a mandaria para o menu "…".
-    .underline-nav__list {
+    .underline-tabs__list {
       padding-inline-end: 0.125rem;
     }
 
-    .underline-nav {
+    .underline-tabs {
       height: 100%;
       border-block-end: 0;
     }
 
-    .underline-nav__list {
+    .underline-tabs__list {
       align-items: stretch;
       height: 100%;
     }
 
-    .underline-nav__link {
+    .underline-tabs__item {
       height: 100%;
     }
   }

@@ -11,7 +11,7 @@ export function TokenGuidelinesPage() {
       name="Token"
       slug="token"
       description="Token is a compact representation of an object, typically used to show a collection of related metadata"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/Token"
       storybookId="atoms-token"
     >

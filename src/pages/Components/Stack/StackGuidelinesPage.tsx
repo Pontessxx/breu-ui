@@ -7,7 +7,7 @@ export function StackGuidelinesPage() {
       name="Stack"
       slug="stack"
       description="Stack lays out its children in a column or a row, with the same space between them"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/Stack"
       storybookId="atoms-stack"
     >

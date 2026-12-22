@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { LayoutGrid, List } from 'lucide-react'
-import { expect, fn } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
 import { SegmentedControl } from './SegmentedControl.tsx'
-import { wait } from '../../../stories/overflow.ts'
 
 const meta = {
   title: 'Tests/SegmentedControl',
@@ -85,13 +84,11 @@ const widenedThumb = (fullWidth: boolean): Story => ({
   ),
   play: async ({ canvasElement, canvas }) => {
     const root = canvasElement.querySelector<HTMLElement>('.segmented-control')!
-    await wait(200)
-    await expect(thumbMatches(root)).toEqual({ x: 0, w: 0 })
+    await waitFor(() => expect(thumbMatches(root)).toEqual({ x: 0, w: 0 }))
     // A opção antes da escolhida e a escolhida crescem, como quando a fonte termina de carregar.
     canvas.getByRole('button', { name: 'Week' }).style.paddingInline = '2rem'
     canvas.getByRole('button', { name: 'Month' }).style.paddingInline = '2rem'
-    await wait(400)
-    await expect(thumbMatches(root)).toEqual({ x: 0, w: 0 })
+    await waitFor(() => expect(thumbMatches(root)).toEqual({ x: 0, w: 0 }))
   },
 })
 

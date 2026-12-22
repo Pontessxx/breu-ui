@@ -10,7 +10,7 @@ export function LabelGroupAccessibilityPage() {
       name="LabelGroup"
       slug="labelgroup"
       description="LabelGroup lays out related labels and hides what does not fit"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/LabelGroup"
       storybookId="molecules-labelgroup"
     >

@@ -54,10 +54,13 @@ const fitsIn = (style: object, change?: (box: HTMLElement) => void): Story => ({
   ),
   play: async ({ canvasElement }) => {
     const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
-    await wait(200)
+    const more = () => within(box).getByRole('button', { name: /^Show \+\d+ more$/ })
+    await waitFor(() => expect(more()).toBeVisible())
     change?.(box)
-    await wait(400)
+    await waitFor(() => expect(more()).toBeVisible())
+    await waitFor(() => expect(overflowOf(box, '.label-group__item').past).toEqual([]))
     const first = overflowOf(box, '.label-group__item')
+    // Espera de propósito: a conta não pode mudar sozinha depois de assentar.
     await wait(400)
     const second = overflowOf(box, '.label-group__item')
     await expect(first.past).toEqual([])
@@ -79,13 +82,11 @@ export const AutoMeasuresAgainWhenLabelsWiden: Story = {
   ),
   play: async ({ canvasElement }) => {
     const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
-    await wait(200)
     // Em 40rem, todos cabem.
-    await expect(within(box).queryByRole('button', { name: /^Show \+\d+ more$/ })).toBeNull()
+    await waitFor(() => expect(within(box).queryByRole('button', { name: /^Show \+\d+ more$/ })).toBeNull())
     box.querySelectorAll<HTMLElement>('[data-label]').forEach((item) => (item.style.paddingInline = '2rem'))
-    await wait(400)
-    await expect(overflowOf(box, '.label-group__item').past).toEqual([])
-    await expect(within(box).getByRole('button', { name: /^Show \+\d+ more$/ })).toBeVisible()
+    await waitFor(() => expect(within(box).getByRole('button', { name: /^Show \+\d+ more$/ })).toBeVisible())
+    await waitFor(() => expect(overflowOf(box, '.label-group__item').past).toEqual([]))
   },
 }
 
@@ -97,16 +98,15 @@ export const AutoKeepsTheOverlayOpenWhenTheWidthChanges: Story = {
   ),
   play: async ({ canvasElement, userEvent }) => {
     const box = canvasElement.querySelector<HTMLElement>('[data-box]')!
-    await wait(200)
-    await userEvent.click(within(box).getByRole('button', { name: /^Show \+\d+ more$/ }))
+    await userEvent.click(await within(box).findByRole('button', { name: /^Show \+\d+ more$/ }))
     await waitFor(() => expect(screen.getByRole('dialog', { name: 'All labels' })).toBeVisible())
     box.style.width = '18rem'
+    // Espera de propósito: o overlay aberto não pode fechar quando a largura muda.
     await wait(400)
     await expect(screen.getByRole('dialog', { name: 'All labels' })).toBeVisible()
     // Ao fechar, a medida que esperou é feita.
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-    await wait(300)
-    await expect(overflowOf(box, '.label-group__item').past).toEqual([])
+    await waitFor(() => expect(overflowOf(box, '.label-group__item').past).toEqual([]))
   },
 }

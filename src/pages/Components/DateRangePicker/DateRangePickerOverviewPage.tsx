@@ -60,7 +60,7 @@ export function DateRangePickerOverviewPage() {
       name="DateRangePicker"
       slug="daterangepicker"
       description="DateRangePicker chooses a period, with a calendar and shortcuts for the common ones"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/DateRangePicker"
       storybookId="molecules-daterangepicker"
     >

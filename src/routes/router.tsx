@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { AppLayout } from '../components/templates/AppLayout/AppLayout.tsx'
 import { Home } from '../pages/Home/Home.tsx'
 import { ColorPage } from '../pages/Primitives/Color/ColorPage.tsx'
@@ -59,6 +59,21 @@ import { UseSafeTimeoutPage } from '../pages/Hooks/UseSafeTimeout/UseSafeTimeout
 import { UseThemePage } from '../pages/Hooks/UseTheme/UseThemePage.tsx'
 import { UseToastPage } from '../pages/Hooks/UseToast/UseToastPage.tsx'
 import { ComponentsPage } from '../pages/Components/Overview/ComponentsPage.tsx'
+import { ActionListOverviewPage } from '../pages/Components/ActionList/ActionListOverviewPage.tsx'
+import { ActionListGuidelinesPage } from '../pages/Components/ActionList/ActionListGuidelinesPage.tsx'
+import { ActionListAccessibilityPage } from '../pages/Components/ActionList/ActionListAccessibilityPage.tsx'
+import { SearchFieldOverviewPage } from '../pages/Components/SearchField/SearchFieldOverviewPage.tsx'
+import { SearchFieldGuidelinesPage } from '../pages/Components/SearchField/SearchFieldGuidelinesPage.tsx'
+import { SearchFieldAccessibilityPage } from '../pages/Components/SearchField/SearchFieldAccessibilityPage.tsx'
+import { CopyButtonOverviewPage } from '../pages/Components/CopyButton/CopyButtonOverviewPage.tsx'
+import { CopyButtonGuidelinesPage } from '../pages/Components/CopyButton/CopyButtonGuidelinesPage.tsx'
+import { CopyButtonAccessibilityPage } from '../pages/Components/CopyButton/CopyButtonAccessibilityPage.tsx'
+import { CodeOverviewPage } from '../pages/Components/Code/CodeOverviewPage.tsx'
+import { CodeGuidelinesPage } from '../pages/Components/Code/CodeGuidelinesPage.tsx'
+import { CodeAccessibilityPage } from '../pages/Components/Code/CodeAccessibilityPage.tsx'
+import { CodeBlockOverviewPage } from '../pages/Components/CodeBlock/CodeBlockOverviewPage.tsx'
+import { CodeBlockGuidelinesPage } from '../pages/Components/CodeBlock/CodeBlockGuidelinesPage.tsx'
+import { CodeBlockAccessibilityPage } from '../pages/Components/CodeBlock/CodeBlockAccessibilityPage.tsx'
 import { ActionBarOverviewPage } from '../pages/Components/ActionBar/ActionBarOverviewPage.tsx'
 import { ActionBarGuidelinesPage } from '../pages/Components/ActionBar/ActionBarGuidelinesPage.tsx'
 import { ActionBarAccessibilityPage } from '../pages/Components/ActionBar/ActionBarAccessibilityPage.tsx'
@@ -196,15 +211,12 @@ import { AppShellExample } from '../pages/Components/AppShell/AppShellExample.ts
 import { DateRangePickerOverviewPage } from '../pages/Components/DateRangePicker/DateRangePickerOverviewPage.tsx'
 import { DateRangePickerGuidelinesPage } from '../pages/Components/DateRangePicker/DateRangePickerGuidelinesPage.tsx'
 import { DateRangePickerAccessibilityPage } from '../pages/Components/DateRangePicker/DateRangePickerAccessibilityPage.tsx'
-import { UnderlinePanelsOverviewPage } from '../pages/Components/UnderlinePanels/UnderlinePanelsOverviewPage.tsx'
-import { UnderlinePanelsGuidelinesPage } from '../pages/Components/UnderlinePanels/UnderlinePanelsGuidelinesPage.tsx'
-import { UnderlinePanelsAccessibilityPage } from '../pages/Components/UnderlinePanels/UnderlinePanelsAccessibilityPage.tsx'
 import { TooltipOverviewPage } from '../pages/Components/Tooltip/TooltipOverviewPage.tsx'
 import { TooltipGuidelinesPage } from '../pages/Components/Tooltip/TooltipGuidelinesPage.tsx'
 import { TooltipAccessibilityPage } from '../pages/Components/Tooltip/TooltipAccessibilityPage.tsx'
-import { UnderlineNavOverviewPage } from '../pages/Components/UnderlineNav/UnderlineNavOverviewPage.tsx'
-import { UnderlineNavGuidelinesPage } from '../pages/Components/UnderlineNav/UnderlineNavGuidelinesPage.tsx'
-import { UnderlineNavAccessibilityPage } from '../pages/Components/UnderlineNav/UnderlineNavAccessibilityPage.tsx'
+import { UnderlineTabsOverviewPage } from '../pages/Components/UnderlineTabs/UnderlineTabsOverviewPage.tsx'
+import { UnderlineTabsGuidelinesPage } from '../pages/Components/UnderlineTabs/UnderlineTabsGuidelinesPage.tsx'
+import { UnderlineTabsAccessibilityPage } from '../pages/Components/UnderlineTabs/UnderlineTabsAccessibilityPage.tsx'
 import { CheckboxGroupOverviewPage } from '../pages/Components/CheckboxGroup/CheckboxGroupOverviewPage.tsx'
 import { CheckboxGroupGuidelinesPage } from '../pages/Components/CheckboxGroup/CheckboxGroupGuidelinesPage.tsx'
 import { CheckboxGroupAccessibilityPage } from '../pages/Components/CheckboxGroup/CheckboxGroupAccessibilityPage.tsx'
@@ -289,6 +301,21 @@ export const router = createBrowserRouter([
       { path: '/scenario-patterns/search', element: <SearchPage /> },
       { path: '/scenario-patterns/view', element: <ViewPage /> },
       { path: '/components', element: <ComponentsPage /> },
+      { path: '/components/actionlist', element: <ActionListOverviewPage /> },
+      { path: '/components/actionlist/guidelines', element: <ActionListGuidelinesPage /> },
+      { path: '/components/actionlist/accessibility', element: <ActionListAccessibilityPage /> },
+      { path: '/components/searchfield', element: <SearchFieldOverviewPage /> },
+      { path: '/components/searchfield/guidelines', element: <SearchFieldGuidelinesPage /> },
+      { path: '/components/searchfield/accessibility', element: <SearchFieldAccessibilityPage /> },
+      { path: '/components/copybutton', element: <CopyButtonOverviewPage /> },
+      { path: '/components/copybutton/guidelines', element: <CopyButtonGuidelinesPage /> },
+      { path: '/components/copybutton/accessibility', element: <CopyButtonAccessibilityPage /> },
+      { path: '/components/code', element: <CodeOverviewPage /> },
+      { path: '/components/code/guidelines', element: <CodeGuidelinesPage /> },
+      { path: '/components/code/accessibility', element: <CodeAccessibilityPage /> },
+      { path: '/components/codeblock', element: <CodeBlockOverviewPage /> },
+      { path: '/components/codeblock/guidelines', element: <CodeBlockGuidelinesPage /> },
+      { path: '/components/codeblock/accessibility', element: <CodeBlockAccessibilityPage /> },
       { path: '/components/actionbar', element: <ActionBarOverviewPage /> },
       { path: '/components/actionbar/guidelines', element: <ActionBarGuidelinesPage /> },
       { path: '/components/actionbar/accessibility', element: <ActionBarAccessibilityPage /> },
@@ -421,18 +448,22 @@ export const router = createBrowserRouter([
       { path: '/components/daterangepicker', element: <DateRangePickerOverviewPage /> },
       { path: '/components/daterangepicker/guidelines', element: <DateRangePickerGuidelinesPage /> },
       { path: '/components/daterangepicker/accessibility', element: <DateRangePickerAccessibilityPage /> },
-      { path: '/components/underlinepanels', element: <UnderlinePanelsOverviewPage /> },
-      { path: '/components/underlinepanels/guidelines', element: <UnderlinePanelsGuidelinesPage /> },
-      { path: '/components/underlinepanels/accessibility', element: <UnderlinePanelsAccessibilityPage /> },
       { path: '/components/table', element: <TableOverviewPage /> },
       { path: '/components/table/guidelines', element: <TableGuidelinesPage /> },
       { path: '/components/table/accessibility', element: <TableAccessibilityPage /> },
       { path: '/components/tooltip', element: <TooltipOverviewPage /> },
       { path: '/components/tooltip/guidelines', element: <TooltipGuidelinesPage /> },
       { path: '/components/tooltip/accessibility', element: <TooltipAccessibilityPage /> },
-      { path: '/components/underlinenav', element: <UnderlineNavOverviewPage /> },
-      { path: '/components/underlinenav/guidelines', element: <UnderlineNavGuidelinesPage /> },
-      { path: '/components/underlinenav/accessibility', element: <UnderlineNavAccessibilityPage /> },
+      { path: '/components/underlinetabs', element: <UnderlineTabsOverviewPage /> },
+      { path: '/components/underlinetabs/guidelines', element: <UnderlineTabsGuidelinesPage /> },
+      { path: '/components/underlinetabs/accessibility', element: <UnderlineTabsAccessibilityPage /> },
+      // UnderlineNav e UnderlinePanels viraram o UnderlineTabs: os endereços antigos levam ao novo.
+      ...['underlinenav', 'underlinepanels'].flatMap((old) =>
+        ['', '/guidelines', '/accessibility'].map((page) => ({
+          path: `/components/${old}${page}`,
+          element: <Navigate to={`/components/underlinetabs${page}`} replace />,
+        })),
+      ),
       { path: '/components/checkboxgroup', element: <CheckboxGroupOverviewPage /> },
       { path: '/components/checkboxgroup/guidelines', element: <CheckboxGroupGuidelinesPage /> },
       { path: '/components/checkboxgroup/accessibility', element: <CheckboxGroupAccessibilityPage /> },

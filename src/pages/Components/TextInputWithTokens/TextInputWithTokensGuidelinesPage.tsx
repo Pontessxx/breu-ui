@@ -16,7 +16,7 @@ export function TextInputWithTokensGuidelinesPage() {
       name="TextInputWithTokens"
       slug="textinputwithtokens"
       description="TextInputWithTokens is an input for a value that is a list"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/TextInputWithTokens"
       storybookId="molecules-textinputwithtokens"
     >

@@ -5,6 +5,21 @@ import { Breadcrumbs } from '../../molecules/Breadcrumbs/Breadcrumbs.tsx'
 import { OnThisPage, type TocItem } from '../../organisms/OnThisPage/OnThisPage.tsx'
 import './DocsPage.scss'
 
+// A seção "API" é de consulta: ela e seus subtítulos não entram no índice.
+const API_SECTION_ID = 'api'
+
+/** Os títulos da página, sem a seção da API nem o que há dentro dela. */
+function indexOf(headings: HTMLHeadingElement[]): TocItem[] {
+  const list: TocItem[] = []
+  let inApi = false
+  for (const h of headings) {
+    const level = h.tagName === 'H2' ? 2 : 3
+    if (level === 2) inApi = h.id === API_SECTION_ID
+    if (!inApi) list.push({ id: h.id, label: h.textContent ?? '', level })
+  }
+  return list
+}
+
 type DocsPageProps = {
   /** The title of the page, its `h1`. */
   title: string
@@ -22,7 +37,7 @@ export function DocsPage({ title, description, children }: DocsPageProps) {
 
   useEffect(() => {
     const headings = contentRef.current?.querySelectorAll<HTMLHeadingElement>('h2[id]:not(.banner__title), h3[id]:not(.banner__title)') ?? []
-    setItems([...headings].map((h) => ({ id: h.id, label: h.textContent ?? '', level: h.tagName === 'H2' ? 2 : 3 })))
+    setItems(indexOf([...headings]))
   }, [children])
 
   return (

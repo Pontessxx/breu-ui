@@ -16,7 +16,7 @@ export function CodeBlock({ children, title }: CodeBlockProps) {
     <div className="code-block">
       <div className="code-block__bar">
         <span className="code-block__title">{title}</span>
-        <CopyButton value={code} />
+        <CopyButton value={code} label={title ? `${title} code` : 'code'} />
       </div>
       <pre className="code-block__pre" tabIndex={0}>
         <code>{code}</code>

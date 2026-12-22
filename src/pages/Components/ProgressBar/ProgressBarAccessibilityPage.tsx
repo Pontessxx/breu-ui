@@ -10,7 +10,7 @@ export function ProgressBarAccessibilityPage() {
       name="ProgressBar"
       slug="progressbar"
       description="A simple chart to show how complete something is, or the parts of a whole"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/ProgressBar"
       storybookId="atoms-progressbar"
     >

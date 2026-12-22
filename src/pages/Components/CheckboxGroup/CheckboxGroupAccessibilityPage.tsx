@@ -10,7 +10,7 @@ export function CheckboxGroupAccessibilityPage() {
       name="CheckboxGroup"
       slug="checkboxgroup"
       description="CheckboxGroup renders a set of Checkboxes"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/CheckboxGroup"
       storybookId="molecules-checkboxgroup"
     >

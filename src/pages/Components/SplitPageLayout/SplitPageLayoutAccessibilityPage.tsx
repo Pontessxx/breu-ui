@@ -11,7 +11,7 @@ export function SplitPageLayoutAccessibilityPage() {
       name="SplitPageLayout"
       slug="splitpagelayout"
       description="SplitPageLayout puts a side pane next to the content of a page"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/SplitPageLayout"
       storybookId="molecules-splitpagelayout"
     >

@@ -10,7 +10,7 @@ export function InlineMessageAccessibilityPage() {
       name="InlineMessage"
       slug="inlinemessage"
       description="InlineMessage is used to inform the user about the result of an action within the content"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/InlineMessage"
       storybookId="molecules-inlinemessage"
     >

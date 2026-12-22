@@ -22,7 +22,7 @@ export function TooltipOverviewPage() {
       name="Tooltip"
       slug="tooltip"
       description="Tooltips add additional context to interactive UI elements and appear on mouse hover or keyboard focus"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Tooltip"
       storybookId="molecules-tooltip"
     >

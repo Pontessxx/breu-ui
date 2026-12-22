@@ -14,7 +14,7 @@ export function BreadcrumbsGuidelinesPage() {
       name="Breadcrumbs"
       slug="breadcrumbs"
       description="Breadcrumbs show the current page or context within the site and let people move between levels of the hierarchy"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Breadcrumbs"
       storybookId="molecules-breadcrumbs"
     >

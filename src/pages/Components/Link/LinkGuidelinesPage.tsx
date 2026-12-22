@@ -13,7 +13,7 @@ export function LinkGuidelinesPage() {
       name="Link"
       slug="link"
       description="Links are used to apply styles to hyperlink text"
-      status="Experimental"
+      status="Ready"
       source="src/components/atoms/Link"
       storybookId="atoms-link"
     >

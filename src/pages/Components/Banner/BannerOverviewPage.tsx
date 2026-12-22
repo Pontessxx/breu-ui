@@ -34,7 +34,7 @@ export function BannerOverviewPage() {
       name="Banner"
       slug="banner"
       description="Banner is used to highlight important information"
-      status="Experimental"
+      status="Ready"
       source="src/components/molecules/Banner"
       storybookId="molecules-banner"
     >

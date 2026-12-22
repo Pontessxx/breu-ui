@@ -1,0 +1,136 @@
+@use 'breu';
+
+// Os dois formatos dividem o título (`__item`), o ícone e o contador. O que muda é o que marca a atual:
+// `aria-current` num link, `aria-selected` numa aba.
+
+.underline-tabs {
+  // Links: a largura do espaço em volta, para o que não cabe ir para o menu "…" (num pai que abraça o conteúdo, ele nunca estouraria).
+  &--links {
+    width: 100%;
+    min-width: 0;
+    border-block-end: var(--line-width) solid breu.color(border);
+  }
+
+  &--links &__list {
+    position: relative; // a medida do estouro (offsetLeft) é relativa à lista
+    display: flex;
+    align-items: center;
+    gap: breu.space(2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    // Sem overflow: o menu "…" abre dentro da lista e seria cortado. O que estoura é movido antes de pintar.
+
+    > li {
+      flex-shrink: 0;
+    }
+  }
+
+  // Abas: uma linha fina embaixo e rolagem para o lado, sem barra.
+  &--panels &__list {
+    display: flex;
+    gap: breu.space(2xs);
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-block-end: var(--line-width) solid breu.color(border);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &--panels &__item {
+    flex-shrink: 0;
+  }
+
+  // Um título. O traço sob o atual cresce do centro.
+  &__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: breu.space(xs);
+    height: breu.control(md);
+    padding-inline: breu.space(sm);
+    border: 0;
+    background: none;
+    color: breu.color(text-muted);
+    font: inherit;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color breu.$duration-fast breu.$ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: breu.space(xs);
+      inset-block-end: calc(var(--line-width) * -1);
+      height: 0.125rem;
+      border-radius: breu.radius(sm);
+      background: breu.color(accent);
+      transform: scaleX(0);
+      transition: transform var(--duration-base) var(--ease-standard);
+    }
+
+    &:hover {
+      color: breu.color(text);
+    }
+
+    @include breu.focus-ring;
+
+    &[aria-current],
+    &[aria-selected='true'] {
+      color: breu.color(text);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+
+    @include breu.reduced-motion {
+      &::after {
+        transition: none;
+      }
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: breu.icon(sm);
+    height: breu.icon(sm);
+  }
+
+  // O número ao lado do título.
+  &__counter {
+    display: inline-grid;
+    place-items: center;
+    // Círculo para 1 ou 2 dígitos. Com mais, estica sem perder a altura.
+    min-width: 1.25rem;
+    height: 1.25rem;
+    border-radius: breu.radius(full);
+    background: breu.color(bg-hover);
+    color: breu.color(text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    line-height: 1;
+  }
+
+  &__item[aria-current] &__counter,
+  &__item[aria-selected='true'] &__counter {
+    background: breu.color(primary);
+    color: breu.color(on-primary);
+  }
+
+  &__panel {
+    padding-block-start: breu.space(lg);
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include breu.focus-ring;
+  }
+}

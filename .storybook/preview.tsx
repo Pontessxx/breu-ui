@@ -1,10 +1,15 @@
 import { withThemeByDataAttribute } from '@storybook/addon-themes'
 import type { Preview, ReactRenderer } from '@storybook/react-vite'
 import { MemoryRouter } from 'react-router-dom'
+import { configure } from 'storybook/test'
 import { ThemedDocsContainer } from './ThemedDocsContainer.tsx'
 import '../src/styles/tokens/tokens.css'
 import '../src/styles/main.scss'
 import './docs.scss'
+
+// Os testes rodam em várias páginas ao mesmo tempo, e o navegador atrasa os quadros das que não estão à frente:
+// o ResizeObserver, que mede o que cabe, só responde no quadro seguinte. O padrão (1 s) é curto para isso.
+configure({ asyncUtilTimeout: 5000 })
 
 /** As larguras de tela do Breu: um celular e os breakpoints de `tokens.css` (--breakpoint-*). */
 const viewports = {
