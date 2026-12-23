@@ -33,6 +33,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "build:site": "npm run build && storybook build -o dist/storybook",
     "build:library": "node scripts/build-library.mjs",
     "prepublishOnly": "npm run build:library"
   },

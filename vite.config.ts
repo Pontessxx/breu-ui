@@ -8,6 +8,8 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  // Além do `VITE_` de sempre, o código do site enxerga `STORYBOOKURL` (o endereço do Storybook publicado).
+  envPrefix: ['VITE_', 'STORYBOOKURL'],
   css: {
     // permite `@use 'breu'` em qualquer .scss
     preprocessorOptions: { scss: { loadPaths: ['src/styles'] } },
