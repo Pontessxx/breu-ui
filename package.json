@@ -1,6 +1,6 @@
 {
   "name": "@pontessx/breu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Breu, a design system for React: tokens, light and dark themes, and accessible components.",
   "homepage": "https://breu-nine.vercel.app",
   "repository": {
