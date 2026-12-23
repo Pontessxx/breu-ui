@@ -24,7 +24,10 @@ export function CardOverviewPage() {
 
       <DocsSection id="examples" title="React examples">
         <DocsSubsection id="link" title="Link card">
-          <p>With {c('to')} on the heading, the whole card is the link and lifts on hover.</p>
+          <p>
+            With {c('to')} on the heading, the whole card is the link and lifts on hover. For a page outside the app, use{' '}
+            {c('href')} instead.
+          </p>
           <CodeExample imports={["import { Card } from './components/molecules/Card/Card.tsx'"]} name="LinkCard" code={`<Card>
   <Card.Body>
     <Card.Heading as="h3" to="/primitives/color">Primitives</Card.Heading>
@@ -92,7 +95,8 @@ export function CardOverviewPage() {
           columns={['Name', 'Type', 'Default', 'Description']}
           rows={[
             [c('disabled'), c('boolean'), c('false'), 'Card. Faded and not interactive.'],
-            [c('to'), c('string'), '–', 'Heading. Makes the whole card a link.'],
+            [c('to'), c('string'), '–', 'Heading. Makes the whole card a link, through the router.'],
+            [c('href'), c('string'), '–', 'Heading. Makes the whole card a regular link, to a page outside the app.'],
             [c('as'), c("'h2' … 'h6'"), c('h2'), 'Heading. The level in the page.'],
             [c('src / darkSrc'), c('string'), '–', 'Image. One picture per theme.'],
           ]}

@@ -10,7 +10,7 @@ type CardProps = HTMLAttributes<HTMLElement> & {
 }
 
 /**
- * A box that groups one subject. With `to` on `Card.Heading`, the whole card becomes the link. For a number with
+ * A box that groups one subject. With `to` or `href` on `Card.Heading`, the whole card becomes the link. For a number with
  * context, use `StatCard`.
  */
 export function Card({ children, disabled = false, className = '', ...props }: CardProps) {
@@ -45,17 +45,23 @@ type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   /** For the application's router. The click area is the whole card. */
   to?: To
+  /** For a regular link, to a page outside the app. The click area is the whole card. Use `to` or `href`, not both. */
+  href?: string
 }
 
-function Heading({ as: Element = 'h2', to, className = '', children, ...props }: HeadingProps) {
+function Heading({ as: Element = 'h2', to, href, className = '', children, ...props }: HeadingProps) {
   return (
     <Element {...props} className={`card__title ${className}`.trim()}>
-      {to === undefined ? (
-        children
-      ) : (
+      {to !== undefined ? (
         <Link className="card__link" to={to}>
           {children}
         </Link>
+      ) : href !== undefined ? (
+        <a className="card__link" href={href}>
+          {children}
+        </a>
+      ) : (
+        children
       )}
     </Element>
   )
