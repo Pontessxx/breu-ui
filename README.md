@@ -2,6 +2,13 @@
 
 Breu is a design system for React: design tokens, light and dark themes, accessible components and hooks.
 
+## Links
+
+- Documentation: <https://breu-nine.vercel.app>
+- Storybook: <https://breu-nine.vercel.app/storybook/>
+- Package on npm: <https://www.npmjs.com/package/@pontessx/breu>
+- Source code: <https://github.com/Pontessxx/breu-ui>
+
 ## Install
 
 ```bash

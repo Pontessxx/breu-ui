@@ -2,6 +2,14 @@
   "name": "@pontessx/breu",
   "version": "0.1.0",
   "description": "Breu, a design system for React: tokens, light and dark themes, and accessible components.",
+  "homepage": "https://breu-nine.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pontessxx/breu-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pontessxx/breu-ui/issues"
+  },
   "license": "UNLICENSED",
   "publishConfig": {
     "access": "public"
