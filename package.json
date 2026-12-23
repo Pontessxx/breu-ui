@@ -1,8 +1,29 @@
 {
-  "name": "breu-ui",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@pontessx/breu",
+  "version": "0.1.0",
+  "description": "Breu, a design system for React: tokens, light and dark themes, and accessible components.",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist-library"
+  ],
+  "types": "./dist-library/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-library/types/index.d.ts",
+      "import": "./dist-library/index.js"
+    },
+    "./styles.css": "./dist-library/styles.css",
+    "./tokens.css": "./dist-library/tokens.css",
+    "./base.css": "./dist-library/base.css",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -11,13 +32,15 @@
     "test:light": "vitest run --mode light",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build:library": "node scripts/build-library.mjs",
+    "prepublishOnly": "npm run build:library"
   },
-  "dependencies": {
+  "peerDependencies": {
     "lucide-react": "^1.90.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.0.0"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^11.0.5",
@@ -35,8 +58,12 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
+    "lucide-react": "^1.90.0",
     "oxlint": "^1.94.0",
     "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
     "sass": "^1.109.0",
     "storybook": "^11.0.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",

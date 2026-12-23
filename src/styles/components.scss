@@ -1,0 +1,35 @@
+// Troca de tema: a página inteira esmaece junta (View Transitions) e as
+// transições de cada componente ficam desligadas enquanto isso.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-standard);
+}
+
+.theme-switching * {
+  transition: none !important;
+}
+
+// Entrada das listas que, no celular, sobem de baixo (veja _dropdown.scss).
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+// Entrada das listas que abrem sob um campo (veja _dropdown.scss).
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.98);
+  }
+}
+
+// A mesma entrada, para a lista que abriu acima do controle: ela vem de baixo.
+@keyframes dropdown-in-above {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+  }
+}

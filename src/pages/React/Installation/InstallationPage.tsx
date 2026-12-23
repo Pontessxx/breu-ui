@@ -1,6 +1,5 @@
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { CodeBlock } from '../../../components/atoms/CodeBlock/CodeBlock.tsx'
-import { Banner } from '../../../components/molecules/Banner/Banner.tsx'
 import { DocsSection, DocsSubsection } from '../../../components/molecules/DocsSection/DocsSection.tsx'
 import { DocsTable } from '../../../components/organisms/DocsTable/DocsTable.tsx'
 import { DocsPage } from '../../../components/templates/DocsPage/DocsPage.tsx'
@@ -9,65 +8,55 @@ const c = (text: string) => <Code size="md">{text}</Code>
 
 export function InstallationPage() {
   return (
-    <DocsPage title="Installation" description="How to use Breu in another project: tokens, fonts, theme and components">
+    <DocsPage title="Installation" description="How to use Breu in another project: install the package, import the styles and start the theme">
       <DocsSection id="overview" title="Overview">
         <p>
-          Breu is made of tokens, which are plain CSS variables, and React components built on them. The tokens work in any
-          app. The components need React. Follow the steps in order, and stop where your project has what it needs.
+          Breu is a package called {c('@pontessx/breu')}. It has the React components, the hooks and the theme, and three CSS
+          files: the tokens, the styles of the components, and an optional page base. Follow the steps in order.
         </p>
-        <Banner>
-          <Banner.Title as="h3">Not on npm yet</Banner.Title>
-          <Banner.Description>
-            Breu is not published as a package, so for now you copy the files from the Breu project into yours. When a
-            package exists, steps 1 to 3 will become a single install command.
-          </Banner.Description>
-        </Banner>
         <DocsTable
           columns={['Step', 'You get', 'Needed']}
           rows={[
-            ['1. Dependencies', 'The libraries Breu uses', 'Yes'],
-            ['2. Tokens', 'Colors, spacing, type and sizes, in light and dark', 'Yes'],
+            ['1. Install', 'The package and the libraries it uses', 'Yes'],
+            ['2. Styles', 'Colors, spacing and type in light and dark, and the look of every component', 'Yes'],
             ['3. Fonts', 'Archivo and Geist Mono', 'Yes'],
-            ['4. Theme', 'The light and dark switch', 'If your app has both modes'],
-            ['5. Sass', 'Functions and mixins for the tokens', 'If you write Sass'],
-            ['6. Tailwind', 'A Tailwind theme with the same names', 'If you use Tailwind'],
-            ['7. Components', 'The React components', 'If you want them'],
+            ['4. Router, toasts and theme', 'The pieces some components need around the app', 'Theme: yes. Router: for links. Toasts: if you use them'],
+            ['5. Components', 'Import and use', 'Yes'],
           ]}
         />
       </DocsSection>
 
       <DocsSection id="requirements" title="Requirements">
         <ul>
-          <li>React 19 or newer.</li>
+          <li>React 19.2 or newer.</li>
+          <li>react-router-dom 7 or newer. Links, breadcrumbs, navigation and tabs use it, so the app needs a router.</li>
           <li>A bundler that imports CSS, like Vite.</li>
-          <li>Node 20.19 or newer, or Node 22.12 or newer, if you use Vite.</li>
         </ul>
       </DocsSection>
 
       <DocsSection id="steps" title="Steps">
-        <DocsSubsection id="dependencies" title="1. Dependencies">
+        <DocsSubsection id="install" title="1. Install">
           <p>
-            The components use {c('lucide-react')} for icons, and {c('react-router-dom')} for links. Sass is only for the
-            styles of the components.
+            React, react-dom, react-router-dom and lucide-react are peer dependencies: the app owns them, and Breu uses the
+            copies the app already has. If the project has them, the first command is enough.
           </p>
-          <CodeBlock title="Terminal">{`npm install lucide-react react-router-dom
-npm install -D sass`}</CodeBlock>
+          <CodeBlock title="Terminal">{`npm install @pontessx/breu
+npm install react react-dom react-router-dom lucide-react`}</CodeBlock>
         </DocsSubsection>
 
-        <DocsSubsection id="tokens" title="2. Tokens">
+        <DocsSubsection id="styles" title="2. Styles">
           <p>
-            Copy <b>tokens.css</b>, from {c('src/styles/tokens')} in the Breu project, into your app. Import it once, before
-            any other style. It holds the light and the dark values.
+            Import the tokens first, then the styles of the components, once, at the start of the app. The tokens hold the
+            light and the dark values. After that, any style in the app can use the variables, like{' '}
+            {c('var(--color-text)')}.
           </p>
-          <CodeBlock title="main.tsx">{`import './styles/tokens/tokens.css'`}</CodeBlock>
-          <p>From now on, any style can use the variables.</p>
-          <CodeBlock title="Card.css">{`.card {
-  padding: var(--space-md);
-  border: var(--line-width) solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-bg-raised);
-  color: var(--color-text);
-}`}</CodeBlock>
+          <CodeBlock title="main.tsx">{`import '@pontessx/breu/tokens.css'
+import '@pontessx/breu/styles.css'
+import '@pontessx/breu/base.css' // optional`}</CodeBlock>
+          <p>
+            {c('base.css')} is optional. It sets {c('box-sizing: border-box')} on every element, removes the page margin, and
+            gives the page the Breu background, text color and font.
+          </p>
         </DocsSubsection>
 
         <DocsSubsection id="fonts" title="3. Fonts">
@@ -81,57 +70,33 @@ npm install -D sass`}</CodeBlock>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet" />`}</CodeBlock>
         </DocsSubsection>
 
-        <DocsSubsection id="theme" title="4. Theme">
+        <DocsSubsection id="app" title="4. Router, toasts and theme">
           <p>
-            Copy the folder {c('src/theme')} and start it once, before the first render. It reads the saved choice, or the
-            system setting, and writes it on the <b>html</b> element. See the Theming page.
+            Wrap the app in a router, and in {c('ToastProvider')} if you use toasts. Call {c('initTheme()')} once, before the
+            first render: it reads the saved choice, or the system setting, and writes it on the <b>html</b> element. See the
+            Theming page.
           </p>
-          <CodeBlock title="main.tsx">{`import { initTheme } from './theme/theme.ts'
+          <CodeBlock title="main.tsx">{`import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { ToastProvider, initTheme } from '@pontessx/breu'
+import '@pontessx/breu/tokens.css'
+import '@pontessx/breu/styles.css'
+import { App } from './App.tsx'
 
-initTheme()`}</CodeBlock>
+initTheme()
+
+createRoot(document.getElementById('root')!).render(
+  <BrowserRouter>
+    <ToastProvider>
+      <App />
+    </ToastProvider>
+  </BrowserRouter>,
+)`}</CodeBlock>
         </DocsSubsection>
 
-        <DocsSubsection id="sass" title="5. Sass">
-          <p>
-            Copy <b>_tokens.scss</b> and <b>_breu.scss</b> from {c('src/styles')}, and tell your bundler where they are. You
-            get the functions {c('color()')}, {c('space()')}, {c('radius()')}, {c('control()')} and {c('icon()')}, and the
-            mixins {c('type()')}, {c('above()')} and {c('focus-ring')}.
-          </p>
-          <CodeBlock title="vite.config.ts">{`export default defineConfig({
-  css: {
-    preprocessorOptions: { scss: { loadPaths: ['src/styles'] } },
-  },
-})`}</CodeBlock>
-          <CodeBlock title="Card.scss">{`@use 'breu';
-
-.card {
-  padding: breu.space(md);
-  color: breu.color(text);
-  @include breu.type(body);
-}`}</CodeBlock>
-          <p>
-            The file {c('_breu.scss')} has a single line, {c("@forward './tokens/_tokens.scss';")}. It keeps the short name
-            from pointing to the CSS file with the same name.
-          </p>
-        </DocsSubsection>
-
-        <DocsSubsection id="tailwind" title="6. Tailwind">
-          <p>
-            For Tailwind 4, import the tokens first and the Breu theme last. The class names follow the token names:{' '}
-            {c('--color-accent')} becomes {c('text-accent')}.
-          </p>
-          <CodeBlock title="index.css">{`@import "tailwindcss";
-@import "./tokens.css";
-@import "./tailwind.css";`}</CodeBlock>
-        </DocsSubsection>
-
-        <DocsSubsection id="components" title="7. Components">
-          <p>
-            Copy the folders of the components you want, from {c('src/components')}. Each folder has the component, its
-            styles and its stories. A component that uses another one needs that folder too: Card, for example, needs
-            nothing else, but Header needs Logo and ThemeToggle.
-          </p>
-          <CodeBlock title="Page.tsx">{`import { Card } from './components/molecules/Card/Card.tsx'
+        <DocsSubsection id="components" title="5. Components">
+          <p>Everything is a named import from the package, with its types.</p>
+          <CodeBlock title="Page.tsx">{`import { Card } from '@pontessx/breu'
 
 export function Page() {
   return (
@@ -143,7 +108,10 @@ export function Page() {
     </Card>
   )
 }`}</CodeBlock>
-          <p>Components that have links need a router above them, like {c('RouterProvider')} from react-router-dom.</p>
+          <p>
+            The package exports the components and hooks that have a page in this site. The pages that only organize the site,
+            like the sidebar and the docs tables, are not part of it.
+          </p>
         </DocsSubsection>
       </DocsSection>
 

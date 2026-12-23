@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-library
 dist-ssr
 storybook-static
 coverage
@@ -24,3 +25,6 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+
+# Specs e planos de trabalho: ficam só na máquina
+docs/superpowers/
