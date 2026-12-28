@@ -114,8 +114,6 @@ export const componentGroups: ComponentGroup[] = [
     title: 'Data display',
     items: [
       entry('Card', 'A box that groups the content of one subject.', 'Ready', true),
-      entry('Code', 'A short piece of code or a technical name, inside a text.', 'Ready', true),
-      entry('CodeBlock', 'Several lines of code, with a button to copy them.', 'Ready', true),
       entry('StatCard', 'One number with its context.', 'Ready', true),
       entry('Table', 'Records in rows and columns, to compare, sort and act on.', 'Ready', true),
     ],

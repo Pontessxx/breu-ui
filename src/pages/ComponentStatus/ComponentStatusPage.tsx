@@ -85,8 +85,6 @@ export function ComponentStatusPage() {
             [c('PasswordInput'), 'A password field with a button that shows or hides it'],
             [c('PasswordRules'), 'Lists what a new password needs and marks each rule as people type'],
             [c('CopyButton'), 'Copies a text to the clipboard and says how it went'],
-            [c('Code'), 'A short piece of code or a technical name, inside a text'],
-            [c('CodeBlock'), 'Several lines of code, with a button to copy them'],
           ]}
         />
       </DocsSection>

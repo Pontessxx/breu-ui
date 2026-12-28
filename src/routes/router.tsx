@@ -74,12 +74,6 @@ import { SearchFieldAccessibilityPage } from '../pages/Components/SearchField/Se
 import { CopyButtonOverviewPage } from '../pages/Components/CopyButton/CopyButtonOverviewPage.tsx'
 import { CopyButtonGuidelinesPage } from '../pages/Components/CopyButton/CopyButtonGuidelinesPage.tsx'
 import { CopyButtonAccessibilityPage } from '../pages/Components/CopyButton/CopyButtonAccessibilityPage.tsx'
-import { CodeOverviewPage } from '../pages/Components/Code/CodeOverviewPage.tsx'
-import { CodeGuidelinesPage } from '../pages/Components/Code/CodeGuidelinesPage.tsx'
-import { CodeAccessibilityPage } from '../pages/Components/Code/CodeAccessibilityPage.tsx'
-import { CodeBlockOverviewPage } from '../pages/Components/CodeBlock/CodeBlockOverviewPage.tsx'
-import { CodeBlockGuidelinesPage } from '../pages/Components/CodeBlock/CodeBlockGuidelinesPage.tsx'
-import { CodeBlockAccessibilityPage } from '../pages/Components/CodeBlock/CodeBlockAccessibilityPage.tsx'
 import { ActionBarOverviewPage } from '../pages/Components/ActionBar/ActionBarOverviewPage.tsx'
 import { ActionBarGuidelinesPage } from '../pages/Components/ActionBar/ActionBarGuidelinesPage.tsx'
 import { ActionBarAccessibilityPage } from '../pages/Components/ActionBar/ActionBarAccessibilityPage.tsx'
@@ -322,12 +316,6 @@ export const router = createBrowserRouter([
       { path: '/components/copybutton', element: <CopyButtonOverviewPage /> },
       { path: '/components/copybutton/guidelines', element: <CopyButtonGuidelinesPage /> },
       { path: '/components/copybutton/accessibility', element: <CopyButtonAccessibilityPage /> },
-      { path: '/components/code', element: <CodeOverviewPage /> },
-      { path: '/components/code/guidelines', element: <CodeGuidelinesPage /> },
-      { path: '/components/code/accessibility', element: <CodeAccessibilityPage /> },
-      { path: '/components/codeblock', element: <CodeBlockOverviewPage /> },
-      { path: '/components/codeblock/guidelines', element: <CodeBlockGuidelinesPage /> },
-      { path: '/components/codeblock/accessibility', element: <CodeBlockAccessibilityPage /> },
       { path: '/components/actionbar', element: <ActionBarOverviewPage /> },
       { path: '/components/actionbar/guidelines', element: <ActionBarGuidelinesPage /> },
       { path: '/components/actionbar/accessibility', element: <ActionBarAccessibilityPage /> },

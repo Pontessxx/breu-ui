@@ -39,6 +39,8 @@ const internalParts = [
   'TextSample',
   'DocsExample',
   'Logo',
+  'Code',
+  'CodeBlock',
   'ThemeToggle',
   'useAnchoredPosition',
   'useOverlayBehavior',
