@@ -1,4 +1,4 @@
-import { CircleCheck, Search, X } from 'lucide-react'
+import { CircleCheck, Mail, Phone, Search, User, X } from 'lucide-react'
 import { Code } from '../../../components/atoms/Code/Code.tsx'
 import { TextInput } from '../../../components/atoms/TextInput/TextInput.tsx'
 import { CodeExample } from '../../../components/molecules/CodeExample/CodeExample.tsx'
@@ -254,6 +254,56 @@ export function TextInputOverviewPage() {
               <TextInput defaultValue="Mona Lisa" trailingAction={<TextInput.Action icon={X} aria-label="Clear input" />} />
             </FormControl>
           </CodeExample>
+        </DocsSubsection>
+
+        <DocsSubsection id="field-types" title="Username, email and phone">
+          <p>
+            These are a {c('TextInput')} with the right {c('type')}, {c('autoComplete')} and an icon. The {c('type')} makes
+            phones show the right keyboard, and {c('autoComplete')} lets the browser and password managers fill the field.
+            For a password, use a {c('PasswordInput')}.
+          </p>
+          <CodeExample
+            imports={["import { Mail, Phone, User } from 'lucide-react'", TEXT_INPUT, FORM_CONTROL]}
+            name="TextInputFieldTypes"
+            code={`<FormControl>
+  <FormControl.Label>Username</FormControl.Label>
+  <TextInput leadingVisual={User} autoComplete="username" />
+</FormControl>
+
+<FormControl>
+  <FormControl.Label>Email</FormControl.Label>
+  <TextInput leadingVisual={Mail} type="email" autoComplete="email" />
+</FormControl>
+
+<FormControl>
+  <FormControl.Label>Phone</FormControl.Label>
+  <TextInput leadingVisual={Phone} type="tel" autoComplete="tel" />
+</FormControl>`}
+          >
+            <div style={{ display: 'grid', gap: '1rem', width: '100%', maxWidth: '20rem' }}>
+              <FormControl>
+                <FormControl.Label>Username</FormControl.Label>
+                <TextInput leadingVisual={User} autoComplete="username" />
+              </FormControl>
+              <FormControl>
+                <FormControl.Label>Email</FormControl.Label>
+                <TextInput leadingVisual={Mail} type="email" autoComplete="email" />
+              </FormControl>
+              <FormControl>
+                <FormControl.Label>Phone</FormControl.Label>
+                <TextInput leadingVisual={Phone} type="tel" autoComplete="tel" />
+              </FormControl>
+            </div>
+          </CodeExample>
+          <DocsTable
+            columns={['Field', 'type', 'autoComplete', 'Icon']}
+            rows={[
+              ['Username', c('text'), c('username'), c('User')],
+              ['Email', c('email'), c('email'), c('Mail')],
+              ['Phone', c('tel'), c('tel'), c('Phone')],
+              ['Password', c('password'), c('current-password'), 'PasswordInput'],
+            ]}
+          />
         </DocsSubsection>
 
         <DocsSubsection id="loading" title="In a loading state">

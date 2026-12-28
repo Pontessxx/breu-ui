@@ -81,7 +81,7 @@ export function TextInput({
 
   return (
     <span
-      className={`text-input-box text-input-box--${controlSize}${invalid ? ' text-input-box--invalid' : ''}${control['data-validation'] === 'success' ? ' text-input-box--success' : ''}${control.disabled ? ' text-input-box--disabled' : ''}`}
+      className={`text-input-box text-input-box--${controlSize}${leadingVisual || loaderAtStart ? ' text-input-box--leading' : ''}${invalid ? ' text-input-box--invalid' : ''}${control['data-validation'] === 'success' ? ' text-input-box--success' : ''}${control.disabled ? ' text-input-box--disabled' : ''}`}
     >
       {loaderAtStart ? loader : leadingVisual && <Visual visual={leadingVisual} />}
       <input className={`${input} text-input--bare ${className}`.trim()} {...props} {...control} />

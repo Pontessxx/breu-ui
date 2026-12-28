@@ -62,6 +62,12 @@ import { ComponentsPage } from '../pages/Components/Overview/ComponentsPage.tsx'
 import { ActionListOverviewPage } from '../pages/Components/ActionList/ActionListOverviewPage.tsx'
 import { ActionListGuidelinesPage } from '../pages/Components/ActionList/ActionListGuidelinesPage.tsx'
 import { ActionListAccessibilityPage } from '../pages/Components/ActionList/ActionListAccessibilityPage.tsx'
+import { PasswordInputOverviewPage } from '../pages/Components/PasswordInput/PasswordInputOverviewPage.tsx'
+import { PasswordInputGuidelinesPage } from '../pages/Components/PasswordInput/PasswordInputGuidelinesPage.tsx'
+import { PasswordInputAccessibilityPage } from '../pages/Components/PasswordInput/PasswordInputAccessibilityPage.tsx'
+import { PasswordRulesOverviewPage } from '../pages/Components/PasswordRules/PasswordRulesOverviewPage.tsx'
+import { PasswordRulesGuidelinesPage } from '../pages/Components/PasswordRules/PasswordRulesGuidelinesPage.tsx'
+import { PasswordRulesAccessibilityPage } from '../pages/Components/PasswordRules/PasswordRulesAccessibilityPage.tsx'
 import { SearchFieldOverviewPage } from '../pages/Components/SearchField/SearchFieldOverviewPage.tsx'
 import { SearchFieldGuidelinesPage } from '../pages/Components/SearchField/SearchFieldGuidelinesPage.tsx'
 import { SearchFieldAccessibilityPage } from '../pages/Components/SearchField/SearchFieldAccessibilityPage.tsx'
@@ -304,6 +310,12 @@ export const router = createBrowserRouter([
       { path: '/components/actionlist', element: <ActionListOverviewPage /> },
       { path: '/components/actionlist/guidelines', element: <ActionListGuidelinesPage /> },
       { path: '/components/actionlist/accessibility', element: <ActionListAccessibilityPage /> },
+      { path: '/components/passwordinput', element: <PasswordInputOverviewPage /> },
+      { path: '/components/passwordinput/guidelines', element: <PasswordInputGuidelinesPage /> },
+      { path: '/components/passwordinput/accessibility', element: <PasswordInputAccessibilityPage /> },
+      { path: '/components/passwordrules', element: <PasswordRulesOverviewPage /> },
+      { path: '/components/passwordrules/guidelines', element: <PasswordRulesGuidelinesPage /> },
+      { path: '/components/passwordrules/accessibility', element: <PasswordRulesAccessibilityPage /> },
       { path: '/components/searchfield', element: <SearchFieldOverviewPage /> },
       { path: '/components/searchfield/guidelines', element: <SearchFieldGuidelinesPage /> },
       { path: '/components/searchfield/accessibility', element: <SearchFieldAccessibilityPage /> },

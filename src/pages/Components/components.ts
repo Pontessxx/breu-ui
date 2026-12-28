@@ -41,6 +41,8 @@ export const componentGroups: ComponentGroup[] = [
       entry('CheckboxGroup', 'Renders a set of checkboxes with one label.', 'Ready', true),
       entry('DateRangePicker', 'Chooses a period, with a calendar and shortcuts.', 'Ready', true),
       entry('FormControl', 'Wraps a field with a label, a caption and a message.', 'Ready', true),
+      entry('PasswordInput', 'A password field with a button that shows or hides it.', 'Ready', true),
+      entry('PasswordRules', 'Lists what a new password needs and marks each rule as people type.', 'Ready', true),
       entry('Radio', 'Chooses one option from a short list.', 'Ready', true),
       entry('RadioGroup', 'Renders a short list of options where only one is chosen.', 'Ready', true),
       entry('SearchField', 'A text field made for searching, with a clear button.', 'Ready', true),

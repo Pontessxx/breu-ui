@@ -63,7 +63,7 @@ export function Pagination({
         <li>{page(current - 1, 'Previous page', <ChevronLeft className="pagination__icon" aria-hidden="true" />, false, current <= 1)}</li>
         {items.map((item) =>
           typeof item === 'number' ? (
-            <li key={item}>{page(item, `Page ${item}`, item, item === current)}</li>
+            <li key={item}>{page(item, `Page ${item}`, <span className="pagination__number">{item}</span>, item === current)}</li>
           ) : (
             <li key={item} className="pagination__gap" aria-hidden="true">…</li>
           ),

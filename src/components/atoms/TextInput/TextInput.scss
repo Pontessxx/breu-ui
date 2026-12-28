@@ -89,6 +89,11 @@
     }
   }
 
+  // Com ícone no começo, ele fica a 8px da borda de fora, como o ícone do SearchField.
+  &--leading {
+    padding-inline-start: calc(breu.space(xs) - var(--line-width));
+  }
+
   &:hover:not(:focus-within, &--disabled) {
     border-color: breu.color(text-muted);
     background: breu.color(bg-hover);

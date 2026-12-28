@@ -43,19 +43,23 @@
     transition:
       transform var(--duration-base) var(--ease-standard),
       width var(--duration-base) var(--ease-standard),
-      height var(--duration-base) var(--ease-standard);
+      height var(--duration-base) var(--ease-standard),
+      background breu.$duration-fast breu.$ease;
 
     @include breu.reduced-motion {
       transition: none;
     }
   }
 
+  // `grid` (e não `inline-grid`): dentro do `li` o botão não cria uma linha de texto, que o deslocava da seta.
   &__button {
-    display: inline-grid;
+    display: grid;
     place-items: center;
+    // Sempre um círculo: a largura é a do conteúdo (no mínimo o controle) e a altura acompanha a largura.
     min-width: breu.control(sm);
-    height: breu.control(sm);
-    padding-inline: breu.space(xs);
+    min-height: breu.control(sm);
+    aspect-ratio: 1;
+    padding: 0;
     border: 0;
     border-radius: breu.radius(full);
     background: none;
@@ -88,6 +92,12 @@
     }
   }
 
+  // Na Archivo os dígitos ficam um pouco abaixo do meio da linha: sobe 0,08em para centrar no círculo.
+  &__number {
+    position: relative;
+    inset-block-start: -0.08em;
+  }
+
   &__icon {
     width: breu.icon(sm);
     height: breu.icon(sm);
@@ -97,4 +107,10 @@
 // Sem medida ainda (ex.: escondido), a página atual leva o próprio fundo.
 .pagination:not(.pagination--thumb) .pagination__button[aria-current='page'] {
   background: breu.color(primary);
+}
+
+// Passar o mouse na página atual: o destaque vira o teal do primário, como no Button.
+.pagination--thumb:has(.pagination__button[aria-current='page']:hover)::before,
+.pagination:not(.pagination--thumb) .pagination__button[aria-current='page']:hover {
+  background: breu.color(primary-hover);
 }

@@ -30,6 +30,10 @@ type Setup = {
 /** O que a foto de cada componente precisa mostrar além do story padrão. */
 const setups: Record<string, Setup> = {
   actionmenu: { args: { open: true } },
+  actionlist: { story: 'WithVisuals' },
+  copybutton: { story: 'NextToAValue' },
+  passwordinput: { story: 'WithAFormControl' },
+  passwordrules: { story: 'WithAField' },
   select: { story: 'WithDisabledOption', click: '[aria-haspopup]' },
   autocomplete: { story: 'MultiSelectWithTokens', press: { selector: 'input', key: 'ArrowDown' } },
   token: { story: 'Overview' },

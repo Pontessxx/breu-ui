@@ -10,6 +10,8 @@
   isolation: isolate;
   border-radius: breu.radius(full);
   vertical-align: middle;
+  // Aberto, o espaço entre os avatares aparece aos poucos, junto com a margem que se desfaz.
+  transition: column-gap var(--duration-fast) var(--ease-standard);
 
   @include breu.focus-ring;
 
@@ -53,6 +55,11 @@
     --overlap: -0.45;
   }
 
+  // Aberto, cada avatar ganha um respiro: sem ele, os anéis ficam colados. O `gap` vale para os dois lados (`--right` inverte a linha).
+  &--expand:is(:hover, :focus-visible) {
+    column-gap: breu.space(xs);
+  }
+
   &--expand:is(:hover, :focus-visible) &__item {
     opacity: 1;
   }
@@ -62,6 +69,8 @@
   }
 
   @include breu.reduced-motion {
+    transition: none;
+
     .avatar-stack__item {
       transition: none;
     }
