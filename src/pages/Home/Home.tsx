@@ -1,5 +1,7 @@
+import { Reveal } from '../../components/atoms/Reveal/Reveal.tsx'
 import { Card } from '../../components/molecules/Card/Card.tsx'
 import { Hero } from '../../components/organisms/Hero/Hero.tsx'
+import { Moodboard } from '../../components/organisms/Moodboard/Moodboard.tsx'
 import { STORYBOOK_URL } from '../../config.ts'
 import './Home.scss'
 
@@ -19,17 +21,18 @@ export function Home() {
     <div className="home">
       <Hero />
       <ul className="home__cards">
-        {cards.map((card) => (
-          <li key={card.title}>
+        {cards.map((card, index) => (
+          <Reveal as="li" key={card.title} index={index} replay>
             <Card>
               <Card.Body>
                 <Card.Heading to={card.to} href={card.href}>{card.title}</Card.Heading>
                 <Card.Description>{card.description}</Card.Description>
               </Card.Body>
             </Card>
-          </li>
+          </Reveal>
         ))}
       </ul>
+      <Moodboard />
     </div>
   )
 }
